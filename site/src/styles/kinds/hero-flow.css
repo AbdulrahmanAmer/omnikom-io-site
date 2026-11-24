@@ -165,7 +165,7 @@
     column-gap: clamp(var(--ds-space-8), 5vw, 80px);
     margin-top: clamp(var(--ds-space-10), 5vw, 72px);
     /* the shared content width of the sections below (Assistantly layout study), not the full frame */
-    width: 100%; max-width: 1000px; margin-inline: auto;
+    width: 100%; max-width: var(--content-w, 1040px); margin-inline: auto;
   }
   .ds-flow3-hero__text .ds-flow3-hero__lede,
   .ds-flow3-hero__text .ds-flow3-hero__body { margin: 0; font-size: 1rem; line-height: 1.6; }

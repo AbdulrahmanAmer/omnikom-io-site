@@ -16,7 +16,7 @@
 .sec--prose:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) { padding-block: max(calc(var(--sec-space) * 0.5), var(--rv-top, 0px)) calc(var(--sec-space) * 0.5); }
 /* quote cards in one straight row (Assistantly layout study): the tilted, overlapping cards were hard to read */
 @media (min-width: 761px) {
-  .sec--collage .ds-collage__cards { gap: var(--ds-space-5); max-width: 1000px; align-items: stretch; padding-top: var(--ds-space-4); }
+  .sec--collage .ds-collage__cards { gap: var(--ds-space-5); max-width: var(--content-w, 1040px); align-items: stretch; padding-top: var(--ds-space-4); }
   .sec--collage .ds-collage__cards > .ds-collage__card { flex: 1 1 0; margin: 0; transform: none; padding: var(--ds-space-6); box-shadow: var(--ds-shadow-1); }
   .sec--collage .ds-collage__cards > .ds-collage__card.is-outer { display: none; }
   .sec--collage .ds-collage__cards > .ds-collage__card.is-featured { box-shadow: var(--ds-shadow-2); }

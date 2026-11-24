@@ -17,7 +17,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--ds-space-3);
-  max-width: 1000px;
+  max-width: var(--content-w, 1040px);
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -223,7 +223,7 @@
 .ds-price--inverse .proposed-tag--inline { background: transparent; color: color-mix(in srgb, var(--ds-text-inverse) 68%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ds-text-inverse) 30%, transparent); }
 
 /* ---- Section glue shared by the proof renderers (price, people, collage, FAQ), as Assistantly.css ---- */
-.pf-cols { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: 1100px; margin: var(--ds-space-12) auto 0; }
+.pf-cols { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: var(--ds-space-12) auto 0; }
 .pf-after { margin-top: var(--ds-space-10); justify-content: center; }
 .pf-fine { max-width: 60ch; margin: var(--ds-space-6) auto 0; text-align: center; font-size: var(--ds-text-sm); line-height: 1.6; color: var(--ds-text-muted); }
 .pf-fine--lead { margin-top: var(--ds-space-8); font-size: var(--ds-text-md); color: var(--ds-text-secondary); }

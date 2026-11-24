@@ -1,6 +1,6 @@
 /* price: a row of PriceCards (components/df/PriceCard, styles/df/proof.css). */
 .price__head { max-width: 52rem; margin-inline: auto; }
-.price__row { display: grid; grid-template-columns: repeat(var(--tiers, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: 1100px; margin: var(--ds-space-12) auto 0; align-items: stretch; }
+.price__row { display: grid; grid-template-columns: repeat(var(--tiers, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: var(--ds-space-12) auto 0; align-items: stretch; }
 .price__row--solo { --tiers: 1; max-width: 34rem; margin-top: 0; }
 .price__row .ds-price { padding: var(--ds-space-8) var(--ds-space-6); }
 .price__row .ds-price__body { font-size: var(--ds-text-md); }

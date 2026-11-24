@@ -84,7 +84,7 @@ Gate per page: tidy-gate green for that page, plus side-by-side screenshots.
 | Stage | State |
 |---|---|
 | 0 | DONE 08:47. Before shots: 42 of 42 in `<scratchpad>/before-stage1/`. Baseline: `doc/build/tidy-baseline.json`, 12 breaches (S 10: stat labels 13px, profile role 13px, collage quote 12px; H 2: cold-calling #built-for-real-estate, investors #final-cta). 26 distinct desktop widths from 220 to 1200 |
-| 1 | PARTIAL from the ad hoc pass: heading size and paper tone are in; the single content width is not |
+| 1 | DONE 08:53. `--content-w: 1040px` / `--content-narrow: 860px` in `global.css`; the wide inner and the price, seat, stats, proof-cols, glance, collage and hero text widths all use it. Gate: W 0 breaches on review and production; review breaches unchanged from baseline (12 → 12, no new ones); astro check 0 errors, verbatim 0 failures, form e2e PASS, csp 0 missing, production small-text none, render 21/21. Moved to stage 2 (prose and cta-band): 3-line headings on cold-calling #built-for-real-estate, investors #final-cta and, in production only, about #built-so-you-dont. The prose "document run" style is picked by counting neighbouring prose sections, so it differs between review and production; replace it with an explicit flag |
 | 2 | PARTIAL for home's kinds: glance split, bento tiles, audience cards, collage row, cta heading. NOT re-gated |
 | 3 | PARTIAL for home: tones only |
 | 4 | NOT STARTED. The live review link still shows the old layout |

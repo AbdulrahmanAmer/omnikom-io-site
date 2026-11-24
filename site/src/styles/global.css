@@ -6,6 +6,9 @@
 :root {
   --gutter: clamp(20px, 4vw, 40px);
   --wrap: 1200px;
+  /* section grammar (doc/build/tidy-stages.md stage 1): every section block shares one content width; problem rows and the FAQ may sit narrower */
+  --content-w: 1040px;
+  --content-narrow: 860px;
   --sec-space: clamp(64px, 8vw, 112px);
 }
 *, *::before, *::after { box-sizing: border-box; }

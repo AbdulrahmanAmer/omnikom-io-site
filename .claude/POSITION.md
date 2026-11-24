@@ -580,3 +580,6 @@ At about 06:00 the four owner questions (D-01, D-02, Phase 1 go, D-05 below) wer
   - Baseline: `doc/build/tidy-baseline.json`, 12 breaches: S 10 on home and case-studies (proof slots and stat labels under 14px); H 2 (cold-calling, investors).
   - Before shots: `<scratchpad>/before-stage1/` (42).
   - NEXT: stage 1, one shared content width (1040 / narrow 860).
+- 08:53 Stage 1 DONE (shared content width 1040px / narrow 860px).
+  - Gates: W 0 breaches on both builds, no new breaches vs the baseline, and every standard gate passes.
+  - Stage 2 starts with prose: three 3-line headings sit in 760px prose columns or the 800px band panel. The prose document style is picked by counting neighbour sections, so production differs from review; replace it with an explicit flag.
