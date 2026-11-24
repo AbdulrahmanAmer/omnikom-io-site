@@ -88,6 +88,8 @@ export const page = z
     noindex: z.boolean().default(false),
     /** "new" = the words are not in the CEO docs (search-plan pages, contract 17:22): verbatim-check reports NEW COPY; preview marks the page for owner review. */
     copy: z.enum(["new"]).optional(),
+    /** "document" (legal pages, tidy stage 2): consecutive prose sections render as one reading column beside a contents list */
+    layout: z.enum(["document"]).optional(),
     sections: z.array(section).min(1),
   })
   .superRefine((p, ctx) => {
@@ -105,4 +107,4 @@ export type Link = z.infer<typeof link>;
 
 export const KNOWN_SECTION_KEYS = new Set(["kind", "id", "h1", "h1Text", "eyebrow", "heading", "stepsHeading", "lede", "body", "items", "columns", "rows", "cta", "secondaryCta", "microcopy", "claims", "src", "gap", "tone", "variant", "copy", "label", "align"]);
 export const KNOWN_ITEM_KEYS = new Set(["title", "body", "href", "claim", "label", "tags", "list", "meta", "span", "tone", "status", "visual", "groups"]);
-export const KNOWN_PAGE_KEYS = new Set(["id", "path", "title", "description", "descriptionClaims", "descriptionFallback", "noindex", "copy", "sections"]);
+export const KNOWN_PAGE_KEYS = new Set(["id", "path", "title", "description", "descriptionClaims", "descriptionFallback", "noindex", "copy", "layout", "sections"]);

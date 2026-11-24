@@ -239,3 +239,6 @@
 .ds-price__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-space-3); }
 .ds-price__list li { position: relative; display: flex; gap: var(--ds-space-3); align-items: flex-start; font-size: var(--ds-text-md); line-height: 1.45; color: var(--ds-text-primary); }
 .ds-price__list svg { flex: none; margin-top: 3px; color: var(--ds-text-accent-on-band, currentColor); }
+/* nothing under 14px on screen (design rule; tidy stage 2): proof slots, profile and stat text use the md step */
+.ds-stats__label, .ds-stats__tile.is-placeholder .ds-stats__figure, .ds-profile__role, .ds-profile__row, .ds-profile__foot, .ds-proofbox__label, .ds-proofbox__text,
+.ds-collage__card.is-placeholder .ds-collage__quote, .ds-collage__card.is-placeholder.is-featured .ds-collage__quote, .pf-fine, .ds-logostrip__slot, .ds-logostrip__title, .ds-pill, .ds-collage__name, .ds-collage__role { font-size: var(--ds-text-md); }

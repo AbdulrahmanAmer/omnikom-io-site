@@ -1,19 +1,10 @@
-.prose__col { max-width: 760px; margin-inline: auto; }
+.prose__col { max-width: var(--content-w, 1040px); margin-inline: auto; }
 .sec--prose .sec__head { margin-bottom: clamp(24px, 3.5vw, 40px); }
 .sec--prose .sec__body { max-width: 62ch; margin-inline: auto; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); }
 .sec--prose .sec__body--short { justify-items: center; text-align: center; }
 .sec--prose .sec__body p { text-align: inherit; }
 .prose__list { display: grid; gap: var(--ds-space-3); max-width: 62ch; margin: var(--ds-space-6) auto 0; padding-left: 1.25em; list-style: disc; font-size: 1.0625rem; line-height: 1.6; color: var(--ds-text-secondary); }
 .sec--prose .sec__body + .sec__actions, .sec--prose .prose__list + .sec__actions { margin-top: var(--ds-space-8); }
-/* Document layout: a dense section, or any prose section on a page with six or more (legal text), reads as one document. */
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .prose__col { max-width: 720px; }
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .sec__head { justify-items: start; margin-inline: 0; text-align: left; margin-bottom: var(--ds-space-5); }
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .sec__title { margin-inline: 0; max-width: 28ch; font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.12; letter-spacing: calc(var(--ds-tracking-display) * 0.5); }
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .sec__lede { margin-inline: 0; }
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .sec__body { max-width: none; margin-inline: 0; font-size: 1.0625rem; text-align: left; justify-items: start; }
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .prose__list { margin-inline: 0; }
-:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) .sec__actions { justify-content: flex-start; }
-.sec--prose:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose) { padding-block: max(calc(var(--sec-space) * 0.5), var(--rv-top, 0px)) calc(var(--sec-space) * 0.5); }
 /* quote cards in one straight row (Assistantly layout study): the tilted, overlapping cards were hard to read */
 @media (min-width: 761px) {
   .sec--collage .ds-collage__cards { gap: var(--ds-space-5); max-width: var(--content-w, 1040px); align-items: stretch; padding-top: var(--ds-space-4); }
@@ -22,5 +13,31 @@
   .sec--collage .ds-collage__cards > .ds-collage__card.is-featured { box-shadow: var(--ds-shadow-2); }
 }
 .sec--collage .ds-collage__foot > p { font-size: var(--ds-text-lg); color: var(--ds-text-secondary); }
-/* a document run (legal pages, long guides) keeps one page background: alternating paper bands every few paragraphs read as stripes, not rhythm */
-.sec--prose:is(.prose--doc, .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose ~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose:has(~ .sec--prose), .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose ~ .sec--prose).ds-site-section--paper { background: var(--ds-bg-app); }
+/* Document pages (page "layout": "document", the legal pages): a contents list on the left, one reading column on the right, one
+   background (Assistantly terms page). The run is a .doc-run wrapper around plain prose sections ([...slug].astro). */
+.doc-run__grid { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+.doc-toc { position: sticky; top: calc(var(--bar-h, 72px) + var(--ds-space-6)); max-height: calc(100vh - var(--bar-h, 72px) - 48px); overflow: auto; }
+.doc-toc__label, .doc-toc-m > summary { margin: 0 0 var(--ds-space-3); font-family: var(--ds-font-mono); font-size: var(--ds-text-md); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); }
+.doc-toc ol, .doc-toc-m ol { display: grid; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--ds-border-default); }
+.doc-toc a, .doc-toc-m a { display: block; padding: 7px 0 7px var(--ds-space-4); margin-left: -1px; border-left: 2px solid transparent; font-size: 0.9375rem; line-height: 1.35; color: var(--ds-text-secondary); text-decoration: none; }
+.doc-toc a:hover, .doc-toc-m a:hover { color: var(--ds-text-primary); border-left-color: var(--ds-text-primary); }
+.doc-run__body > .sec { padding: 0; background: none; scroll-margin-top: calc(var(--bar-h, 72px) + 24px); }
+.doc-run__body > .sec + .sec { margin-top: clamp(40px, 4vw, 56px); }
+.doc-run__body .ds-site-section__inner { max-width: none; margin: 0; padding-inline: 0; }
+.doc-run__body .prose__col { max-width: 68ch; margin: 0; }
+.doc-run__body .sec__head { justify-items: start; margin: 0 0 var(--ds-space-4); text-align: left; }
+.doc-run__body .sec__head .sec__title { max-width: none; margin-inline: 0; font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1.15; }
+.doc-run__body .sec__body, .doc-run__body .prose__list { max-width: none; margin-inline: 0; }
+.doc-run__body .sec__body--short { justify-items: start; text-align: left; }
+/* review tab: inside the reading column it sits in a strip above the heading, never on the words */
+.doc-run__body > .sec.sec.has-tab { --rv-top: calc(var(--rv-n, 2) * 16px + 24px); padding-top: var(--rv-top); }
+.doc-run__body > .sec > .rv-tab:not(.rv-tab--item) { top: 0; border-radius: 12px; }
+.doc-run__body > .sec > .rv-tab:not(.rv-tab--item)::before, .doc-run__body > .sec > .rv-tab:not(.rv-tab--item)::after { display: none; }
+.doc-toc-m { display: none; }
+@media (max-width: 900px) {
+  .doc-run__grid { grid-template-columns: minmax(0, 1fr); }
+  .doc-toc { display: none; }
+  .doc-toc-m { display: block; margin-bottom: var(--ds-space-10); padding: var(--ds-space-4) var(--ds-space-5); border-radius: var(--ds-radius-lg); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-1); }
+  .doc-toc-m > summary { margin: 0; cursor: pointer; }
+  .doc-toc-m[open] > summary { margin-bottom: var(--ds-space-3); }
+}

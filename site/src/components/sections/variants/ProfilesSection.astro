@@ -20,7 +20,7 @@ const slots = ALLOW_PLACEHOLDERS ? visibleItems(s.items) : [];
   <SectionHead s={s} />
   {
     slots.length > 0 && (
-      <div class="pf-cols ds-reveal" style={`--cols:${Math.min(slots.length, 4)}`}>
+      <div class="pf-cols ds-reveal" style={`--cols:${slots.length === 4 ? 2 : Math.min(slots.length, 3)}`}>
         {slots.map(({ item, gate: g }) => (
           <ProfileCard placeholder name={item.title ?? ""} role="Proof slot" badge={(item as any).status ?? "Pending"} class={g.marked ? "is-proposed" : undefined}>
             <ItemTag gate={g} float={false} />

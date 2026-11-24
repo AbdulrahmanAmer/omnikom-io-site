@@ -583,3 +583,10 @@ At about 06:00 the four owner questions (D-01, D-02, Phase 1 go, D-05 below) wer
 - 08:53 Stage 1 DONE (shared content width 1040px / narrow 860px).
   - Gates: W 0 breaches on both builds, no new breaches vs the baseline, and every standard gate passes.
   - Stage 2 starts with prose: three 3-line headings sit in 760px prose columns or the 800px band panel. The prose document style is picked by counting neighbour sections, so production differs from review; replace it with an explicit flag.
+
+## 2026-11-24 09:00 — Owner: run all tidy stages end to end
+- Owner's words: "you can go end to end and reason between each stage be harsh". He waits for the final result on the private Cloudflare link.
+- So: finish stages 2-4, then deploy the REVIEW build to omnikom-relaunch branch `review` and the PRODUCTION build to omnikom-relaunch `main` (as before). Never to project `omnikom`. No custom domain.
+- 09:17 Stage 2a (prose) DONE, gates green on both builds (tidy 0/0, astro 0, verbatim 0, e2e PASS, csp 0, small none, render 21/21 x2).
+  - Live local dev server for the owner: http://127.0.0.1:4330/ (astro dev, review mode, background task bf2qs67v7).
+  - NEXT: 2b cards, page-hero, cta-band, faq.

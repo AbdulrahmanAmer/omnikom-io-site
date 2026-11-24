@@ -1,7 +1,6 @@
 ---
 /** prose: the design page's section heading (centred display + mono eyebrow), a reading-width body, optional list, buttons.
-    A dense section (four or more paragraphs, or a long text: legal clauses) switches to a document layout: left-aligned,
-    title-size heading, 68ch column, so several in a row read as one document. */
+    Legal pages run their prose as one document beside a contents list (page "layout": "document", [...slug].astro). */
 import { inline } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import ItemTag from "../ItemTag.astro";
@@ -17,10 +16,8 @@ interface Props {
 }
 const { s, gate } = Astro.props;
 const list = visibleItems(s.items);
-const chars = (s.body ?? []).join("").length + list.reduce((n, { item }) => n + (item.body?.length ?? 0) + (item.title?.length ?? 0), 0);
-const doc = (s.body ?? []).length >= 4 || chars > 1200;
 ---
-<SectionShell s={s} gate={gate} class:list={["prose", doc && "prose--doc"]}>
+<SectionShell s={s} gate={gate} class="prose">
   <div class="prose__col">
     <SectionHead s={s} />
     <Body body={s.body} />

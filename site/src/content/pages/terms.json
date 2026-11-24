@@ -4,6 +4,7 @@
   "title": "Terms of Use | Omnikom",
   "description": "The terms for using the Omnikom website: acceptable use, what the site does and does not promise, and how the service itself is governed.",
   "noindex": false,
+  "layout": "document",
   "sections": [
     {
       "kind": "page-hero",

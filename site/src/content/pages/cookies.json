@@ -4,6 +4,7 @@
   "title": "Cookie Notice | Omnikom",
   "description": "What cookies and similar browser storage the Omnikom website uses, and how to control them.",
   "noindex": false,
+  "layout": "document",
   "sections": [
     {
       "kind": "page-hero",

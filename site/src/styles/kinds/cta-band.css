@@ -1,5 +1,5 @@
 .sec--cta-band { padding-block: clamp(72px, 9vw, 128px); }
-.band__panel { display: grid; justify-items: center; gap: var(--ds-space-8); max-width: 800px; margin-inline: auto; text-align: center; }
+.band__panel { display: grid; justify-items: center; gap: var(--ds-space-8); max-width: var(--content-w, 1040px); margin-inline: auto; text-align: center; }
 .band__copy { gap: var(--ds-space-5); }
 .band .ds-heading__title.band__title { font-size: clamp(2rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1.06; max-width: 26ch; }
 .band__lede { max-width: 46ch; }

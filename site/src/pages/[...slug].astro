@@ -5,6 +5,8 @@ import Section from "../components/Section.astro";
 import { loadPages, type LoadedPage } from "../lib/pages";
 import { IS_PREVIEW } from "../lib/env";
 import { sectionRenders } from "../lib/items";
+import { inline } from "../lib/text";
+import type { Section as S } from "../lib/schema";
 import { cssForKinds } from "../lib/kindcss";
 import { pageCrumbs, pageDescription, pageGraph, pageTitle } from "../lib/seo";
 
@@ -33,7 +35,40 @@ const animate = page.sections.map((s) => {
   budget -= 1;
   return true;
 });
+/** Document pages ("layout": "document"): consecutive plain prose sections that render in this build become one run with a contents
+    list (Assistantly terms page). A section this build hides gets no entry, so the list never names what the page does not show. */
+type Part = { run: false; s: S; i: number } | { run: true; items: { s: S; i: number }[] };
+const parts: Part[] = [];
+page.sections.forEach((s, i) => {
+  const inRun = page.layout === "document" && s.kind === "prose" && !s.variant;
+  if (inRun && !sectionRenders(s)) return;
+  const last = parts[parts.length - 1];
+  if (inRun && last?.run) last.items.push({ s, i });
+  else parts.push(inRun ? { run: true, items: [{ s, i }] } : { run: false, s, i });
+});
 ---
 <BaseLayout title={title} description={description} path={page.path} noindex={page.noindex} fixture={fixture} graph={graph} crumbs={crumbs} copyNew={page.copy === "new"} kindCss={kindCss}>
-  {page.sections.map((s, i) => <Section s={s} animateMark={animate[i]} />)}
+  {
+    parts.map((p) =>
+      p.run ? (
+        <div class="doc-run ds-site-section ds-site-section--plain">
+          <div class="ds-site-section__inner ds-site-section__inner--wide doc-run__grid">
+            <nav class="doc-toc" aria-label="On this page">
+              <p class="doc-toc__label">On this page</p>
+              <ol>{p.items.map(({ s }) => <li><a href={`#${s.id}`} set:html={inline(s.heading ?? "")} /></li>)}</ol>
+            </nav>
+            <div class="doc-run__body">
+              <details class="doc-toc-m">
+                <summary>On this page</summary>
+                <ol>{p.items.map(({ s }) => <li><a href={`#${s.id}`} set:html={inline(s.heading ?? "")} /></li>)}</ol>
+              </details>
+              {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <Section s={p.s} animateMark={animate[p.i]} />
+      ),
+    )
+  }
 </BaseLayout>

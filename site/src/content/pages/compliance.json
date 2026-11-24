@@ -5,6 +5,7 @@
   "description": "How Omnikom approaches responsible outreach: who is responsible for what, human-led calling, AI-assisted contact, call recording and opt-outs.",
   "descriptionClaims": ["C-40","C-36","C-35"],
   "noindex": false,
+  "layout": "document",
   "sections": [
     {
       "kind": "page-hero",

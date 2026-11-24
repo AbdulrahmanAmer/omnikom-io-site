@@ -4,6 +4,7 @@
   "title": "Privacy Policy | Omnikom",
   "description": "How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have.",
   "noindex": false,
+  "layout": "document",
   "sections": [
     {
       "kind": "page-hero",
