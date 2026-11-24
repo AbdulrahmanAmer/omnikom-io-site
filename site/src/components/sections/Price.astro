@@ -15,6 +15,8 @@ import Headline from "../Headline.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
 import PriceCard from "../df/PriceCard.astro";
+import PriceIncludes from "../PriceIncludes.astro";
+import { includedList } from "../../lib/included";
 interface Props {
   s: Section;
   gate: Gate;
@@ -23,6 +25,9 @@ interface Props {
 }
 const { s, gate } = Astro.props;
 const rows = visibleItems(s.items);
+/** "includes": true (owner 2026-11-24 11:46): the card also lists what every caller includes, from the pricing page list */
+const inc = s.includes ? await includedList() : undefined;
+const incRows = inc ? visibleItems(inc.items) : [];
 const PRICE = /^\s*(\$\d[\d,]*(?:\.\d+)?)\s*([\s\S]*)$/;
 const splitPrice = (t = "") => {
   const m = t.match(PRICE);
@@ -37,7 +42,7 @@ const m = !isTiers ? s.lede?.match(/^([\s\S]*?)(\$\d[\d,]*(?:\.\d+)?)([\s\S]*)$/
 const hasHead = !!(s.eyebrow || s.heading || s.h1Text);
 const ctaPrimary = (href: string) => href.startsWith("/contact/");
 ---
-<SectionShell s={s} gate={gate} class="price">
+<SectionShell s={s} gate={gate} class={hasHead ? "price" : "price price--bar"} extraItems={inc?.items}>
   {
     hasHead && (
       <div class="sec__head ds-reveal price__head">
@@ -48,7 +53,7 @@ const ctaPrimary = (href: string) => href.startsWith("/contact/");
   }
   {
     isTiers ? (
-      <div class="price__row ds-reveal" style={`--tiers:${Math.min(tiers.length, 4)}`}>
+      <div class:list={["price__row ds-reveal", inc && tiers.some((t) => t.item.tone === "inverse") && "price__row--feature"]} style={`--tiers:${Math.min(tiers.length, 4)}`}>
         {tiers.map(({ item, gate: g, p }, i) => (
           <PriceCard
             class={g.marked ? "is-proposed" : undefined}
@@ -60,6 +65,7 @@ const ctaPrimary = (href: string) => href.startsWith("/contact/");
           >
             <ItemTag gate={g} float={false} />
             {item.meta && <Fragment set:html={inline(item.meta)} />}
+            {inc && item.tone === "inverse" && <PriceIncludes rows={incRows} label={inc.label} />}
             {s.cta && (
               <a
                 slot="footer"
@@ -81,22 +87,8 @@ const ctaPrimary = (href: string) => href.startsWith("/contact/");
           unit={m[3].trim().replace(/^\/\s*/, "/ ")}
         >
           {s.body?.[0] && <p class="price__lead" set:html={inline(s.body[0])} />}
-          {
-            rows.length > 0 && (
-              <ul class="ds-price__list">
-                {rows.map(({ item, gate: g }) => (
-                  <li class:list={[g.marked && "is-proposed"]}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
-                    <span>
-                      <ItemTag gate={g} float={false} />
-                      <span set:html={inline(item.title)} />
-                      {item.body && <> <span set:html={inline(item.body)} /></>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )
-          }
+          <PriceIncludes rows={rows} />
+          {inc && <PriceIncludes rows={incRows} label={inc.label} />}
           {s.cta && (
             <a
               slot="footer"

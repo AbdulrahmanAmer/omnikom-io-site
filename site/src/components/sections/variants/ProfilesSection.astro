@@ -18,6 +18,8 @@ const slots = ALLOW_PLACEHOLDERS ? visibleItems(s.items) : [];
 ---
 <SectionShell s={s} gate={gate} class="prose profiles">
   <SectionHead s={s} />
+  {/* the intro reads under the heading, before the cards (stage 5; it used to trail the cards as small print) */}
+  {(s.body ?? []).length > 0 && <div class="sec__body sec__body--short pf-intro ds-reveal">{(s.body ?? []).map((p) => <p set:html={inline(p)} />)}</div>}
   {
     slots.length > 0 && (
       <div class="pf-cols ds-reveal" style={`--cols:${slots.length === 4 ? 2 : Math.min(slots.length, 3)}`}>
@@ -32,6 +34,5 @@ const slots = ALLOW_PLACEHOLDERS ? visibleItems(s.items) : [];
     )
   }
   <Actions cta={s.cta} secondary={s.secondaryCta} class="pf-after" />
-  {(s.body ?? []).length > 0 && <div class="pf-fine ds-reveal">{(s.body ?? []).map((p) => <p set:html={inline(p)} />)}</div>}
   {s.microcopy && <p class="sec__micro pf-fine" set:html={inline(s.microcopy)} />}
 </SectionShell>

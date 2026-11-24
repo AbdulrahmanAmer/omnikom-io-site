@@ -21,8 +21,9 @@
 .doc-toc ol, .doc-toc-m ol { display: grid; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--ds-border-default); }
 .doc-toc a, .doc-toc-m a { display: block; padding: 7px 0 7px var(--ds-space-4); margin-left: -1px; border-left: 2px solid transparent; font-size: 0.9375rem; line-height: 1.35; color: var(--ds-text-secondary); text-decoration: none; }
 .doc-toc a:hover, .doc-toc-m a:hover { color: var(--ds-text-primary); border-left-color: var(--ds-text-primary); }
-.doc-run__body > .sec { padding: 0; background: none; scroll-margin-top: calc(var(--bar-h, 72px) + 24px); }
-.doc-run__body > .sec + .sec { margin-top: clamp(40px, 4vw, 56px); }
+/* .doc-run in front: the plain+plain 0.4x rule in site.css must not add padding inside the run (stage 5: 101px vs 56px gaps) */
+.doc-run .doc-run__body > .sec.ds-site-section { padding: 0; background: none; scroll-margin-top: calc(var(--bar-h, 72px) + 24px); }
+.doc-run .doc-run__body > .sec.ds-site-section + .sec { margin-top: clamp(32px, 3.5vw, 48px); padding-top: clamp(32px, 3.5vw, 48px); border-top: 1px solid var(--ds-border-default); }
 .doc-run__body .ds-site-section__inner { max-width: none; margin: 0; padding-inline: 0; }
 .doc-run__body .prose__col { max-width: 68ch; margin: 0; }
 .doc-run__body .sec__head { justify-items: start; margin: 0 0 var(--ds-space-4); text-align: left; }
@@ -48,5 +49,5 @@
   .prose__col--split > .sec__head { grid-column: 1; grid-row: 1 / span 8; margin: 0; position: sticky; top: calc(var(--bar-h, 72px) + var(--ds-space-6)); }
   .prose__col--split > :not(.sec__head) { grid-column: 2; }
   .prose__col--split > .sec__body { margin-top: 0; max-width: none; }
-  .sec.sec--prose .prose__col--split .sec__title.sec__title { font-size: clamp(1.75rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.12; max-width: none; }
+  .sec.sec--prose .prose__col--split .sec__title.sec__title { font-size: clamp(1.875rem, 1.15rem + 1.35vw, 2.5rem); line-height: 1.1; max-width: none; }
 }

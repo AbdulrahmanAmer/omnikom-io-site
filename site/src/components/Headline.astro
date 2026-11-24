@@ -19,7 +19,7 @@ const { s, level = "h2", eyebrowClass = "sec__eyebrow", titleClass = "sec__title
 const titleId = `${s.id}-title`;
 const H = s.h1 ? "h1" : level;
 /** keep hyphenated words whole in the display line ("Full-Time" broke as "Full-" / "Time"; the design page keeps it together). Text runs only, never inside tags. */
-const keep = (html: string) => html.split(/(<[^>]+>)/).map((p) => (p.startsWith("<") ? p : p.replace(/[A-Za-z]+(?:-[A-Za-z]+)+/g, (w) => `<span class="nowrap">${w}</span>`))).join("");
+const keep = (html: string) => html.split(/(<[^>]+>)/).map((p) => (p.startsWith("<") ? p : p.replace(/[A-Za-z0-9]+(?:\/[A-Za-z0-9]+)*(?:-[A-Za-z0-9]+)+/g, (w) => `<span class="nowrap">${w}</span>`))).join("");
 ---
 {s.eyebrow && !(s.h1 && s.h1Text) && <p class={eyebrowClass} set:html={inline(s.eyebrow)} />}
 {

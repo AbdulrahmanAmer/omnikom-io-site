@@ -37,20 +37,23 @@ const animate = page.sections.map((s) => {
 });
 /** Document pages ("layout": "document"): consecutive plain prose sections that render in this build become one run with a contents
     list (Assistantly terms page). A section this build hides gets no entry, so the list never names what the page does not show. */
-type Part = { run: false; s: S; i: number } | { run: true; items: { s: S; i: number }[] };
+/** Form pages ("layout": "form", the contact page, owner 2026-11-24 11:46): the price, form and prose sections share one split block,
+    the price card and "What happens next" on the left and the form on the right; phones keep the page order. */
+type Run = { s: S; i: number }[];
+type Part = { kind: "one"; s: S; i: number } | { kind: "run"; items: Run } | { kind: "split"; items: Run };
 const parts: Part[] = [];
 page.sections.forEach((s, i) => {
-  const inRun = page.layout === "document" && s.kind === "prose" && !s.variant;
-  if (inRun && !sectionRenders(s)) return;
+  const group = page.layout === "document" && s.kind === "prose" && !s.variant ? "run" : page.layout === "form" && ["price", "form", "gap", "prose"].includes(s.kind) ? "split" : undefined;
+  if (group && !(s.kind === "gap" ? IS_PREVIEW : sectionRenders(s))) return;
   const last = parts[parts.length - 1];
-  if (inRun && last?.run) last.items.push({ s, i });
-  else parts.push(inRun ? { run: true, items: [{ s, i }] } : { run: false, s, i });
+  if (group && last && last.kind === group) last.items.push({ s, i });
+  else parts.push(group ? { kind: group, items: [{ s, i }] } : { kind: "one", s, i });
 });
 ---
 <BaseLayout title={title} description={description} path={page.path} noindex={page.noindex} fixture={fixture} graph={graph} crumbs={crumbs} copyNew={page.copy === "new"} kindCss={kindCss}>
   {
     parts.map((p) =>
-      p.run ? (
+      p.kind === "run" ? (
         <div class="doc-run ds-site-section ds-site-section--plain">
           <div class="ds-site-section__inner ds-site-section__inner--wide doc-run__grid">
             <nav class="doc-toc" aria-label="On this page">
@@ -64,6 +67,12 @@ page.sections.forEach((s, i) => {
               </details>
               {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
             </div>
+          </div>
+        </div>
+      ) : p.kind === "split" ? (
+        <div class="form-split ds-site-section ds-site-section--plain">
+          <div class="ds-site-section__inner ds-site-section__inner--wide form-split__grid">
+            {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
           </div>
         </div>
       ) : (

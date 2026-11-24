@@ -19,3 +19,6 @@
 }
 /* in the split the card is ~420px: one column, or the lines wrap into 3-4 line stubs */
 @media (min-width: 900px) { .checklist__split .ds-checklist__list--2 { grid-template-columns: minmax(0, 1fr); } }
+/* cards with a line each (how-it-works rhythm): the list had no rule, so the cards stacked with no gap (stage 5) */
+.checklist__grid { display: grid; gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: 0 auto; padding: 0; list-style: none; }
+@media (min-width: 900px) { .checklist__grid { grid-template-columns: repeat(var(--ck-cols, 3), minmax(0, 1fr)); } .checklist__grid[data-count="2"], .checklist__grid[data-count="4"] { --ck-cols: 2; } }

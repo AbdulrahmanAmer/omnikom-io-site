@@ -3,12 +3,13 @@
 .band__copy { gap: var(--ds-space-5); }
 .band .ds-heading__title.band__title { font-size: clamp(2rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1.06; max-width: 26ch; }
 .band__lede { max-width: 46ch; }
-.band__body { max-width: 52ch; margin: 0; justify-items: center; text-align: center; }
+.band__body { max-width: 60ch; margin: 0; justify-items: center; text-align: center; }
+.band__body p { text-wrap: balance; }
 .band__body p { color: var(--ds-text-secondary); font-size: var(--ds-text-lg); }
 .band__actions { margin-top: 0; }
 .band__actions .ds-btn { font-size: var(--ds-text-lg); }
 .band__micro { margin: 0; }
-@media (max-width: 760px) { .band__actions { width: 100%; } .band__body { text-align: left; justify-items: stretch; } }
+@media (max-width: 760px) { .band__actions { width: 100%; } }
 /* A light-tone CTA is one raised panel inside the container (tidy stage 2b: a bare heading and button floated in an empty section).
    tone "band" keeps the full dark band. */
 .sec--cta-band:not(.ds-site-section--band) { padding-block: clamp(56px, 7vw, 104px); }

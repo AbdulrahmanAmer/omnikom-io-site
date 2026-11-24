@@ -67,3 +67,11 @@ Rules:
   written). Bump it when those pages' words change, never per build.
 - Primary CTA: the hero button of every page reads "Build My Team" (wholesalers hero changed from "Start Prospecting" 18:47).
   Mid-page CTA bands keep the CEO's own labels.
+
+## Contract updates, main session 2026-11-24 12:45 (tidy stage 5)
+- Section key `"includes": true` (price sections only): the card also shows "Included with every caller" and its list, taken from the pricing
+  page's `#price` section (its `body[0]` and `items`). Each line keeps its own claim gate, so production shows only approved lines. Used on
+  home #pricing, contact #starting-price, cold-calling #start-with-one.
+- Page key `"layout": "form"` (contact): the page's price, form, gap and prose sections render in one split block (price and prose left,
+  form right; phones keep the page order). Alongside the existing `"layout": "document"` (legal pages).
+- A price section with no eyebrow, heading or h1Text gets the class `price--bar` automatically (no JSON key).

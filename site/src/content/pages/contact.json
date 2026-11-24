@@ -4,6 +4,7 @@
   "title": "Hire a Dedicated Real Estate Cold Caller | Omnikom",
   "description": "Tell Omnikom your real estate market and how many dedicated cold callers you need. Get started with a fully managed outbound calling operation.",
   "noindex": false,
+  "layout": "form",
   "sections": [
     {
       "kind": "page-hero",
@@ -23,7 +24,8 @@
         "C-06",
         "C-15"
       ],
-      "src": "v2 L855"
+      "src": "v2 L855",
+      "includes": true
     },
     {
       "kind": "form",
@@ -124,8 +126,7 @@
       "body": [
         "We'll review your market, goals and desired calling capacity, then contact you to discuss the campaign scope, onboarding, and commercial terms before activation."
       ],
-      "src": "v2 L877-879",
-      "tone": "paper"
+      "src": "v2 L877-879"
     }
   ]
 }

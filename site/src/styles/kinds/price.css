@@ -14,13 +14,13 @@
 /* one price with an included list (pricing page), main session 2026-11-24: a single 34rem card sat alone in a wide empty band.
    At desktop it becomes one wide card: figure and action on the left, the list on the right. */
 @media (min-width: 900px) {
-  .price__row--solo:has(.ds-price__list) { max-width: 64rem; }
-  .price__row--solo .ds-price:has(.ds-price__list) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--ds-space-12); row-gap: 0; align-items: start; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__eyebrow { grid-row: 1; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__amount { grid-row: 2; }
+  .price__row--solo:has(.ds-price__list) { max-width: var(--content-w, 1040px); }
+  .price__row--solo .ds-price:has(.ds-price__list) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--ds-space-12); row-gap: 0; align-items: start; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__eyebrow { grid-row: 2; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__amount { grid-row: 3; }
   .price__row--solo .ds-price:has(.ds-price__list) > :not(.ds-price__body) { grid-column: 1; }
   .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__body { grid-column: 2; grid-row: 1 / -1; margin: 0; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__foot { grid-row: 4; align-self: end; margin: var(--ds-space-6) 0 0; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__foot { grid-row: 4; align-self: start; margin: var(--ds-space-8) 0 0; }
 }
 /* one price without a list (the audience and contact "price line"): a lone 34rem card floated in an empty band. At desktop it is one
    bar across the container, figure left and action right (tidy stage 2c). A heading-less price section is a short strip. */
@@ -31,3 +31,18 @@
   .price__row--solo .ds-price:not(:has(.ds-price__list)) > :not(.ds-price__foot) { grid-column: 1; }
   .price__row--solo .ds-price:not(:has(.ds-price__list)) > .ds-price__foot { grid-column: 2; grid-row: 1 / span 4; margin: 0; min-width: 260px; }
 }
+/* Stage 5a (owner 2026-11-24 11:46, "the price cards should show what they are getting"): the included list in a card. */
+.price__inc-label { margin: var(--ds-space-5) 0 var(--ds-space-3); font-size: var(--ds-text-md); font-weight: var(--ds-weight-semibold); color: var(--ds-text-primary); }
+.price__lead + .price__inc-label { margin-top: var(--ds-space-4); }
+.price__row .ds-price__unit { font-size: var(--ds-text-lg); }
+/* tiers with the list: the starting-point card carries it and stands two rows tall; the other cards sit beside it */
+@media (min-width: 900px) {
+  .price__row--feature { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .price__row--feature > .ds-price--inverse { grid-row: 1 / span 2; }
+}
+/* the audience pages: the price bar right under the "Everything You Need" cards answers them, so the two sit together */
+/* (.price--bar = a price section with no heading; nested :has() is invalid CSS, so the class marks it) */
+.ds-site-section--plain.sec--cards:has(+ .ds-site-section--plain.price--bar),
+.ds-site-section--paper.sec--cards:has(+ .ds-site-section--paper.price--bar) { padding-bottom: var(--ds-space-6); }
+.ds-site-section--plain.sec--cards + .ds-site-section--plain.price--bar,
+.ds-site-section--paper.sec--cards + .ds-site-section--paper.price--bar { padding-top: 0; }

@@ -1,0 +1,25 @@
+---
+/** The included list inside a price card (design-farm PriceCard list). rows come from visibleItems, so each line keeps its claim gate. */
+import { inline } from "../lib/text";
+import ItemTag from "./ItemTag.astro";
+import type { Gate } from "../lib/claims";
+interface Props { rows: { item: { title?: string; body?: string }; gate: Gate }[]; label?: string }
+const { rows, label } = Astro.props;
+---
+{label && rows.length > 0 && <p class="price__inc-label" set:html={inline(label)} />}
+{
+  rows.length > 0 && (
+    <ul class="ds-price__list">
+      {rows.map(({ item, gate: g }) => (
+        <li class:list={[g.marked && "is-proposed"]}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
+          <span>
+            <ItemTag gate={g} float={false} />
+            <span set:html={inline(item.title)} />
+            {item.body && <> <span set:html={inline(item.body)} /></>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}

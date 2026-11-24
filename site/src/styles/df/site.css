@@ -44,7 +44,7 @@
 .ds-heading__lede, .sec__lede { margin: 0; max-width: 44ch; font-size: var(--ds-text-lede); line-height: 1.5; font-weight: var(--ds-weight-regular); color: var(--ds-text-secondary); text-wrap: pretty; }
 .ds-heading--hero { gap: var(--ds-space-5); }
 .ds-hero__lede { max-width: 46ch; }
-.sec__head { justify-items: center; max-width: 62rem; margin-inline: auto; text-align: center; gap: var(--ds-space-4); margin-bottom: clamp(32px, 5vw, 64px); }
+.sec__head { display: grid; justify-items: center; max-width: 62rem; margin-inline: auto; text-align: center; gap: var(--ds-space-4); margin-bottom: clamp(32px, 5vw, 64px); }
 .sec__head .sec__title { margin-inline: auto; }
 .sec__head .sec__lede { margin-inline: auto; }
 .sec__head--start { justify-items: start; text-align: start; margin-inline: 0; max-width: none; }
@@ -141,7 +141,7 @@ html { scroll-padding-top: 96px; }
 .ds-sitefooter { background: var(--ds-bg-band); color: var(--ds-text-inverse); font-family: var(--ds-font-sans); --ds-border-subtle: color-mix(in srgb, var(--ds-text-inverse) 16%, transparent); }
 .ds-sitefooter__inner {
   display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--ds-space-8);
-  max-width: calc(var(--wrap, 1200px) + 2 * var(--gutter, 32px)); margin-inline: auto; padding: var(--ds-space-16) var(--gutter) var(--ds-space-8);
+  max-width: calc(var(--content-w, 1040px) + 2 * var(--gutter, 32px)); margin-inline: auto; padding: var(--ds-space-16) var(--gutter) var(--ds-space-8);
 }
 .ds-sitefooter__inner--guides { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); }
 .ds-sitefooter__brand { display: flex; flex-direction: column; gap: var(--ds-space-4); }
@@ -211,7 +211,17 @@ html { scroll-padding-top: 96px; }
    heading size that fits two lines, a lede of one or two lines, and paper as a second tone so sections alternate. ---- */
 .sec__head .sec__title:not(.is-h1, .is-display) { font-size: clamp(2rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1.06; max-width: 26ch; }
 .sec__head .sec__lede { font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem); max-width: 56ch; }
-.ds-site-section--paper { background: var(--ds-bg-canvas); }
+/* stage 5: canvas sat 5 levels under plain, so the rhythm did not show; a 4% step toward the ink tone reads as a second tone */
+.ds-site-section--paper { background: color-mix(in srgb, var(--ds-bg-canvas), var(--ds-bg-inverse) 4%); }
 
 /* 14px floor for live text (A2 gate; DESIGN.md found 12-13px labels in production), main session 2026-11-24 */
 html body :is(.ds-sitefooter__col h2, .ds-checklist__head span, .ds-tags li > span, .ds-tags__t, main th, .ds-price__eyebrow, .ds-flow__num, .ds-timeline__label, .sec__micro) { font-size: 0.875rem; }
+/* Stage 5 (per-page review 2026-11-24): even line breaks in headings and card titles; footer seam, grid and tap targets */
+:is(.sec__title, .band__title, .ds-bento__text h3, .aud-card__title, .ds-flow__card h3, .ds-problems__problem h3, .ds-price__title, .ds-accordion__title) { text-wrap: balance; }
+.ds-sitefooter { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12); }
+.ds-sitefooter__col--wide a { text-wrap: balance; }
+@media (min-width: 641px) and (max-width: 1100px) {
+  .ds-sitefooter__inner--guides .ds-sitefooter__col--wide { grid-column: 1 / -1; }
+  .ds-sitefooter__inner--guides .ds-sitefooter__col--wide ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ds-space-8); }
+}
+@media (max-width: 640px) { .ds-sitefooter__col a, .ds-sitefooter__legal a { min-height: 44px; } .ds-sitefooter__col ul { gap: 0; } }

@@ -129,3 +129,25 @@
   43% { transform: rotate(45deg) scaleX(0.84) rotate(-45deg); animation-timing-function: var(--ds-spring-pop); }
   100% { transform: rotate(45deg) scaleX(1) rotate(-45deg); }
 }
+
+/* Contact page ("layout": "form", owner 2026-11-24 11:46): one split block in one container. The price card and "What happens next" sit
+   left, the form right; phones keep the page order (price, form, next). The sections inside drop their own band padding. */
+.form-split .form-split__grid > .sec.sec { padding: 0; background: none; }
+.form-split__grid > .sec > .ds-site-section__inner { max-width: none; margin: 0; padding-inline: 0; }
+.form-split__grid { display: grid; gap: var(--ds-space-10); }
+.form-split__grid .sec__head { justify-items: start; max-width: none; margin: 0 0 var(--ds-space-6); text-align: left; }
+.form-split__grid .sec__head .sec__title:not(.is-h1, .is-display) { margin-inline: 0; max-width: none; font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem); }
+.form-split__grid .sec__body { margin-inline: 0; justify-items: start; text-align: left; }
+.form-split__grid .lead__form { max-width: none; margin: 0; }
+.form-split__grid .price__row--solo { max-width: none; margin: 0; }
+.form-split .price__row--solo .ds-price.ds-price { display: flex; flex-direction: column; padding: var(--ds-space-8); }
+@media (min-width: 960px) {
+  .form-split__grid { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 72px); row-gap: var(--ds-space-10); align-items: start; }
+  .form-split__grid > .sec--price { grid-column: 1; grid-row: 1; }
+  .form-split__grid > .sec--form { grid-column: 2; grid-row: 1 / span 3; }
+  .form-split__grid > .sec--prose { grid-column: 1; grid-row: 2; }
+  .form-split__grid > .sec--gap { grid-column: 2; }
+}
+/* review tab: a one-line pill above its block (as on document pages), never on the words */
+.form-split__grid > .sec > .rv-tab:not(.rv-tab--item) { top: auto; bottom: calc(100% + 6px); left: 0; flex-direction: row; gap: 6px; padding: 3px 10px; border-radius: 999px; }
+.form-split__grid > .sec > .rv-tab:not(.rv-tab--item)::before, .form-split__grid > .sec > .rv-tab:not(.rv-tab--item)::after { display: none; }

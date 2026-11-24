@@ -5,9 +5,15 @@
 /* review build: in a side-by-side tile the claim tag sits in the corner instead of pushing the text right */
 @media (min-width: 641px) { .sec--cards .ds-bento__tile--split > .rv-tab--item { position: absolute; top: var(--ds-space-4); left: var(--ds-space-6); margin: 0; } }
 /* A prose section followed by cards (e.g. /thank-you/): the two paddings stacked into one big empty band. Halve the join. */
-.sec--prose:has(+ .sec--cards) { padding-bottom: calc(var(--sec-space) * 0.4); }
-.sec--prose + .sec--cards { padding-top: calc(var(--sec-space) * 0.4); }
+/* same tone only (stage 5): across a tone change each band keeps its full padding */
+.ds-site-section--plain.sec--prose:has(+ .ds-site-section--plain.sec--cards), .ds-site-section--paper.sec--prose:has(+ .ds-site-section--paper.sec--cards) { padding-bottom: calc(var(--sec-space) * 0.4); }
+.ds-site-section--plain.sec--prose + .ds-site-section--plain.sec--cards, .ds-site-section--paper.sec--prose + .ds-site-section--paper.sec--cards { padding-top: calc(var(--sec-space) * 0.4); }
 /* cards in a dark band (tidy stage 3): the tiles are dark glass so the band's light text reads on them; the one featured (inverse) tile
    is a lighter glass with an accent ring, so a row still has exactly one standout card */
 .ds-site-section--band.sec--cards .ds-bento__tile--sunken, .ds-site-section--band.sec--cards .ds-bento__tile--surface { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
 .ds-site-section--band.sec--cards .ds-bento__tile--inverse { background: rgb(255 255 255 / 0.13); box-shadow: inset 0 0 0 1.5px var(--ds-bg-accent); }
+/* an intro under the heading (about #why-omnikom, stage 5): it sat flush on the cards and left-aligned under a centred heading.
+   Grammar: heading, a short gap, the intro centred at prose size, a full gap, then the cards. */
+.sec--cards .sec__head:has(+ .sec__body) { margin-bottom: clamp(20px, 2.5vw, 28px); }
+.sec--cards .sec__head + .sec__body { max-width: 62ch; margin: 0 auto clamp(40px, 5vw, 64px); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); }
+.sec--cards .sec__head + .sec__body--short { justify-items: center; text-align: center; }

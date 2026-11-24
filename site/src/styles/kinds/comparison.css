@@ -20,5 +20,10 @@
   .compare__table th[scope="row"] { padding: var(--ds-space-5) var(--ds-space-5) var(--ds-space-2); font-size: var(--ds-text-lg); background: var(--ds-bg-sunken); }
   .compare__table td { padding: var(--ds-space-3) var(--ds-space-5) var(--ds-space-4); }
   .compare__table td:last-child { padding-bottom: var(--ds-space-5); }
-  .compare__table td::before { content: attr(data-label); display: block; margin-bottom: var(--ds-space-1); font-family: var(--ds-font-mono); font-size: var(--ds-text-2xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-text-muted); }
+  .compare__table td::before { content: attr(data-label); display: block; margin-bottom: var(--ds-space-1); font-family: var(--ds-font-mono); font-size: 0.875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-text-muted); }
 }
+/* a two-column table (who does what): equal columns and one header style; the 24% label column is for tables with 3+ columns */
+@media (min-width: 761px) {
+  .compare__table:not(:has(td + td)) :is(thead th:first-child, th:first-child, td:first-child) { width: 50%; }
+}
+.compare__table:not(:has(td + td)) thead th:first-child { font-family: var(--ds-font-display); font-size: var(--ds-text-lg); font-weight: var(--ds-weight-display); letter-spacing: calc(var(--ds-tracking-display) * 0.4); text-transform: none; color: var(--ds-text-primary); }

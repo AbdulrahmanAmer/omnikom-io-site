@@ -198,7 +198,8 @@
       "cta": {
         "label": "Contact Us",
         "href": "/contact/"
-      }
+      },
+      "tone": "band"
     },
     {
       "kind": "gap",

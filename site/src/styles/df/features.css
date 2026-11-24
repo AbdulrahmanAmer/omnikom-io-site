@@ -185,3 +185,11 @@
   .ds-flow--plain .rv-tab--item, .ds-problems .rv-tab--item { position: static; transform: none; align-self: flex-start; margin: 0 0 var(--ds-space-2); border-radius: var(--ds-radius-pill, 999px); }
 }
 .ds-bento__tile > .rv-tab--item { display: inline-flex; flex-direction: row; flex-wrap: nowrap; gap: 6px; width: fit-content; max-width: 100%; }
+/* stage 5: three cards in a row at tablet width had 30px titles in 300px cards */
+@media (min-width: 961px) and (max-width: 1100px) { .ds-bento__tile--span-2 { padding: var(--ds-space-8); } .ds-bento__tile--span-2 .ds-bento__text h3 { font-size: 1.5rem; } }
+/* a full-row text card is a split (stage 5): title left, text right, so the text keeps a reading length and the card is not hollow */
+@media (min-width: 961px) {
+  .ds-bento__tile--span-6.ds-bento__tile--plain .ds-bento__text { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--ds-space-10); align-items: start; }
+  .ds-bento__tile--span-6.ds-bento__tile--plain .ds-bento__text > h3 { grid-column: 1; grid-row: 1 / span 6; margin: 0; }
+  .ds-bento__tile--span-6.ds-bento__tile--plain .ds-bento__text > p { grid-column: 2; }
+}

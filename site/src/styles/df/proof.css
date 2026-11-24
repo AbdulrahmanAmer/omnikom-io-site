@@ -202,8 +202,8 @@
 .ds-profile__row .ds-pill { color: var(--ds-text-accent); background: var(--ds-bg-accent-soft); }
 
 /* ---- Accordion (details/summary; same look as the design-farm button version) ---------------------------- */
-.ds-accordion { border-top: 1px solid var(--ds-border-subtle); }
-.ds-accordion__item { position: relative; border-bottom: 1px solid var(--ds-border-subtle); }
+.ds-accordion { border-top: 1px solid var(--ds-border-default); }
+.ds-accordion__item { position: relative; border-bottom: 1px solid var(--ds-border-default); }
 .ds-accordion__q {
   display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-6);
   padding: var(--ds-space-6) 0; list-style: none; cursor: pointer; border-radius: var(--ds-radius-xs);
@@ -215,7 +215,7 @@
 .ds-accordion__q:hover .ds-accordion__icon { transform: scale(1.12); }
 .ds-accordion__minus, .ds-accordion__item[open] .ds-accordion__plus { display: none; }
 .ds-accordion__item[open] .ds-accordion__minus { display: block; }
-.ds-accordion__a { padding: 0 0 var(--ds-space-6); max-width: 64ch; font-size: var(--ds-text-lg); line-height: 1.55; color: var(--ds-text-secondary); }
+.ds-accordion__a { padding: 0 0 var(--ds-space-6); max-width: 72ch; font-size: var(--ds-text-lg); line-height: 1.55; color: var(--ds-text-secondary); }
 .ds-accordion__a p { margin: 0; }
 .ds-accordion__item > .proposed-tag { margin-bottom: var(--ds-space-3); }
 /* the inline chip already marks these items; no dashed outline on top of it */
@@ -242,3 +242,7 @@
 /* nothing under 14px on screen (design rule; tidy stage 2): proof slots, profile and stat text use the md step */
 .ds-stats__label, .ds-stats__tile.is-placeholder .ds-stats__figure, .ds-profile__role, .ds-profile__row, .ds-profile__foot, .ds-proofbox__label, .ds-proofbox__text,
 .ds-collage__card.is-placeholder .ds-collage__quote, .ds-collage__card.is-placeholder.is-featured .ds-collage__quote, .pf-fine, .ds-logostrip__slot, .ds-logostrip__title, .ds-pill, .ds-collage__name, .ds-collage__role { font-size: var(--ds-text-md); }
+/* stage 5: the status pill takes its own line under the name, so the name keeps the card width (titles ran to 3-5 lines beside it) */
+.ds-profile__head { flex-wrap: wrap; }
+.ds-profile__badge { order: 3; flex-basis: 100%; padding-left: calc(50px * var(--ds-density) + var(--ds-space-3)); }
+.profiles .pf-intro { margin-bottom: clamp(32px, 4vw, 48px); }

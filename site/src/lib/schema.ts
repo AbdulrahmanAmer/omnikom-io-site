@@ -61,6 +61,8 @@ export const section = z
     variant: z.string().optional(),
     /** heading alignment; the design page starts the bento heading at the left. "split" (prose, tidy stage 3): heading left, text right */
     align: z.enum(["start", "center", "split"]).optional(),
+    /** price only: also list what every caller includes (the pricing page #price list, lib/included.ts) */
+    includes: z.boolean().optional(),
     /** caption of the section's main panel (e.g. the ChecklistPanel title "Included with every caller") */
     label: z.string().optional(),
     copy: z.enum(["new"]).optional(),
@@ -89,7 +91,7 @@ export const page = z
     /** "new" = the words are not in the CEO docs (search-plan pages, contract 17:22): verbatim-check reports NEW COPY; preview marks the page for owner review. */
     copy: z.enum(["new"]).optional(),
     /** "document" (legal pages, tidy stage 2): consecutive prose sections render as one reading column beside a contents list */
-    layout: z.enum(["document"]).optional(),
+    layout: z.enum(["document", "form"]).optional(),
     sections: z.array(section).min(1),
   })
   .superRefine((p, ctx) => {
@@ -105,6 +107,6 @@ export type Section = z.infer<typeof section>;
 export type Item = z.infer<typeof item>;
 export type Link = z.infer<typeof link>;
 
-export const KNOWN_SECTION_KEYS = new Set(["kind", "id", "h1", "h1Text", "eyebrow", "heading", "stepsHeading", "lede", "body", "items", "columns", "rows", "cta", "secondaryCta", "microcopy", "claims", "src", "gap", "tone", "variant", "copy", "label", "align"]);
+export const KNOWN_SECTION_KEYS = new Set(["kind", "id", "h1", "h1Text", "eyebrow", "heading", "stepsHeading", "lede", "body", "items", "columns", "rows", "cta", "secondaryCta", "microcopy", "claims", "src", "gap", "tone", "variant", "copy", "label", "align", "includes"]);
 export const KNOWN_ITEM_KEYS = new Set(["title", "body", "href", "claim", "label", "tags", "list", "meta", "span", "tone", "status", "visual", "groups"]);
 export const KNOWN_PAGE_KEYS = new Set(["id", "path", "title", "description", "descriptionClaims", "descriptionFallback", "noindex", "copy", "layout", "sections"]);

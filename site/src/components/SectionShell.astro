@@ -10,12 +10,14 @@ interface Props {
   class?: string;
   /** false when the renderer draws its own container (the hero). */
   wrap?: boolean;
+  /** items rendered from another source (price "includes"): their proposed ids join the side tab */
+  extraItems?: Section["items"];
 }
-const { s, gate, class: cls, wrap = true } = Astro.props;
+const { s, gate, class: cls, wrap = true, extraItems } = Astro.props;
 const labelled = s.heading || s.h1Text ? `${s.id}-title` : undefined;
 const tone = s.tone === "band" ? "band" : s.tone === "paper" ? "paper" : "plain";
 /* the side tab also lists the ids of proposed items: an item itself only carries a lime dot (ItemTag; owner 2026-11-24) */
-const itemIds = (s.items ?? []).flatMap((it) => { const g = claimGate([it.claim], [it.title, it.body]); return g.marked ? g.ids : []; });
+const itemIds = [...(s.items ?? []), ...(extraItems ?? [])].flatMap((it) => { const g = claimGate([it.claim], [it.title, it.body]); return g.marked ? g.ids : []; });
 const ids = [...new Set([...(gate.marked ? gate.ids : []), ...itemIds])];
 const proposed = gate.marked || itemIds.length > 0;
 const tab = IS_PREVIEW ? [...(proposed ? ["Proposed", ...ids.slice(0, 4), ...(ids.length > 4 ? [`+${ids.length - 4}`] : [])] : []), ...(s.copy === "new" ? ["New copy"] : [])] : [];

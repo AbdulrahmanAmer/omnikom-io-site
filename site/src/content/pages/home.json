@@ -419,7 +419,8 @@
       "src": "v2 L301-315",
       "copy": "new",
       "eyebrow": "Pricing",
-      "tone": "paper"
+      "tone": "paper",
+      "includes": true
     },
     {
       "kind": "faq",
