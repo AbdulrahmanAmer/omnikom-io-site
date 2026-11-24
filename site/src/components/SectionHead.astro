@@ -10,7 +10,7 @@ const { s, class: cls } = Astro.props;
 ---
 {
   (s.eyebrow || s.heading || s.h1Text || s.lede) && (
-    <div class:list={["sec__head ds-reveal", s.align === "start" && "sec__head--start", cls]}>
+    <div class:list={["sec__head ds-reveal", (s.align === "start" || s.align === "split") && "sec__head--start", cls]}>
       <Headline s={s} />
       {s.lede && <p class="sec__lede" set:html={inline(s.lede)} />}
     </div>

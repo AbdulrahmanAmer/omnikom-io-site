@@ -7,3 +7,7 @@
 /* A prose section followed by cards (e.g. /thank-you/): the two paddings stacked into one big empty band. Halve the join. */
 .sec--prose:has(+ .sec--cards) { padding-bottom: calc(var(--sec-space) * 0.4); }
 .sec--prose + .sec--cards { padding-top: calc(var(--sec-space) * 0.4); }
+/* cards in a dark band (tidy stage 3): the tiles are dark glass so the band's light text reads on them; the one featured (inverse) tile
+   is a lighter glass with an accent ring, so a row still has exactly one standout card */
+.ds-site-section--band.sec--cards .ds-bento__tile--sunken, .ds-site-section--band.sec--cards .ds-bento__tile--surface { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+.ds-site-section--band.sec--cards .ds-bento__tile--inverse { background: rgb(255 255 255 / 0.13); box-shadow: inset 0 0 0 1.5px var(--ds-bg-accent); }

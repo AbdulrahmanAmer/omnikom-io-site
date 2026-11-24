@@ -41,3 +41,13 @@
   .doc-toc-m > summary { margin: 0; cursor: pointer; }
   .doc-toc-m[open] > summary { margin-bottom: var(--ds-space-3); }
 }
+/* split prose (tidy stage 3): heading left, text right, one container. Phones: one left-aligned column. */
+.prose__col--split .sec__body, .prose__col--split .prose__list { margin-inline: 0; text-align: left; justify-items: start; }
+.prose__col--split .ds-actions { justify-content: flex-start; }
+@media (min-width: 900px) {
+  .prose__col.prose__col--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; max-width: var(--content-w, 1040px); }
+  .prose__col--split > .sec__head { grid-column: 1; grid-row: 1 / span 8; margin: 0; position: sticky; top: calc(var(--bar-h, 72px) + var(--ds-space-6)); }
+  .prose__col--split > :not(.sec__head) { grid-column: 2; }
+  .prose__col--split > .sec__body { margin-top: 0; max-width: none; }
+  .sec.sec--prose .prose__col--split .sec__title.sec__title { font-size: clamp(1.75rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.12; max-width: none; }
+}

@@ -59,8 +59,8 @@ export const section = z
         (verbatim-check reports NEW COPY; preview tags the section for owner review). */
     tone: z.enum(["default", "band", "paper"]).optional(),
     variant: z.string().optional(),
-    /** heading alignment; the design page starts the bento heading at the left */
-    align: z.enum(["start", "center"]).optional(),
+    /** heading alignment; the design page starts the bento heading at the left. "split" (prose, tidy stage 3): heading left, text right */
+    align: z.enum(["start", "center", "split"]).optional(),
     /** caption of the section's main panel (e.g. the ChecklistPanel title "Included with every caller") */
     label: z.string().optional(),
     copy: z.enum(["new"]).optional(),

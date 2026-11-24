@@ -44,7 +44,9 @@
           "body": "With mail you pay for the design once, then printing and postage on every piece. With calling you pay for a caller's time, the data and the calling tools."
         }
       ],
-      "src": "new copy (B3); fact pm-7e828f80#1"
+      "src": "new copy (B3); fact pm-7e828f80#1",
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "comparison",
@@ -124,7 +126,8 @@
           "claim": "C-21"
         }
       ],
-      "src": "new copy (B3); fact pm-7e828f80#1, fact pm-7e828f80#2"
+      "src": "new copy (B3); fact pm-7e828f80#1, fact pm-7e828f80#2",
+      "tone": "paper"
     },
     {
       "kind": "cards",
@@ -144,7 +147,8 @@
           "body": "Both can work the same list of owners. A postcard can make your name familiar, and a call can start the conversation."
         }
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "tone": "band"
     },
     {
       "kind": "prose",
@@ -158,7 +162,8 @@
         "C-06",
         "C-15"
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "align": "split"
     },
     {
       "kind": "faq",
@@ -183,7 +188,8 @@
           "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up."
         }
       ],
-      "src": "new copy (B3); v2 L1027, L991; fact pm-7e828f80#1"
+      "src": "new copy (B3); v2 L1027, L991; fact pm-7e828f80#1",
+      "tone": "paper"
     },
     {
       "kind": "cards",
@@ -224,7 +230,8 @@
         "label": "Build My Team",
         "href": "/contact/"
       },
-      "src": "v1 L399"
+      "src": "v1 L399",
+      "tone": "band"
     }
   ]
 }

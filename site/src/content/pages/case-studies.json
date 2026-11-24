@@ -25,7 +25,8 @@
         "The value of a cold calling operation isn't a big dialing number on its own. It's the quality of the conversations, the information captured, and whether your team can act on the opportunity.",
         "At Omnikom, we believe results should be shown with context—not exaggerated promises."
       ],
-      "src": "v1 L591-595"
+      "src": "v1 L591-595",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -94,8 +95,7 @@
           "title": "Notes, disposition and assigned next step"
         }
       ],
-      "src": "v2 L644-655",
-      "tone": "paper"
+      "src": "v2 L644-655"
     },
     {
       "kind": "cards",
@@ -138,7 +138,8 @@
       "claims": [
         "C-32"
       ],
-      "src": "v1 L609-620"
+      "src": "v1 L609-620",
+      "tone": "paper"
     },
     {
       "kind": "prose",
@@ -203,7 +204,8 @@
       "claims": [
         "C-25"
       ],
-      "src": "v1 L638-640"
+      "src": "v1 L638-640",
+      "align": "split"
     },
     {
       "kind": "cards",
@@ -242,7 +244,8 @@
         "label": "Talk to Us About Your Market",
         "href": "/contact/"
       },
-      "src": "v2 L669; v1 L642-644"
+      "src": "v2 L669; v1 L642-644",
+      "tone": "band"
     }
   ]
 }

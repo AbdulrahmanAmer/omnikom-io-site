@@ -46,7 +46,9 @@
           "body": "REALTOR Magazine has suggested treating inside sales as a training ground for future outside agents. If growing your own agents is the plan, an ISA seat fits it. If you need owners on the phone this month, you don't have to build a role to get there."
         }
       ],
-      "src": "v2 L220; new copy (B3); fact pm-171e2865#4"
+      "src": "v2 L220; new copy (B3); fact pm-171e2865#4",
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "comparison",
@@ -134,7 +136,8 @@
           "claim": "C-07"
         }
       ],
-      "src": "v1 L475; new copy (B3); fact pm-171e2865#4"
+      "src": "v1 L475; new copy (B3); fact pm-171e2865#4",
+      "tone": "paper"
     },
     {
       "kind": "cards",
@@ -154,7 +157,8 @@
           "body": "An ISA can work inbound leads and follow-up while an outsourced caller opens new conversations with owners. The two jobs sit side by side."
         }
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "tone": "band"
     },
     {
       "kind": "prose",
@@ -168,7 +172,8 @@
         "C-06",
         "C-15"
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "align": "split"
     },
     {
       "kind": "faq",
@@ -202,7 +207,8 @@
           "claim": "C-23"
         }
       ],
-      "src": "new copy (B3); v2 L975, L935, L991, L999; fact pm-171e2865#4"
+      "src": "new copy (B3); v2 L975, L935, L991, L999; fact pm-171e2865#4",
+      "tone": "paper"
     },
     {
       "kind": "cards",
@@ -243,7 +249,8 @@
         "label": "Build My Team",
         "href": "/contact/"
       },
-      "src": "v1 L399"
+      "src": "v1 L399",
+      "tone": "band"
     }
   ]
 }

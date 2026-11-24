@@ -29,7 +29,9 @@
         "A caller needs more than a phone and a list. Good prospecting depends on the data behind each call, the script, the timing, the supervision, and what happens after a homeowner expresses interest.",
         "So the real question is who runs all of that. With a VA, you do. With a managed cold caller, the provider does, and you work the conversations that come back."
       ],
-      "src": "v2 L597; v1 L348; new copy (B3)"
+      "src": "v2 L597; v1 L348; new copy (B3)",
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "comparison",
@@ -106,7 +108,8 @@
           "claim": "C-23"
         }
       ],
-      "src": "new copy (B3); v2 L550, L999"
+      "src": "new copy (B3); v2 L550, L999",
+      "tone": "paper"
     },
     {
       "kind": "cards",
@@ -122,7 +125,8 @@
           "body": "you want calls made every working day without becoming the person who runs them, you worry about call quality and don't have time to police it, and you would rather pay for the calling to be handled than for hours you still have to manage."
         }
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "tone": "band"
     },
     {
       "kind": "prose",
@@ -136,7 +140,8 @@
         "C-06",
         "C-15"
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "align": "split"
     },
     {
       "kind": "faq",
@@ -166,7 +171,8 @@
           "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up."
         }
       ],
-      "src": "new copy (B3); v2 L1023, L991; v1 L848; fact pm-0e44b7f8#1"
+      "src": "new copy (B3); v2 L1023, L991; v1 L848; fact pm-0e44b7f8#1",
+      "tone": "paper"
     },
     {
       "kind": "cards",
@@ -207,7 +213,8 @@
         "label": "Build My Team",
         "href": "/contact/"
       },
-      "src": "v1 L399"
+      "src": "v1 L399",
+      "tone": "band"
     }
   ]
 }

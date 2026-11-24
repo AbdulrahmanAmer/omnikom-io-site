@@ -43,7 +43,8 @@
       "claims": [
         "C-07"
       ],
-      "src": "v2 L816-820; v1 L664"
+      "src": "v2 L816-820; v1 L664",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -66,7 +67,8 @@
         "One dedicated caller or several. The same commitment to a clear workflow, operational oversight, and organized opportunities."
       ],
       "src": "v2 L822-826; v1 L672-676",
-      "tone": "paper"
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -92,7 +94,8 @@
         "C-02"
       ],
       "src": "v1 L678-683",
-      "tone": "paper"
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -166,7 +169,8 @@
       "claims": [
         "C-26"
       ],
-      "src": "v2 L832-836"
+      "src": "v2 L832-836",
+      "tone": "band"
     }
   ]
 }

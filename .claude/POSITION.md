@@ -590,3 +590,6 @@ At about 06:00 the four owner questions (D-01, D-02, Phase 1 go, D-05 below) wer
 - 09:17 Stage 2a (prose) DONE, gates green on both builds (tidy 0/0, astro 0, verbatim 0, e2e PASS, csp 0, small none, render 21/21 x2).
   - Live local dev server for the owner: http://127.0.0.1:4330/ (astro dev, review mode, background task bf2qs67v7).
   - NEXT: 2b cards, page-hero, cta-band, faq.
+- 09:33 Stage 2b+2c DONE (page-hero 20ch, FAQ 860, light CTA = raised panel, checklist split, price bar). fullGates s2bc all green: tidy 0/0, astro 0 errors, verbatim 0, e2e PASS, csp 0 missing, small-text none, render 21/21 both. NEXT: stage 3 page assembly, home first (tone/order only, no wording).
+- 09:52 Stage 3 DONE: dark final CTAs, dark bands hold cards/statements, cards-in-band dark glass, prose split option on 17 sections. fullGates s3 all green (tidy 0/0, astro 0, verbatim 0, e2e PASS, csp 0, render 21/21). Remaining gap vs Assistantly is CONTENT (pictures, photos, proof), not layout.
+- 09:47/09:51 Owner: review badges must not change element shape: claim ids go to the section side tab; a proposed element only gets a small lime mark in its top corner. NEXT: do that (stage 3b), re-gate, then stage 4 deploy (review build -> omnikom-relaunch review, production build -> omnikom-relaunch main).

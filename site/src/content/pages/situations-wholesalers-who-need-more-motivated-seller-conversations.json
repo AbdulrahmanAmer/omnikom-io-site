@@ -27,7 +27,9 @@
         "A list can tell you who owns a property, how long they have owned it or whether it looks vacant. It can't tell you whether the owner wants to sell. You learn that when an owner tells you about the move, the repairs, the tenant or the deadline.",
         "So the work is reaching enough owners, often enough, that the ones with a reason to sell get a chance to say so."
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -74,7 +76,8 @@
       "body": [
         "These are not rivals. A list tells you who to reach, and calls or mail do the reaching. The comparisons below go deeper on each choice."
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "tone": "paper"
     },
     {
       "kind": "prose",
@@ -111,7 +114,8 @@
           "claim": "C-21"
         }
       ],
-      "src": "new copy (B3)"
+      "src": "new copy (B3)",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -125,7 +129,8 @@
         "C-06",
         "C-15"
       ],
-      "src": "new copy (B3); v2 L935"
+      "src": "new copy (B3); v2 L935",
+      "tone": "paper"
     },
     {
       "kind": "faq",
@@ -178,7 +183,8 @@
           "href": "/cold-calling/"
         }
       ],
-      "src": "new copy (B3): links between the search-plan pages"
+      "src": "new copy (B3): links between the search-plan pages",
+      "tone": "paper"
     },
     {
       "kind": "cta-band",
@@ -191,7 +197,8 @@
         "label": "Build My Team",
         "href": "/contact/"
       },
-      "src": "v1 L399"
+      "src": "v1 L399",
+      "tone": "band"
     }
   ]
 }

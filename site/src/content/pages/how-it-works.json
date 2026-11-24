@@ -63,7 +63,7 @@
       "kind": "cards",
       "id": "step-details",
       "copy": "new",
-      "tone": "paper",
+      "tone": "band",
       "heading": "What Happens in Each Step",
       "items": [
         {
@@ -204,7 +204,9 @@
       "body": [
         "Cold calling performance depends on the market, quality and eligibility of records, prospect receptiveness, legal restrictions, and the client's follow-up. Our role is to operate the calling process professionally, not to promise a transaction outcome."
       ],
-      "src": "v1 L479-481"
+      "src": "v1 L479-481",
+      "tone": "paper",
+      "align": "split"
     }
   ]
 }

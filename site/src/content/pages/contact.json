@@ -124,7 +124,8 @@
       "body": [
         "We'll review your market, goals and desired calling capacity, then contact you to discuss the campaign scope, onboarding, and commercial terms before activation."
       ],
-      "src": "v2 L877-879"
+      "src": "v2 L877-879",
+      "tone": "paper"
     }
   ]
 }

@@ -195,7 +195,8 @@
         "label": "See How It Works",
         "href": "/how-it-works/"
       },
-      "src": "v2 L357-361; v1 L784"
+      "src": "v2 L357-361; v1 L784",
+      "tone": "band"
     }
   ]
 }

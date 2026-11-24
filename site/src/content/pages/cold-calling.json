@@ -92,7 +92,8 @@
           "span": 3
         }
       ],
-      "src": "v2 L394-418"
+      "src": "v2 L394-418",
+      "tone": "band"
     },
     {
       "kind": "prose",
@@ -103,7 +104,8 @@
         "A homeowner who answers the phone isn't automatically a lead. We look for meaningful seller interest and document the context your team needs to decide what to do next."
       ],
       "src": "v2 L420-424",
-      "tone": "paper"
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "audience-grid",
@@ -140,7 +142,8 @@
       "body": [
         "Omnikom does not negotiate contracts or replace the real estate professional. Our role is to create and document relevant property-owner conversations so your licensed or acquisition team can evaluate, advise, negotiate, and close as appropriate."
       ],
-      "src": "v2 L433-435"
+      "src": "v2 L433-435",
+      "tone": "band"
     },
     {
       "kind": "cards",

@@ -97,12 +97,12 @@
         "C-15",
         "C-26"
       ],
-      "src": "v2 L537-546"
+      "src": "v2 L537-546",
+      "tone": "paper"
     },
     {
       "kind": "prose",
       "id": "paying-for",
-      "tone": "paper",
       "eyebrow": "What Are You Actually Paying For?",
       "heading": "One dedicated caller. One fully managed operation.",
       "body": [
@@ -113,7 +113,8 @@
       "claims": [
         "C-07"
       ],
-      "src": "v1 L503, L526, L530-534"
+      "src": "v1 L503, L526, L530-534",
+      "align": "split"
     },
     {
       "kind": "prose",
@@ -157,7 +158,8 @@
         "We do not promise a fixed number of leads or completed deals, because owner response, data availability, market conditions, and your team's follow-up all influence outcomes."
       ],
       "src": "v2 L552-556",
-      "tone": "paper"
+      "tone": "paper",
+      "align": "split"
     },
     {
       "kind": "faq",
@@ -239,7 +241,8 @@
       "src": "v2 L578-580; v1 L399",
       "body": [
         "Tell us your market and how many callers you need. We'll take it from there."
-      ]
+      ],
+      "tone": "band"
     }
   ]
 }

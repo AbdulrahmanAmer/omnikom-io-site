@@ -1,6 +1,7 @@
 ---
 /** prose: the design page's section heading (centred display + mono eyebrow), a reading-width body, optional list, buttons.
-    Legal pages run their prose as one document beside a contents list (page "layout": "document", [...slug].astro). */
+    Legal pages run their prose as one document beside a contents list (page "layout": "document", [...slug].astro).
+    align "split": the heading sits left and the text right (Assistantly alternates centred and split sections). */
 import { inline } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import ItemTag from "../ItemTag.astro";
@@ -18,7 +19,7 @@ const { s, gate } = Astro.props;
 const list = visibleItems(s.items);
 ---
 <SectionShell s={s} gate={gate} class="prose">
-  <div class="prose__col">
+  <div class:list={["prose__col", s.align === "split" && "prose__col--split"]}>
     <SectionHead s={s} />
     <Body body={s.body} />
     {

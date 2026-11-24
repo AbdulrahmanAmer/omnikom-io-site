@@ -190,7 +190,8 @@
         "label": "See How It Works",
         "href": "/how-it-works/"
       },
-      "src": "v1 L1133, L399; v1 L795"
+      "src": "v1 L1133, L399; v1 L795",
+      "tone": "band"
     }
   ]
 }
