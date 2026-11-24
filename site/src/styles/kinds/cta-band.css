@@ -9,3 +9,11 @@
 .band__actions .ds-btn { font-size: var(--ds-text-lg); }
 .band__micro { margin: 0; }
 @media (max-width: 760px) { .band__actions { width: 100%; } .band__body { text-align: left; justify-items: stretch; } }
+/* A light-tone CTA is one raised panel inside the container (tidy stage 2b: a bare heading and button floated in an empty section).
+   tone "band" keeps the full dark band. */
+.sec--cta-band:not(.ds-site-section--band) { padding-block: clamp(56px, 7vw, 104px); }
+.sec--cta-band:not(.ds-site-section--band) .band__panel { padding: clamp(40px, 5.5vw, 76px) clamp(24px, 5vw, 72px); border-radius: var(--ds-radius-2xl, 28px); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-2); }
+@media (max-width: 640px) {
+  .sec--cta-band:not(.ds-site-section--band) .band__panel { padding: 36px 16px; border-radius: var(--ds-radius-xl, 20px); }
+  .sec--cta-band:not(.ds-site-section--band) .band .ds-heading__title.band__title, .sec--cta-band:not(.ds-site-section--band) .ds-heading__title.band__title { font-size: 1.75rem; }
+}

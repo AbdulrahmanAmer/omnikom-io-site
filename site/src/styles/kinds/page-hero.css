@@ -1,7 +1,8 @@
 .sec.page-hero { padding-block: clamp(40px, 6vw, 72px) clamp(56px, 7vw, 96px); }
 .page-hero__inner { gap: 0; }
 .page-hero__head { gap: var(--ds-space-5); }
-.page-hero .ds-heading__title.page-hero__title { max-width: 17ch; text-wrap: balance; }
+/* 20ch (was 17ch): the CEO's inner-page H1s sat in 4-line towers; Assistantly page heroes run 2-3 lines (tidy stage 2b) */
+.page-hero .ds-heading__title.page-hero__title { max-width: 20ch; text-wrap: balance; }
 .page-hero__lede { margin-top: var(--ds-space-6); }
 .page-hero__body { margin: var(--ds-space-6) auto 0; max-width: 56ch; justify-items: center; text-align: center; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); }
 .page-hero__lede + .page-hero__body { margin-top: var(--ds-space-4); }

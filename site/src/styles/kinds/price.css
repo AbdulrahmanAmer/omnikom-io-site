@@ -22,3 +22,12 @@
   .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__body { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__foot { grid-row: 4; align-self: end; margin: var(--ds-space-6) 0 0; }
 }
+/* one price without a list (the audience and contact "price line"): a lone 34rem card floated in an empty band. At desktop it is one
+   bar across the container, figure left and action right (tidy stage 2c). A heading-less price section is a short strip. */
+.sec--price:not(:has(.sec__head)) { padding-block: clamp(32px, 4vw, 56px); }
+@media (min-width: 900px) {
+  .price__row--solo:not(:has(.ds-price__list)) { max-width: var(--content-w, 1040px); }
+  .price__row--solo .ds-price:not(:has(.ds-price__list)) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-space-10); align-items: center; padding: var(--ds-space-8) var(--ds-space-10); }
+  .price__row--solo .ds-price:not(:has(.ds-price__list)) > :not(.ds-price__foot) { grid-column: 1; }
+  .price__row--solo .ds-price:not(:has(.ds-price__list)) > .ds-price__foot { grid-column: 2; grid-row: 1 / span 4; margin: 0; min-width: 260px; }
+}

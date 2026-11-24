@@ -11,3 +11,11 @@
   .glance > .ds-logostrip { grid-column: 1 / -1; margin-top: var(--ds-space-10); }
 }
 .glance .ds-stats__tile { box-shadow: var(--ds-shadow-1); }
+/* split block (tidy stage 2c): the lead-in text left, the checklist card right, inside the one container; one column on phones */
+@media (min-width: 900px) {
+  .checklist__split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: var(--content-w, 1040px); margin: var(--ds-space-10) auto 0; }
+  .checklist__split > .checklist__lead { max-width: none; margin: 0; justify-items: start; text-align: left; }
+  .checklist__split > .checklist__single { max-width: none; margin: 0; }
+}
+/* in the split the card is ~420px: one column, or the lines wrap into 3-4 line stubs */
+@media (min-width: 900px) { .checklist__split .ds-checklist__list--2 { grid-template-columns: minmax(0, 1fr); } }

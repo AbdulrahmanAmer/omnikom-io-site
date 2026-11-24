@@ -21,6 +21,8 @@ const rows = visibleItems(s.items);
 const glance = s.variant === "at-a-glance";
 const strip = !glance && !s.heading && !s.eyebrow && !s.lede && !(s.body ?? []).length;
 const plainList = !glance && !strip && rows.length > 0 && rows.every(({ item }) => !item.body);
+/** tidy stage 2c: a plain list with its own lead-in paragraphs sits as one split block (text left, card right) under the centred heading */
+const splitBlock = (s.body ?? []).length > 0;
 const tick = '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>';
 const FIG = /^(\$?\d[\d,.]*\+?)\s+(.+)$/;
 const stats = glance ? rows.map((r) => ({ ...r, m: FIG.exec(r.item.title ?? "") })).filter((r) => r.m) : [];
@@ -33,7 +35,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
 ---
 <SectionShell s={s} gate={gate} class:list={["checklist", glance && "checklist--glance"]}>
   {!strip && <SectionHead s={s} />}
-  {!strip && !glance && <Body body={s.body} />}
+  {!strip && !glance && !(plainList && splitBlock) && <Body body={s.body} />}
   {
     glance ? (
       <div class="glance">
@@ -77,6 +79,8 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
         ))}
       </ul>
     ) : plainList ? (
+      <div class:list={[splitBlock && "checklist__split"]}>
+      {splitBlock && <Body body={s.body} class="checklist__lead" />}
       <div class="ds-checklist checklist__single ds-reveal">
         <ul class:list={["ds-checklist__list", rows.length > 3 && "ds-checklist__list--2"]}>
           {rows.map(({ item, gate: g }) => (
@@ -87,6 +91,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
             </li>
           ))}
         </ul>
+      </div>
       </div>
     ) : (
       <ul class="checklist__grid ds-reveal" data-count={rows.length}>
