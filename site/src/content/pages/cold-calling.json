@@ -1,0 +1,219 @@
+{
+  "id": "cold-calling",
+  "path": "/cold-calling/",
+  "title": "Real Estate Cold Calling Services | Dedicated Callers | Omnikom",
+  "description": "Hire full-time dedicated real estate cold callers with prospect data, multiline dialer, QA, management, and lead handoff included. $1,299 per caller/month.",
+  "descriptionClaims": [
+    "C-06",
+    "C-15",
+    "C-07",
+    "C-23"
+  ],
+  "descriptionFallback": "Dedicated, full-time real estate cold callers starting at $1,299 per month.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "h1Text": "Real Estate Cold Calling Services",
+      "eyebrow": "YOUR DEDICATED REAL ESTATE COLD CALLER",
+      "heading": "More Seller Conversations. Without Building a Call Center.",
+      "body": [
+        "Every real estate business needs opportunities. Not every real estate professional has the time to prospect for them all day.",
+        "Omnikom assigns a full-time cold caller to your market and manages the calling operation from start to finish. From data preparation to useful seller handoff, the moving parts are handled together."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L371, L376-386"
+    },
+    {
+      "kind": "price",
+      "id": "price-line",
+      "lede": "$1,299 per caller, per month.",
+      "claims": [
+        "C-15"
+      ],
+      "src": "v2 L384"
+    },
+    {
+      "kind": "prose",
+      "id": "built-for-real-estate",
+      "heading": "Cold Calling Built for Real Estate, Not General Telemarketing.",
+      "body": [
+        "Real estate outreach has its own vocabulary, objections, timing, and qualification requirements. Your caller needs to know how to speak with property owners, ask sensible questions, recognize meaningful interest, and document what your acquisition or listing team needs next.",
+        "That is why we focus on training, call quality, and a repeatable outreach process—not just hours on a dialer."
+      ],
+      "src": "v2 L388-392",
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "operation",
+      "heading": "Every Caller Comes With the Operation.",
+      "items": [
+        {
+          "title": "A Caller Dedicated to Your Campaign",
+          "body": "A full-time professional focused on approved seller prospecting in your selected market.",
+          "claim": "C-06",
+          "span": 4,
+          "tone": "inverse"
+        },
+        {
+          "title": "Prepared Prospect Data",
+          "body": "Targeted records and skip tracing within your agreed monthly plan allowance, with handling rules designed for responsible outreach.",
+          "claim": "C-20",
+          "span": 2
+        },
+        {
+          "title": "Calling Systems",
+          "body": "A managed dialer, campaign workflow, disposition tracking, and appropriate outreach controls.",
+          "claim": "C-23",
+          "span": 2
+        },
+        {
+          "title": "Call Reviews & Support",
+          "body": "Supervisor oversight, coaching, QA, and feedback to address issues as they arise.",
+          "claim": "C-23",
+          "span": 4
+        },
+        {
+          "title": "Qualified Seller Handoff",
+          "body": "When an owner expresses relevant interest, we document the details and pass the opportunity to your team according to your criteria.",
+          "claim": "C-24",
+          "span": 3
+        },
+        {
+          "title": "Performance Reporting",
+          "body": "Visibility into activity, outreach progress, reached owners, seller responses, and lead delivery.",
+          "claim": "C-25",
+          "span": 3
+        }
+      ],
+      "src": "v2 L394-418"
+    },
+    {
+      "kind": "prose",
+      "id": "your-criteria",
+      "heading": "Your Campaign. Your Criteria.",
+      "body": [
+        "You define the markets and types of properties that matter to your business. We organize the approved calling approach around your needs: seller outreach, listing conversations, acquisition prospecting, or off-market opportunities.",
+        "A homeowner who answers the phone isn't automatically a lead. We look for meaningful seller interest and document the context your team needs to decide what to do next."
+      ],
+      "src": "v2 L420-424",
+      "tone": "paper"
+    },
+    {
+      "kind": "audience-grid",
+      "id": "models",
+      "heading": "Built for Different Real Estate Models.",
+      "items": [
+        {
+          "title": "Agents",
+          "body": "Find potential listing opportunities.",
+          "href": "/real-estate-agents/"
+        },
+        {
+          "title": "Brokerages",
+          "body": "Support agent teams with dedicated seller outreach.",
+          "href": "/brokerages-teams/"
+        },
+        {
+          "title": "Wholesalers",
+          "body": "Prospect property owners for off-market opportunities.",
+          "href": "/wholesalers/"
+        },
+        {
+          "title": "Investors",
+          "body": "Build acquisition conversations into your weekly process.",
+          "href": "/real-estate-investors/"
+        }
+      ],
+      "src": "v2 L426-431"
+    },
+    {
+      "kind": "prose",
+      "id": "next-step",
+      "heading": "The Next Step Is Yours.",
+      "body": [
+        "Omnikom does not negotiate contracts or replace the real estate professional. Our role is to create and document relevant property-owner conversations so your licensed or acquisition team can evaluate, advise, negotiate, and close as appropriate."
+      ],
+      "src": "v2 L433-435"
+    },
+    {
+      "kind": "cards",
+      "id": "outsourcing",
+      "copy": "new",
+      "tone": "paper",
+      "heading": "How to Outsource Real Estate Prospecting.",
+      "lede": "It works best when it is clear who does what.",
+      "items": [
+        {
+          "title": "What you hand over",
+          "label": "Omnikom handles",
+          "span": 2,
+          "tone": "inverse",
+          "claim": "C-07",
+          "list": [
+            "The daily calling",
+            "Caller staffing and supervision",
+            "Prospect data workflow",
+            "Dialer and campaign execution",
+            "QA and coaching",
+            "Documentation and lead handoff"
+          ]
+        },
+        {
+          "title": "What you keep",
+          "label": "Your team handles",
+          "span": 2,
+          "list": [
+            "Markets and strategy approval",
+            "Licensed real estate activity",
+            "Valuation and negotiating",
+            "Offers, contracts and closing",
+            "The follow-up on every opportunity"
+          ]
+        },
+        {
+          "title": "What to ask a provider",
+          "label": "Before you start",
+          "span": 2,
+          "list": [
+            "Who is the caller, and is the seat dedicated to you?",
+            "What data is included, and under what rules?",
+            "How is quality reviewed?",
+            "What do I receive for each opportunity?",
+            "What will I see in reports?",
+            "What do the written terms say?"
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Compliance & Data Practices",
+        "href": "/compliance/"
+      },
+      "microcopy": "Who is responsible for what is set out on our Compliance and Data Practices page."
+    },
+    {
+      "kind": "price",
+      "id": "start-with-one",
+      "heading": "Start With One Caller. Add Capacity as You Grow.",
+      "lede": "$1,299 per caller/month.",
+      "body": [
+        "There are no confusing bronze, silver, and gold packages. Every full-time caller is backed by the same operating model."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "claims": [
+        "C-15",
+        "C-26"
+      ],
+      "src": "v2 L437-441"
+    }
+  ]
+}

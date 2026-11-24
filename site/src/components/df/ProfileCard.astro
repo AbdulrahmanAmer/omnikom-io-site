@@ -1,0 +1,31 @@
+---
+/** A person card: avatar tile, name, role, status badge, then free content (design-farm ProfileCard). Slots: default = body, "footer". */
+interface Props {
+  name: string;
+  role?: string;
+  badge?: string;
+  placeholder?: boolean;
+  src?: string;
+  size?: "md" | "lg";
+  nameAs?: "h3" | "h4" | "p";
+  class?: string;
+}
+const { name, role, badge, placeholder = false, src, size = "md", nameAs: Name = "h3", class: cls } = Astro.props;
+const USER = '<svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+const hasBody = Astro.slots.has("default");
+const hasFoot = Astro.slots.has("footer");
+---
+<article class:list={["ds-profile", `ds-profile--${size}`, placeholder && "is-placeholder", cls]}>
+  <header class="ds-profile__head">
+    <span class="ds-profile__avatar" aria-hidden="true">
+      {src ? <img src={src} alt="" /> : <Fragment set:html={USER} />}
+    </span>
+    <div class="ds-profile__who">
+      <Name class="ds-profile__name">{name}</Name>
+      {role && <p class="ds-profile__role">{role}</p>}
+    </div>
+    {badge && <span class="ds-profile__badge"><span class="ds-pill">{badge}</span></span>}
+  </header>
+  {hasBody && <div class="ds-profile__body"><slot /></div>}
+  {hasFoot && <footer class="ds-profile__foot"><slot name="footer" /></footer>}
+</article>

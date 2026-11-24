@@ -1,0 +1,249 @@
+{
+  "id": "vs-in-house-isa-vs-outsourced-cold-caller-for-real-estate",
+  "path": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+  "copy": "new",
+  "title": "In-house ISA vs outsourced cold caller for real estate",
+  "description": "Hire an in-house ISA or use an outsourced cold caller? What each asks of you in payroll duties and management time, and who each option suits.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "eyebrow": "For agents growing a team",
+      "heading": "Should You Hire an In-House ISA or Use an Outsourced Cold Caller?",
+      "lede": "Hire an in-house ISA when your bigger need is working the leads you already have, and you have the time to recruit, train and manage an employee. When the need is new conversations with property owners and your week has no room to run a hire, an outsourced cold caller lets you start calling without making one.",
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "short-answer",
+      "heading": "The Short Answer, and the Questions Behind It",
+      "body": [
+        "You show homes, write offers and answer your phone all day. Prospecting is the job that slides to tomorrow, and tomorrow fills up too. Sooner or later the question becomes whether to hire someone whose whole job is the phone.",
+        "The challenge isn't knowing what to do. It's finding the time—and the people—to do it consistently.",
+        "Before you post a job ad, answer these questions honestly. They usually settle it."
+      ],
+      "items": [
+        {
+          "title": "Are you short on leads, or short on follow-up?",
+          "body": "If your database is full of people who raised a hand and never heard back, the gap is follow-up and inbound response. If there are few conversations to follow up on in the first place, the gap is new outreach to owners."
+        },
+        {
+          "title": "Do you have the hours to recruit, train and manage?",
+          "body": "An employee needs a hiring process, a training plan, a schedule and someone who listens to the calls. If that someone is you, count those hours before you count the salary."
+        },
+        {
+          "title": "Do you want to run payroll for this role?",
+          "body": "A hire made as an employee brings employer tax duties and paperwork with it. The table below lists what the IRS and the SBA say an employer takes on."
+        },
+        {
+          "title": "Are you building future agents, or do you need calls made now?",
+          "body": "REALTOR Magazine has suggested treating inside sales as a training ground for future outside agents. If growing your own agents is the plan, an ISA seat fits it. If you need owners on the phone this month, you don't have to build a role to get there."
+        }
+      ],
+      "src": "v2 L220; new copy (B3); fact pm-171e2865#4"
+    },
+    {
+      "kind": "comparison",
+      "id": "side-by-side",
+      "heading": "The Options Side by Side",
+      "columns": [
+        "What you're weighing",
+        "In-house ISA (your employee)",
+        "Outsourced cold caller"
+      ],
+      "rows": [
+        [
+          "Who employs the caller",
+          "You do. The ISA is on your payroll.",
+          "The provider does. You pay for a service."
+        ],
+        [
+          "Employer taxes",
+          "You withhold income tax, Social Security and Medicare from wages, pay the employer share of Social Security and Medicare, and pay federal unemployment tax from your own funds (IRS).",
+          "Not yours to run. The caller is not your employee."
+        ],
+        [
+          "Hiring paperwork",
+          "An Employer Identification Number, tax forms from each hire, an employment eligibility check kept on file, new-hire reporting to your state, payroll tax reporting and workers' compensation coverage (SBA).",
+          "No hire on your side."
+        ],
+        [
+          "Who directs the work",
+          "You do. For an employee, the business has the right to direct what the worker does and how the job is done (IRS).",
+          "You agree the campaign with the provider, and the provider runs the calling."
+        ],
+        [
+          "Inbound leads and long-term follow-up",
+          "Can be part of the role. REALTOR Magazine describes ISAs as the first point of contact for inbound inquiries who also prospect by phone and follow up with past clients.",
+          "Depends on the scope you buy. Outbound calling is the core of it."
+        ],
+        [
+          "If it doesn't work out",
+          "You handle the exit and start hiring again.",
+          "You change or end the service under its terms."
+        ]
+      ],
+      "body": [
+        "Sources: the IRS pages [Understanding employment taxes](https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes) and [Independent contractor (self-employed) or employee](https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee), the SBA guide [Hire and manage employees](https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees), and the REALTOR Magazine article [The Rise of the Inside Sales Agent](https://www.nar.realtor/magazine/real-estate-news/commentary/the-rise-of-the-inside-sales-agent) (an archived article that the National Association of REALTORS notes may not be current)."
+      ],
+      "src": "new copy (B3); fact pm-171e2865#1, fact pm-171e2865#2, fact pm-171e2865#3, fact pm-171e2865#4, fact pm-171e2865#5"
+    },
+    {
+      "kind": "prose",
+      "id": "stronger",
+      "heading": "Where Each Option Is Stronger",
+      "body": [
+        "Neither choice is wrong. They solve different gaps, and the right one depends on which gap is costing you more right now."
+      ],
+      "items": [
+        {
+          "title": "An in-house ISA is stronger at inbound and long-term follow-up",
+          "body": "A person on your team can answer inbound inquiries and stay in touch with past clients and slow leads over time. REALTOR Magazine describes ISAs doing exactly that work, along with prospecting calls."
+        },
+        {
+          "title": "An in-house ISA is stronger when you want to grow your own agents",
+          "body": "If the plan is to develop agents from inside, an ISA seat can be where they learn the conversations before they work in the field."
+        },
+        {
+          "title": "An in-house ISA gives you full control",
+          "body": "You choose the person, the hours, the script and the coaching. You also carry the work that comes with that control."
+        },
+        {
+          "title": "An outsourced caller is stronger when you have no time to hire",
+          "body": "You skip the job ad, the interviews, the payroll setup and the employer paperwork, because the caller's employer handles them."
+        },
+        {
+          "title": "An outsourced caller keeps calling on your busiest weeks",
+          "body": "Omnikom assigns a dedicated, full-time caller to your campaign, so outreach to owners keeps going while you are tied up with closings.",
+          "claim": "C-06"
+        },
+        {
+          "title": "Experienced callers from the start",
+          "body": "Omnikom's callers are experienced in real estate calling, so you are not the one teaching a new hire how to talk to property owners.",
+          "claim": "C-21"
+        },
+        {
+          "title": "The operation behind the calls",
+          "body": "Hiring a caller is one task. Making the caller productive requires approved prospecting data, dialing tools, oversight, clear qualification standards, and reliable lead delivery. Omnikom puts those parts together so you don't have to.",
+          "claim": "C-07"
+        }
+      ],
+      "src": "v1 L475; new copy (B3); fact pm-171e2865#4"
+    },
+    {
+      "kind": "cards",
+      "id": "who-suits",
+      "heading": "Who Each Option Suits",
+      "items": [
+        {
+          "title": "An in-house ISA suits you if",
+          "body": "you have a steady flow of inbound leads or a large database to work, you or a team lead can give real hours each week to coaching, you want the seat to feed future agents, and you are ready to take on payroll and employer paperwork."
+        },
+        {
+          "title": "An outsourced cold caller suits you if",
+          "body": "your bigger gap is new conversations with property owners, nobody on the team has time to hire and manage a caller, and you would rather judge the effort by the conversations it brings you than by how well you run a call desk."
+        },
+        {
+          "title": "Some teams use both",
+          "body": "An ISA can work inbound leads and follow-up while an outsourced caller opens new conversations with owners. The two jobs sit side by side."
+        }
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "cost",
+      "heading": "What an Outsourced Caller Costs With Omnikom",
+      "body": [
+        "Omnikom's price is $1,299 per caller per month for a dedicated, full-time caller.",
+        "To compare it with a hire, add up the full cost of an employee: the wage, the employer taxes above, workers' compensation, the hours you spend recruiting and coaching, and the cost of starting over if the hire leaves."
+      ],
+      "claims": [
+        "C-06",
+        "C-15"
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Questions Agents Ask About ISAs and Outsourced Callers",
+      "items": [
+        {
+          "title": "What does ISA mean in real estate?",
+          "body": "Inside sales agent. It is the person on a team who works the phone, answering inbound inquiries, following up and prospecting, so the agents in the field can spend their time with clients."
+        },
+        {
+          "title": "Is an outsourced cold caller the same as an ISA?",
+          "body": "No. An in-house ISA is your own team member and can cover inbound leads and long-term follow-up. An outsourced cold caller handles an agreed outbound campaign for you, and the provider employs the caller."
+        },
+        {
+          "title": "Does an Omnikom caller do long-term ISA follow-up?",
+          "body": "The cold caller handles the agreed outbound campaign. Dedicated long-term ISA nurturing or advanced acquisition coordination is a separate potential scope and is not automatically included in the $1,299 seat.",
+          "claim": "C-15"
+        },
+        {
+          "title": "Can I start with one caller?",
+          "body": "Yes. One caller is the standard starting point. You can discuss additional seats when you're ready to cover more markets or volume."
+        },
+        {
+          "title": "Will an outsourced caller guarantee me listings?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up."
+        },
+        {
+          "title": "Who supervises the callers?",
+          "body": "Omnikom oversees the calling operation with campaign management and quality review according to the service scope.",
+          "claim": "C-23"
+        }
+      ],
+      "src": "new copy (B3); v2 L975, L935, L991, L999; fact pm-171e2865#4"
+    },
+    {
+      "kind": "cards",
+      "id": "compare-more",
+      "heading": "Compare Other Ways to Reach Sellers",
+      "items": [
+        {
+          "title": "Virtual assistant or managed cold caller",
+          "body": "For anyone tempted to hand seller calls to a VA.",
+          "href": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/"
+        },
+        {
+          "title": "Cold calling or direct mail",
+          "body": "For choosing a first way to reach property owners.",
+          "href": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/"
+        },
+        {
+          "title": "Wholesalers who need more seller conversations",
+          "body": "For small teams that want a steadier flow of owners to talk to.",
+          "href": "/situations/wholesalers-who-need-more-motivated-seller-conversations/"
+        },
+        {
+          "title": "Real estate cold calling services",
+          "body": "What the Omnikom cold-calling service is and how it works.",
+          "href": "/cold-calling/"
+        }
+      ],
+      "src": "new copy (B3): links between the search-plan pages"
+    },
+    {
+      "kind": "cta-band",
+      "id": "next-step",
+      "heading": "Your Next Step",
+      "body": [
+        "Tell us your market and how many callers you need. We'll take it from there."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v1 L399"
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+/* Home hero "c3": port of design-farm playground/pages/heroes/HeroFlow3.css (approved 2026-11-23), class names kept.
+   Owner changes applied here: (a) phone steps always readable, nodes only pop on arrival; (b) desktop price lock-up;
+   (c) the CEO lede stays verbatim. Production swaps the placeholder photo node for an icon node. */
+/* Placeholder photo tag (design-farm playground/pages/heroes/shared.css). Preview builds only. */
+.ds-photo-tag {
+  position: absolute;
+  z-index: 1;
+  top: var(--ds-space-4);
+  left: var(--ds-space-4);
+  padding: 5px 12px;
+  border-radius: var(--ds-radius-pill);
+  background: color-mix(in srgb, var(--ds-bg-inverse) 68%, transparent);
+  color: var(--ds-text-inverse);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-md);
+  font-weight: var(--ds-weight-medium);
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Hero c3 · hero C's desktop layout, copied as is (rules below up to the phone block are C's, prefix renamed),
+   plus a first-landing draw on desktop and a scroll-drawn phone layout. Roles only. Lime = the buttons. */
+.sec.ds-flow3-hero { padding-block: var(--ds-space-10) var(--ds-space-16); overflow-x: clip; }
+
+/* ---- Top: headline left, lede + actions right, bottoms aligned ---------- */
+.ds-flow3-hero__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  column-gap: clamp(var(--ds-space-8), 5vw, 80px);
+  align-items: end;
+}
+.ds-flow3-hero__headline { display: flex; flex-direction: column; gap: var(--ds-space-4); }
+.ds-flow3-hero__eyebrow { margin: 0; font-size: var(--ds-text-md); font-weight: var(--ds-weight-semibold); color: var(--ds-text-secondary); }
+.ds-flow3-hero__title {
+  margin: 0;
+  max-width: 15ch;
+  font-family: var(--ds-font-display);
+  font-size: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+  font-weight: var(--ds-weight-display);
+  line-height: 0.98;
+  letter-spacing: calc(var(--ds-tracking-display) * 1.6);
+  color: var(--ds-text-primary);
+  text-wrap: balance;
+}
+.ds-flow3-hero__aside { display: flex; flex-direction: column; gap: var(--ds-space-5); padding-bottom: 6px; }
+.ds-flow3-hero__lede { margin: 0; font-size: clamp(1rem, 0.9rem + 0.35vw, 1.125rem); line-height: 1.55; color: var(--ds-text-secondary); text-wrap: pretty; }
+.ds-flow3-hero__actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
+.ds-flow3-hero__btn { text-decoration: none; }
+.ds-flow3-hero a.ds-btn:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 3px; }
+.ds-flow3-hero__trust { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); margin: 0; padding: 0; list-style: none; font-size: var(--ds-text-md); font-weight: var(--ds-weight-medium); color: var(--ds-text-primary); }
+.ds-flow3-hero__trust li { display: inline-flex; align-items: center; gap: var(--ds-space-2); white-space: nowrap; }
+
+/* ---- Diagram ------------------------------------------------------------ */
+.ds-flow3-hero__diagram { position: relative; margin-top: clamp(var(--ds-space-10), 5vw, 72px); }
+/* The h2 label of the three steps (v2 L274): centred over the diagram; the diagram then sits closer to it than to the hero above. */
+.ds-flow3-hero__steps-head {
+  margin-top: clamp(var(--ds-space-10), 5vw, 72px);
+  text-align: center;
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-title);
+  font-weight: var(--ds-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--ds-tracking-display);
+  text-wrap: balance;
+}
+.ds-flow3-hero__steps-head + .ds-flow3-hero__diagram { margin-top: clamp(var(--ds-space-4), 2vw, var(--ds-space-8)); }
+.ds-flow3-hero__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 260px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ds-text-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ds-flow3-hero__line path { vector-effect: non-scaling-stroke; }
+
+.ds-flow3-hero__steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.ds-flow3-hero__step { display: grid; grid-template-rows: 260px auto; justify-items: center; text-align: center; }
+
+.ds-flow3-hero__node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 12px 0 0;
+  border-radius: 50%;
+  background: var(--ds-bg-app);
+  box-shadow: var(--ds-shadow-2);
+  color: var(--ds-text-primary);
+}
+.ds-flow3-hero__node--photo { width: 216px; height: 216px; margin-top: 44px; padding: 10px; }
+.ds-flow3-hero__node--photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 18%; border-radius: 50%; }
+.ds-flow3-hero__tag { top: auto; left: 50%; bottom: -6px; transform: translateX(-50%); }
+
+.ds-flow3-hero__label { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); margin: var(--ds-space-4) 0 0; padding-inline: var(--ds-space-4); }
+.ds-flow3-hero__num { font-size: var(--ds-text-md); font-weight: var(--ds-weight-semibold); font-variant-numeric: tabular-nums; color: var(--ds-text-secondary); }
+.ds-flow3-hero__step-title {
+  max-width: 17ch;
+  font-family: var(--ds-font-display);
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem);
+  font-weight: var(--ds-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: calc(var(--ds-tracking-display) * 0.5);
+  color: var(--ds-text-primary);
+  text-wrap: balance;
+}
+.ds-flow3-hero__step--1 .ds-flow3-hero__label, .ds-flow3-hero__step--3 .ds-flow3-hero__label { align-self: start; margin-top: calc(-260px + 64px + 52px + var(--ds-space-5)); }
+
+/* c3 additions on desktop: the drop arrow is phone only. */
+.ds-flow3-hero__drop { display: none; }
+
+/* Owner change (b), 2026-11-23: the desktop right column also gets the price lock-up, between the lede and the buttons,
+   sized down to keep the column calm (the phone box is 3.5rem on shadow 2; here 2.5rem on shadow 1). */
+.ds-flow3-hero__price {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: baseline;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: var(--ds-space-3) var(--ds-space-5) var(--ds-space-3);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-bg-app);
+  box-shadow: var(--ds-shadow-1);
+  color: var(--ds-text-primary);
+}
+.ds-flow3-hero__price-fig {
+  font-family: var(--ds-font-display);
+  font-size: 2.5rem;
+  font-weight: var(--ds-weight-display);
+  line-height: 1;
+  letter-spacing: calc(var(--ds-tracking-display) * 1.4);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ds-flow3-hero__price-cur { margin-right: 0.04em; font-size: 0.5em; line-height: 0; vertical-align: 0.66em; }
+.ds-flow3-hero__price-unit { font-size: var(--ds-text-lg); font-weight: var(--ds-weight-medium); color: var(--ds-text-secondary); white-space: nowrap; }
+.ds-flow3-hero__body { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--ds-text-secondary); text-wrap: pretty; }
+/* Production node 2 (no photo may ship): a larger icon node centred on the curve's low point (y 152). */
+.ds-flow3-hero__node--center { width: 128px; height: 128px; margin-top: calc(152px - 64px); }
+.ds-flow3-hero__eyebrow { letter-spacing: 0.04em; line-height: 1.3; }
+
+/* ---- Owner change (c), 2026-11-24, desktop only: a centred hero. Eyebrow + H1 centred; price and buttons in one centred
+   row under it (the main button stays in the first screen); the lede + body move under the three steps, smaller, in two
+   columns across the frame (one full-width line would run past 150 characters, which is hard to read). The phone layout
+   below is unchanged: .ds-flow3-hero__text is display: contents there, so its paragraphs keep their order slots. ---- */
+@media (min-width: 761px) {
+  .ds-flow3-hero__top { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-8); text-align: center; }
+  .ds-flow3-hero__headline { align-items: center; }
+  /* one sentence per line where the width allows ("Your Real Estate Growth Team." / "Built and Managed for You.") */
+  .ds-flow3-hero__title { max-width: 28ch; }
+  .ds-flow3-hero__aside { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--ds-space-4); padding-bottom: 0; }
+  .ds-flow3-hero__price { order: 1; align-self: center; }
+  .ds-flow3-hero__actions { order: 2; }
+  .ds-flow3-hero__trust { order: 3; flex-basis: 100%; justify-content: center; }
+  .ds-flow3-hero__text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(var(--ds-space-8), 5vw, 80px);
+    margin-top: clamp(var(--ds-space-10), 5vw, 72px);
+    /* the shared content width of the sections below (Assistantly layout study), not the full frame */
+    width: 100%; max-width: 1000px; margin-inline: auto;
+  }
+  .ds-flow3-hero__text .ds-flow3-hero__lede,
+  .ds-flow3-hero__text .ds-flow3-hero__body { margin: 0; font-size: 1rem; line-height: 1.6; }
+}
+/* small laptops and tablets: two columns would be too narrow, so one centred column at a readable width */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .ds-flow3-hero__text { grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-4); max-width: 62ch; margin-inline: auto; }
+}
+
+/* ---- Motion tokens, local names ------------------------------------------ */
+.ds-flow3-hero {
+  --c3-beat: var(--ds-duration-base, 200ms);
+  --c3-pop: var(--ds-duration-slow, 400ms);
+  --c3-draw-ease: var(--ds-ease-in-out, cubic-bezier(0.65, 0, 0.35, 1));
+  --c3-pop-ease: var(--ds-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+@keyframes ds-flow3-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* opacity lands early so the line that runs under a node is covered while the node is still growing */
+@keyframes ds-flow3-pop { 0% { opacity: 0; transform: scale(0.6); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes ds-flow3-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ds-flow3-rail { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* Owner change (a), 2026-11-23: on the phone every step stays fully readable; a node only "arrives" with a small pop. */
+@keyframes ds-flow3-arrive { 0% { transform: scale(0.86); } 65% { transform: scale(1.06); } 100% { transform: none; } }
+
+/* ---- Desktop first landing: line to node 1, node 1, curve to the photo, photo, curve to node 3, node 3, arrow.
+   About 2 s at the default tokens (beat 200 ms). Armed by JS (useIntro) before first paint, played once, then removed,
+   so the resting state is C's own static drawing (non-scaling stroke, no dashes). While drawing, the stroke scales
+   with the stretched viewBox: Chromium measures pathLength dashes wrongly under non-scaling-stroke. ---- */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  /* scoped to the frame: the page-wide scroll reveal also puts .is-armed on an ancestor (.ds-reveal-root) */
+  .ds-flow3-hero__frame.is-armed .ds-flow3-hero__seg {
+    vector-effect: none;
+    stroke-dasharray: 1 2;
+    animation: ds-flow3-draw var(--c3-dur) var(--c3-draw-ease) var(--c3-at) both paused;
+  }
+  .ds-flow3-hero__frame.is-armed .ds-flow3-hero__node { animation: ds-flow3-pop var(--c3-pop) var(--c3-pop-ease) var(--c3-at) both paused; }
+  .ds-flow3-hero__frame.is-armed .ds-flow3-hero__label { animation: ds-flow3-fade var(--c3-pop) var(--c3-pop-ease) var(--c3-at) both paused; }
+  .ds-flow3-hero__frame.is-armed.is-playing :is(.ds-flow3-hero__seg, .ds-flow3-hero__node, .ds-flow3-hero__label) { animation-play-state: running; }
+
+  .ds-flow3-hero__seg--1 { --c3-at: 0ms; --c3-dur: calc(var(--c3-beat) * 1.5); }
+  .ds-flow3-hero__step--1 .ds-flow3-hero__node { --c3-at: var(--c3-beat); }
+  .ds-flow3-hero__step--1 .ds-flow3-hero__label { --c3-at: calc(var(--c3-beat) * 1.3); }
+  .ds-flow3-hero__seg--2 { --c3-at: calc(var(--c3-beat) * 2.2); --c3-dur: calc(var(--c3-beat) * 2.2); }
+  .ds-flow3-hero__step--2 .ds-flow3-hero__node { --c3-at: calc(var(--c3-beat) * 3.7); }
+  .ds-flow3-hero__step--2 .ds-flow3-hero__label { --c3-at: calc(var(--c3-beat) * 4); }
+  .ds-flow3-hero__seg--3 { --c3-at: calc(var(--c3-beat) * 5); --c3-dur: calc(var(--c3-beat) * 2.2); }
+  .ds-flow3-hero__step--3 .ds-flow3-hero__node { --c3-at: calc(var(--c3-beat) * 6.7); }
+  .ds-flow3-hero__step--3 .ds-flow3-hero__label { --c3-at: calc(var(--c3-beat) * 7); }
+  .ds-flow3-hero__seg--4 { --c3-at: calc(var(--c3-beat) * 7.8); --c3-dur: calc(var(--c3-beat) * 1.2); }
+  .ds-flow3-hero__seg--head { --c3-at: calc(var(--c3-beat) * 8.8); --c3-dur: var(--c3-beat); }
+}
+
+/* ---- Phone: centred headline, C's vertical line (compact), the line turns and points down into a centred block ---- */
+@media (max-width: 760px) {
+  .sec.ds-flow3-hero { padding-block: var(--ds-space-5) var(--ds-space-12); }
+  .ds-flow3-hero__frame { display: flex; flex-direction: column; }
+  .ds-flow3-hero__top, .ds-flow3-hero__aside, .ds-flow3-hero__text { display: contents; }
+
+  /* 1. eyebrow + H1, centred */
+  .ds-flow3-hero__headline { order: 1; align-items: center; gap: var(--ds-space-3); text-align: center; }
+  .ds-flow3-hero__title { max-width: 16ch; font-size: 2rem; line-height: 1.04; }
+
+  /* 2. the vertical line with the three nodes, number + title beside each */
+  .ds-flow3-hero__steps-head { order: 2; margin-top: var(--ds-space-8); font-size: 1.375rem; max-width: 20ch; align-self: center; }
+  .ds-flow3-hero__steps-head + .ds-flow3-hero__diagram { margin-top: var(--ds-space-5); }
+  .ds-flow3-hero__diagram { order: 2; margin-top: var(--ds-space-8); }
+  .ds-flow3-hero__line { display: none; }
+  .ds-flow3-hero__steps { --rail: 44px; --gap: var(--ds-space-5); grid-template-columns: minmax(0, 1fr); row-gap: var(--gap); }
+  .ds-flow3-hero__step {
+    position: relative;
+    grid-template-rows: none;
+    grid-template-columns: calc(var(--rail) * 2) minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: start;
+  }
+  .ds-flow3-hero__node { z-index: 1; width: 52px; height: 52px; margin: 0 0 0 calc(var(--rail) - 26px); }
+  .ds-flow3-hero__node svg { width: 22px; height: 22px; }
+  .ds-flow3-hero__node--photo { width: calc(var(--rail) * 2); height: calc(var(--rail) * 2); margin: 0; padding: 5px; }
+  .ds-flow3-hero__tag { bottom: -14px; left: 0; transform: none; padding: 3px 10px; }
+  .ds-flow3-hero__label,
+  .ds-flow3-hero__step--1 .ds-flow3-hero__label,
+  .ds-flow3-hero__step--3 .ds-flow3-hero__label { align-self: center; align-items: flex-start; gap: 2px; margin: 0; padding-inline: var(--ds-space-4) 0; }
+  .ds-flow3-hero__step-title { max-width: none; font-size: 1.0625rem; }
+  /* the rail, one piece per gap: from a node's centre into the next node (the node covers the overlap) */
+  .ds-flow3-hero__step::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--rail) - 0.75px);
+    border-left: 1.5px solid var(--ds-text-primary);
+    transform-origin: top;
+  }
+  .ds-flow3-hero__step--1::after { bottom: calc(-1 * (var(--gap) + var(--rail))); }
+  .ds-flow3-hero__step--2::after { bottom: calc(-1 * (var(--gap) + 26px)); }
+  .ds-flow3-hero__step--3::after { bottom: 0; }
+
+  /* 3. after node 3 the line turns to the centre and points down */
+  .ds-flow3-hero__drop {
+    display: block;
+    width: 100%;
+    height: 58px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ds-text-primary);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* 4. the centred block: price, lede, buttons, trust */
+  .ds-flow3-hero__price {
+    order: 3;
+    display: flex;
+    align-self: center;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--ds-space-3);
+    margin: var(--ds-space-2) 0 0;
+    padding: var(--ds-space-4) var(--ds-space-7) var(--ds-space-5);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-bg-app);
+    box-shadow: var(--ds-shadow-2);
+    align-self: center;
+    color: var(--ds-text-primary);
+  }
+  .ds-flow3-hero__price-fig {
+    font-family: var(--ds-font-display);
+    font-size: 3.5rem;
+    font-weight: var(--ds-weight-display);
+    line-height: 1;
+    letter-spacing: calc(var(--ds-tracking-display) * 1.4);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  /* the dollar sign hangs from the top of the figures; the unit sits on their baseline */
+  .ds-flow3-hero__price-cur { margin-right: 0.04em; font-size: 0.5em; line-height: 0; vertical-align: 0.66em; }
+  .ds-flow3-hero__price-unit { font-size: 1.0625rem; font-weight: var(--ds-weight-medium); color: var(--ds-text-secondary); white-space: nowrap; }
+  .ds-flow3-hero__lede { order: 4; align-self: center; max-width: 34ch; margin: var(--ds-space-6) 0 0; font-size: 1rem; line-height: 1.5; text-align: center; }
+  .ds-flow3-hero__body { order: 4; margin-top: var(--ds-space-4); }
+  .ds-flow3-hero__node--center { width: 52px; height: 52px; margin: 0 0 0 calc(var(--rail) - 26px); }
+  .ds-flow3-hero__actions { order: 5; flex-direction: column; align-self: stretch; gap: var(--ds-space-3); margin-top: var(--ds-space-6); }
+  .ds-flow3-hero__actions .ds-btn { width: 100%; }
+  /* a centred block whose ticks line up in one column */
+  .ds-flow3-hero__trust { order: 6; flex-direction: column; align-self: center; align-items: flex-start; gap: var(--ds-space-2); margin-top: var(--ds-space-5); }
+}
+
+/* ---- Phone motion: scrolling draws the line node to node, then the turn and the arrow. Only where scroll-driven
+   animation exists and motion is allowed; everywhere else the phone layout above is fully drawn and static.
+   Ranges are page scroll offsets (the hero is the top of the page). ---- */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .ds-flow3-hero__step::after { animation: ds-flow3-rail linear both; animation-timeline: scroll(root); }
+    .ds-flow3-hero__step--1::after { animation-range: 0px 110px; }
+    .ds-flow3-hero__step--2::after { animation-range: 120px 220px; }
+    .ds-flow3-hero__step--3::after { animation-range: 230px 250px; }
+    .ds-flow3-hero__step--2 .ds-flow3-hero__node,
+    .ds-flow3-hero__step--3 .ds-flow3-hero__node { animation: ds-flow3-arrive linear both; animation-timeline: scroll(root); }
+    .ds-flow3-hero__step--2 .ds-flow3-hero__node { animation-range: 85px 135px; }
+    .ds-flow3-hero__step--3 .ds-flow3-hero__node { animation-range: 195px 245px; }
+    .ds-flow3-hero__drop [pathLength] { stroke-dasharray: 1 2; animation: ds-flow3-draw linear both; animation-timeline: scroll(root); }
+    /* same specificity as the rule above, which resets animation-range through the shorthand */
+    .ds-flow3-hero__drop .ds-flow3-hero__drop-1 { animation-range: 245px 270px; }
+    .ds-flow3-hero__drop .ds-flow3-hero__drop-2 { animation-range: 270px 315px; }
+    .ds-flow3-hero__drop .ds-flow3-hero__drop-3 { animation-range: 315px 345px; }
+    .ds-flow3-hero__drop .ds-flow3-hero__drop-4 { animation-range: 345px 365px; }
+  }
+}
+
+.ds-hero-lede__price, .ds-flow3-hero__lede strong { color: var(--ds-text-primary); font-weight: var(--ds-weight-semibold); white-space: nowrap; }
+/* Preview only: a proposed-claim tag on a step floats against that step. On a phone it sits in flow under the
+   step title, so it never covers the placeholder photo tag or the next step. */
+.ds-flow3-hero__step.is-proposed { position: relative; }
+@media (max-width: 760px) {
+  .ds-flow3-hero__step > .proposed-tag--float { position: static; grid-column: 2; justify-self: start; max-width: 100%; margin: 6px 0 0 var(--ds-space-4); }
+}

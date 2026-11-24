@@ -1,0 +1,202 @@
+{
+  "id": "compliance",
+  "path": "/compliance/",
+  "title": "Compliance and Data Practices | Omnikom",
+  "description": "How Omnikom approaches responsible outreach: who is responsible for what, human-led calling, AI-assisted contact, call recording and opt-outs.",
+  "descriptionClaims": ["C-40","C-36","C-35"],
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Compliance & Data Practices",
+      "src": "v1 L408",
+      "body": [
+        "This page explains how we approach responsible outreach for our U.S. clients, and who is responsible for what."
+      ],
+      "copy": "new"
+    },
+    {
+      "kind": "cards",
+      "id": "at-a-glance",
+      "copy": "new",
+      "tone": "paper",
+      "heading": "At a Glance",
+      "items": [
+        {
+          "title": "Who is responsible",
+          "label": "Roles",
+          "list": [
+            "Omnikom runs the calling and documents each conversation",
+            "Your team handles licensed activity, negotiation and closing"
+          ],
+          "visual": "checklist",
+          "span": 2
+        },
+        {
+          "title": "How outreach is run",
+          "label": "Our approach",
+          "list": [
+            "Approved hours and rules",
+            "Human-led calls",
+            "AI-assisted contact only with your consent"
+          ],
+          "visual": "checklist",
+          "span": 2
+        },
+        {
+          "title": "Your options",
+          "label": "Any time",
+          "list": [
+            "Opt out of contact",
+            "Ask a question or make a request"
+          ],
+          "visual": "checklist",
+          "span": 2
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "scope",
+      "copy": "new",
+      "heading": "Our Scope",
+      "body": [
+        "Omnikom operates the calling process for real estate professionals in the United States. We do not give legal advice and we do not promise any legal outcome."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "responsibilities",
+      "copy": "new",
+      "heading": "Who Is Responsible for What",
+      "body": [
+        "Omnikom does not negotiate contracts or replace the real estate professional. Our role is to create and document relevant property-owner conversations so your licensed or acquisition team can evaluate, advise, negotiate, and close as appropriate.",
+        "Clients remain responsible for their own licensed activity and for lawful use of the leads they receive."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "outreach",
+      "copy": "new",
+      "heading": "Outreach Rules",
+      "body": [
+        "Outreach follows approved hours and rules for the campaign. Every list must satisfy the applicable consent, privacy, suppression, and outreach policies before use."
+      ],
+      "claims": [
+        "C-28"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "human",
+      "copy": "new",
+      "heading": "Human-Led Calling",
+      "body": [
+        "Our calls are made by people."
+      ],
+      "claims": [
+        "C-27"
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "ai",
+      "copy": "new",
+      "heading": "AI-Assisted Contact",
+      "body": [
+        "AI-assisted calls or texts are used only for people who have ticked the AI assistant box on our contact form. Callers using automated technology, including an AI-generated voice, do so to confirm your needs and book a meeting."
+      ],
+      "claims": [
+        "C-40"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "recording",
+      "copy": "new",
+      "heading": "Call Recording",
+      "body": [
+        "Calls may be recorded for quality and training. We tell you when a call is recorded where the law requires."
+      ],
+      "claims": [
+        "C-36"
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "optout",
+      "copy": "new",
+      "heading": "Opt-Out",
+      "body": [
+        "If anyone asks us to stop contacting them, we add them to our suppression process. Text recipients can reply STOP at any time."
+      ],
+      "claims": [
+        "C-35"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "data",
+      "copy": "new",
+      "heading": "Data Practices",
+      "body": [
+        "Client-provided data is discussed during onboarding and is used only if it meets the applicable policies. Read our Privacy page for how we handle information from this website."
+      ],
+      "claims": [
+        "C-29"
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "requests",
+      "copy": "new",
+      "heading": "Requests",
+      "body": [
+        "To ask a question about how we handle data or to stop contact, use the contact page and our team will respond."
+      ],
+      "claims": [
+        "C-39"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "key-details",
+      "copy": "new",
+      "heading": "Details to Be Confirmed",
+      "lede": "These are filled in before launch.",
+      "claims": [
+        "C-42"
+      ],
+      "items": [
+        {
+          "title": "Effective date",
+          "body": "[Effective date: to be confirmed]"
+        }
+      ]
+    },
+    {
+      "kind": "cta-band",
+      "id": "contact-us",
+      "copy": "new",
+      "heading": "Questions About This Page?",
+      "body": [
+        "Tell us what you need through the contact form and our team will follow up."
+      ],
+      "cta": {
+        "label": "Contact Us",
+        "href": "/contact/"
+      }
+    },
+    {
+      "kind": "gap",
+      "id": "legal-text-missing",
+      "gap": "This page is a draft based on the old site and on how the new site really works; a lawyer has not reviewed it yet. Who supplies it: the owner and a lawyer (legal review, effective date, how long records are kept, which state's law applies, and the company's legal name and address)."
+    }
+  ]
+}

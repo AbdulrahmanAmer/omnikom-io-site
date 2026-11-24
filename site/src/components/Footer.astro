@@ -1,0 +1,50 @@
+---
+import Logo from "./Logo.astro";
+import { loadPages } from "../lib/pages";
+import { FOOTER_LINKS, NAV, isGuide, labelFor } from "../lib/site";
+const pages = (await loadPages()).filter((p) => !p.page.noindex);
+/** The nav-less pages (comparisons, situations) are linked from every page here, so none is an orphan. */
+const guides = pages.filter((p) => isGuide(p.page.path)).map((p) => ({ href: p.page.path, label: labelFor(p.page.path, p.page.title, p.page.id) }));
+/** The audience pages, when they exist: their labels are the home audience-grid card titles (lib/site.ts). */
+const AUDIENCE = ["/real-estate-agents/", "/brokerages-teams/", "/wholesalers/", "/real-estate-investors/"];
+const have = new Set(pages.map((p) => p.page.path));
+const who = AUDIENCE.filter((p) => have.has(p)).map((p) => ({ href: p, label: labelFor(p, "", p) }));
+const services = NAV.filter((l) => l.label !== "About");
+const company = [...NAV.filter((l) => l.label === "About"), ...FOOTER_LINKS.filter((l) => ["Contact", "FAQ"].includes(l.label))];
+const legal = FOOTER_LINKS.filter((l) => !["Contact", "FAQ"].includes(l.label));
+const columns = [
+  { title: "Services", links: services },
+  ...(who.length ? [{ title: "Who we help", links: who }] : []),
+  { title: "Company", links: company },
+];
+/** Design-farm SiteFooter tagline, from the v2 CEO doc (L363, PUBLIC COPY: HOME). */
+const TAGLINE = "Dedicated people. Managed operations. Real estate opportunities.";
+---
+<footer class:list={["ds-sitefooter", "site-footer"]}>
+  <div class:list={["ds-sitefooter__inner", guides.length > 0 && "ds-sitefooter__inner--guides"]}>
+    <div class="ds-sitefooter__brand">
+      <a class="ds-sitefooter__logo" href="/"><Logo id="ftr" size={34} tone="inverse" /><span class="sr-only">Omnikom</span></a>
+      <p>{TAGLINE}</p>
+    </div>
+    {
+      columns.map((c) => (
+        <nav class="ds-sitefooter__col" aria-label={c.title}>
+          <h2>{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))
+    }
+    {
+      guides.length > 0 && (
+        <nav class="ds-sitefooter__col ds-sitefooter__col--wide" aria-label="Guides">
+          <h2>Guides</h2>
+          <ul>{guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
+        </nav>
+      )
+    }
+    <nav class="ds-sitefooter__legal" aria-label="Legal">
+      <span>OMNIKOM</span>
+      {legal.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </div>
+</footer>

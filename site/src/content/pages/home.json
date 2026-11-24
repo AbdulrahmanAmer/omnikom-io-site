@@ -1,0 +1,474 @@
+{
+  "id": "home",
+  "path": "/",
+  "title": "Dedicated Real Estate Cold Callers From $1,299/Mo — Omnikom",
+  "description": "Hire a dedicated real estate cold caller for $1,299/month. Omnikom includes prospecting data, multiline dialer, QA, management, and organized seller lead handoff.",
+  "descriptionClaims": [
+    "C-15",
+    "C-07",
+    "C-23"
+  ],
+  "descriptionFallback": "Hire a dedicated real estate cold caller for $1,299/month.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "hero-flow",
+      "id": "hero",
+      "h1": true,
+      "eyebrow": "Dedicated Real Estate Growth Teams",
+      "heading": "Your Real Estate Growth Team. Built and Managed for You.",
+      "lede": "Stop spending your best hours hiring callers, managing dialers, and chasing prospect lists. Get a dedicated real estate cold caller—and the entire operation behind them—for $1,299/month.",
+      "body": [
+        "We call property owners, identify potential selling interest, qualify opportunities against your criteria, and deliver the conversations to your pipeline."
+      ],
+      "items": [
+        {
+          "title": "Tell Us What You're Looking For.",
+          "body": "Tell us your market, property criteria, seller profile, schedule, and how you want opportunities handed off."
+        },
+        {
+          "title": "We Prepare Your Calling Operation.",
+          "body": "Omnikom assigns your dedicated caller, prepares approved prospect data, configures the dialer, aligns scripts, and sets your reporting workflow."
+        },
+        {
+          "title": "We Call. You Follow Up and Close.",
+          "body": "Your caller reaches out to property owners, records useful seller conversations, and sends qualified opportunities to your pipeline. We supervise and improve the campaign as it runs."
+        }
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "secondaryCta": {
+        "label": "See How It Works",
+        "href": "/how-it-works/"
+      },
+      "src": "v2 L19, L202-208, L274, L276-283, L1376"
+    },
+    {
+      "kind": "checklist",
+      "id": "trust-strip",
+      "items": [
+        {
+          "title": "Dedicated Full-Time Callers",
+          "claim": "C-06"
+        },
+        {
+          "title": "Dialer & QA Included",
+          "claim": "C-23"
+        },
+        {
+          "title": "CRM Lead Handoff",
+          "claim": "C-10"
+        },
+        {
+          "title": "2+ Years of Caller Experience",
+          "claim": "C-03"
+        },
+        {
+          "title": "10,000 Skip-Traced Records per Caller/Month",
+          "claim": "C-05"
+        },
+        {
+          "title": "4 Years in Real Estate Prospecting",
+          "claim": "C-19"
+        },
+        {
+          "title": "100+ Real Estate Professionals Served",
+          "claim": "C-02"
+        }
+      ],
+      "src": "v2 L210-214",
+      "variant": "at-a-glance",
+      "eyebrow": "Omnikom at a glance",
+      "label": "Included with every caller"
+    },
+    {
+      "kind": "prose",
+      "id": "why",
+      "variant": "problem-rows",
+      "tone": "band",
+      "copy": "new",
+      "eyebrow": "Why Omnikom",
+      "heading": "A Caller Makes the Calls. Omnikom Makes the Operation Work.",
+      "lede": "You shouldn't need to become a recruiter, a call center manager, a data buyer, or a CRM administrator just to find more seller opportunities.",
+      "body": [
+        "With Omnikom, you get one accountable partner for the day-to-day prospecting operation. We focus on training, operational discipline, and useful handoffs so your team can spend more time with potential sellers."
+      ],
+      "items": [
+        {
+          "title": "Recruiter",
+          "body": "Hiring a caller is only the beginning.",
+          "label": "An experienced real estate caller"
+        },
+        {
+          "title": "Call center manager",
+          "body": "Someone still needs to run the dialer, monitor quality, and coach the calls.",
+          "label": "Coaching, QA & supervision"
+        },
+        {
+          "title": "Data buyer and CRM administrator",
+          "body": "Someone still needs to prepare the data, organize the leads, and keep the campaign moving.",
+          "label": "Lead qualification & CRM handoff"
+        }
+      ],
+      "cta": {
+        "label": "Why Omnikom",
+        "href": "/about/"
+      },
+      "src": "v2 L319-325 · rows: design page Assistantly.tsx ProblemRowsBlock (split of v2 problem sentence)"
+    },
+    {
+      "kind": "cards",
+      "id": "operation",
+      "heading": "One Dedicated Caller. An Entire Operation Behind Them.",
+      "items": [
+        {
+          "title": "An Experienced Real Estate Caller",
+          "body": "A full-time professional dedicated to calling your target market, trained to engage owners and identify potential seller interest.",
+          "claim": "C-21",
+          "span": 4,
+          "visual": "checklist",
+          "list": [
+            "Full-time",
+            "Dedicated to your market",
+            "Engages owners",
+            "Identifies seller interest"
+          ]
+        },
+        {
+          "title": "Property-Owner Data",
+          "body": "Skip-traced prospecting records aligned with your approved markets and campaign criteria. Up to 10,000 records per caller each month, subject to the agreed data scope and verification before publication.",
+          "claim": "C-20",
+          "span": 2,
+          "visual": "checklist",
+          "label": "Aligned to",
+          "list": [
+            "Approved markets",
+            "Campaign criteria"
+          ]
+        },
+        {
+          "title": "Calling Technology Included",
+          "body": "The dialer and calling workflow your prospecting operation needs, configured around applicable rules and campaign requirements.",
+          "claim": "C-23",
+          "span": 2,
+          "visual": "tags",
+          "label": "Included tools",
+          "tags": [
+            "Dialer",
+            "Calling workflow"
+          ]
+        },
+        {
+          "title": "Coaching, QA & Supervision",
+          "body": "Our management team monitors quality, reviews calls, and helps keep your outreach on track.",
+          "claim": "C-23",
+          "span": 2,
+          "visual": "checklist",
+          "list": [
+            "Quality monitored",
+            "Calls reviewed",
+            "Outreach on track"
+          ]
+        },
+        {
+          "title": "Lead Qualification & CRM Handoff",
+          "body": "Property details, seller context, disposition, and agreed next steps delivered into your lead workflow.",
+          "claim": "C-10",
+          "span": 2,
+          "visual": "checklist",
+          "list": [
+            "Property details",
+            "Seller context",
+            "Disposition",
+            "Next steps"
+          ]
+        },
+        {
+          "title": "Clear Performance Visibility",
+          "body": "Know what your team is working on through activity reporting, conversation records, and ongoing campaign reviews.",
+          "claim": "C-25",
+          "span": 6,
+          "visual": "timeline",
+          "label": "What you receive",
+          "list": [
+            "Activity reporting",
+            "Conversation records",
+            "Campaign reviews"
+          ]
+        },
+        {
+          "title": "We Handle Prospecting. You Handle the Deals.",
+          "body": "Every seller opportunity should reach the person best equipped to advance it.",
+          "tone": "inverse",
+          "span": 6,
+          "claim": "C-07",
+          "groups": [
+            {
+              "title": "Omnikom runs",
+              "list": [
+                "Caller assignment",
+                "Prospect list preparation",
+                "Outreach execution",
+                "Documented qualification",
+                "QA, supervision, and reporting"
+              ]
+            },
+            {
+              "title": "Your team runs",
+              "list": [
+                "Property evaluation",
+                "Seller advice",
+                "Licensed real estate activity",
+                "Negotiation, offers, contracting, and closing"
+              ]
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Explore What's Included",
+        "href": "/cold-calling/"
+      },
+      "src": "v2 L232-252 · who-does-what merged as the inverse tile (design page); tile visuals from Assistantly.tsx",
+      "copy": "new",
+      "eyebrow": "What's included",
+      "align": "start"
+    },
+    {
+      "kind": "prose",
+      "id": "see-the-people",
+      "variant": "profiles",
+      "tone": "paper",
+      "copy": "new",
+      "eyebrow": "Results",
+      "heading": "See the People. Hear the Work.",
+      "lede": "Before you hand over part of your prospecting operation, you should know what professional outreach sounds like.",
+      "body": [
+        "Listen to approved caller samples, see how we document seller conversations, and understand how leads reach your team."
+      ],
+      "items": [
+        {
+          "title": "Caller sample",
+          "body": "Approved caller sample: pending approval.",
+          "status": "Pending"
+        },
+        {
+          "title": "Conversation record",
+          "body": "Documented seller conversation: pending approval.",
+          "status": "Pending"
+        },
+        {
+          "title": "Lead handoff",
+          "body": "Handoff into a client CRM: pending approval.",
+          "status": "Pending"
+        }
+      ],
+      "cta": {
+        "label": "Hear Caller Samples",
+        "href": "/case-studies/",
+        "style": "primary"
+      },
+      "claims": [
+        "C-12"
+      ],
+      "src": "v2 L289-295"
+    },
+    {
+      "kind": "steps",
+      "id": "how-it-works",
+      "copy": "new",
+      "eyebrow": "How it works",
+      "heading": "Your Team Starts With Three Simple Steps.",
+      "items": [
+        {
+          "title": "Tell Us What You're Looking For.",
+          "body": "Tell us your market, property criteria, seller profile, schedule, and how you want opportunities handed off.",
+          "visual": "tags",
+          "label": "What you tell us",
+          "tags": [
+            "Market",
+            "Property criteria",
+            "Seller profile",
+            "Schedule"
+          ]
+        },
+        {
+          "title": "We Prepare Your Calling Operation.",
+          "body": "Omnikom assigns your dedicated caller, prepares approved prospect data, configures the dialer, aligns scripts, and sets your reporting workflow.",
+          "visual": "checklist",
+          "list": [
+            "Caller assigned",
+            "Dialer configured",
+            "Reporting set"
+          ]
+        },
+        {
+          "title": "We Call. You Follow Up and Close.",
+          "body": "Your caller reaches out to property owners, records useful seller conversations, and sends qualified opportunities to your pipeline. We supervise and improve the campaign as it runs.",
+          "visual": "timeline",
+          "label": "Where opportunities go",
+          "list": [
+            "Calls",
+            "Conversations",
+            "Pipeline"
+          ]
+        }
+      ],
+      "cta": {
+        "label": "How It Works",
+        "href": "/how-it-works/",
+        "style": "ghost"
+      },
+      "src": "v2 home steps; visuals from Assistantly.tsx section 7"
+    },
+    {
+      "kind": "audience-grid",
+      "id": "audiences",
+      "heading": "Find the Right Seller Conversations. Leave the Calling to Us.",
+      "items": [
+        {
+          "title": "Real Estate Agents",
+          "body": "Get more opportunities to speak with homeowners considering a sale, without putting your own prospecting on hold.",
+          "href": "/real-estate-agents/"
+        },
+        {
+          "title": "Teams & Brokerages",
+          "body": "Give your agents dedicated seller outreach capacity without staffing and managing an in-house call center.",
+          "href": "/brokerages-teams/"
+        },
+        {
+          "title": "Wholesalers",
+          "body": "Build direct-to-owner prospecting into your acquisition process and find potential off-market opportunities.",
+          "href": "/wholesalers/"
+        },
+        {
+          "title": "Real Estate Investors",
+          "body": "Support a consistent acquisition pipeline while your team focuses on evaluating properties and closing transactions.",
+          "href": "/real-estate-investors/"
+        }
+      ],
+      "cta": {
+        "label": "Tell Us Your Market",
+        "href": "/contact/"
+      },
+      "src": "v2 L256-270",
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "problem",
+      "heading": "The Best Opportunities Usually Start With a Conversation.",
+      "body": [
+        "The challenge isn't knowing what to do. It's finding the time—and the people—to do it consistently.",
+        "Hiring a caller is only the beginning. Someone still needs to prepare the data, run the dialer, monitor quality, coach the calls, organize the leads, and keep the campaign moving.",
+        "That's the work Omnikom takes off your plate.",
+        "Your dedicated caller talks to property owners. Our operations team handles the infrastructure. You focus on the sellers worth talking to and the deals worth pursuing."
+      ],
+      "cta": {
+        "label": "See How Omnikom Works",
+        "href": "/how-it-works/",
+        "style": "inverse"
+      },
+      "src": "v2 L218-228",
+      "variant": "quote-collage"
+    },
+    {
+      "kind": "price",
+      "id": "pricing",
+      "heading": "Simple Pricing. Full-Time Prospecting. Everything Included.",
+      "body": [
+        "Your dedicated caller, data allowance, calling tools, supervision, QA, CRM handoff, and reporting—under one straightforward monthly rate.",
+        "Scale by adding callers, not by navigating complicated packages."
+      ],
+      "items": [
+        {
+          "title": "1 caller",
+          "body": "$1,299/month",
+          "label": "Starting point",
+          "meta": "One dedicated caller, everything included.",
+          "tone": "inverse"
+        },
+        {
+          "title": "2 callers",
+          "body": "$2,598/month",
+          "meta": "Two dedicated callers, everything included."
+        },
+        {
+          "title": "3 callers",
+          "body": "$3,897/month",
+          "meta": "Three dedicated callers, everything included."
+        }
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "secondaryCta": {
+        "label": "Full Pricing Details",
+        "href": "/pricing/",
+        "style": "ghost"
+      },
+      "microcopy": "The number of qualified leads and closed deals varies based on targeting, market response, contactability, seller intent, and the client's follow-up. No fixed outcome is guaranteed.",
+      "claims": [
+        "C-07",
+        "C-15",
+        "C-26"
+      ],
+      "src": "v2 L301-315",
+      "copy": "new",
+      "eyebrow": "Pricing",
+      "tone": "paper"
+    },
+    {
+      "kind": "faq",
+      "id": "faq-preview",
+      "heading": "Common Questions",
+      "items": [
+        {
+          "title": "Is the caller dedicated to my business?",
+          "body": "Yes. Each seat is allocated to your agreed campaign and schedule, rather than a rotating shared lead-generation pool.",
+          "claim": "C-06"
+        },
+        {
+          "title": "Do I need to buy my own dialer or lead lists?",
+          "body": "The standard calling setup and agreed prospect data allowance are included in the monthly cold-caller package.",
+          "claim": "C-07"
+        },
+        {
+          "title": "Will you use my CRM?",
+          "body": "Yes. We agree on an effective handoff to your existing CRM or lead workflow. Your CRM remains your system of record. Complex custom integrations may require a separate scope.",
+          "claim": "C-10"
+        },
+        {
+          "title": "Do you guarantee a number of leads?",
+          "body": "No. We provide dedicated execution, professional qualification, and transparent reporting—not invented lead guarantees."
+        }
+      ],
+      "cta": {
+        "label": "Read All FAQs",
+        "href": "/faq/"
+      },
+      "src": "v2 L339-353"
+    },
+    {
+      "kind": "cta-band",
+      "id": "final-cta",
+      "heading": "Make Seller Prospecting One Less Thing You Have to Manage.",
+      "body": [
+        "Tell us the markets you want to work and the callers you need. We'll map out the right outbound setup for your real estate business."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L357-363",
+      "secondaryCta": {
+        "label": "Hear Our Callers",
+        "href": "/case-studies/"
+      },
+      "tone": "band"
+    }
+  ]
+}

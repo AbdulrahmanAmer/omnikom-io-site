@@ -1,0 +1,64 @@
+{
+  "id": "thank-you",
+  "path": "/thank-you/",
+  "title": "Your Request Is In | Omnikom",
+  "description": "Our team will review your details and follow up using the contact information you provided.",
+  "noindex": true,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Your Request Is In.",
+      "body": [
+        "Thanks for telling us about your real estate business. Our team will review your details and follow up using the contact information you provided."
+      ],
+      "cta": {
+        "label": "Back to Home",
+        "href": "/"
+      },
+      "secondaryCta": {
+        "label": "Explore How It Works",
+        "href": "/how-it-works/"
+      },
+      "src": "v2 L885-889"
+    },
+    {
+      "kind": "prose",
+      "id": "what-happens-next",
+      "tone": "paper",
+      "heading": "What Happens Next",
+      "body": [
+        "We'll review your market, goals and desired calling capacity, then contact you to discuss the campaign scope, onboarding, and commercial terms before activation."
+      ],
+      "src": "v2 L879"
+    },
+    {
+      "kind": "cards",
+      "id": "while-you-wait",
+      "copy": "new",
+      "heading": "While You Wait",
+      "lede": "In the meantime, you can review how the service works.",
+      "items": [
+        {
+          "title": "How it works",
+          "body": "The steps from first conversation to opportunities in your pipeline.",
+          "href": "/how-it-works/",
+          "span": 2
+        },
+        {
+          "title": "Pricing",
+          "body": "One monthly rate per caller and what each seat includes.",
+          "href": "/pricing/",
+          "span": 2
+        },
+        {
+          "title": "FAQ",
+          "body": "Answers about callers, data, lead handoff and reporting.",
+          "href": "/faq/",
+          "span": 2
+        }
+      ]
+    }
+  ]
+}

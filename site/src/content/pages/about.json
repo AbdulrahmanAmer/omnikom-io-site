@@ -1,0 +1,172 @@
+{
+  "id": "about",
+  "path": "/about/",
+  "title": "About Omnikom | Managed Real Estate Prospecting Teams",
+  "description": "Learn why Omnikom makes real estate cold calling simpler: dedicated callers, prospecting data, quality assurance, and structured seller lead handoff under one managed service.",
+  "descriptionClaims": [
+    "C-07",
+    "C-23"
+  ],
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Built for the Work Behind Every Real Estate Opportunity.",
+      "body": [
+        "Finding sellers is important. Building a team that can prospect consistently is harder than it looks.",
+        "A caller needs training. Campaigns need reliable data and approved outreach practices. Quality needs attention. Useful seller conversations need to reach the right person, with the right context.",
+        "Omnikom exists to bring those pieces together."
+      ],
+      "src": "v2 L808-814"
+    },
+    {
+      "kind": "prose",
+      "id": "built-so-you-dont",
+      "tone": "paper",
+      "heading": "We Built Omnikom So You Don't Have to Build a Call Center.",
+      "body": [
+        "Real estate professionals are paid to create and close opportunities—not spend their week managing callers, prospecting data, dialer subscriptions, and spreadsheets."
+      ],
+      "src": "v1 L660-662"
+    },
+    {
+      "kind": "prose",
+      "id": "our-focus",
+      "heading": "Our Focus Is Simple.",
+      "body": [
+        "We help real estate professionals build dedicated outbound prospecting capacity without having to recruit, equip, and manage a call center themselves.",
+        "Our callers focus on property-owner conversations. Our operations team supports the staffing, technology, preparation, QA and reporting that keep the work organized.",
+        "Omnikom exists to make direct-to-owner prospecting simpler. We combine experienced callers with the operations around them: training standards, supervision, prospecting tools, seller qualification, and lead delivery."
+      ],
+      "claims": [
+        "C-07"
+      ],
+      "src": "v2 L816-820; v1 L664"
+    },
+    {
+      "kind": "prose",
+      "id": "behind-every-opportunity",
+      "heading": "We Understand What Happens Behind Every Opportunity.",
+      "body": [
+        "A useful seller conversation doesn't happen because somebody dialed a phone. It happens when the right market is targeted, a capable caller handles the conversation professionally, the information is documented correctly, and the right person follows up.",
+        "We manage the outbound part of that process, so our clients can focus on the work only their team can do."
+      ],
+      "src": "v1 L666-670"
+    },
+    {
+      "kind": "prose",
+      "id": "made-for",
+      "heading": "Made for the People Who Do the Deals.",
+      "body": [
+        "Whether you're an individual agent, a growing brokerage, a wholesaling team or an investor, your time is better spent making decisions and building relationships than overseeing every outbound call.",
+        "We take responsibility for the agreed prospecting operation so your team can focus on the real estate work only your team can do.",
+        "Our service is designed for agents, brokers, wholesalers, and investors who want proactive seller outreach without adding an in-house calling department.",
+        "One dedicated caller or several. The same commitment to a clear workflow, operational oversight, and organized opportunities."
+      ],
+      "src": "v2 L822-826; v1 L672-676",
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "accountability",
+      "heading": "The Difference Is Accountability.",
+      "body": [
+        "We believe good outbound work should be measurable, manageable and tied to a clear handoff. You should know who is working the campaign, what is being done, and which seller conversations deserve your attention.",
+        "Our promise is simple: we handle the calling operation. You handle the deals."
+      ],
+      "src": "v2 L828-830; v1 L689",
+      "tone": "band"
+    },
+    {
+      "kind": "prose",
+      "id": "experience",
+      "heading": "Experience Matters. So Does Accountability.",
+      "body": [
+        "Over four years, Omnikom has worked with more than 100 real estate professionals, supporting their outreach operations and seller prospecting efforts.",
+        "Experience means understanding that markets change, conversations vary, and prospecting requires daily execution. That's why we focus on the fundamentals: people, preparation, consistency, quality, and transparent reporting."
+      ],
+      "claims": [
+        "C-01",
+        "C-02"
+      ],
+      "src": "v1 L678-683",
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "infrastructure",
+      "heading": "The Infrastructure Stays Behind the Scenes.",
+      "body": [
+        "Omnikom's operating foundation connects data preparation, calling, qualification, lead organization, and reporting. Our clients don't need to learn five separate platforms to benefit from it."
+      ],
+      "claims": [
+        "C-07"
+      ],
+      "src": "v1 L685-687"
+    },
+    {
+      "kind": "cards",
+      "id": "why-omnikom",
+      "heading": "A Caller Is a Person. A Reliable Prospecting Team Is a System.",
+      "body": [
+        "You can hire someone to dial numbers. But that alone does not solve staffing, targeting, script quality, data management, supervision, lead documentation, and campaign consistency.",
+        "Omnikom brings those pieces together in one managed service so your business can focus on the conversations that matter."
+      ],
+      "items": [
+        {
+          "title": "People Prepared for the Job.",
+          "body": "We focus on real estate calling skills, professional communication, coachability, and a clear understanding of seller prospecting. Each caller works within an assigned campaign and defined qualification process.",
+          "span": 4,
+          "tone": "inverse"
+        },
+        {
+          "title": "Management That Doesn't Disappear After Setup.",
+          "body": "Our work continues after the campaign launches. We review execution, coach caller performance, and keep your team informed about progress and opportunities.",
+          "claim": "C-23",
+          "span": 2
+        },
+        {
+          "title": "The Tools Behind the Work.",
+          "body": "Prospect preparation, calling workflows, record management, reporting, and lead delivery are managed together. You should not need a stack of extra subscriptions just to start prospecting.",
+          "claim": "C-07",
+          "span": 2
+        },
+        {
+          "title": "Your Business Remains in Control.",
+          "body": "Your market, seller criteria, agent and acquisition strategy, and CRM remain yours. Omnikom supports the outbound activity that feeds your sales process.",
+          "span": 2
+        },
+        {
+          "title": "Built for Long-Term Consistency, Not One-Time Lead Drops.",
+          "body": "We're not selling a spreadsheet of names. We're helping you establish repeatable direct-to-owner outreach with people, quality management, and a defined handoff.",
+          "span": 2
+        }
+      ],
+      "src": "v2 L595-619",
+      "tone": "default"
+    },
+    {
+      "kind": "gap",
+      "id": "founder-missing",
+      "gap": "A short founder introduction goes here (for example \"Founded by Ahmed Hany\"), once a real, approved biography and photo are ready. Who supplies it: the owner."
+    },
+    {
+      "kind": "cta-band",
+      "id": "build-with-us",
+      "heading": "Build Your Next Growth Team With Us.",
+      "body": [
+        "Start with a dedicated caller. Get a managed operation behind them. Add capacity when you're ready."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "claims": [
+        "C-26"
+      ],
+      "src": "v2 L832-836"
+    }
+  ]
+}

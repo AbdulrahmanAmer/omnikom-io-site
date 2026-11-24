@@ -1,0 +1,6 @@
+---
+/** design-farm BentoGrid: 6-column grid of tiles. */
+interface Props { class?: string; count?: number }
+const { class: cls, count } = Astro.props;
+---
+<div class:list={["ds-bento", cls]} data-count={count}><slot /></div>

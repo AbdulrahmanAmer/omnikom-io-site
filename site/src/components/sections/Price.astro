@@ -1,0 +1,119 @@
+---
+/**
+ * price: a row of PriceCards (design-farm PriceCard). Two shapes of content:
+ *  - tiers: items carry a price in body ("$1,299/month"); title = tier, label = eyebrow, meta = the card's line, tone "inverse" = the
+ *    starting-point card. section.body[0] is the lede, the rest sits under the cards; secondaryCta is the ghost link; microcopy the fine print.
+ *  - one price: the lede holds the price sentence ("$1,299 / Caller / Month"), items are what is included, body[] the lead-in.
+ */
+import { inline } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import ItemTag from "../ItemTag.astro";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import Headline from "../Headline.astro";
+import Actions from "../Actions.astro";
+import Body from "../Body.astro";
+import PriceCard from "../df/PriceCard.astro";
+interface Props {
+  s: Section;
+  gate: Gate;
+  /** kept for the dispatcher; the price card no longer carries the mark */
+  animateMark?: boolean;
+}
+const { s, gate } = Astro.props;
+const rows = visibleItems(s.items);
+const PRICE = /^\s*(\$\d[\d,]*(?:\.\d+)?)\s*([\s\S]*)$/;
+const splitPrice = (t = "") => {
+  const m = t.match(PRICE);
+  return m ? { price: m[1], unit: m[2].trim().replace(/^\/\s*/, "/ ") } : undefined;
+};
+const tiers = rows.map((r) => ({ ...r, p: splitPrice(r.item.body) })).filter((r) => r.p);
+const isTiers = tiers.length > 0 && tiers.length === rows.length;
+const lede = isTiers ? s.body?.[0] ?? s.lede : undefined;
+const after = isTiers ? (s.body ?? []).slice(1) : [];
+// one-price shape: the first "$<number>" of the lede is the figure
+const m = !isTiers ? s.lede?.match(/^([\s\S]*?)(\$\d[\d,]*(?:\.\d+)?)([\s\S]*)$/) : null;
+const hasHead = !!(s.eyebrow || s.heading || s.h1Text);
+const ctaPrimary = (href: string) => href.startsWith("/contact/");
+---
+<SectionShell s={s} gate={gate} class="price">
+  {
+    hasHead && (
+      <div class="sec__head ds-reveal price__head">
+        <Headline s={s} />
+        {lede && <p class="sec__lede" set:html={inline(lede)} />}
+      </div>
+    )
+  }
+  {
+    isTiers ? (
+      <div class="price__row ds-reveal" style={`--tiers:${Math.min(tiers.length, 4)}`}>
+        {tiers.map(({ item, gate: g, p }, i) => (
+          <PriceCard
+            class={g.marked ? "is-proposed" : undefined}
+            tone={item.tone === "inverse" ? "inverse" : "surface"}
+            eyebrow={item.label}
+            title={item.title}
+            price={p!.price}
+            unit={p!.unit}
+          >
+            <ItemTag gate={g} float={false} />
+            {item.meta && <Fragment set:html={inline(item.meta)} />}
+            {s.cta && (
+              <a
+                slot="footer"
+                class:list={["ds-btn ds-btn--xl ds-press", item.tone === "inverse" || (!tiers.some((t) => t.item.tone === "inverse") && i === 0) ? "ds-btn--primary" : "ds-btn--outline"]}
+                href={s.cta.href}
+              >
+                {s.cta.label}
+              </a>
+            )}
+          </PriceCard>
+        ))}
+      </div>
+    ) : m ? (
+      <div class="price__row price__row--solo ds-reveal">
+        <PriceCard
+          tone="inverse"
+          eyebrow={m[1].trim() || undefined}
+          price={m[2]}
+          unit={m[3].trim().replace(/^\/\s*/, "/ ")}
+        >
+          {s.body?.[0] && <p class="price__lead" set:html={inline(s.body[0])} />}
+          {
+            rows.length > 0 && (
+              <ul class="ds-price__list">
+                {rows.map(({ item, gate: g }) => (
+                  <li class:list={[g.marked && "is-proposed"]}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>
+                      <ItemTag gate={g} float={false} />
+                      <span set:html={inline(item.title)} />
+                      {item.body && <> <span set:html={inline(item.body)} /></>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          {s.cta && (
+            <a
+              slot="footer"
+              class:list={["ds-btn ds-btn--xl ds-press", ctaPrimary(s.cta.href) ? "ds-btn--primary" : "ds-btn--outline"]}
+              href={s.cta.href}
+            >
+              {s.cta.label}
+            </a>
+          )}
+        </PriceCard>
+      </div>
+    ) : (
+      s.lede && <p class="sec__lede" set:html={inline(s.lede)} />
+    )
+  }
+  {isTiers && after.length > 0 && <Body body={after} class="price__after" />}
+  {isTiers ? <Actions secondary={s.secondaryCta} cta={undefined} class="pf-after" /> : !m && <Actions cta={s.cta} secondary={s.secondaryCta} />}
+  {!isTiers && m && s.secondaryCta && <Actions secondary={s.secondaryCta} cta={undefined} class="pf-after" />}
+  {s.microcopy && <p class="sec__micro pf-fine ds-reveal" set:html={inline(s.microcopy)} />}
+</SectionShell>

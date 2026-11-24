@@ -1,0 +1,197 @@
+{
+  "id": "situations-wholesalers-who-need-more-motivated-seller-conversations",
+  "path": "/situations/wholesalers-who-need-more-motivated-seller-conversations/",
+  "copy": "new",
+  "title": "Wholesalers who need more motivated seller conversations",
+  "description": "How wholesalers find motivated sellers: lists, calling, mail and lead marketplaces compared, and what a small team should do when time is the limit.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "eyebrow": "For wholesalers with a small team",
+      "heading": "How Wholesalers Find More Motivated Seller Conversations",
+      "lede": "You find motivated sellers by talking to a lot of owners and listening for a reason to sell and a timeline. Lists tell you who to contact. Calls, mail and lead marketplaces are ways to reach them. For a small team, the deciding question is who will do that reaching day after day.",
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "short-answer",
+      "heading": "The Short Answer Is More Real Conversations",
+      "body": [
+        "A list can tell you who owns a property, how long they have owned it or whether it looks vacant. It can't tell you whether the owner wants to sell. You learn that when an owner tells you about the move, the repairs, the tenant or the deadline.",
+        "So the work is reaching enough owners, often enough, that the ones with a reason to sell get a chance to say so."
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "your-situation",
+      "heading": "Your Situation",
+      "body": [
+        "You run a lean operation. Maybe it is you and a partner, maybe a small acquisitions team. The same people who should be walking properties, running numbers and making offers are also the ones expected to find the next seller.",
+        "When a deal heats up, prospecting stops. A few weeks later the pipeline is thin again and you are back on the phone, starting from cold.",
+        "What you want is a steady flow of conversations that does not depend on how busy your week was."
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "comparison",
+      "id": "options",
+      "heading": "How the Options Compare",
+      "columns": [
+        "Way to reach sellers",
+        "What you need",
+        "What it asks of a small team"
+      ],
+      "rows": [
+        [
+          "Owner lists",
+          "A data source and the criteria you buy on, such as area, property type or how long the owner has held it.",
+          "Lists start the work. Someone still has to reach the owners on them."
+        ],
+        [
+          "Cold calling",
+          "Phone numbers for the owners, a script, a dialer and a caller.",
+          "Steady time on the phone every working day, plus someone to check quality and track interest."
+        ],
+        [
+          "Direct mail",
+          "Addresses or chosen carrier routes, a design, printing and postage.",
+          "Someone ready to answer when owners respond, and patience while the pieces are delivered."
+        ],
+        [
+          "Lead marketplaces",
+          "A budget to buy leads that someone else generated.",
+          "Someone else did the outreach, so you have less say in how the owner was approached."
+        ]
+      ],
+      "body": [
+        "These are not rivals. A list tells you who to reach, and calls or mail do the reaching. The comparisons below go deeper on each choice."
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "your-limit",
+      "heading": "What Your Limit Changes",
+      "body": [
+        "Every small team runs out of something first. Start from that limit."
+      ],
+      "items": [
+        {
+          "title": "If your limit is time",
+          "body": "The channel has to run without you. A mailing goes out and then waits for responses. Calling only runs while someone is on the phone, so it needs a person whose day is built around it."
+        },
+        {
+          "title": "If your limit is budget",
+          "body": "Pick one channel you can keep up every week rather than spreading money thin across all of them. A small, steady effort tells you more than a burst you cannot repeat."
+        },
+        {
+          "title": "If your limit is people",
+          "body": "Decide who handles the conversations that come back. More outreach only helps if someone follows up quickly with the owners who show interest."
+        },
+        {
+          "title": "If your limit is data",
+          "body": "If you only have addresses, mail is the way in. If you have phone numbers, calling gets you to a conversation sooner."
+        },
+        {
+          "title": "If you want calls without hiring",
+          "body": "Omnikom assigns a dedicated, full-time caller to your markets, so outreach continues while your team evaluates properties and makes offers.",
+          "claim": "C-06"
+        },
+        {
+          "title": "If you worry about how owners are spoken to",
+          "body": "Omnikom's callers are experienced in real estate calling, and owners hear someone who knows how these conversations go.",
+          "claim": "C-21"
+        }
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "cost",
+      "heading": "What a Caller Costs With Omnikom",
+      "body": [
+        "Omnikom's price is $1,299 per caller per month for a dedicated, full-time caller.",
+        "One caller is the standard starting point."
+      ],
+      "claims": [
+        "C-06",
+        "C-15"
+      ],
+      "src": "new copy (B3); v2 L935"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Questions Wholesalers Ask About Finding Sellers",
+      "items": [
+        {
+          "title": "How do I find motivated sellers for wholesaling?",
+          "body": "Build or buy a list of owners that fits your buying criteria, reach them consistently by phone, mail or both, and listen for a reason to sell and a timeline. Motivation is something an owner tells you, so the more real conversations you have, the more motivated sellers you find."
+        },
+        {
+          "title": "Can a list tell me which owners are motivated?",
+          "body": "No. A list can point you to owners worth contacting, but only a conversation tells you whether someone actually wants to sell, and when."
+        },
+        {
+          "title": "What counts as a qualified seller conversation?",
+          "body": "A relevant conversation with a property owner or authorized party showing actual potential selling interest and meeting the qualification criteria agreed for your campaign. A database entry or unanswered call does not qualify.",
+          "claim": "C-24"
+        },
+        {
+          "title": "Do you guarantee deals?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up."
+        }
+      ],
+      "src": "new copy (B3); v1 L848; v2 L991"
+    },
+    {
+      "kind": "cards",
+      "id": "compare-more",
+      "heading": "Compare Other Ways to Reach Sellers",
+      "items": [
+        {
+          "title": "In-house ISA or outsourced cold caller",
+          "body": "For agents growing a team and wondering whether to hire.",
+          "href": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/"
+        },
+        {
+          "title": "Virtual assistant or managed cold caller",
+          "body": "For anyone tempted to hand seller calls to a VA.",
+          "href": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/"
+        },
+        {
+          "title": "Cold calling or direct mail",
+          "body": "For choosing a first way to reach property owners.",
+          "href": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/"
+        },
+        {
+          "title": "Real estate cold calling services",
+          "body": "What the Omnikom cold-calling service is and how it works.",
+          "href": "/cold-calling/"
+        }
+      ],
+      "src": "new copy (B3): links between the search-plan pages"
+    },
+    {
+      "kind": "cta-band",
+      "id": "next-step",
+      "heading": "Your Next Step",
+      "body": [
+        "Tell us your market and how many callers you need. We'll take it from there."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v1 L399"
+    }
+  ]
+}

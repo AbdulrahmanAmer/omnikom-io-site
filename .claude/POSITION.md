@@ -1,0 +1,576 @@
+# Position — omnikom.io relaunch
+
+Handoff for a fresh session, written 2026-11-23 07:20. Read this file, then `PLAN.md`, then `CLAUDE.md`. For anything
+not here, the previous transcript is
+`C:\Users\DELL\.claude\projects\E--omnikom-io-new-website\179d8405-ec0a-4131-9a03-6ebeb77877fd.jsonl`.
+That session (named "OMNIKOM-IO-SITE_code-mode") ran without Code Mode. The Head of Operations is replacing it with a
+fresh Code Mode session.
+
+## The owner's orders, in his words (2026-11-23 05:43)
+> "we are working on a new website for omnikom.io lets prepare this empty folder that will work as the repo for holding
+> the process end to end but first I need you to confirm access to the tool of design farm we will use it to turn a
+> website design language into something we can use for omnikom.io I want you to use the omnikom platform skill pewp for
+> the building process of the site properly to be programmatically correct okay and I need you to use the an md file in
+> the folder in the doc folder that is what we got from the ceo for the wording of the website I want to properly have
+> this site built so lets first start by putting the workspace folder to produce the site lets properly cover the steps
+> we need for real in order to get this done right"
+
+How the orders were read:
+- **"design farm"** = `C:\Users\DELL\Documents\Omnikom\design-farm`.
+- **"pewp"** = the skill `programmatic-enterprise-web-performance`, used in `build` mode, then `migrate` and `launch`.
+- **The md file** = `doc/OMNIKOM_IO_Real_Estate_Cold_Calling_Website_Build_Brief.md` (the CEO brief, 1149 lines).
+  It is the wording source.
+
+Later order, relayed by the Head of Operations (07:18 and 07:22): "make sure that they are opened properly in code mode".
+
+## Where the owner left off — IMPORTANT
+At about 06:00 the four owner questions (D-01, D-02, Phase 1 go, D-05 below) were sent as pickable options. The owner
+**rejected the question dialog because he wanted to clarify something first.** He has not said what yet.
+- **07:21 — his clarification:** the CEO sent a SECOND doc:
+  `doc/OMNIKOM_IO_Unified_Growth_Team_Website_Strategy_and_Full_Copy_v2.md` (v2.0, 23 Nov 2026, 1395 lines). Its header
+  says it **supersedes** the first brief "where positioning or navigation differs" and is "complete, standalone".
+  What it changes: URL map (§04: `/cold-calling/ /results/ /get-started/ /faq/ /thank-you/` + 4 persona pages), look
+  (§16: clean LIGHT background, one Omnikom accent, keep identity), form (§13: new fields, "Request My Calling Plan",
+  confirmation email, ack only after the backend confirms persistence), claims (§20: new proof list — the claims
+  register was built from the first brief and must be rebuilt), stack (§17: any modern framework, "editable content").
+  The owner ruled at 07:28 that BOTH docs are used (see the rulings below). CLAUDE.md was updated to match.
+- The question dialog was declined again (07:23). The owner answered in plain chat instead. **Ask him in chat text,
+  not the dialog.**
+
+## Owner rulings, 2026-11-23 07:26 (his words, condensed)
+1. **Wording source = BOTH CEO docs.** At 07:28 he corrected me: "you use both docs not one". The v2 doc does not
+   replace the first brief. **Conflicts (ruled 07:33):** "the two docs work in hand and they wouldn't disagree much but when they do you
+   pick the actual best option using the PEWP skill and tooling and what fits this business for real better and
+   what gets people started". Every pick and its evidence goes in `doc/decisions/doc-conflicts.md`.
+2. **Design reference = https://assistantly.com/, run through design-farm** (harvest). The old session never
+   received this: 0 hits for "assistantly" in its transcript. v2 §02/§16: Assistantly-inspired in principle,
+   original in execution. Never copy its look, copy, trademarks or marketplace model.
+3. **Stack = "whatever is properly enterprise level"** and **"top of the line latest framework that fits end to
+   end"**. The choice is delegated to us. Proposed: Astro (latest stable that passes the 7-day rule; `latest` was
+   7.4.13 on 2026-11-23, registry modified 2026-11-18), static output on Cloudflare Pages, a Pages Function for the
+   form, typed content collections for the v2 §17 content model. 07:30: he asked "can astro produce a stunning site like assistantly?". The answer
+   was yes: assistantly.com itself is plain HTML with one `site.css` and one `site.js`, and no framework (checked
+   07:30), so the look comes from design. He raised no objection. **Astro is the stack, chosen under his delegation.**
+4. **PEWP drives SEO/AEO/GEO programmatically**: keywords researched and scored, so anyone who needs the service
+   finds it.
+5. **Market = USA, English only** (D-05 RULED 07:33). He had added the UK himself, then dropped it: "skip the UK since
+   it was never mentioned in any doc ... lets not consider the UK".
+- **Next action (07:33, the owner's answers are in, so work resumes):** rewrite PLAN.md (done in the same turn) →
+  Phase 1: clone the old repo + the `audit-live` plan shown to the owner before `--go` → capture assistantly.com
+  → design-farm harvest → rebuild `doc/claims-register.md` from both docs.
+- D-01, D-02 (design reference part) and D-05 in the table below are RULED; the rows stay for history.
+- **No decision below is answered.** Do not treat any of them as approved.
+
+## Decisions waiting on the owner
+| ID | Decision | Options offered (recommended first) | Waits on / blocks |
+|---|---|---|---|
+| D-01 | Site stack | **Astro static** (fast HTML, per-page CSS, fits PEWP gates + Cloudflare Pages) · reuse the old repo's hand-assembled HTML tooling (`tools/assemble.mjs`) · plain HTML, no build tool | Phase 4 build |
+| D-02 | Brand look | **Keep live brand, freshen via refs** (brief §14: "existing Omnikom visual brand first") · new look from his reference images (keep logo only) · light version on paper (design-farm `omnikom-paper`) | Phase 3 design |
+| D-03 | Which lime is canonical — **RULED 13:36: #B4D42D** | `#B4D42D` (live `tokens.css`) · `#A8D41A` (brand README, used by design-farm `omnikom-night`) · `#ACC804` (measured from the logo) | final tokens (not yet asked) |
+| D-04 | Reference images | owner drops 4–6 images into `ref/` | Phase 3 harvest (not yet asked) |
+| D-05 | Market | **United States, English** (brief §16 TCPA/FTC/USD) · US + Canada · worldwide English | PEWP intake |
+| D-06 | Rotate the Cloudflare token committed as `Cloudflare T keys.txt` on branch `backup/2026-10-25/snapshot` of GitHub `AbdulrahmanAmer/omnikom-site` (private repo; file not opened) | owner action | any deploy |
+| D-07 | Approve claims C-01…C-15 and supply inputs I-01…I-07 in `doc/claims-register.md` | owner, ops, counsel | publishing only, not building |
+| D-08 | design-farm's GitHub repo `AbdulrahmanAmer/design-farm` is **PUBLIC**. Three images from other people are already published there (`refs/001-planify-dashboard/reference.webp`, `side-rail.jpg`, `refs/002-soft-widgets/reference.png`). Local `main` is 2 commits ahead, including `96113ce`, which holds the Assistantly captures. | make the repo private (recommended) · never push `refs/` | any design-farm push |
+| Phase 1 go | Clone the old repo read-only into `migration/old-site/`, then run PEWP `audit-live` on https://omnikom.io (GET only, 1 request every 4 s) | **yes, both** · only the clone · wait | Phase 1 |
+
+## DONE (verified, with evidence)
+- **08:05 design-farm harvest of Assistantly: commit `96113ce`** in design-farm, `main`, not pushed. Done by a Sonnet agent and
+  re-verified by the main session:
+  - `npx tsc --noEmit` exit 0 and `npm run build` exit 0 (1649 modules).
+  - `git status` shows only the 3 files that were already modified before the harvest.
+  - Rendered from `vite preview` at `?recipe=omnikom-io-draft#assistantly` and at `forest-lime`: 1 h1, no horizontal
+    overflow at 1440 or 390. One 404 console error showed on the first load; a re-run with a response listener showed none.
+  - The only figures on the page are $1,299 / $2,598 / $3,897; proof slots are labelled placeholders.
+  - Added: facets `forest-lime` (palette), `hairline-drop` (depth), `pebble` (shape) and `hanken-grotesk` (type,
+    standing in for licensed Neue Montreal); 24 marketing components (`ui/components/marketing/`); recipes
+    `forest-lime` and `omnikom-io-draft` (DRAFT: omnikom-paper palette + Assistantly structure).
+  - Measured values are in `design-farm/refs/005-assistantly/notes.md`. My own shots are in the scratchpad `verify/`.
+  - Left over: the Gallery page was not extended, and the cobalt price-card fix has no screenshot. Fonts load from
+    Google Fonts in the playground; the site must self-host them.
+  - design-farm's GitHub repo visibility: {"isPrivate":false,"visibility":"PUBLIC"}. Its `refs/` hold other people's work, so never push them to a public repo.
+- **07:35 Old source cloned** read-only into `migration/old-site/` (gitignored). The command was
+  `gh repo clone ... -- -b backup/2026-10-25/claude/codebase-cleanup-rebuild-5843b5 --single-branch`. The single
+  branch means the token branch was not fetched. HEAD `09d4a45` is dated 2026-09-10, as expected.
+- **07:38 Assistantly captured** into `ref/assistantly/` (internal study, never shipped). 12 full-page PNGs: home,
+  process, pricing, industries/real-estate, reviews and case-studies, at 1440×900 and 390×844, all HTTP 200. Plus
+  `site.css` (386,513 bytes) for exact values.
+- **07:35 PEWP audit-live plan** (dry, exit 0) = **54 steps**. It is a local-business client audit: Maps grid,
+  directories, reviews, social, ads, AI asks and a client PDF. Proposed to the owner instead: only doctor + snapshot +
+  checker of the old site (the migration baseline). The new site's keyword research runs in build mode. Waiting on his go.
+- **Workspace scaffolded** at `E:\omnikom.io new website`. Git is initialised on branch `master`.
+  **No commit yet**: committing waits for the owner's word.
+  - Files: `PLAN.md`, `CLAUDE.md`, `README.md`, `.gitignore`, `.claude/POSITION.md`, `doc/claims-register.md`.
+  - Saved from the live site: `migration/live-2026-11-23/{sitemap.xml, robots.txt, tokens.css, urls.txt}` (60 URLs).
+  - Empty folders: `ref/`, `ref/_harvested/`, `design/{directions,comps}/`, `site/`, `assets/{brand,media}/`, `doc/decisions/`.
+  - The owner's empty folders were changed: "New folder" was removed, "website code" became `site/`,
+    "draft folder design direction" became `design/`. All three were confirmed empty first.
+- **design-farm builds.** `npm run build` exited 0 (1641 modules, 4.93 s).
+  - It holds 3 UNCOMMITTED modified files: `playground/pages/Poster.css`, `tokens/facets/palette/ember-noir.css`,
+    `tokens/facets/palette/omnikom-night.css`. The owner decides what happens to them before any harvest commit.
+- **design-farm's `palette.py` was fixed.**
+  - Cause: Pillow sits in the user site-packages, `-I` hides those, and `C:\Python314` is not writable.
+  - Fix: a venv at `C:\Users\DELL\.claude\tools\py-imaging\.venv` with Pillow 13.0.0 (released 2026-10-16, passes
+    the 7-day rule).
+  - Proven: `...\.venv\Scripts\python.exe -I tools/palette.py refs/003-product-poster/reference.jpg --name test`
+    printed the palette table.
+- **PEWP is ready for build mode.**
+  - `scripts/doctor.mjs` exited 0: Node, Claude CLI, Chrome and the GSC token are connected.
+  - `scripts/build-site.mjs <scratch> --brief <brief>` exited 0 and printed the 7-stage plan.
+  - `scripts/start.mjs build <folder> --brief <file>` exited 0 and printed the 10-step plan. The target must be a folder.
+- **Old site located.**
+  - Source: GitHub `AbdulrahmanAmer/omnikom-site`, branch `backup/2026-10-25/claude/codebase-cleanup-rebuild-5843b5`
+    (HEAD `09d4a45`, 2026-09-10). The sha1 of `tokens.css`, `base.css` and `fonts.css` matches the live files.
+  - `main` is stale (2026-07-26). The local `D:\Omincom\Omnikom Site` was deleted around 2026-10-26.
+  - Stack: hand-assembled static HTML (`_rebuild/` partials → `tools/assemble.mjs` → `_deploy/`), Pages Functions
+    `functions/api/book.js` and `rise-list.js`, Turnstile sitekey `0x4AAAAAAD_NqcDI5Bdb-7ph`.
+  - Deploy: `npx wrangler pages deploy _deploy --project-name omnikom --branch main`.
+- **Live site inventoried.**
+  - 60 sitemap URLs: core 9, industries 14, platform/AI 9, revenue lanes 8, reactivation 5, comparisons 10, legal 4,
+    `/realestaterell` 1.
+  - The sitemap lists URLs without the trailing slash; each one returns a 308 to the slash form.
+  - `/pricing/` returns 404; the old page is `/pricing-explained`.
+  - No analytics tags in the HTML.
+  - The form posts to `/api/book`; with no JavaScript it posts to a Google Apps Script `action`.
+  - Live brand: ink `#0A0A0A`, lime `#B4D42D`, royal `#1B1FA8`, fonts Sora, Inter and IBM Plex Mono (self-hosted).
+    Logo `assets/img/omnikom-logo-full.webp` (600×164). **No SVG logo exists.**
+- **Project memory saved:**
+  `C:\Users\DELL\.claude\projects\E--omnikom-io-new-website\memory\omnikom-io-relaunch-facts.md`.
+
+## UNPROVEN
+- That the Cloudflare Pages project `omnikom` serves omnikom.io. The evidence is strong (home matches
+  omnikom.pages.dev), but the Cloudflare account was not checked.
+- That the GSC token covers `sc-domain:omnikom.io`.
+- Account-level analytics (Cloudflare Web Analytics, DNS-verified GSC).
+- That nothing changed on the live site after 2026-09-10 without being committed. Only 3 files were hash-checked.
+
+## 2026-11-23 13:36 — owner rulings (answers to the 13:27 questions)
+1. **Search plan: GO.** Start PEWP Phase 2 (intake → research → plan) in the background to gather what the build needs for
+   reach and exposure. Owner's go counts as the plan ack for its external-call stages.
+2. **Lime = #B4D42D** (the old/live site's `tokens.css` value). D-03 RULED.
+3. **Photos: stock images as PLACEHOLDERS** for now, "so we have a place holder of how it would look". Design samples only;
+   none ships to production; real photos replace them before go-live.
+4. **Hero: show all three options (A seat picker, B price + everything included, C drawn call flow) as samples in the
+   omnikom-signal style, owner picks before the real build.** Purpose of the design phase (his words): reach "a proper ground
+   for where we wanna go with a site and make some samples" in the style from design-farm + Mixer, before building.
+5. **Go-live list deferred to the END of the build** (owner: "lets think about them at the end of the building process"):
+   D-06 Cloudflare token rotation, D-07 claims approval, lead-form end-to-end test, old-site snapshot + redirect map.
+   They still gate any deploy; they no longer gate design or build work.
+
+## 2026-11-23 14:20 — owner request: motion, hover, our own "unicorn", phone centering
+- Assistantly's "unicorn" = a mascot that peeks from cards and pops up on scroll (site.css comments: "unicorn peeks", "footer
+  peeker unicorn", "pops up on scroll and stays"). Owner wants our own: the Omnikom O+K lime mark as an animated component.
+- Facts: the only mark files are rasters (old-site `brand/omnikom_logo_reference.jpeg` 1280², clean; `_rebuild/assets/img/
+  omnikom-logo-full.png` 2000×546, hand-traced, wobbly edges). No SVG exists → a clean vector redraw comes first (rule 20).
+- My recommendation sent to owner: animate the mark with MEANING in 3–4 places (draws once in the hero; "rings" like a phone to
+  invite Hire Your Caller; turns while the form sends; settles when the lead is saved), CSS/SVG only, no WebGL; hover = lift +
+  neighbours nudge apart by transform only (no layout reflow, gap ≥ nudge so nothing overlaps), desktop pointers only, press
+  state on touch; prefers-reduced-motion = still. Phone centering: centre headings, short lines, buttons, price, diagrams; long
+  paragraphs and lists stay left.
+- 14:24 c2 DONE + main-session verified: tsc TSC_EXIT=0; c2 at 1440/390 0 console errors, no overflow, one H1 "We Call Property
+  Owners. You Close More Deals.", CTA /contact/?intent=hire-caller (bottom 470/502 < viewport). Opened in Edge. Header nav now 14px
+  (Site.css). OPEN: shared eyebrow .ds-heading__eyebrow is 12px (< 14px rule) on the no-hero page; c2 header CTA says "Hire Your
+  Caller" on c2 only; c2 phone layout is left-aligned → centering pass pending; diagram labels not level; black end box heavy.
+- 14:32 OWNER: c2 is NOT an improvement; original c is better on desktop ("more ergonomic"). Direction for the final hero (= c3,
+  built from c; c and c2 kept for comparison):
+  - Desktop: c exactly as is; on first landing the three circles + line animate in (draw left→right), arrow stays pointing right.
+  - Phone: centre the eyebrow + big headline; keep c's vertical line; on SCROLL the line travels circle 1 → 2 → 3, then the line
+    becomes an arrow pointing DOWN to a centred block = lede + Build My Team + See How It Works + trust strip (his paste), with the
+    price given its own properly sized display.
+  - Wording: his paste is c's v2 text (Build My Team, "Stop spending…"). This contradicts my 14:07 reading of his "yes" (v1 H1 +
+    Hire Your Caller). c3 follows the paste (v2) and the owner is asked once to confirm.
+  - Risk flagged: v2 §16/line 1331 wants price + CTA in the first phone screen; mitigation = compact flow so the price lands in the
+    first 844px, and the header's lime button keeps a CTA visible.
+- 14:49 MOTION LAB DONE + main-session verified (agent ac22ca70e100367d9). design-farm #motion: ui/brand/omnikom-mark.svg +
+  OmnikomMark.tsx/.css, ui/motion/motion.css + Motion.tsx, playground/pages/MotionLab.tsx/.css, tokens/base.css (+8 motion tokens),
+  playground/main.tsx (#motion route). My re-check: 1440 + 390 → 0 console errors, no overflow (1425/1425, 375/375); hover card 2 →
+  neighbours dx -8/+8, card dy -4, gaps 27.2/27.2, 0 overlaps; reduced motion → getAnimations 0, hidden reveals 0, transform none;
+  mark IoU 0.9893 vs brand raster (agent's; broken-control 0.8292). tsc: [exited with code 0].
+  Opened in Edge 14:49. Owner to judge: "ringing" wobble may be too faint; working state reads like a loader. Claims C-03/C-06
+  wording on the lab cards is PROPOSED only (lab is internal). Playground nav 12px is Board.css chrome, not site.
+- 14:53 c3 DONE + main-session verified (agent ab1a4992cf50b5439). Files: playground/pages/heroes/HeroFlow3.tsx/.css (new),
+  Assistantly.tsx (switch only). URL ?recipe=omnikom-signal&hero=c3#assistantly. My re-check: 1440 / 390 / 390-reduced → 0 errors,
+  no overflow, one H1 (v2 wording); price lock-up bottom 621 at 390×844 (inside first screen); reduced motion anims 0, all drawn;
+  desktop after intro = c (agent: 2px diff). tsc: TSC_EXIT=0. #motion still clean: ### Result
+"{\"errs\":[],\"cards\":6}".
+  Weak points to show owner: steps 2+3 sit at 18% opacity in first phone screen (looks washed out until scroll); CTA 779-821
+  at 390 (just under 844, header lime button covers first screen); price shown twice (lock-up + CEO lede); placeholder tag overlaps
+  line on phone; scroll timing tuned to 390×844 page offsets; Safari/Firefox/real phones UNPROVEN.
+  Opened in Edge 14:53 (desktop c3 + old c tabs, plus a phone-size app window). WAITING: owner verdict on c3 + wording (v2 vs v1).
+- 14:56 Owner saw no motion: his Windows "Animation effects" was OFF (Performance = best performance) → Edge reports
+  reduced motion → our pages stay still by design. Turned ON at his request; proven in a real Edge: off → REDUCE, on → MOTION_OK.
+  Open question to owner: keep gentle fades + line drawing even for reduced-motion visitors (drop only shake/scroll/push)?
+- 15:02 Owner: hand the motion sheet to a FABLE agent to make it "look a bit better with a pop… really realistic… the logo, the
+  moves, final frames, how they push things… what makes it feel alive". RUNNING: Fable motion agent (general-purpose, model fable).
+  Owns ui/brand/**, ui/motion/**, MotionLab.tsx/.css, motion tokens in tokens/base.css. Backup of v1 at scratchpad/motion-v1-backup.
+  On return: re-run gates (tsc, build, #motion 1440/390, IoU ≥ 0.98, hover non-overlap incl. mid-spring, reduced motion 0 anims,
+  hero c + c3 regression), view fable-strip-*/fable-final-* frames, open #motion in Edge, critique to owner.
+- 15:31 FABLE MOTION DONE + main-session verified (agent a2212ca5bb5afc3ca, claude-fable-5-2). Changed: tokens/base.css (motion
+  tokens), ui/motion/spring.ts (new, own spring → CSS linear()), ui/brand/OmnikomMark.tsx/.css (lit lime material + contact
+  shadow), ui/motion/motion.css, ui/motion/Motion.tsx (usePointerPhysics), MotionLab.tsx (hook + 3 lab-copy lines made true).
+  My re-check: tsc 0; #motion 1440/390 0 errors, no overflow; hover pointer-at-corner 20 samples → 0 overlaps, min gap 19.2;
+  reduced motion after every Replay → 0 animations, 0 hidden; hero c + c3 at 1440/390 no overflow, 0 errors. Viewed intro /
+  ringing / working strips, final frame, hover, phone page. Agent's IoU 0.9893, allowed props only (opacity, stroke-dashoffset,
+  transform), no long tasks. Opened in Edge 15:31. v1 backup: scratchpad/motion-v1-backup.
+  Owner to judge: bevelled "solid lime" look vs flat brand mark (taste risk); working notch at ~600ms leaves a left gap that can
+  still read like a "3"; ringing ±15° may nag beside a CTA; faint lit line where bar tips cross the ring at 520–600ms.
+  UNPROVEN: Safari/Firefox (SVG lighting filter, linear() springs), real phones, 60fps on slow laptops.
+- 15:36 OWNER: "that motion is nice nice love it" → Fable motion sheet APPROVED as the motion direction (solid lime mark look
+  included). Asked what's next. Open owner answers: c3 verdict (faint steps 2-3 on phone? price twice?), wording v2 vs v1,
+  reduced-motion gentle tier, page list, search data source, D-08 design-farm private.
+- 15:44 OWNER RULINGS: (1) wording = "Build My Team" → v2 pair everywhere (H1 "Your Real Estate Growth Team. Built and Managed
+  for You.", eyebrow "Dedicated Real Estate Growth Teams", CTA Build My Team / See How It Works). doc-conflicts rows 4-5 rewritten.
+  (2) phone steps: "you pick" → I PICKED all three steps fully readable; only line, arrow and a circle arrival pop move.
+  (3) price: "maybe both get the price box" → I PICKED: price box on phone AND a matching lock-up on desktop's right column;
+  CEO lede kept verbatim (price appears twice by design).
+  (4) OWNER IS ASLEEP. Mandate: "get to me with the final output of the whole thing waiting on the go live". Go-live (WITH him,
+  not tonight): review everything on Cloudflare (whichever account), then put the domain on it, deploy the final site onto
+  his Cloudflare account amer@omnikom.io. TONIGHT: NO deploy, NO DNS/domain change, NO push, NO approve.mjs signing (owner-only),
+  Cloudflare = read-only look at most. Build to DRAFT: unsigned DESIGN.md + unsigned PEWP plan; morning list of signatures.
+  Page list = my recommended 17 (treated as the working plan; owner to confirm in the morning).
+- 15:48 OVERNIGHT WAVE A RUNNING (contract: doc/build/content-contract.md, main-session owned):
+  A1 a872c8946883f1491 (opus) content + claims: doc/claims-register.md, site/src/content/pages/*.json, tools/verbatim-check.mjs.
+  A2 ac6d1769d7ec07d3a (opus) Astro foundation + design system + home in site/ (preview build on port 5193).
+  A3 aa531fbcce2c22c47 (sonnet) PEWP plan to 17 pages (unsigned, .pewp/plan/OWNER-SIGN.md) + migration/redirect-map.md draft.
+  NEXT: wave B = remaining pages polish (fan-out, file-disjoint) + /contact/ form + Pages Function + local end-to-end form
+  test (wrangler pages dev) + _headers/_redirects/robots/sitemap/llms.txt/JSON-LD. Wave C = main-session gates (PEWP plan gate,
+  writing-gate, render 3 sizes, a11y, verbatim), DESIGN.md (unsigned), Cloudflare read-only inventory, morning report + Edge.
+- 16:05 A3 DONE (main-session checked gate + files). PEWP has no owner-page-list feature → agent's own
+  .pewp/plan-scope/apply-owner-scope.mjs scopes targets to 1 cluster (/cold-calling/) + 15 existing/noindex pages; machine plan kept
+  in .pewp/plan-scope/. NOT signed (.pewp/approved absent). gate-targets = FAIL GT-001 P-006: CEO /cold-calling/ H1 "More Seller
+  Conversations. Without Building a Call Center." lacks the search words → MORNING DECISION (use a verbatim v1 line with "real
+  estate cold calling" as H1?). Price in home + /cold-calling/ metas vs C-15 PROPOSED → owner approves price first.
+  migration/redirect-map.md DRAFT: 60 rows → keep 9 / 301 18 / 410 33 (410 needs a Function); 8-9 UNSURE rows; no traffic data
+  (GSC blocked) → 33 × 410 is aggressive, owner reviews. migration/_redirects.draft written.
+- 16:07 OWNER: "why draft things for the morning while it is mostly things that you can fix on your own… gather the data and info and
+  analyze it… it is just math". RULE: decide by data myself tonight; leave him ONLY true owner items (claims truth/approval,
+  approve.mjs signatures, legal text, real photos, Cloudflare/domain/deploy go). He authorised external research calls tonight.
+  16:10 DECIDED by data: /cold-calling/ H1 = "Real Estate Cold Calling Services" (verbatim v2 L371; cluster query; related search in
+  4/8 SERPs) via new contract field h1Text; CEO line stays as display heading. A1 + A2 messaged.
+  RUNNING: search-data analyst (sonnet) — GSC refresh attempt, US Google+Bing autocomplete, Trends, scoring script, per-page
+  title/meta picked from verbatim doc options by data, redirect map by data, re-run gate-targets → doc/decisions/search-data.md.
+- 16:12 OWNER RULINGS (verbatim intent): (1) "put my signature on the plan if its sound" → main session signs approve.mjs targets+plan
+  ONLY after re-running gate-targets green itself, --by "AbdulrahmanAmer (delegated in chat 2026-11-23 16:12)". (2) "the go for
+  cloudflare is here" → deploy the new site to his Cloudflare account amer@omnikom.io; NO domain until he reviews and shares it.
+  (3) "full time and experienced callers that is true" → C-06 APPROVED, C-03 REWORDED "experienced callers" (2+ yrs unconfirmed); A1 told.
+  (4) Photos: real ones before the domain goes on. Legal text: drafted together with him before the domain. (5) SEO: show up for
+  everyone thinking about this service anywhere in the USA; most people don't know what to search → cover all awareness levels +
+  AI prompts (PEWP prompt map). Search analyst a046307ee698c659b told (no city doorway pages unless the programmatic gate is met).
+  FACTS 16:16: env CLOUDFLARE_API_TOKEN = abdoamer683 account; it holds zone omnikom.io (active, ns cruz/leland) + 10 Pages projects,
+  NONE named "omnikom" → WRONG: my API list was page 1 only. CORRECTED 16:22: Pages project "omnikom" (omnikom.pages.dev, omnikom.io) IS in the gmail account (wrangler pages project list). wrangler OAuth login for
+  amer@omnikom.io started in isolated config XDG_CONFIG_HOME=C:/Users/DELL/.claude/state/cf-amer-omnikom (deploy commands must
+  unset CLOUDFLARE_API_TOKEN and set that XDG dir). 16:22: owner authorised that OAuth with abdoamer683@gmail.com (NOT amer@omnikom.io). OPEN QUESTION to owner: new site on amer@omnikom.io (his 15:44 words; needs a second login + domain move at go-live) or on the gmail account (domain + old site already there). Old form posts to a Google Apps Script sheet (migration/old-site/functions/api/book.js
+  L15) + Turnstile → reuse as lead destination (I-01).
+- 16:26 A1 DONE (opus a872c8946883f1491), MAIN RE-VERIFIED: node tools/verbatim-check.mjs → "RESULT: 0 failures … 15 empty strings,
+  6 warnings X_EXIT=0"; own check (scratchpad check-pages.mjs) → 17 pages, every page h1=1, 0 unknown claim IDs, PAGES_BAD=0.
+  Register: 30 claims; C-06 APPROVED, C-03 REWORDED "experienced callers"; main set C-15 APPROVED 16:26 (owner 15:44 price boxes) →
+  morning one-word confirm. Empty title/meta on faq, thank-you, 4 legal pages; over-limit titles/metas (home 66/167, how-it-works 76/170,
+  about meta 175, case-studies meta 171) → search analyst picks. Open A1 notes: thank-you copy sits outside v2 PUBLIC COPY markers
+  (WARN); home steps heading v2 L274 has no slot in hero-flow; legal pages are gaps until counsel.
+  16:26 OWNER: use the gmail account ("it wouldn't be necessary for us to use the other account"). Plan: new Pages project
+  omnikom-relaunch (never touch project omnikom), no custom domain; go-live with owner = move omnikom.io to it after old-site snapshot.
+- 17:20 A2 DONE (opus ac6d1769d7ec07d3a) MAIN RE-VERIFIED: astro check 0/0/0 X_EXIT=0; build:preview + build X_EXIT=0 (17 pages);
+  prod grep proposed strings all 0 (only "Lead form pending"=1, intended); independent V2 render-gate on 5194 all 17 routes X_EXIT=0;
+  A2 gate.mjs "GATE mainprod: 163 checks, 0 failures X_EXIT=0". Looked at screenshots: prod home hero lost its step diagram (claim tags)
+  + lone trust row; /cold-calling/ shows 2 stacked labels and "Hire Your Caller". Servers: 5193 preview, 5194 prod (A2 tasks).
+- 17:20 SEARCH ANALYST DONE (sonnet a046307ee698c659b): doc/decisions/search-data.md. No city/state demand (rule fixed before looking:
+  Google 0.9% buyer words after a place, Bing none) → NO city pages. Prompt map 14 rows → 4 new pages (/vs/ ×3, /situations/ ×1).
+  Titles/metas picked verbatim by data (.pewp/plan-scope/page-copy-picks.json). BLOCKED: GSC token expired 2026-10-26 (owner: add our
+  Google account to the omnikom.io property, or export Performance), Common Crawl 504, Trends 429, Reddit 403, no AI-answer captures.
+- 17:21 SIGNED (delegated): approve.mjs targets + plan + prompt-map all PASS; approve --check "PASS approve-lock 20 approved file(s)
+  unchanged" X_EXIT=0; gate-targets "PASS GT-001 … (approved copy, lock ok)" X_EXIT=0 (WARN home meta 162, cold-calling title 63).
+- 17:22 main: C-21 APPROVED (owner 16:12), C-03 back to PROPOSED (2+ yrs unconfirmed); contract rulings (h1Text takes eyebrow slot;
+  tag what renders; orphan sections omitted; all CTAs "Build My Team"; page "copy":"new"); doc-conflicts row 6 → Build My Team.
+- 17:24 WAVE B RUNNING: B1 form e2e (opus ae39ddc7520602ac6), B2 SEO plumbing + fixes (sonnet a8d1a0ad3e0c5776c),
+  B3 4 new pages copy (opus a3d0f64c253e5df42). Build lock = mkdir site/.build-lock. B3 will re-run plan-site → main must RE-SIGN plan.
+  NEXT wave C (main): re-verify B1/B2/B3; re-sign plan; PEWP build gate (read stages/build.md first), writing-gate, render 3 sizes,
+  verbatim; create Pages project omnikom-relaunch + Turnstile widget (secret as Pages secret); deploy prod build (branch main of the NEW
+  project) + preview build (branch review); live form test on the deployed URL (1 TEST lead); morning report + Edge.
+- 17:47 B3 DONE (opus a3d0f64c253e5df42) MAIN RE-VERIFIED: verbatim-check "RESULT: 0 failures … 282 NEW COPY strings on 4 copy:new
+  pages" X_EXIT=0. 4 pages written (ISA 1318w, VA 910w, direct mail 1030w, wholesalers 839w; sources IRS/SBA/NAR-2017/USPS in
+  comparison-facts.json). Plan files changed as intended (3 vs briefs, facts, coverage, summary) → RE-SIGNED plan 17:47:
+  approve --check PASS, gate-targets PASS X_EXIT=0. B3's PEWP gate runs: GT-005 FAIL (home lacks v2 L274 steps heading; home 512w <
+  830, cold-calling 306w < 370 because unapproved claims hide), GT-008 FAIL (/ wants LocalBusiness: PEWP plan-site.mjs L78 defaults
+  every non-agent business to LocalBusiness; Omnikom has no address → KEEP Organization+Service, known red, skill-fix candidate;
+  4 new pages lack Article → B2), WG-2 FAIL unused CSS 8.1-9.0 KiB > 8 KiB → B2. B2 messaged with all four.
+- 17:48 CLOUDFLARE (owner go 16:12/16:26, gmail account a0ef9078…): CREATED Pages project omnikom-relaunch (omnikom-relaunch.pages.dev,
+  production_branch main, no custom domain); CREATED Turnstile widget "omnikom-relaunch" sitekey 0x4AAAAAAGPCkVgN0Jhhe11K (hosts
+  omnikom-relaunch.pages.dev, omnikom.io, www.omnikom.io, localhost); secret stored C:/Users/DELL/.claude/state/omnikom-relaunch-turnstile.json
+  and set as TURNSTILE_SECRET on production + preview. Script: scratchpad cf-setup.mjs (idempotent). wrangler OAuth lives in
+  ~/.wrangler/config/default.toml (XDG ignored). Nothing deployed yet. B1 told the sitekey.
+- 18:03 B1 DONE (opus ae39ddc7520602ac6): functions/api/lead.js + Form.astro/.ts/.css + FormFields.mjs + scripts/e2e-form.mjs.
+  B1 e2e "RESULT: PASS (0 failures)", 2 REAL forwards → sheet 200 {"ok":true} (rows "TEST omnikom relaunch - delete me": owner to
+  check + delete; sheet says ok even when it drops a row). Watched-fail 9 failures for right reasons. Gate b1-form 0 failures.
+  Known: no consent checkbox (I-05, counsel, before domain); JS-off + real secret → 403 page with details (Turnstile needs JS);
+  Apps Script v3 has 10 columns → new fields packed into needs/issue; sheet silently drops >30/min. wrangler pinned 4.163.0
+  (7-day rule). site/dist holds a TEST-key build → rebuild with PUBLIC_TURNSTILE_SITEKEY before deploy + grep 1x00000000000000000000AA.
+  MAIN STILL TO RE-RUN: e2e --no-real after B2 lands (B2 told: Form switch, head slot, CSP, UTM, verbatim fail on direct-mail page). (Opus) — see task notifications. Result is a CLAIM until re-gated.
+- Plan: motion lab page `#motion` in design-farm (new agent, new files + main.tsx route + base.css motion tokens only), then
+  apply hover + phone centering to the Assistantly page AFTER c2 lands (single writer on Assistantly/Site files).
+
+## 2026-11-23 14:07 — owner picks
+- **Hero = C** (drawn flow), to be finalized and improved.
+- **Wording = the research-suggested CEO pair** (owner: "yes lets properly follow the CEO wording"): v1 §6.1–6.2 hero block
+  verbatim — eyebrow "Dedicated Real Estate Cold Calling. Fully Managed.", H1 "We Call Property Owners. You Close More Deals.",
+  CTA "Hire Your Caller", secondary "See What's Included", microcopy "One monthly price. Everything you need to run your calling
+  operation." doc-conflicts rows 4–5 = owner-confirmed. (Interpretation of a one-word "yes"; flagged to owner as a one-line swap.)
+- v1 §6.2 "Hero visual recommendation" itself asks for "a simple real-world prospect → conversation → organized lead
+  illustration" → refined C shows that outcome flow; the three onboarding steps stay in the steps section lower on the page
+  (avoids repeating it in the hero).
+- Refined C being built at `?recipe=omnikom-signal&hero=c2#assistantly` (original c kept for comparison) by agent ab1a4992cf50b5439.
+
+## 2026-11-23 14:00 — hero samples + search plan back, main-session verified
+- Hero samples (design-farm, uncommitted): `http://localhost:5191/?recipe=omnikom-signal&hero=a|b|c#assistantly`. Main session re-ran:
+  tsc TSC_EXIT=0, build BUILD_EXIT=0; a/b/c/none at 1440 and 390: 0 console errors, no overflow, $1,299 and Build My Team in the
+  first viewport; seat picker 3 → "$3,897/month", href /get-started/?callers=3. Opened in Edge for the owner (14:01).
+  Stock photos gitignored (check-ignore .gitignore:6). design-farm still has the 3 pre-existing dirty files untouched.
+- My pick to recommend: A (seat picker) — only one that turns interest into an action (v2 §16 asks for the selector).
+- Search plan (agent afc93cee5321eaaba): research exit 0 after Bing captures; plan-site exit 0 but its 13 pages are WEAK
+  (how-to/job-seeker/skip-tracing intents). Recommended list = v2 URL map with /contact/ instead of /get-started/ (see
+  doc/decisions/doc-conflicts.md). Nothing signed (only the owner runs approve.mjs). No search volumes: BLOCKED until a Keyword
+  Planner CSV or Bing Webmaster key. Location UNPROVEN (captures not localized).
+- OWNER DECISION OPEN: doc-conflicts rows 4–5 propose v1's H1 "We Call Property Owners. You Close More Deals." and CTA
+  "Hire Your Caller" (evidence: buyers search "hire … cold caller"; v2 §01 says the extra roles are roadmap). Samples use v2's
+  H1 and "Build My Team". Not applied until the owner picks.
+
+## RUNNING (started 13:38) — FINISHED 14:00
+- Agent afc93cee5321eaaba (Sonnet): PEWP Phase 2 search plan → .pewp/, doc/decisions/doc-conflicts.md. Output file:
+  C:\Users\DELL\AppData\Local\Temp\claude\13ab118317c9d844\301a29ca-7276-4be3-802b-bee8706a1633\tasks\afc93cee5321eaaba.output
+- Agent ab1a4992cf50b5439 (Opus), FINISHED 13:58 (claims in the 13:58 block below): three hero samples in design-farm, `?recipe=omnikom-signal&hero=a|b|c#assistantly`,
+  files playground/pages/heroes/*, stock placeholders in playground/public/stock/ (gitignored). Screens → scratchpad verify\hero-*.png.
+- Owner 13:43: when the hero designs are ready, leave them OPEN for him in Microsoft Edge (as done for the design-farm output).
+- Both results are CLAIMS until the main session re-runs the gates (tsc, build, render at 1440/390, seat picker 3 → $3,897).
+
+## 2026-11-23 13:58 — hero samples A/B/C built (agent ab1a4992cf50b5439). CLAIMS until the main session re-runs the gates
+- Open: `http://localhost:5191/?recipe=omnikom-signal&hero=a#assistantly` (also `hero=b`, `hero=c`). No `hero` param = the page as before.
+- Files in design-farm (NOT committed, nothing staged): new `playground/pages/heroes/{shared,HeroSeat,HeroPrice,HeroFlow}.{tsx,css}`;
+  `playground/pages/Assistantly.tsx` (hero switch: a variant replaces the `asst-hero` AND `asst-proof` sections);
+  `.gitignore` += `playground/public/stock/`; `playground/public/stock/caller-{a,b,c}.jpg` + `SOURCES.md` (gitignored; `git check-ignore` confirms all four).
+- Photos: Unsplash License placeholders: wIrTa_D3uNU (Lynn Van den Broeck), P08ADyMEr18 and rlaeA80SunU (Vitaly Gariev).
+- Agent's gate run: `npx tsc --noEmit` exit 0; `npm run build` exit 0. For a/b/c/none at 1440x900 and 390x844: 0 console errors,
+  scrollWidth == clientWidth, and the price and the CTA are inside the first viewport. Min font is 14px in every variant.
+  For the unchanged page, the CTA at 390 is at 769–811px, under the playground's DemoNav. Seat picker: click 3 → "$3,897/month",
+  CTA href `/get-started/?callers=3`. Keyboard: ArrowRight x2 gives the same result, and the next Tab lands on the CTA.
+  No-JS check: esbuild + `renderToStaticMarkup(HeroSeat)` contains "$1,299 / caller / month", "$1,299/month" and `callers=1`.
+- Screens: scratchpad `verify\hero-{a,b,c,none}-{1440,390}.png` and `verify\hero-a-1440-keyboard3.png`.
+- Decisions:
+  - The CTAs go to the planned routes `/get-started/`, `/how-it-works/` and `/contact/`, because hash links would break the playground router.
+  - The variants drop the audience chips, the stat tiles and the logo placeholders: there are no approved stats or logos, and they would be a second idea.
+  - "Hear Our Callers" is omitted because there is no approved audio.
+- UNPROVEN:
+  - The live playground without JS. It is a client-rendered SPA, so only the component's static markup was checked.
+  - Without JS, picking a seat leaves the link at `callers=1`.
+- NEXT: the main session re-runs the gates, then opens the three URLs in Edge for the owner (13:43 order), then the owner picks one.
+
+## 2026-11-23 13:23 — owner's Mixer pick + lime swap (DONE in design-farm, NOT committed)
+- Owner picked in the Mixer: `{"palette":"cobalt-signal","depth":"neumorphic","shape":"pebble","type":"inter-tight","density":"compact"}`
+  and asked to swap the blue for Omnikom lime and make the hero unique.
+- DONE: new palette `tokens/facets/palette/omnikom-signal.css` (cobalt-signal greys; lime #b4d42d as FILL only, ink #0a0a0a
+  for accent text, focus, selected chips, dark panels; yellow dropped). Imported in `tokens/index.css`; registry.json has the
+  facet + recipe `omnikom-signal` (= his pick with the new palette) + a drafts note.
+- DONE: `playground/pages/Assistantly.tsx` hero "Build My Team" button `inverse` → `primary` (now lime in every recipe that
+  uses this page; cobalt-signal shows it blue, omnikom-paper lime).
+- Measured contrast: ink on lime 11.69:1; body text on surface 15.41:1; muted #5c5e69 on app/canvas/surface 5.17/4.94/5.55
+  (was #6e707b = 3.95, failed, fixed); lime on grey 1.46:1 → never text.
+- Gates: `npm run build` exit 0; render at 1440 and 390 = palette applied, no horizontal overflow, 0 console errors; hero
+  button computed bg rgb(180,212,45). `tsc --noEmit` exit 0 (background task). design-farm NOT committed, NOT pushed.
+- Screens: scratchpad `verify\omnikom-signal-{hero,full}-1440.png`, `omnikom-signal-full-390.png`.
+- Preview: `http://localhost:5191/?recipe=omnikom-signal#assistantly` (vite preview, background task; stop when done).
+- WAITING on owner: which hero to build (A seat-builder recommended, B "everything included" stack, C drawn call-flow),
+  and compact vs comfortable density (v2 §16 line 1070 asks for "measured whitespace").
+- UNPROVEN: hero is still Assistantly's centred layout, so it is not unique yet; lime value still pending D-03.
+
+## NOT DONE (the order follows `PLAN.md`)
+- **Phase 1, baseline the old site:** waits for the owner's go. The clone command and the audit-live command are in
+  `PLAN.md`.
+- **Phase 2, PEWP intake → research → plan:**
+  - Target = repo root, so state goes to `.pewp/` and the build to `site/`.
+  - `industry: null`: the only real-estate rule file, `real-estate-agent`, does not fit a B2B calling vendor.
+  - Fields that can be filled from the brief: name, domain, offer, audience, goals, competitors, constraints,
+    vocabulary, notOffer, existing.site.
+  - Fields only the owner can answer: country, language, locations. Never stamp `answeredBy: "owner"` on a value
+    copied from the brief.
+- **Phase 3, design (design-farm harvest → PEWP `stages/design.md` steps 1–9 → `DESIGN.md` signed):** waits for
+  D-02, D-03 and D-04.
+- **Phase 4, build `site/`:** waits for D-01 and the signed `DESIGN.md`.
+- **Phases 5–8** (gates, migration of the 60 URLs, launch, measure): see `PLAN.md`.
+
+## BLOCKED capabilities (PEWP doctor, 2026-11-23)
+| Missing | Needed for | Unblocks with |
+|---|---|---|
+| `PSI_API_KEY` | launch and speed proof | free key |
+| `BING_WEBMASTER_KEY` | keyword volumes, migration links | free key |
+| `CRUX_API_KEY` | real-visitor speed | free key |
+| Common Crawl graph | authority research | ~11 GB download |
+| `GEMINI_API_KEY` + terms ack | AI citations | key and ack |
+| TCPA/TSR/DNC industry rule file in PEWP | — | NOT BUILT |
+
+## Paths that matter
+| What | Path |
+|---|---|
+| Workspace | `E:\omnikom.io new website` |
+| CEO brief | `doc\OMNIKOM_IO_Real_Estate_Cold_Calling_Website_Build_Brief.md` |
+| Claims register | `doc\claims-register.md` |
+| Plan | `PLAN.md` |
+| PEWP skill | `C:\Users\DELL\.claude\skills\programmatic-enterprise-web-performance` (`SKILL.md`, `stages\build.md`, `stages\design.md`, `stages\migrate.md`, `stages\launch.md`) |
+| design-farm | `C:\Users\DELL\Documents\Omnikom\design-farm` (`CLAUDE.md`, `skills\harvest\SKILL.md`, `tools\export-css.mjs`, `registry.json`) |
+| Pillow venv python | `C:\Users\DELL\.claude\tools\py-imaging\.venv\Scripts\python.exe` |
+| Scout reports (full text) | `C:\Users\DELL\AppData\Local\Temp\claude\13ab118317c9d844\179d8405-ec0a-4131-9a03-6ebeb77877fd\tasks\wtml7htsi.output` (temp: may be cleared; the facts above are the durable copy) |
+| Previous transcript | `C:\Users\DELL\.claude\projects\E--omnikom-io-new-website\179d8405-ec0a-4131-9a03-6ebeb77877fd.jsonl` |
+
+- 19:20 WAVE C (main session). Everything below was re-run by the main session; output was pasted, not taken from the agents' reports.
+  - B2 DONE (a8d1a0ad3e0c5776c): CSS split (WG-2), form wiring, head slot, CSP, UTM, Article schema, steps heading, source links.
+  - Main fixes:
+    - verbatim-check counted digits inside link URLs. Fixed with a watched fail: red when a digit is added to the anchor text, 0 after
+      restoring.
+    - Meta descriptions carried unapproved claims (dialer/QA/CRM) into production. New page fields descriptionClaims and
+      descriptionFallback; the content contract is updated.
+    - The wholesalers hero button now reads "Build My Team".
+    - Article datePublished set to COPY_DATE 2026-11-23.
+  - Gates on the final build:
+    - astro check: 0 errors.
+    - verbatim: 0 failures, 282 NEW COPY strings.
+    - check-pages: PAGES_BAD=0.
+    - writing-gate: 7 PASS, 0 FAIL.
+    - A2 gate on local wrangler: 163 checks, 0 failures.
+    - V2 render-gate: 21 routes pass.
+    - e2e on the test-key build: PASS, 0 failures.
+    - Production body leak grep: NO BODY LEAKS. Preview carries the markers, which shows the detector works.
+  - PEWP gate (build-site --builder-done): GATE-FAILED. 5 FAIL drop to 5 known reds, logged in doc/decisions/pewp-gate-known-reds.md:
+    GT-003 CEO titles, GT-004 CEO display line, GT-005 hidden claims (PASS on preview), GT-006 CEO anchor, GT-008 LocalBusiness.
+  - DEPLOYED to Pages project omnikom-relaunch (gmail account). No custom domain. Project "omnikom" untouched.
+    - https://omnikom-relaunch.pages.dev (production build, deployment 20e4fc72). Proposed claims are hidden. Real sitekey.
+    - https://review.omnikom-relaunch.pages.dev (preview build, 278e6c27). Proposed claims are shown with markers.
+    - Both: all 21 pages return 200, 404 returns 404, every response sends x-robots-tag noindex, and the CSP is present.
+      Live A2 gate: 163 checks, 0 failures. Live render-gate: 21 routes pass on both hosts.
+  - LIVE FORM:
+    - Headless Chromium and headed Edge both got no Turnstile token: managed mode shows "Verify you are human" to automation. The
+      visitor saw "Verification failed"; nothing was forwarded (403).
+    - BLOCKED: the real-key end-to-end needs one human submit. Owner, in the morning.
+    - What was proven instead: a temporary branch "formtest" (test-key build; preview TURNSTILE_SECRET briefly set to the always-pass
+      TEST secret, then restored to the real one before the test ran; env binds at deploy). Result: /thank-you/, api 200 {"ok":true}
+      from the REAL sheet, 0 console errors. Deployment 73e32d6b then DELETED: its hosts return 404.
+    - Dummy token on main and review: 403. The real secret is bound.
+    - The sheet now holds 3 TEST rows, "TEST omnikom relaunch - delete me": 2 from B1, 1 from formtest. The owner deletes them.
+  - NOT DONE:
+    - DESIGN.md, unsigned (PEWP design stage step 8). The site is built from design-farm tokens; the spec doc is not written.
+    - A11y beyond WG-5 ARIA and the A2 gate.
+  - Scratch:
+    - Deploy copies: scratchpad dist-deploy and dist-preview-deploy.
+    - Scripts: cf-formtest.mjs, live-check.mjs, live-form.mjs.
+
+
+## 2026-11-24 05:15 — centred desktop hero deployed; full review build on BOTH links; queue paused for owner talk
+- DONE + DEPLOYED (omnikom-relaunch, preview build SP/dist-preview-deploy):
+  - main: https://1628faa4.omnikom-relaunch.pages.dev  ·  review: https://596a7321.omnikom-relaunch.pages.dev (alias review.omnikom-relaunch.pages.dev)
+  - Owner 04:46: desktop hero centred (eyebrow, H1, price + buttons row, steps), lede + body moved under the 3 circles in 2 columns at 16px.
+  - Bug fix: hero circles could vanish after resize/rotate (.is-armed from .ds-reveal-root matched). Rules now scoped to .ds-flow3-hero__frame.is-armed.
+    Re-verified with hero-diag2 on local dist-deploy: opacity 1 after full-page shot.
+  - Gates re-run by main session on this build: build 0 · astro check 0/0/0 · verbatim 0 failures · check-pages 0 · body leak none ·
+    e2e form PASS (--no-real) · A2 163/0 · render-gate 0 · writing-gate 7/7 PASS. Live-check after deploy: all routes OK; GET /api/lead -> 404 (expected, POST only).
+  - Live main now shows 18 is-proposed markers (claims visible for review).
+- DECISION (owner 05:07 "we are the devs we make the full thing"): BOTH pages.dev links show the FULL review build (all sections, all
+  claims with PROPOSED tags, labelled placeholder proof slots) until go-live.
+  - GO-LIVE STEP (do not skip): deploy the PRODUCTION build (claim-hidden, npm run build) to main BEFORE attaching the domain.
+- AUDIT "where did the two docs go" (Assistantly.tsx strings vs site + both docs): 144 strings; 88 are on home.json, 7 on other pages;
+  2 in docs but not on site ("Testimonials", "Who we help"); ~38 design-page labels are in NEITHER doc (tile labels like "Engages owners",
+  "Dialer configured", proof-slot placeholders, "Client logo 01-06"). Nothing from the docs was lost: the site LOOKS thinner because
+  (a) only the hero was ported from the design page's components, (b) production hid unapproved claims (now shown on both links).
+- OWNER 05:10 NEW REQUEST, NOT STARTED: generate the consent checkboxes + "anything else like that" (the design-only labels).
+  Spec decided (not built):
+  - 4 unchecked, optional boxes on the lead form: Email · Phone calls · Text messages (SMS: frequency varies, msg & data rates,
+    STOP/HELP) · AI assistant (automated tech incl. AI-generated voice may call/text to confirm needs and book a meeting; calls may be
+    recorded). Line under: "Consent is not a condition of purchase. You can withdraw it at any time." + Privacy/Terms links.
+  - Basis: brief L731 "Separate affirmative consent if marketing SMS/automated calls are planned... do not use blanket prechecked
+    consent boxes... Legal counsel must approve form disclosures." FCC 2024: AI voices = "artificial voice" under TCPA.
+  - Record per lead: channels, consent version id, server time, IP, user agent, page. Keep each consent text version in doc/consent/.
+  - lead.js forwards to env.LEAD_SHEET_ENDPOINT (Apps Script). CHECK whether the sheet script keeps unknown keys, or new columns are
+    silently dropped (the bec8ca8 failure class).
+  - Privacy page needs the 10DLC clause (no sharing of SMS opt-in data) before any SMS program.
+  - New strings go in tools/verbatim-allow.json with reason "owner 05:10 generate consent".
+  - FUTURE (owner): automatic meeting booking + email with a meeting card. Needs a calendar tool choice. Not built.
+- QUEUE (NOT STARTED): 1) consent boxes; 2) port design-page sections (bento, problem rows, profile proof slots, step cards,
+  quote collage, price cards, accordion FAQ, centred CTA, dark footer) as Astro + CSS, no React; schema.ts/home.json main-session-owned;
+  3) sticky header that condenses to a floating pill on scroll; 4) clarify the CLAUDE.md design rule (port markup + CSS, no React runtime).
+- PAUSED 05:14: owner asked for "a really big talk". Resume the queue after it.
+
+
+## 2026-11-24 05:32 — FULL DRAFT phase started (owner 05:21: "a final full draft of the whole site that can go live")
+- Owner rulings 05:18-05:25: the design farm is the anti-slop tool and was ignored after the hero; every page must be complete in the
+  design-page look with real content; things to fill later = labelled slots; review badges = small side tab (like the dashboard rail),
+  stacked horizontal lines, subtle. Root cause + new rule recorded: CLAUDE.md "Ready = looks like the approved design", memory visual-match-gate.
+- Contract: doc/build/full-draft-contract.md (kind -> design-farm composition table, file ownership, badge spec, verification).
+- Main session did: schema.ts (section tone/variant/copy; item label/tags/list/meta/span/tone/status/visual/groups),
+  verbatim-check (section-level "copy":"new" = NEW COPY; watched-fail: removing it from home #why gives 8 verbatim FAILs, restored),
+  Section.astro prose-variant dispatch (problem-rows / quote-collage / profiles; stubs in sections/variants/),
+  home.json rewritten in design-page order: hero, trust-strip, why(problem-rows band), operation(bento 7 tiles incl. merged inverse
+  who-does-what, C-07), see-the-people(profiles, paper), how-it-works(steps, new), audiences, problem(quote-collage), pricing(cards),
+  faq-preview(paper), final-cta(+Hear Our Callers). astro check 0 errors; verbatim 0 failures (334 NEW COPY).
+- Builders (Sonnet, async, reports land in scratchpad agents/report-<X>.md and task outputs):
+  A a7deb8458d3549ecd frame/header pill/footer/page-hero/prose/cta/badges · B af711ebd7fee5c5cc bento/checklist/steps/audiences/problem-rows ·
+  C a5989acec27c8f3d1 proof/price/faq/comparison/gap/collage/profiles · D ad057441be45f64dd form consent + record + e2e ·
+  E a5c23b187a555719e content for 15 pages + legal drafts + metas (allow-add.json for main to merge).
+- Helpers: scratchpad locked-build.sh <tag>, serve-static.mjs <dir> <port>, sections-map.mjs (W=390 for phone).
+- NEXT (main): merge E's allow-add.json; re-run every gate myself; side-by-side section shots vs pg-NN.png; honest section scores
+  (PEWP design step 7, redo <7); DESIGN.md (step 8); deploy review build to main+review; owner link.
+
+## 2026-11-24 05:42 — goal + bar set for all builders
+- GOAL (owner 05:38, one line): one review link to the whole website: every page in the approved design-page look, real content
+  from both docs, working contact form with consent boxes, anything missing = labelled slot with a small side badge, ready to share.
+- BAR (7 points) at the top of doc/build/full-draft-contract.md; sent to builders A-E. Main session re-checks every point.
+- Stopped 2 leftover servers from Mon 16:24 (bha48j1qo static :5194 on site/dist; blidwgum9 astro preview :5193), started by the
+  finished "Astro site foundation and home" agent (ac6d1769d7ec07d3a); they kept its row showing "waiting for two shells".
+
+## 2026-11-24 06:09 — builders' first round in; main comparison pass started
+- Reports in: A frame/header/footer/badges (dashed outlines removed), B bento/steps/trust strip (at-a-glance)/audience chip picker,
+  C proof/price/faq/collage/profiles/gap, D form + 4 consent boxes + consent record (e2e PASS, watched-fail 6 mutations),
+  E content 15 pages + legal drafts (claims C-34..C-42 PROPOSED; C-42 = legal fill-in slots).
+- Merged E allow-add (14 metas). verbatim 0 failures; astro check 0 errors.
+- Schema (main): section label, align; link.style (primary|outline|ghost|inverse); verbatim SKIP += style, align.
+- Main tools: scratchpad page-audit.mjs (sideways scroll / stuck-invisible text / empty sections / clipped / console errors, all
+  routes at 1440+390; watched-fail on __wf page caught all 5) -> 42/42 clean on 06:02 build; pair.mjs (ours left, design right).
+- Home pairs (verify/main/pair-NN.png): people, steps, FAQ close; why/bento/pricing/collage headings too small (A's >52-char rule),
+  bento heading should start-align, button styles differ, item chips too heavy. Sent to A; chip overlap at 390 sent to B; E pairing+scoring.
+- OWNER ITEM: sheet Apps Script needs consent_* columns (until then the record rides at the front of needs/issue).
+
+## 2026-11-24 07:20 — review build LIVE on omnikom-relaunch (main + review)
+- Links: https://omnikom-relaunch.pages.dev (main, deployment fe60c3c4) and https://review.omnikom-relaunch.pages.dev (8ed42daa).
+  Both serve the PREVIEW build (review marks + labelled slots). Go-live rule stands: deploy the PRODUCTION build to main before any domain.
+- Fixed 06:09-07:05: /pricing/ price card grid (button at the bottom); chips transparent on dark (proof.css:223); form alert 5.87:1;
+  audience chips 44px; meta descriptions gated (compliance, case-studies); gap notes rewritten in plain words; 14px floor for live text
+  (site.css end + comparison.css:6; was 10 kinds of 12-13px text, now 0 across 21 routes x 2 widths).
+- Gates (main re-ran): builds 0/0; astro check 0 errors; verbatim 0 failures; e2e PASS; prod review marks none; live check OK;
+  render gate OK; page audit 42/0; A2 prod 18 fails = CSS weight only; writing gate 5 PASS / 2 FAIL (WG-1 14.5>14 KiB inline,
+  WG-2 11.1>8 KiB unused; both pre-existing). WG-7 fail on /404.html was the gate sampling a 308; on the 21 routes it PASSES.
+- BLOCKED: DSN-001..011: tools/audit/run.mjs exists nowhere on disk (PEWP, shipgate, D:/Omincom, ~/.claude, E:) : restore it or name its path.
+- design/DESIGN.md done; design/audit.md written (scores for home + /pricing/ price only; other pages' section scores UNPROVEN).
+- v4 email (Dave, 24 Nov 04:20): copied to doc/, analysed in doc/decisions/v4-content-copy-analysis.md. Verdict: keep cold calling as
+  the front door (search data); adopt small safe adds; hold the 4-service scope for the owner. OWNER QUESTIONS: (1) are ISA, marketing,
+  transaction support real services today? (2) approve the safe adds? (3) get the rest of the checklist from Dave (cut at "Approve historic").
+- Leftovers: builders A-E all completed; their servers :8811-8815 stopped. Still running (mine): static :8820 (review dist), :8821 (prod dist).
+- OWNER ITEMS unchanged: Apps Script consent_* columns; one real human form submit; GSC access; delete 3 TEST rows; claims approvals;
+  counsel review of form disclosures + legal pages; legal fill-ins.
+- NEXT: owner review of the link; WG-1/WG-2 CSS split before go-live; v4 adds after his answers.
+
+## 2026-11-24 08:20 — Assistantly layout study (owner: "not up to par with assistantly ... scattered")
+- Wording: the v4 email changed NO site wording (last page edit 06:30, email arrived 06:37); only the analysis file was written.
+- Study written: doc/decisions/assistantly-layout-study.md (20 Assistantly pages + our 21 on the review build; shots in ref/assistantly/scan-2026-11-24/).
+- Owner 08:09: judge on the FULL review build (undecided parts shown), not the production build.
+- WAITING: owner go for the upgrade (home first as sample). Open conflict: CLAUDE.md "looks like the approved design page" vs Assistantly layouts.
+
+
+## 2026-11-24 08:38 — Tidy upgrade now runs in stages (owner 08:37)
+- The owner asked for careful staging for a higher success rate. The plan is `doc/build/tidy-stages.md`: stage 0 (baseline and tidy-gate tool),
+  then 1 (shared grammar), 2 (one section kind at a time), 3 (page assembly, home first, owner review), 4 (release check).
+- Ad hoc home pass 08:20-08:37 (layout only, no wording).
+  - What it did:
+    - desktop headings are 2 lines or fewer;
+    - glance split, raised bento tiles, audience cards, straight collage row;
+    - paper tone visible; legal doc runs kept on one background.
+  - Gates (main session, 08:33): build preview/production exit 0, astro check 0 errors, verbatim 0 failures,
+    form e2e PASS (--no-real), csp MISSING_HASH 0, small-text nothing under 14px, render-gate 21/21.
+  - NOT re-gated under the stages.
+- Save point: `<scratchpad>/savepoints/2026-11-24-0837/`.
+- Open: one content width (bento, steps and audience at 1200px vs Assistantly about 1010px); stage 0 not started; not deployed (the live review link still shows the old layout).
+- Owner 08:41: yes to local save-point commits and to tidying the local repo. Push only at a checkpoint worth it, to a NEW private GitHub repo (saves CI minutes). The rule is in CLAUDE.md.
+- Stage 0: `tools/tidy-gate.mjs` built. Watched-fail went red on H, S, D and O. The width measure was fixed to count painted content, not wrapper boxes. It found text under 14px on the review build (stat labels 13px, profile role 13px, collage quote 12px), which the old small-text check missed because it ran on production only.

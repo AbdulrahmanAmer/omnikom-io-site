@@ -1,0 +1,9 @@
+---
+/** design-farm TagRow: wrapped row of small tinted tags. */
+import { inline } from "../../lib/text";
+interface Props { tags: string[]; label?: string; class?: string }
+const { tags, label, class: cls } = Astro.props;
+---
+<ul class:list={["ds-tags", cls]} aria-label={label}>
+  {tags.map((t) => <li><span aria-hidden="true">#</span><span class="ds-tags__t" set:html={inline(t)} /></li>)}
+</ul>

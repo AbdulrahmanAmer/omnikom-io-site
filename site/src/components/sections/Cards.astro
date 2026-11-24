@@ -1,0 +1,51 @@
+---
+/** cards: the design-farm bento. Spans come from the items when they fill every row, otherwise from the visible count, so hidden claims never leave a hole. */
+import { inline } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import SectionHead from "../SectionHead.astro";
+import Actions from "../Actions.astro";
+import Body from "../Body.astro";
+import BentoGrid from "../df/BentoGrid.astro";
+import BentoTile from "../df/BentoTile.astro";
+import ItemVisual from "../df/ItemVisual.astro";
+import { autoSpans, hasVisual } from "../df/spans";
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const cards = visibleItems(s.items);
+const wide = (i: any) => i.tone === "inverse" || i.span === 6 || i.visual === "timeline";
+const spans = autoSpans(cards.map(({ item }: any) => ({ span: item.span, wide: wide(item) })));
+---
+<SectionShell s={s} gate={gate} class="cards">
+  <SectionHead s={s} />
+  <Body body={s.body} />
+  <BentoGrid count={cards.length}>
+    {
+      cards.map(({ item, gate: g }: any, i) => {
+        const vis = hasVisual(item);
+        const isWide = spans[i] === 6;
+        return (
+          <BentoTile
+            title={item.title}
+            text={item.body}
+            href={item.href}
+            gate={g}
+            span={spans[i]}
+            tone={item.tone === "inverse" ? "inverse" : item.visual === "timeline" ? "surface" : "sunken"}
+            layout={(isWide || spans[i] === 4) && vis ? "split" : "stack"}
+            hasVisual={vis}
+          >
+            <ItemVisual item={item} />
+          </BentoTile>
+        );
+      })
+    }
+  </BentoGrid>
+  <Actions cta={s.cta} secondary={s.secondaryCta} />
+  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+</SectionShell>

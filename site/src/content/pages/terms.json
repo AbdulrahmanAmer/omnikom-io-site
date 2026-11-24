@@ -1,0 +1,208 @@
+{
+  "id": "terms",
+  "path": "/terms/",
+  "title": "Terms of Use | Omnikom",
+  "description": "The terms for using the Omnikom website: acceptable use, what the site does and does not promise, and how the service itself is governed.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Terms",
+      "src": "v1 L408",
+      "body": [
+        "These terms cover your use of omnikom.io. They are not the terms of the calling service itself, which are set out in a service agreement."
+      ],
+      "copy": "new"
+    },
+    {
+      "kind": "cards",
+      "id": "at-a-glance",
+      "copy": "new",
+      "tone": "paper",
+      "heading": "At a Glance",
+      "items": [
+        {
+          "title": "Using this site",
+          "label": "Plain rules",
+          "list": [
+            "Use it honestly",
+            "No automated scraping",
+            "No unlawful use"
+          ],
+          "visual": "checklist",
+          "span": 2
+        },
+        {
+          "title": "What we promise",
+          "label": "And what we do not",
+          "list": [
+            "The service is described in general terms",
+            "Details are set in the service agreement",
+            "No guaranteed number of leads, contracts, sales or profits"
+          ],
+          "visual": "checklist",
+          "span": 2
+        },
+        {
+          "title": "Contact choices",
+          "label": "On the form",
+          "list": [
+            "Email, calls, text or AI-assisted contact",
+            "Each choice is optional",
+            "Withdraw any time"
+          ],
+          "visual": "checklist",
+          "span": 2
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "accept",
+      "copy": "new",
+      "heading": "Using This Website",
+      "body": [
+        "By using this website you agree to these terms. If you do not agree, please do not use it."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "use",
+      "copy": "new",
+      "heading": "Acceptable Use",
+      "body": [
+        "Use the site and the contact form honestly. Do not send false information, try to disrupt or test the security of the site, collect information from it by automated means, or use it for anything unlawful."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "not-offer",
+      "copy": "new",
+      "heading": "The Site Is Not an Offer",
+      "body": [
+        "Service terms, data definitions, operating hours, and legal requirements are governed by the service agreement. All prices in USD.",
+        "Descriptions of the service on this site are general. Scope, start dates and commercial terms are confirmed with you before activation."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "service",
+      "copy": "new",
+      "heading": "What the Service Is",
+      "body": [
+        "Omnikom assigns dedicated callers who contact property owners on behalf of real estate professionals, document relevant seller interest, and hand it to the client. Omnikom does not negotiate contracts or replace the real estate professional."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "no-guarantee",
+      "copy": "new",
+      "heading": "No Guarantees",
+      "body": [
+        "Omnikom does not guarantee a specific number of leads, signed contracts, sales or profits."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "client",
+      "copy": "new",
+      "heading": "Client Responsibilities",
+      "body": [
+        "Clients remain responsible for their own licensed or transactional work, for the follow-up on every opportunity, and for lawful use of the information they receive."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "contact-consent",
+      "copy": "new",
+      "heading": "Communications From Us",
+      "body": [
+        "If you submit the contact form, you may choose to be contacted by email, phone call, text message, or AI-assisted contact. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase and can be withdrawn at any time."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "ip",
+      "copy": "new",
+      "heading": "Our Content",
+      "body": [
+        "The text, design and materials on this site belong to Omnikom or its licensors. You may view them for your own business evaluation but may not copy or republish them without permission."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "disclaimer",
+      "copy": "new",
+      "heading": "Disclaimers and Liability",
+      "body": [
+        "The site is provided as is. To the extent the law allows, Omnikom is not liable for losses that come from using the site or relying on its general descriptions."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "law",
+      "copy": "new",
+      "heading": "Governing Law",
+      "body": [
+        "[Governing-law state: to be confirmed]"
+      ],
+      "tone": "paper",
+      "claims": [
+        "C-42"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "changes",
+      "copy": "new",
+      "heading": "Changes",
+      "body": [
+        "We may update these terms. Continued use of the site after an update means you accept it."
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "key-details",
+      "copy": "new",
+      "heading": "Details to Be Confirmed",
+      "lede": "These are filled in before launch.",
+      "claims": [
+        "C-42"
+      ],
+      "items": [
+        {
+          "title": "Effective date",
+          "body": "[Effective date: to be confirmed]"
+        },
+        {
+          "title": "Legal entity name and address",
+          "body": "[Legal entity name and mailing address: to be confirmed]"
+        }
+      ]
+    },
+    {
+      "kind": "cta-band",
+      "id": "contact-us",
+      "copy": "new",
+      "heading": "Questions About This Page?",
+      "body": [
+        "Tell us what you need through the contact form and our team will follow up."
+      ],
+      "cta": {
+        "label": "Contact Us",
+        "href": "/contact/"
+      }
+    },
+    {
+      "kind": "gap",
+      "id": "legal-text-missing",
+      "gap": "These terms are a draft; a lawyer has not reviewed them yet, and the governing-law state, company name and liability wording are still to be set. Who supplies it: the owner and a lawyer."
+    }
+  ]
+}

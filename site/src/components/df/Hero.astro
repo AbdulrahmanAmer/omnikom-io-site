@@ -1,0 +1,22 @@
+---
+/** design-farm Site.tsx Hero: centred tracked eyebrow, display h1, optional accent swash, lede, then whatever the slot holds. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  swash?: boolean;
+  id?: string;
+}
+const { eyebrow, title, lede, swash, id } = Astro.props;
+---
+<div class="ds-hero">
+  <header class="ds-heading ds-heading--center ds-heading--hero">
+    {eyebrow && <p class="ds-heading__eyebrow" set:html={eyebrow} />}
+    <h1 id={id} class="ds-heading__title" set:html={title} />
+  </header>
+  {swash && (
+    <svg class="ds-hero__swash" viewBox="0 0 540 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 90 3, 190 4, 270 5 S 450 9, 538 3" /></svg>
+  )}
+  {lede && <p class="ds-heading__lede ds-hero__lede" set:html={lede} />}
+  <slot />
+</div>

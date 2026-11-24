@@ -1,0 +1,24 @@
+/* comparison: a table in the design-farm language: raised frame, mono header labels, the last column is the featured one. */
+.compare__frame { margin-top: var(--ds-space-12); border-radius: var(--ds-radius-xl); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-2); overflow: hidden; }
+.compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.compare__table thead th:first-child { width: 24%; }
+.compare__table thead th { padding: var(--ds-space-5) var(--ds-space-6); text-align: left; font-family: var(--ds-font-display); font-size: var(--ds-text-lg); font-weight: var(--ds-weight-display); letter-spacing: calc(var(--ds-tracking-display) * 0.4); color: var(--ds-text-primary); background: var(--ds-bg-sunken); }
+.compare__table thead th:first-child { font-family: var(--ds-font-mono); font-size: 0.875rem; font-weight: var(--ds-weight-regular); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-text-muted); }
+.compare__table thead th:last-child { background: var(--ds-bg-band); color: var(--ds-text-inverse); }
+.compare__table th[scope="row"], .compare__table td { padding: var(--ds-space-5) var(--ds-space-6); vertical-align: top; text-align: left; font-size: var(--ds-text-md); line-height: 1.6; color: var(--ds-text-secondary); }
+.compare__table th[scope="row"] { font-family: var(--ds-font-display); font-weight: var(--ds-weight-display); color: var(--ds-text-primary); letter-spacing: calc(var(--ds-tracking-display) * 0.3); }
+.compare__table td:last-child { background: color-mix(in srgb, var(--ds-bg-accent-soft) 45%, var(--ds-bg-surface)); color: var(--ds-text-primary); }
+.compare__table th:first-child, .compare__table td:first-child { width: 24%; }
+.compare__table tbody tr + tr > * { border-top: 1px solid var(--ds-border-subtle); }
+.compare__after { margin-top: var(--ds-space-8); }
+@media (max-width: 760px) {
+  .compare__frame { margin-top: var(--ds-space-8); }
+  .compare__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare__table, .compare__table tbody, .compare__table tr, .compare__table th[scope="row"], .compare__table td { display: block; width: 100%; }
+  .compare__table tbody tr + tr { border-top: 8px solid var(--ds-bg-app); }
+  .compare__table tbody tr + tr > * { border-top: 0; }
+  .compare__table th[scope="row"] { padding: var(--ds-space-5) var(--ds-space-5) var(--ds-space-2); font-size: var(--ds-text-lg); background: var(--ds-bg-sunken); }
+  .compare__table td { padding: var(--ds-space-3) var(--ds-space-5) var(--ds-space-4); }
+  .compare__table td:last-child { padding-bottom: var(--ds-space-5); }
+  .compare__table td::before { content: attr(data-label); display: block; margin-bottom: var(--ds-space-1); font-family: var(--ds-font-mono); font-size: var(--ds-text-2xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-text-muted); }
+}

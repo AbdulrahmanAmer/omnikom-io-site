@@ -1,0 +1,42 @@
+---
+/** prose: the design page's section heading (centred display + mono eyebrow), a reading-width body, optional list, buttons.
+    A dense section (four or more paragraphs, or a long text: legal clauses) switches to a document layout: left-aligned,
+    title-size heading, 68ch column, so several in a row read as one document. */
+import { inline } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import ItemTag from "../ItemTag.astro";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import SectionHead from "../SectionHead.astro";
+import Actions from "../Actions.astro";
+import Body from "../Body.astro";
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const list = visibleItems(s.items);
+const chars = (s.body ?? []).join("").length + list.reduce((n, { item }) => n + (item.body?.length ?? 0) + (item.title?.length ?? 0), 0);
+const doc = (s.body ?? []).length >= 4 || chars > 1200;
+---
+<SectionShell s={s} gate={gate} class:list={["prose", doc && "prose--doc"]}>
+  <div class="prose__col">
+    <SectionHead s={s} />
+    <Body body={s.body} />
+    {
+      list.length > 0 && (
+        <ul class="prose__list ds-reveal">
+          {list.map(({ item, gate: g }) => (
+            <li class:list={[g.marked && "is-proposed"]}>
+              <ItemTag gate={g} float={false} />
+              {item.title && <strong set:html={inline(item.title)} />} {item.body && <span set:html={inline(item.body)} />}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <Actions cta={s.cta} secondary={s.secondaryCta} />
+    {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  </div>
+</SectionShell>

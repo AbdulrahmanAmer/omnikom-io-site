@@ -1,0 +1,197 @@
+{
+  "id": "faq",
+  "path": "/faq/",
+  "title": "Real Estate Cold Calling FAQ | Omnikom",
+  "description": "Answers about Omnikom's dedicated real estate cold callers: price, what to expect, lead handoff, CRM, reporting, guarantees and getting started.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Frequently Asked Questions",
+      "src": "v2 L923"
+    },
+    {
+      "kind": "faq",
+      "id": "all-questions",
+      "items": [
+        {
+          "title": "What is Omnikom?",
+          "body": "Omnikom provides fully managed real estate cold calling teams. We assign dedicated callers and manage the supporting prospecting data, technology, supervision, lead handoff, and reporting.",
+          "claim": "C-07"
+        },
+        {
+          "title": "Who is the service for?",
+          "body": "Real estate agents, teams, brokerages, wholesalers, investors, and acquisitions professionals who have a defined target market and a process to follow up with potential sellers."
+        },
+        {
+          "title": "What exactly do I get for $1,299/month?",
+          "body": "A dedicated full-time real estate cold caller and a managed calling operation that includes the agreed prospect data allowance, dialer setup, campaign support, QA, lead documentation, CRM handoff, and reporting.",
+          "claim": "C-07"
+        },
+        {
+          "title": "Is that per caller or per team?",
+          "body": "The price is per dedicated caller per month. Two callers cost $2,598 per month; three callers cost $3,897.",
+          "claim": "C-26"
+        },
+        {
+          "title": "Can I start with one caller?",
+          "body": "Yes. One caller is the standard starting point. You can discuss additional seats when you're ready to cover more markets or volume."
+        },
+        {
+          "title": "Is my caller working only on my campaign?",
+          "body": "Each dedicated seat is assigned to your campaign under an agreed working schedule and service scope.",
+          "claim": "C-06"
+        },
+        {
+          "title": "Are callers experienced in real estate?",
+          "body": "Omnikom's hiring and training focus on property-owner outreach, communication, objection handling and useful lead documentation. Specific tenure requirements are confirmed before assignment.",
+          "claim": "C-22"
+        },
+        {
+          "title": "Can I hear a caller before starting?",
+          "body": "Ask our team for approved caller audio or sample workflows where available. Any real call recordings are shared only where legally permissible and appropriately authorized.",
+          "claim": "C-28"
+        },
+        {
+          "title": "Do you provide the phone numbers and property-owner records?",
+          "body": "The proposed standard allowance is up to 10,000 skip-traced property-owner records per caller each month, subject to eligibility rules and final campaign terms. We will explain the scope before you start.",
+          "claim": "C-20"
+        },
+        {
+          "title": "Does your service include the dialer?",
+          "body": "Yes. The standard calling technology required for the agreed campaign is included. Usage or workflow exceptions are documented before activation.",
+          "claim": "C-23"
+        },
+        {
+          "title": "Can I provide my own lists?",
+          "body": "Yes, subject to a data review, campaign fit, lawful sourcing and outreach restrictions. We'll align the qualification criteria and handling rules before dialing.",
+          "claim": "C-29"
+        },
+        {
+          "title": "How do you know when a seller is qualified?",
+          "body": "We use the definition agreed with you. A useful seller opportunity typically involves relevant owner interest and enough context for your team to decide on next steps. Simply answering a call is not enough.",
+          "claim": "C-24"
+        },
+        {
+          "title": "What information do I receive about a lead?",
+          "body": "Available property context, owner responses, expressed motivation or timing where provided, contact preferences, disposition and next-step notes, delivered under the campaign's agreed workflow.",
+          "claim": "C-24"
+        },
+        {
+          "title": "Do you book seller appointments?",
+          "body": "Appointment handling can be aligned to your campaign and permitted role scope. Unless specifically agreed, the core offer is seller-interest prospecting and qualified lead handoff—not a guaranteed booked-appointment service."
+        },
+        {
+          "title": "Do you follow up with leads after the initial call?",
+          "body": "The cold caller handles the agreed outbound campaign. Dedicated long-term ISA nurturing or advanced acquisition coordination is a separate potential scope and is not automatically included in the $1,299 seat."
+        },
+        {
+          "title": "Does Omnikom replace my CRM?",
+          "body": "No. Your CRM remains your system of record. We agree on how lead records and follow-up notes are delivered to your existing workflow.",
+          "claim": "C-10"
+        },
+        {
+          "title": "Do you integrate with Follow Up Boss, GoHighLevel, Podio or my CRM?",
+          "body": "We can discuss handoff methods for your existing CRM. Standard exports, manual handoff or supported connections can be considered during onboarding; complex custom integrations require a separate technical scope.",
+          "claim": "C-10"
+        },
+        {
+          "title": "What markets can you prospect?",
+          "body": "Tell us your target states and counties. We review the campaign's feasibility, data availability, relevant outreach rules, schedule and staffing coverage before accepting it."
+        },
+        {
+          "title": "Can you guarantee a certain number of motivated seller leads?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up. We commit to a managed process and transparent campaign reporting, not a fixed lead or deal count."
+        },
+        {
+          "title": "Do you close deals or negotiate with sellers?",
+          "body": "No. Offers, negotiation, licensed representation, legal advice and closing remain with the client and their appropriately authorized professionals."
+        },
+        {
+          "title": "Who supervises the callers?",
+          "body": "Omnikom oversees the calling operation with campaign management and quality review according to the service scope.",
+          "claim": "C-23"
+        },
+        {
+          "title": "What will I see in reports?",
+          "body": "Available activity and campaign measures, meaningful conversation outcomes, qualified lead handoffs, and observations that help improve the campaign.",
+          "claim": "C-25"
+        },
+        {
+          "title": "How long does it take to get started?",
+          "body": "Activation depends on market readiness, campaign approval, data availability, staffing, technical setup and applicable compliance checks. We will give you a realistic launch plan during onboarding rather than promising an unverified start time."
+        },
+        {
+          "title": "What if the assigned caller isn't a good fit?",
+          "body": "Raise the concern with your Omnikom contact. We review call quality and performance and determine corrective steps, coaching or reassignment under the agreed service terms.",
+          "claim": "C-31"
+        },
+        {
+          "title": "What are your contract and cancellation terms?",
+          "body": "We explain the current billing, term, cancellation, staffing coverage and data policies before you activate your service. Written service terms govern."
+        },
+        {
+          "title": "Is there a setup fee?",
+          "body": "Your team will confirm the current setup policy and any approved exceptions before you activate.",
+          "claim": "C-08"
+        },
+        {
+          "title": "Do you use AI voice callers?",
+          "body": "The dedicated cold-calling offer is human-led. We may use software to support approved research, organization, QA or reporting, but do not represent this service as autonomous AI voice outreach.",
+          "claim": "C-27"
+        },
+        {
+          "title": "How do you handle compliance and Do Not Call requirements?",
+          "body": "Campaigns are subject to applicable telemarketing, privacy, calling-hour, consent, recording and opt-out rules, along with client and market-specific restrictions. We review responsibilities with you before outreach and do not promise a campaign is lawful without the required checks.",
+          "claim": "C-28"
+        },
+        {
+          "title": "Do your callers speak fluent English?",
+          "body": "Our proposed staffing standard is fluent English. The exact caller assignment and required experience are confirmed during onboarding.",
+          "claim": "C-04"
+        },
+        {
+          "title": "Are callers full-time and dedicated?",
+          "body": "Yes. The service is built around a dedicated full-time caller assigned to your campaign. The contractual work schedule and coverage are confirmed in the service agreement.",
+          "claim": "C-06"
+        },
+        {
+          "title": "What if I want more than one caller?",
+          "body": "You can request multiple dedicated callers at the same $1,299 monthly per-caller rate, subject to onboarding and staffing availability.",
+          "claim": "C-26"
+        },
+        {
+          "title": "What if my caller is unavailable?",
+          "body": "Our management team handles issues according to the staffing, replacement and service-level terms in your agreement.",
+          "claim": "C-31"
+        },
+        {
+          "title": "Do you record calls?",
+          "body": "Call recording and sample sharing are subject to applicable laws, client requirements and consent/notification policies. We will explain whether recording is used in your campaign.",
+          "claim": "C-28"
+        },
+        {
+          "title": "How can I get started?",
+          "body": "Choose how many callers you need, share your target market and submit a request. We'll confirm fit and the onboarding requirements."
+        },
+        {
+          "title": "What does the monthly price include?",
+          "body": "A dedicated caller, standard prospecting data/skip-tracing allocation, multiline dialer, caller management, quality assurance, structured lead handoff, and reporting within the agreed scope.",
+          "claim": "C-23"
+        },
+        {
+          "title": "Do I need to buy a dialer?",
+          "body": "No separate standard dialer subscription is required for the included calling operation.",
+          "claim": "C-23"
+        },
+        {
+          "title": "Are there guarantees?",
+          "body": "Omnikom does not guarantee a specific number of leads, signed contracts, sales or profits. We commit to the contracted calling service, quality process and reporting."
+        }
+      ],
+      "src": "v2 L925-1027; v1 L814-818, L829-830, L835-836, L862-866, L874-878; v1 FAQ 4, 10, 19"
+    }
+  ]
+}

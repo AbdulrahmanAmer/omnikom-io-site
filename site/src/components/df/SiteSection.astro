@@ -1,0 +1,16 @@
+---
+/** design-farm Site.tsx SiteSection: tone plain | paper | band, width page | narrow | wide. */
+interface Props {
+  tone?: "plain" | "paper" | "band";
+  width?: "page" | "narrow" | "wide";
+  label?: string;
+  labelledBy?: string;
+  flush?: boolean;
+  id?: string;
+  class?: string;
+}
+const { tone = "plain", width = "page", label, labelledBy, flush, id, class: cls } = Astro.props;
+---
+<section id={id} class:list={["ds-site-section", `ds-site-section--${tone}`, flush && "ds-site-section--flush", cls]} aria-label={label} aria-labelledby={labelledBy}>
+  <div class={`ds-site-section__inner ds-site-section__inner--${width}`}><slot /></div>
+</section>

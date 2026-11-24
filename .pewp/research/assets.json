@@ -1,0 +1,22 @@
+{
+ "step": "assets",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:57:32.259Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "thresholds": {
+  "toolSites": 2,
+  "dataQuestions": 3,
+  "guideQuestions": 2,
+  "linkGap": 3
+ },
+ "inputs": {
+  "captures": 8,
+  "questions": 0,
+  "linkGap": 0,
+  "linkGapText": "0"
+ },
+ "ideas": []
+}

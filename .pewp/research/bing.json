@@ -1,0 +1,10 @@
+{
+ "step": "bing",
+ "status": "blocked",
+ "generatedAt": "2026-11-23T11:57:31.783Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "blocked": "verify the site in Bing Webmaster Tools, create an API key (Settings > API access), set BING_WEBMASTER_KEY"
+}

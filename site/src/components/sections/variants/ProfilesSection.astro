@@ -1,0 +1,37 @@
+---
+/** ProfilesSection: prose variant "profiles" = the design page's "See the People" row. Items are the proof-slot descriptions
+ *  (title = slot name, body = what goes here, status = badge). The slots render in preview builds only; production shows heading, lede, CTA and body. */
+import { inline } from "../../../lib/text";
+import { ALLOW_PLACEHOLDERS } from "../../../lib/env";
+import { visibleItems } from "../../../lib/items";
+import type { Section } from "../../../lib/schema";
+import type { Gate } from "../../../lib/claims";
+import SectionShell from "../../SectionShell.astro";
+import SectionHead from "../../SectionHead.astro";
+import Actions from "../../Actions.astro";
+import ItemTag from "../../ItemTag.astro";
+import ProfileCard from "../../df/ProfileCard.astro";
+import ProofBox from "../../df/ProofBox.astro";
+interface Props { s: Section; gate: Gate; animateMark?: boolean }
+const { s, gate } = Astro.props;
+const slots = ALLOW_PLACEHOLDERS ? visibleItems(s.items) : [];
+---
+<SectionShell s={s} gate={gate} class="prose profiles">
+  <SectionHead s={s} />
+  {
+    slots.length > 0 && (
+      <div class="pf-cols ds-reveal" style={`--cols:${Math.min(slots.length, 4)}`}>
+        {slots.map(({ item, gate: g }) => (
+          <ProfileCard placeholder name={item.title ?? ""} role="Proof slot" badge={(item as any).status ?? "Pending"} class={g.marked ? "is-proposed" : undefined}>
+            <ItemTag gate={g} float={false} />
+            <ProofBox label="What goes here"><Fragment set:html={inline(item.body ?? "")} /></ProofBox>
+            <Fragment slot="footer">Example slot. Nothing is published until it is approved.</Fragment>
+          </ProfileCard>
+        ))}
+      </div>
+    )
+  }
+  <Actions cta={s.cta} secondary={s.secondaryCta} class="pf-after" />
+  {(s.body ?? []).length > 0 && <div class="pf-fine ds-reveal">{(s.body ?? []).map((p) => <p set:html={inline(p)} />)}</div>}
+  {s.microcopy && <p class="sec__micro pf-fine" set:html={inline(s.microcopy)} />}
+</SectionShell>

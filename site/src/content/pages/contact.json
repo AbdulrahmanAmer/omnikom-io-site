@@ -1,0 +1,130 @@
+{
+  "id": "contact",
+  "path": "/contact/",
+  "title": "Hire a Dedicated Real Estate Cold Caller | Omnikom",
+  "description": "Tell Omnikom your real estate market and how many dedicated cold callers you need. Get started with a fully managed outbound calling operation.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Tell Us About Your Market. We'll Handle the Calling Operation.",
+      "body": [
+        "One caller or a dedicated team, we'll help you organize the right prospecting setup for your business."
+      ],
+      "src": "v2 L851-853"
+    },
+    {
+      "kind": "price",
+      "id": "starting-price",
+      "lede": "Your starting price: $1,299 per full-time caller/month.",
+      "claims": [
+        "C-06",
+        "C-15"
+      ],
+      "src": "v2 L855"
+    },
+    {
+      "kind": "form",
+      "id": "lead-form",
+      "heading": "Build My Team",
+      "items": [
+        {
+          "title": "Full name *"
+        },
+        {
+          "title": "Work email *"
+        },
+        {
+          "title": "Phone number *"
+        },
+        {
+          "title": "Company / brand name"
+        },
+        {
+          "title": "I am a… *",
+          "body": "Agent / Team Leader / Brokerage / Wholesaler / Investor / Acquisition Manager / Other"
+        },
+        {
+          "title": "Target state(s) or market(s) *"
+        },
+        {
+          "title": "How many dedicated callers? *",
+          "body": "1 / 2 / 3 / 4 / 5+ / Not sure yet"
+        },
+        {
+          "title": "What's your main goal?",
+          "body": "Listing opportunities / Off-market acquisitions / Expand outreach coverage / Other"
+        },
+        {
+          "title": "Current CRM"
+        },
+        {
+          "title": "Additional details"
+        }
+      ],
+      "cta": {
+        "label": "Request My Calling Plan",
+        "href": "/thank-you/"
+      },
+      "microcopy": "Your information will be used to respond to your request, subject to our Privacy Policy.",
+      "_messages": {
+        "sending": "Sending…",
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid phone number.",
+        "check": "Please check this field.",
+        "notSent": "Your request was not sent.",
+        "retry": "Please try again.",
+        "verification": "Verification failed.",
+        "details": "Your details",
+        "back": "Back to the form"
+      },
+      "src": "v2 L857-875",
+      "_consent": {
+        "legend": "How may we contact you?",
+        "boxes": [
+          {
+            "label": "Email",
+            "text": "Omnikom may email me about my request and send my meeting details."
+          },
+          {
+            "label": "Phone calls",
+            "text": "Omnikom may call me at the number above about my request."
+          },
+          {
+            "label": "Text messages",
+            "text": "Omnikom may text me at the number above about my request, including meeting confirmations and reminders. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help."
+          },
+          {
+            "label": "AI assistant",
+            "text": "Omnikom may use automated technology, including an AI-generated voice, to call or text me at the number above to confirm my needs and book a meeting. Calls may be recorded."
+          }
+        ],
+        "note": "Consent is not a condition of purchase. You can withdraw it at any time.",
+        "privacyLabel": "Privacy Policy",
+        "termsLabel": "Terms"
+      }
+    },
+    {
+      "kind": "gap",
+      "id": "consent-missing",
+      "gap": "The four contact-permission boxes in the form above (email, phone calls, text messages, AI assistant) work, but a lawyer must approve their wording before launch. Who supplies it: a lawyer."
+    },
+    {
+      "kind": "gap",
+      "id": "form-messages-missing",
+      "gap": "The form's short messages (missing field, wrong email, sending, not sent, try again) use simple placeholder wording for now. Who supplies it: the owner, with the final wording."
+    },
+    {
+      "kind": "prose",
+      "id": "what-happens-next",
+      "heading": "What Happens Next?",
+      "body": [
+        "We'll review your market, goals and desired calling capacity, then contact you to discuss the campaign scope, onboarding, and commercial terms before activation."
+      ],
+      "src": "v2 L877-879"
+    }
+  ]
+}

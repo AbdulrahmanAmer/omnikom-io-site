@@ -1,0 +1,1627 @@
+{
+ "label": "live-prod",
+ "base": "https://omnikom-relaunch.pages.dev",
+ "checks": [
+  {
+   "vp": "1440x900",
+   "path": "/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 2
+  },
+  {
+   "vp": "1440x900",
+   "path": "/cold-calling/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/real-estate-agents/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/brokerages-teams/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/wholesalers/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/real-estate-investors/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/pricing/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/how-it-works/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/case-studies/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/contact/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1440x900",
+   "path": "/thank-you/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/about/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/faq/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/privacy/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/terms/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/cookies/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1440x900",
+   "path": "/compliance/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 2
+  },
+  {
+   "vp": "1366x650",
+   "path": "/cold-calling/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/real-estate-agents/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/brokerages-teams/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/wholesalers/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/real-estate-investors/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/pricing/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/how-it-works/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/case-studies/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/contact/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "1366x650",
+   "path": "/thank-you/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/about/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/faq/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/privacy/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/terms/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/cookies/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "1366x650",
+   "path": "/compliance/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 2
+  },
+  {
+   "vp": "390x844",
+   "path": "/cold-calling/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/real-estate-agents/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/brokerages-teams/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/wholesalers/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/real-estate-investors/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/pricing/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/how-it-works/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/case-studies/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/contact/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 1
+  },
+  {
+   "vp": "390x844",
+   "path": "/thank-you/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/about/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/faq/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/privacy/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/terms/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/cookies/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "vp": "390x844",
+   "path": "/compliance/",
+   "errors": 0,
+   "h1": 1,
+   "overflowPx": 0,
+   "over": 0,
+   "minFont": 14,
+   "small": 0,
+   "hiddenAfterScroll": 0,
+   "unsized": 0,
+   "markMoments": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/cold-calling/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/real-estate-agents/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/brokerages-teams/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/wholesalers/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/real-estate-investors/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/pricing/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/how-it-works/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/case-studies/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/contact/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/thank-you/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/about/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/faq/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/privacy/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/terms/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/cookies/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "1440x900",
+   "path": "/compliance/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/cold-calling/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/real-estate-agents/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/brokerages-teams/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/wholesalers/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/real-estate-investors/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/pricing/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/how-it-works/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/case-studies/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/contact/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/thank-you/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/about/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/faq/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/privacy/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/terms/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/cookies/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "rm": true,
+   "vp": "390x844",
+   "path": "/compliance/",
+   "animsAtLoad": 0,
+   "animsAfterScroll": 0,
+   "hidden": 0
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "3/3",
+   "ctas": "8/8",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/cold-calling/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "1/1",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/real-estate-agents/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/brokerages-teams/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/wholesalers/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/real-estate-investors/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/pricing/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/how-it-works/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/case-studies/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "1/1",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/contact/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "1/1",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/thank-you/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/about/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/faq/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/privacy/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/terms/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/cookies/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "1440x900",
+   "path": "/compliance/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "3/3",
+   "ctas": "8/8",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/cold-calling/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "1/1",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/real-estate-agents/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/brokerages-teams/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/wholesalers/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/real-estate-investors/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/pricing/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/how-it-works/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/case-studies/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "1/1",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/contact/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "1/1",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/thank-you/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "2/2",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/about/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/faq/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/privacy/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/terms/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/cookies/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "nojs": true,
+   "vp": "390x844",
+   "path": "/compliance/",
+   "hidden": 0,
+   "h1": true,
+   "steps": "0/0",
+   "ctas": "0/0",
+   "nav": true
+  },
+  {
+   "hover": true,
+   "path": "/",
+   "grid": 1,
+   "cards": 4,
+   "target": 0,
+   "overlaps": 0,
+   "moved": "4,8,0,0"
+  },
+  {
+   "hover": true,
+   "path": "/",
+   "grid": 1,
+   "cards": 4,
+   "target": 1,
+   "overlaps": 0,
+   "moved": "8,4,0,0"
+  },
+  {
+   "hover": true,
+   "path": "/cold-calling/",
+   "grid": 1,
+   "cards": 4,
+   "target": 0,
+   "overlaps": 0,
+   "moved": "4,8,0,0"
+  },
+  {
+   "hover": true,
+   "path": "/cold-calling/",
+   "grid": 1,
+   "cards": 4,
+   "target": 1,
+   "overlaps": 0,
+   "moved": "8,4,0,0"
+  },
+  {
+   "hover": true,
+   "path": "/real-estate-agents/",
+   "grid": 0,
+   "cards": 2,
+   "target": 0,
+   "overlaps": 0,
+   "moved": "4,8"
+  },
+  {
+   "hover": true,
+   "path": "/real-estate-agents/",
+   "grid": 0,
+   "cards": 2,
+   "target": 1,
+   "overlaps": 0,
+   "moved": "8,4"
+  },
+  {
+   "hover": true,
+   "path": "/real-estate-investors/",
+   "grid": 0,
+   "cards": 2,
+   "target": 0,
+   "overlaps": 0,
+   "moved": "4,8"
+  },
+  {
+   "hover": true,
+   "path": "/real-estate-investors/",
+   "grid": 0,
+   "cards": 2,
+   "target": 1,
+   "overlaps": 0,
+   "moved": "8,4"
+  },
+  {
+   "hover": true,
+   "path": "/about/",
+   "grid": 0,
+   "cards": 3,
+   "target": 0,
+   "overlaps": 0,
+   "moved": "4,8,8"
+  },
+  {
+   "hover": true,
+   "path": "/about/",
+   "grid": 0,
+   "cards": 3,
+   "target": 1,
+   "overlaps": 0,
+   "moved": "8,4,8"
+  },
+  {
+   "css": true,
+   "path": "/",
+   "inlineCssBytes": 49901,
+   "inlineCssGzip": 9736,
+   "blockingLinks": 0,
+   "htmlBytes": 89198
+  },
+  {
+   "css": true,
+   "path": "/cold-calling/",
+   "inlineCssBytes": 37285,
+   "inlineCssGzip": 7761,
+   "blockingLinks": 0,
+   "htmlBytes": 68418
+  },
+  {
+   "css": true,
+   "path": "/real-estate-agents/",
+   "inlineCssBytes": 37287,
+   "inlineCssGzip": 7774,
+   "blockingLinks": 0,
+   "htmlBytes": 66670
+  },
+  {
+   "css": true,
+   "path": "/brokerages-teams/",
+   "inlineCssBytes": 35918,
+   "inlineCssGzip": 7576,
+   "blockingLinks": 0,
+   "htmlBytes": 62188
+  },
+  {
+   "css": true,
+   "path": "/wholesalers/",
+   "inlineCssBytes": 36453,
+   "inlineCssGzip": 7642,
+   "blockingLinks": 0,
+   "htmlBytes": 64591
+  },
+  {
+   "css": true,
+   "path": "/real-estate-investors/",
+   "inlineCssBytes": 37287,
+   "inlineCssGzip": 7774,
+   "blockingLinks": 0,
+   "htmlBytes": 66542
+  },
+  {
+   "css": true,
+   "path": "/pricing/",
+   "inlineCssBytes": 36452,
+   "inlineCssGzip": 7699,
+   "blockingLinks": 0,
+   "htmlBytes": 64805
+  },
+  {
+   "css": true,
+   "path": "/how-it-works/",
+   "inlineCssBytes": 34103,
+   "inlineCssGzip": 7235,
+   "blockingLinks": 0,
+   "htmlBytes": 56278
+  },
+  {
+   "css": true,
+   "path": "/case-studies/",
+   "inlineCssBytes": 35990,
+   "inlineCssGzip": 7514,
+   "blockingLinks": 0,
+   "htmlBytes": 63351
+  },
+  {
+   "css": true,
+   "path": "/contact/",
+   "inlineCssBytes": 41467,
+   "inlineCssGzip": 8403,
+   "blockingLinks": 0,
+   "htmlBytes": 78698
+  },
+  {
+   "css": true,
+   "path": "/thank-you/",
+   "inlineCssBytes": 33269,
+   "inlineCssGzip": 7097,
+   "blockingLinks": 0,
+   "htmlBytes": 53593
+  },
+  {
+   "css": true,
+   "path": "/about/",
+   "inlineCssBytes": 34368,
+   "inlineCssGzip": 7295,
+   "blockingLinks": 0,
+   "htmlBytes": 58177
+  },
+  {
+   "css": true,
+   "path": "/faq/",
+   "inlineCssBytes": 34372,
+   "inlineCssGzip": 7305,
+   "blockingLinks": 0,
+   "htmlBytes": 65426
+  },
+  {
+   "css": true,
+   "path": "/privacy/",
+   "inlineCssBytes": 33269,
+   "inlineCssGzip": 7097,
+   "blockingLinks": 0,
+   "htmlBytes": 53238
+  },
+  {
+   "css": true,
+   "path": "/terms/",
+   "inlineCssBytes": 33269,
+   "inlineCssGzip": 7097,
+   "blockingLinks": 0,
+   "htmlBytes": 53201
+  },
+  {
+   "css": true,
+   "path": "/cookies/",
+   "inlineCssBytes": 33269,
+   "inlineCssGzip": 7097,
+   "blockingLinks": 0,
+   "htmlBytes": 53217
+  },
+  {
+   "css": true,
+   "path": "/compliance/",
+   "inlineCssBytes": 33269,
+   "inlineCssGzip": 7097,
+   "blockingLinks": 0,
+   "htmlBytes": 53304
+  },
+  {
+   "wasted": true,
+   "path": "/",
+   "cssTotal": 49901,
+   "unusedBytes": 23206,
+   "unusedGzip": 4893
+  },
+  {
+   "wasted": true,
+   "path": "/cold-calling/",
+   "cssTotal": 37285,
+   "unusedBytes": 17654,
+   "unusedGzip": 3669
+  },
+  {
+   "wasted": true,
+   "path": "/real-estate-agents/",
+   "cssTotal": 37287,
+   "unusedBytes": 17956,
+   "unusedGzip": 3683
+  },
+  {
+   "wasted": true,
+   "path": "/brokerages-teams/",
+   "cssTotal": 35918,
+   "unusedBytes": 17754,
+   "unusedGzip": 3684
+  },
+  {
+   "wasted": true,
+   "path": "/wholesalers/",
+   "cssTotal": 36453,
+   "unusedBytes": 18886,
+   "unusedGzip": 3857
+  },
+  {
+   "wasted": true,
+   "path": "/real-estate-investors/",
+   "cssTotal": 37287,
+   "unusedBytes": 17956,
+   "unusedGzip": 3683
+  },
+  {
+   "wasted": true,
+   "path": "/pricing/",
+   "cssTotal": 36452,
+   "unusedBytes": 17781,
+   "unusedGzip": 3718
+  },
+  {
+   "wasted": true,
+   "path": "/how-it-works/",
+   "cssTotal": 34103,
+   "unusedBytes": 17141,
+   "unusedGzip": 3553
+  },
+  {
+   "wasted": true,
+   "path": "/case-studies/",
+   "cssTotal": 35990,
+   "unusedBytes": 19797,
+   "unusedGzip": 4020
+  },
+  {
+   "wasted": true,
+   "path": "/contact/",
+   "cssTotal": 41467,
+   "unusedBytes": 22492,
+   "unusedGzip": 4396
+  },
+  {
+   "wasted": true,
+   "path": "/thank-you/",
+   "cssTotal": 33269,
+   "unusedBytes": 19117,
+   "unusedGzip": 3912
+  },
+  {
+   "wasted": true,
+   "path": "/about/",
+   "cssTotal": 34368,
+   "unusedBytes": 17919,
+   "unusedGzip": 3733
+  },
+  {
+   "wasted": true,
+   "path": "/faq/",
+   "cssTotal": 34372,
+   "unusedBytes": 19316,
+   "unusedGzip": 3970
+  },
+  {
+   "wasted": true,
+   "path": "/privacy/",
+   "cssTotal": 33269,
+   "unusedBytes": 19348,
+   "unusedGzip": 3980
+  },
+  {
+   "wasted": true,
+   "path": "/terms/",
+   "cssTotal": 33269,
+   "unusedBytes": 19348,
+   "unusedGzip": 3980
+  },
+  {
+   "wasted": true,
+   "path": "/cookies/",
+   "cssTotal": 33269,
+   "unusedBytes": 19348,
+   "unusedGzip": 3980
+  },
+  {
+   "wasted": true,
+   "path": "/compliance/",
+   "cssTotal": 33269,
+   "unusedBytes": 19348,
+   "unusedGzip": 3980
+  }
+ ],
+ "failures": []
+}

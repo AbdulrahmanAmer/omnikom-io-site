@@ -1,0 +1,5 @@
+/* faq: the design-farm Accordion (styles/df/proof.css) in a reading-width column. */
+.faq__list { max-width: 64rem; margin: var(--ds-space-12) auto 0; }
+.faq .sec__actions { justify-content: center; margin-top: var(--ds-space-10); }
+.faq .sec__body { margin-inline: auto; text-align: center; }
+@media (max-width: 640px) { .faq__list { margin-top: var(--ds-space-8); } }

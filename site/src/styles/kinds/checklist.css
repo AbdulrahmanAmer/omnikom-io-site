@@ -1,0 +1,13 @@
+.checklist__title { font-size: var(--ds-text-lg); font-weight: var(--ds-weight-semibold); line-height: 1.35; color: var(--ds-text-on-surface); }
+.checklist__title a { color: inherit; }
+.checklist__body { margin-top: var(--ds-space-1); font-size: var(--ds-text-md); line-height: 1.6; color: var(--ds-text-on-surface-muted, var(--ds-text-secondary)); }
+.sec--checklist:not(:has(.sec__head, .sec__body)) { padding-block: var(--ds-space-6) 0; }
+/* at-a-glance as a split (Assistantly layout study): the checklist card left, the figures two by two right, the logo slots under both.
+   With only one of the two (production hides unapproved figures) it stays one centred column. */
+@media (min-width: 900px) {
+  .glance:has(> .glance__panel):has(> .glance__stats) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ds-space-6); align-items: stretch; max-width: 1000px; margin-inline: auto; }
+  .glance:has(> .glance__panel):has(> .glance__stats) > .glance__panel { max-width: none; display: flex; flex-direction: column; justify-content: center; }
+  .glance:has(> .glance__panel):has(> .glance__stats) > .glance__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin: 0; }
+  .glance > .ds-logostrip { grid-column: 1 / -1; margin-top: var(--ds-space-10); }
+}
+.glance .ds-stats__tile { box-shadow: var(--ds-shadow-1); }

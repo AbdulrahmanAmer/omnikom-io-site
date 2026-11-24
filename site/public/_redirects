@@ -1,0 +1,43 @@
+# Old omnikom.io URLs -> the new site. Source of truth: migration/redirect-map.md (the owner signs that); generated from
+# migration/_redirects.draft. 301 only, one hop, exact paths (no wildcards), both the no-slash and the trailing-slash form.
+# No old URL is sent to "/". The 410 rows are NOT rules: _redirects cannot answer 410, functions/_middleware.js does.
+# Pages limits: 2,000 static rules, 100 dynamic; this file has 38 static rules.
+
+/pricing-explained /pricing/ 301
+/pricing-explained/ /pricing/ 301
+/consultation /contact/ 301
+/consultation/ /contact/ 301
+/why-omnikom /about/ 301
+/why-omnikom/ /about/ 301
+/industries/real-estate /cold-calling/ 301
+/industries/real-estate/ /cold-calling/ 301
+/realestaterell /real-estate-investors/ 301
+/realestaterell/ /real-estate-investors/ 301
+/vs/in-house-isa-vs-outsourced /brokerages-teams/ 301
+/vs/in-house-isa-vs-outsourced/ /brokerages-teams/ 301
+/alternatives/cold-calling-agencies /cold-calling/ 301
+/alternatives/cold-calling-agencies/ /cold-calling/ 301
+/alternatives/outbound-call-centers /cold-calling/ 301
+/alternatives/outbound-call-centers/ /cold-calling/ 301
+/alternatives/va-staffing-agencies /cold-calling/ 301
+/alternatives/va-staffing-agencies/ /cold-calling/ 301
+/vs/call-center-vs-virtual-assistant /cold-calling/ 301
+/vs/call-center-vs-virtual-assistant/ /cold-calling/ 301
+/technology /cold-calling/ 301
+/technology/ /cold-calling/ 301
+/data-infrastructure /cold-calling/ 301
+/data-infrastructure/ /cold-calling/ 301
+/outbound-operations /how-it-works/ 301
+/outbound-operations/ /how-it-works/ 301
+/qualification-routing /how-it-works/ 301
+/qualification-routing/ /how-it-works/ 301
+/reporting-optimization /how-it-works/ 301
+/reporting-optimization/ /how-it-works/ 301
+/platform /how-it-works/ 301
+/platform/ /how-it-works/ 301
+/revenue-lanes /how-it-works/ 301
+/revenue-lanes/ /how-it-works/ 301
+/revenue-lanes/growth /pricing/ 301
+/revenue-lanes/growth/ /pricing/ 301
+/riserealestatesolutions /real-estate-investors/ 301
+/riserealestatesolutions/ /real-estate-investors/ 301

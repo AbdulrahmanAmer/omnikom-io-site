@@ -1,0 +1,10 @@
+{
+ "step": "existing",
+ "status": "blocked",
+ "generatedAt": "2026-11-23T11:57:31.777Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "blocked": "no existing research found in any default folder: nothing to reuse (not an error for research.mjs); pass --dir <folder> if it lives elsewhere"
+}

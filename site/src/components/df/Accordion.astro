@@ -1,0 +1,23 @@
+---
+/** FAQ list: hairline rows, plus/minus marker. Native details/summary, no JS (design-farm Accordion, same classes). */
+import { inline } from "../../lib/text";
+import ItemTag from "../ItemTag.astro";
+import type { Gate } from "../../lib/claims";
+interface Entry { question: string; answer: string; open?: boolean; gate?: Gate }
+interface Props { items: Entry[]; level?: "h3" | "h4" }
+const { items, level: H = "h3" } = Astro.props;
+---
+<div class="ds-accordion">
+  {items.map((it) => (
+    <details class:list={["ds-accordion__item", it.gate?.marked && "is-proposed"]} open={it.open}>
+      <summary class="ds-accordion__q">
+        <H class="ds-accordion__title" set:html={inline(it.question)} />
+        <span class="ds-accordion__icon" aria-hidden="true">
+          <Fragment set:html={'<svg class="ds-accordion__plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg><svg class="ds-accordion__minus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>'} />
+        </span>
+      </summary>
+      {it.gate && <ItemTag gate={it.gate} float={false} />}
+      <div class="ds-accordion__a"><p set:html={inline(it.answer)} /></div>
+    </details>
+  ))}
+</div>

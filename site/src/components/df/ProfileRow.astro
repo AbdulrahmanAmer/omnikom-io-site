@@ -1,0 +1,10 @@
+---
+/** Label on the left, a status pill on the right, a dotted leader between them (design-farm ProfileRow). */
+interface Props { label: string; value?: string }
+const { label, value } = Astro.props;
+---
+<div class="ds-profile__row">
+  <span class="ds-profile__row-label">{label}</span>
+  <span class="ds-profile__row-rule" aria-hidden="true"></span>
+  {value && <span class="ds-pill">{value}</span>}
+</div>

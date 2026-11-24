@@ -1,0 +1,11 @@
+---
+/** Caption over a wrapped row of logo slots; slots stay empty until client logos are approved (design-farm LogoStrip). */
+interface Props { title: string; slots: string[] }
+const { title, slots } = Astro.props;
+---
+<div class="ds-logostrip">
+  <p class="ds-logostrip__title">{title}</p>
+  <ul class="ds-logostrip__row">
+    {slots.map((s) => <li class="ds-logostrip__slot">{s}</li>)}
+  </ul>
+</div>

@@ -1,0 +1,160 @@
+{
+  "id": "cookies",
+  "path": "/cookies/",
+  "title": "Cookie Notice | Omnikom",
+  "description": "What cookies and similar browser storage the Omnikom website uses, and how to control them.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Cookies",
+      "src": "v1 L143",
+      "body": [
+        "This page lists what this website stores in your browser and why. It is short because there is very little."
+      ],
+      "copy": "new"
+    },
+    {
+      "kind": "cards",
+      "id": "at-a-glance",
+      "copy": "new",
+      "tone": "paper",
+      "heading": "At a Glance",
+      "items": [
+        {
+          "title": "What we set",
+          "visual": "checklist",
+          "label": "On this site",
+          "list": [
+            "No first-party cookies",
+            "No analytics",
+            "No advertising trackers",
+            "No social widgets"
+          ],
+          "span": 2
+        },
+        {
+          "title": "Stored in your browser",
+          "visual": "checklist",
+          "label": "This tab only",
+          "list": [
+            "Campaign tags, cleared when you close the tab"
+          ],
+          "span": 2
+        },
+        {
+          "title": "Third-party services",
+          "visual": "checklist",
+          "label": "On the form and hosting",
+          "list": [
+            "Cloudflare Turnstile on the form",
+            "Cloudflare hosting"
+          ],
+          "span": 2
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "what",
+      "copy": "new",
+      "heading": "What Cookies Are",
+      "body": [
+        "Cookies are small files a website stores in your browser. Similar technologies, such as session storage, keep small pieces of information while you browse."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "ours",
+      "copy": "new",
+      "heading": "Cookies We Set",
+      "body": [
+        "Omnikom sets no first-party cookies. We run no analytics service and no advertising or social media trackers on this site."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "storage",
+      "copy": "new",
+      "heading": "Campaign Tags in Your Browser",
+      "body": [
+        "If the link you used contains campaign tags, such as source, medium and campaign, the site keeps them in your browser's session storage for that tab only. They are sent with the contact form so we know which campaign brought you. They are cleared when you close the tab."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "form-security",
+      "copy": "new",
+      "heading": "Form Security",
+      "body": [
+        "The contact form uses Cloudflare Turnstile to tell people from bots. It loads when you first interact with the form and may use technical information from your browser, under Cloudflare's own policies."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "hosting",
+      "copy": "new",
+      "heading": "Hosting and Fonts",
+      "body": [
+        "The site is hosted on Cloudflare. Fonts are served from our own site, not from a third party."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "control",
+      "copy": "new",
+      "heading": "How to Control Storage",
+      "body": [
+        "You can block or clear cookies and site storage in your browser settings. The site still works without them, though the form may need Turnstile to load."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "changes",
+      "copy": "new",
+      "heading": "Changes",
+      "body": [
+        "If we add analytics or other tools, we will update this notice first."
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "key-details",
+      "copy": "new",
+      "heading": "Details to Be Confirmed",
+      "lede": "These are filled in before launch.",
+      "claims": [
+        "C-42"
+      ],
+      "items": [
+        {
+          "title": "Effective date",
+          "body": "[Effective date: to be confirmed]"
+        }
+      ]
+    },
+    {
+      "kind": "cta-band",
+      "id": "contact-us",
+      "copy": "new",
+      "heading": "Questions About This Page?",
+      "body": [
+        "Tell us what you need through the contact form and our team will follow up."
+      ],
+      "cta": {
+        "label": "Contact Us",
+        "href": "/contact/"
+      }
+    },
+    {
+      "kind": "gap",
+      "id": "legal-text-missing",
+      "gap": "This cookie notice is a draft; it must be checked against the finished site and reviewed by a lawyer before launch. Who supplies it: the owner and a lawyer (legal review, effective date, and the company's legal name and address)."
+    }
+  ]
+}

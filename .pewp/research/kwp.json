@@ -1,0 +1,10 @@
+{
+ "step": "kwp",
+ "status": "blocked",
+ "generatedAt": "2026-11-23T11:57:31.783Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "blocked": "in Google Ads > Tools > Keyword Planner > Discover new keywords, enter the seeds, set the location to the business market, download 'Keyword ideas' as CSV, and give its path (--file) or drop it in <pewp>/inputs/keyword-planner/"
+}

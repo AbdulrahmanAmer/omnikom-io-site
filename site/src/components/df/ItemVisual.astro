@@ -1,0 +1,20 @@
+---
+/** The small visual an item carries (bento tile, step): groups, checklist, tags or timeline, from the item's fields. */
+import type { Item } from "../../lib/schema";
+import ChecklistPanel from "./ChecklistPanel.astro";
+import TagRow from "./TagRow.astro";
+import TimelineTrack from "./TimelineTrack.astro";
+interface Props { item: Item; cols?: 1 | 2 }
+const { item } = Astro.props;
+const it = item as Item & { visual?: string; groups?: Array<{ title?: string; list: string[] }>; list?: string[]; tags?: string[]; label?: string; meta?: string };
+const kind = it.groups?.length ? "groups" : it.visual ?? (it.list?.length ? "checklist" : it.tags?.length ? "tags" : "");
+const list = it.list ?? [];
+---
+{kind === "groups" && (
+  <div class="ds-df-groups">
+    {it.groups!.map((g) => <ChecklistPanel title={g.title} items={g.list} />)}
+  </div>
+)}
+{kind === "checklist" && list.length > 0 && <ChecklistPanel title={it.label} meta={it.meta} items={list} columns={list.length === 4 ? 2 : 1} />}
+{kind === "tags" && (it.tags?.length ?? 0) > 0 && <TagRow label={it.label} tags={it.tags!} />}
+{kind === "timeline" && list.length > 0 && <TimelineTrack label={it.label ?? "Progress"} steps={list} />}

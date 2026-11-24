@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="695" viewBox="0 0 1400 695" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1400" height="695" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#14213d">Page plan: omnikom.io</text>
+<text x="30" y="66" font-size="14" fill="#4a5568">13 pages (12 new, 1 existing). Each box is one page, under the page it belongs to. 2026-11-23</text>
+<path d="M700 205 V217 H135 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/ai-cold-calling-for-realtors/"/>
+<path d="M700 205 V217 H361 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/best-skip-tracing-service-for-real-estate/"/>
+<path d="M700 205 V217 H587 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/cold-calling-for-realtors-success-rate/"/>
+<path d="M700 205 V217 H813 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/cold-callers-for-real-estate/"/>
+<path d="M700 205 V217 H1039 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/cold-calling-for-realtors-scripts/"/>
+<path d="M700 205 V217 H1265 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/cold-calling-for-realtors-strategies/"/>
+<path d="M700 205 V217 H135 V444" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/cold-calling-for-realtors-techniques/"/>
+<path d="M700 205 V217 H361 V444" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/cold-calling-for-realtors-tips/"/>
+<path d="M700 205 V217 H587 V444" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/cold-calling-scripts-for-real-estate-agents/"/>
+<path d="M700 205 V217 H813 V444" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/new-agents-real-estate-broker-call-center/"/>
+<path d="M700 205 V217 H1039 V444" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/real-estate-call-center-jobs/"/>
+<path d="M700 205 V217 H1265 V444" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/guides/virtual-assistant-cold-calling-real-estate/"/>
+<g data-page="/">
+<rect x="595" y="92" width="210" height="113" rx="8" fill="#eef1f6" stroke="#718096" stroke-width="1.5"/>
+<text x="605" y="114" font-size="14" font-weight="700" fill="#14213d">/</text>
+<text x="605" y="131" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="605" y="148" font-size="13" fill="#2d3748">(support page)</text>
+<text x="605" y="165" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="605" y="182" font-size="13" font-weight="700" fill="#718096">EXISTING</text>
+</g>
+<g data-page="/ai-cold-calling-for-realtors/">
+<rect x="30" y="251" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="40" y="273" font-size="14" font-weight="700" fill="#14213d">/ai-cold-calling-for-realto</text>
+<text x="40" y="290" font-size="14" font-weight="700" fill="#14213d">rs/</text>
+<text x="40" y="307" font-size="13" fill="#2d3748">Target search: ai cold</text>
+<text x="40" y="324" font-size="13" fill="#2d3748">calling for realtors</text>
+<text x="40" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="40" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/best-skip-tracing-service-for-real-estate/">
+<rect x="256" y="251" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="266" y="273" font-size="14" font-weight="700" fill="#14213d">/best-skip-tracing-service-</text>
+<text x="266" y="290" font-size="14" font-weight="700" fill="#14213d">for-real-estate/</text>
+<text x="266" y="307" font-size="13" fill="#2d3748">Target search: best skip</text>
+<text x="266" y="324" font-size="13" fill="#2d3748">tracing service for real</text>
+<text x="266" y="341" font-size="13" fill="#2d3748">estate</text>
+<text x="266" y="358" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="266" y="375" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/cold-calling-for-realtors-success-rate/">
+<rect x="482" y="251" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="492" y="273" font-size="14" font-weight="700" fill="#14213d">/cold-calling-for-realtors-</text>
+<text x="492" y="290" font-size="14" font-weight="700" fill="#14213d">success-rate/</text>
+<text x="492" y="307" font-size="13" fill="#2d3748">Target search: cold calling</text>
+<text x="492" y="324" font-size="13" fill="#2d3748">for realtors success rate</text>
+<text x="492" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="492" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/cold-callers-for-real-estate/">
+<rect x="708" y="251" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="718" y="273" font-size="14" font-weight="700" fill="#14213d">/guides/cold-callers-for-re</text>
+<text x="718" y="290" font-size="14" font-weight="700" fill="#14213d">al-estate/</text>
+<text x="718" y="307" font-size="13" fill="#2d3748">Target search: cold callers</text>
+<text x="718" y="324" font-size="13" fill="#2d3748">for real estate</text>
+<text x="718" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="718" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/cold-calling-for-realtors-scripts/">
+<rect x="934" y="251" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="944" y="273" font-size="14" font-weight="700" fill="#14213d">/guides/cold-calling-for-re</text>
+<text x="944" y="290" font-size="14" font-weight="700" fill="#14213d">altors-scripts/</text>
+<text x="944" y="307" font-size="13" fill="#2d3748">Target search: cold calling</text>
+<text x="944" y="324" font-size="13" fill="#2d3748">for realtors scripts</text>
+<text x="944" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="944" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/cold-calling-for-realtors-strategies/">
+<rect x="1160" y="251" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="1170" y="273" font-size="14" font-weight="700" fill="#14213d">/guides/cold-calling-for-re</text>
+<text x="1170" y="290" font-size="14" font-weight="700" fill="#14213d">altors-strategies/</text>
+<text x="1170" y="307" font-size="13" fill="#2d3748">Target search: cold calling</text>
+<text x="1170" y="324" font-size="13" fill="#2d3748">for realtors strategies</text>
+<text x="1170" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="1170" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/cold-calling-for-realtors-techniques/">
+<rect x="30" y="444" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="40" y="466" font-size="14" font-weight="700" fill="#14213d">/guides/cold-calling-for-re</text>
+<text x="40" y="483" font-size="14" font-weight="700" fill="#14213d">altors-techniques/</text>
+<text x="40" y="500" font-size="13" fill="#2d3748">Target search: cold calling</text>
+<text x="40" y="517" font-size="13" fill="#2d3748">for realtors techniques</text>
+<text x="40" y="534" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="40" y="551" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/cold-calling-for-realtors-tips/">
+<rect x="256" y="444" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="266" y="466" font-size="14" font-weight="700" fill="#14213d">/guides/cold-calling-for-re</text>
+<text x="266" y="483" font-size="14" font-weight="700" fill="#14213d">altors-tips/</text>
+<text x="266" y="500" font-size="13" fill="#2d3748">Target search: cold calling</text>
+<text x="266" y="517" font-size="13" fill="#2d3748">for realtors tips</text>
+<text x="266" y="534" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="266" y="551" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/cold-calling-scripts-for-real-estate-agents/">
+<rect x="482" y="444" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="492" y="466" font-size="14" font-weight="700" fill="#14213d">/guides/cold-calling-script</text>
+<text x="492" y="483" font-size="14" font-weight="700" fill="#14213d">s-for-real-estate-agents/</text>
+<text x="492" y="500" font-size="13" fill="#2d3748">Target search: cold calling</text>
+<text x="492" y="517" font-size="13" fill="#2d3748">scripts for real estate</text>
+<text x="492" y="534" font-size="13" fill="#2d3748">agents</text>
+<text x="492" y="551" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="492" y="568" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/new-agents-real-estate-broker-call-center/">
+<rect x="708" y="444" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="718" y="466" font-size="14" font-weight="700" fill="#14213d">/guides/new-agents-real-est</text>
+<text x="718" y="483" font-size="14" font-weight="700" fill="#14213d">ate-broker-call-center/</text>
+<text x="718" y="500" font-size="13" fill="#2d3748">Target search: new agents</text>
+<text x="718" y="517" font-size="13" fill="#2d3748">real estate broker call</text>
+<text x="718" y="534" font-size="13" fill="#2d3748">center</text>
+<text x="718" y="551" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="718" y="568" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/real-estate-call-center-jobs/">
+<rect x="934" y="444" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="944" y="466" font-size="14" font-weight="700" fill="#14213d">/guides/real-estate-call-ce</text>
+<text x="944" y="483" font-size="14" font-weight="700" fill="#14213d">nter-jobs/</text>
+<text x="944" y="500" font-size="13" fill="#2d3748">Target search: real estate</text>
+<text x="944" y="517" font-size="13" fill="#2d3748">call center jobs</text>
+<text x="944" y="534" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="944" y="551" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/guides/virtual-assistant-cold-calling-real-estate/">
+<rect x="1160" y="444" width="210" height="147" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="1170" y="466" font-size="14" font-weight="700" fill="#14213d">/guides/virtual-assistant-c</text>
+<text x="1170" y="483" font-size="14" font-weight="700" fill="#14213d">old-calling-real-estate/</text>
+<text x="1170" y="500" font-size="13" fill="#2d3748">Target search: virtual</text>
+<text x="1170" y="517" font-size="13" fill="#2d3748">assistant cold calling real</text>
+<text x="1170" y="534" font-size="13" fill="#2d3748">estate</text>
+<text x="1170" y="551" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="1170" y="568" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-legend="1">
+<rect x="30" y="607" width="22" height="16" rx="4" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/><text x="60" y="620" font-size="13" fill="#2d3748">NEW: a page that has to be built</text>
+<rect x="330" y="607" width="22" height="16" rx="4" fill="#eef1f6" stroke="#718096" stroke-width="1.5"/><text x="360" y="620" font-size="13" fill="#2d3748">EXISTING: a page the site already has</text>
+<text x="30" y="645" font-size="13" fill="#2d3748">Volume: how many people search for it (an estimate when it says so; "no number" means none was measured). A line joins a page to the page it sits under.</text>
+<text x="30" y="665" font-size="13" fill="#2d3748">This is the page plan, not the sitemap file that search engines read.</text>
+</g></svg>

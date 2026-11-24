@@ -1,0 +1,10 @@
+{
+ "step": "forums",
+ "status": "blocked",
+ "generatedAt": "2026-11-23T11:42:09.777Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "blocked": "Reddit refused unauthenticated JSON (HTTP 403/429). The owner creates a Reddit app token and we set REDDIT_TOKEN, or the main session reads the threads in the browser at human pace and saves the questions into research/forums.json by hand (stopped by HTTP 403 on \"real estate cold calling\")"
+}

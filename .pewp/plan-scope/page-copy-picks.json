@@ -1,0 +1,707 @@
+{
+ "generatedAt": "2026-11-23T15:08:43.959Z",
+ "c15Status": "APPROVED",
+ "priceAllowedInCopy": true,
+ "rule": "title: fits 60 > price allowed (C-15) > words of the phrase carried > least over > nearest 52 chars > v2 over v1. meta: same with 160 and 150. Options are verbatim lines of the two CEO docs.",
+ "optionsFound": 39,
+ "optionsByDoc": {
+  "v1": 21,
+  "v2": 18
+ },
+ "picks": [
+  {
+   "path": "/",
+   "phrase": {
+    "phrase": "cold callers for real estate",
+    "level": "L3-solution",
+    "score": 87,
+    "lists": 333,
+    "google": 1,
+    "bing": 333,
+    "why": "the plainest buyer phrase for the service itself"
+   },
+   "runnersUp": [
+    "real estate cold caller (85.5)",
+    "real estate cold callers (58.9)"
+   ],
+   "title": {
+    "text": "Dedicated Real Estate Cold Callers From $1,299/Mo — Omnikom",
+    "doc": "v1",
+    "line": 1056,
+    "chars": 59,
+    "fits": true,
+    "coversPhrase": 1,
+    "hasPrice": true
+   },
+   "meta": {
+    "text": "Hire a dedicated real estate cold caller for $1,299/month. Omnikom includes prospecting data, multiline dialer, QA, management, and organized seller lead handoff.",
+    "doc": "v1",
+    "line": 1063,
+    "chars": 162,
+    "fits": false,
+    "coversPhrase": 1,
+    "hasPrice": true
+   },
+   "otherTitles": [
+    {
+     "text": "Dedicated Real Estate Cold Callers & Managed Prospecting | Omnikom",
+     "doc": "v2",
+     "line": 192,
+     "chars": 66,
+     "fits": false,
+     "coversPhrase": 1,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [
+    {
+     "text": "Build your real estate seller pipeline with dedicated cold callers. Omnikom manages calling, data, dialer, coaching, QA, and qualified lead handoff. From $1,299/month.",
+     "doc": "v2",
+     "line": 193,
+     "chars": 167,
+     "fits": false,
+     "coversPhrase": 1,
+     "hasPrice": true
+    }
+   ],
+   "flags": [
+    "META OVER 160: 162 chars (closest)"
+   ]
+  },
+  {
+   "path": "/cold-calling/",
+   "phrase": {
+    "phrase": "cold calling services real estate",
+    "level": "L3-solution",
+    "score": 86.7,
+    "lists": 320,
+    "google": 3,
+    "bing": 318,
+    "why": "the service phrase, with 'services'"
+   },
+   "runnersUp": [
+    "real estate cold calling service (76.2)",
+    "real estate cold calling services (65.2)"
+   ],
+   "title": {
+    "text": "Real Estate Cold Calling Services | Dedicated Callers | Omnikom",
+    "doc": "v2",
+    "line": 371,
+    "chars": 63,
+    "fits": false,
+    "coversPhrase": 1,
+    "hasPrice": false
+   },
+   "meta": {
+    "text": "Hire full-time dedicated real estate cold callers with prospect data, multiline dialer, QA, management, and lead handoff included. $1,299 per caller/month.",
+    "doc": "v2",
+    "line": 372,
+    "chars": 155,
+    "fits": true,
+    "coversPhrase": 0.8,
+    "hasPrice": true
+   },
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "TITLE OVER 60: 63 chars (no option fits; this is the closest)",
+    "meta carries 80% of the phrase words"
+   ]
+  },
+  {
+   "path": "/real-estate-agents/",
+   "phrase": {
+    "phrase": "realtor cold calling service",
+    "level": "L3-solution",
+    "score": 73.8,
+    "lists": 302,
+    "google": 0,
+    "bing": 302,
+    "why": "buyer phrases that name agents or realtors"
+   },
+   "runnersUp": [
+    "cold callers for real estate agents (54.7)",
+    "realtor cold calling services (41.9)",
+    "cold calling service real estate agent (41.9)"
+   ],
+   "title": {
+    "text": "Cold Calling for Realtors & Real Estate Agents | Omnikom",
+    "doc": "v1",
+    "line": 766,
+    "chars": 56,
+    "fits": true,
+    "coversPhrase": 0.75,
+    "hasPrice": false
+   },
+   "meta": {
+    "text": "Dedicated cold callers for real estate agents who want to reach property owners, identify potential sellers and spend more time listing and closing.",
+    "doc": "v2",
+    "line": 682,
+    "chars": 148,
+    "fits": true,
+    "coversPhrase": 0.5,
+    "hasPrice": false
+   },
+   "otherTitles": [
+    {
+     "text": "Real Estate Cold Calling for Agents | Omnikom",
+     "doc": "v2",
+     "line": 681,
+     "chars": 45,
+     "fits": true,
+     "coversPhrase": 0.5,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [],
+   "flags": [
+    "title carries 75% of the phrase words",
+    "meta carries 50% of the phrase words"
+   ]
+  },
+  {
+   "path": "/brokerages-teams/",
+   "phrase": {
+    "phrase": "brokerage cold calling services",
+    "level": "L3-solution",
+    "score": 41.9,
+    "lists": 1,
+    "google": 1,
+    "bing": 0,
+    "why": "buyer phrases that name a brokerage or team"
+   },
+   "runnersUp": [
+    "real estate team cold calling services (41.9)",
+    "outsourced prospecting for real estate brokerage firms (41.9)",
+    "outsourced prospecting for real estate brokerage companies (29.4)"
+   ],
+   "title": {
+    "text": "Brokerage & Real Estate Team Cold Calling | Omnikom",
+    "doc": "v2",
+    "line": 712,
+    "chars": 51,
+    "fits": true,
+    "coversPhrase": 0.75,
+    "hasPrice": false
+   },
+   "meta": null,
+   "otherTitles": [
+    {
+     "text": "Real Estate Brokerage Cold Calling Teams | Omnikom",
+     "doc": "v1",
+     "line": 777,
+     "chars": 50,
+     "fits": true,
+     "coversPhrase": 0.75,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [],
+   "flags": [
+    "THIN: the phrase appears in 1 autocomplete list(s) only",
+    "title carries 75% of the phrase words",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/wholesalers/",
+   "phrase": {
+    "phrase": "wholesaling cold calling services",
+    "level": "L3-solution",
+    "score": 41.9,
+    "lists": 1,
+    "google": 1,
+    "bing": 0,
+    "why": "buyer phrases that name wholesalers or wholesaling"
+   },
+   "runnersUp": [
+    "wholesale real estate cold callers facebook (41.9)",
+    "wholesale real estate cold callers guide (41.9)",
+    "wholesale real estate cold callers hiring (41.9)"
+   ],
+   "title": {
+    "text": "Dedicated Cold Callers for Real Estate Wholesalers | Omnikom",
+    "doc": "v2",
+    "line": 742,
+    "chars": 60,
+    "fits": true,
+    "coversPhrase": 0.75,
+    "hasPrice": false
+   },
+   "meta": null,
+   "otherTitles": [
+    {
+     "text": "Real Estate Wholesaling Cold Callers | Off-Market Seller Outreach",
+     "doc": "v1",
+     "line": 788,
+     "chars": 65,
+     "fits": false,
+     "coversPhrase": 0.75,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [],
+   "flags": [
+    "THIN: the phrase appears in 1 autocomplete list(s) only",
+    "title carries 75% of the phrase words",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/real-estate-investors/",
+   "phrase": {
+    "phrase": "cold callers for real estate investors",
+    "level": "L3-solution",
+    "score": 41.9,
+    "lists": 1,
+    "google": 1,
+    "bing": 0,
+    "why": "buyer phrases that name investors"
+   },
+   "runnersUp": [
+    "real estate investor cold calling services (41.9)",
+    "cold calling services for real estate investors (30.7)",
+    "real estate investor cold callers scam (29.4)"
+   ],
+   "title": {
+    "text": "Cold Calling for Real Estate Investors | Omnikom",
+    "doc": "v2",
+    "line": 772,
+    "chars": 48,
+    "fits": true,
+    "coversPhrase": 1,
+    "hasPrice": false
+   },
+   "meta": null,
+   "otherTitles": [
+    {
+     "text": "Cold Calling for Real Estate Investors & Acquisitions Teams | Omnikom",
+     "doc": "v1",
+     "line": 799,
+     "chars": 69,
+     "fits": false,
+     "coversPhrase": 1,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [],
+   "flags": [
+    "THIN: the phrase appears in 1 autocomplete list(s) only",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/pricing/",
+   "phrase": {
+    "phrase": "real estate cold calling cost per call",
+    "level": "L4-product",
+    "score": 44.5,
+    "lists": 2,
+    "google": 2,
+    "bing": 0,
+    "why": "price and cost phrases for the service"
+   },
+   "runnersUp": [
+    "real estate cold caller costs (41.9)",
+    "real estate cold calling costs (41.9)",
+    "real estate cold calling cost average (41.9)"
+   ],
+   "title": {
+    "text": "Real Estate Cold Calling Pricing — $1,299/Caller | Omnikom",
+    "doc": "v2",
+    "line": 511,
+    "chars": 58,
+    "fits": true,
+    "coversPhrase": 0.6666666666666666,
+    "hasPrice": true
+   },
+   "meta": {
+    "text": "One clear monthly price for dedicated, fully managed real estate cold callers. Explore what's included with each $1,299-per-month Omnikom calling seat.",
+    "doc": "v1",
+    "line": 490,
+    "chars": 151,
+    "fits": true,
+    "coversPhrase": 0.8333333333333334,
+    "hasPrice": true
+   },
+   "otherTitles": [
+    {
+     "text": "Real Estate Cold Calling Pricing — $1,299/Caller — Omnikom",
+     "doc": "v1",
+     "line": 1058,
+     "chars": 58,
+     "fits": true,
+     "coversPhrase": 0.6666666666666666,
+     "hasPrice": true
+    },
+    {
+     "text": "Real Estate Cold Calling Pricing | $1,299 Per Caller | Omnikom",
+     "doc": "v1",
+     "line": 489,
+     "chars": 62,
+     "fits": false,
+     "coversPhrase": 0.8333333333333334,
+     "hasPrice": true
+    }
+   ],
+   "otherMetas": [
+    {
+     "text": "One transparent monthly rate for a dedicated real estate cold caller with dialer, prospect data, QA, management, CRM handoff and reporting included.",
+     "doc": "v2",
+     "line": 512,
+     "chars": 148,
+     "fits": true,
+     "coversPhrase": 0.6666666666666666,
+     "hasPrice": false
+    }
+   ],
+   "flags": [
+    "THIN: the phrase appears in 2 autocomplete list(s) only",
+    "title carries 67% of the phrase words",
+    "meta carries 83% of the phrase words"
+   ]
+  },
+  {
+   "path": "/how-it-works/",
+   "phrase": {
+    "phrase": "outsourced real estate cold calling process",
+    "level": "L3-solution",
+    "score": 41.9,
+    "lists": 1,
+    "google": 1,
+    "bing": 0,
+    "why": "process phrases for an outsourced calling service"
+   },
+   "runnersUp": [
+    "how do i outsource real estate cold calling services (41.9)",
+    "how to hire outsourced real estate cold calling services (41.9)",
+    "outsourced real estate cold calling how to (29.4)"
+   ],
+   "title": {
+    "text": "How Omnikom Real Estate Cold Calling Works",
+    "doc": "v2",
+    "line": 449,
+    "chars": 42,
+    "fits": true,
+    "coversPhrase": 0.6666666666666666,
+    "hasPrice": false
+   },
+   "meta": {
+    "text": "See how Omnikom builds a dedicated real estate cold calling operation: market targeting, caller setup, compliant outreach, seller qualification, CRM handoff and QA.",
+    "doc": "v2",
+    "line": 450,
+    "chars": 164,
+    "fits": false,
+    "coversPhrase": 0.6666666666666666,
+    "hasPrice": false
+   },
+   "otherTitles": [
+    {
+     "text": "How Omnikom Real Estate Cold Calling Works",
+     "doc": "v1",
+     "line": 1057,
+     "chars": 42,
+     "fits": true,
+     "coversPhrase": 0.6666666666666666,
+     "hasPrice": false
+    },
+    {
+     "text": "How Omnikom Real Estate Cold Calling Works | Dedicated Caller & Lead Handoff",
+     "doc": "v1",
+     "line": 418,
+     "chars": 76,
+     "fits": false,
+     "coversPhrase": 0.6666666666666666,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [
+    {
+     "text": "See how Omnikom builds and manages your real estate cold calling operation, from target data and experienced callers to quality checks and qualified seller lead delivery.",
+     "doc": "v1",
+     "line": 419,
+     "chars": 170,
+     "fits": false,
+     "coversPhrase": 0.6666666666666666,
+     "hasPrice": false
+    }
+   ],
+   "flags": [
+    "THIN: the phrase appears in 1 autocomplete list(s) only",
+    "title carries 67% of the phrase words",
+    "META OVER 160: 164 chars (closest)",
+    "meta carries 67% of the phrase words"
+   ]
+  },
+  {
+   "path": "/case-studies/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": {
+    "text": "Real Estate Cold Calling Results & Call Samples — Omnikom",
+    "doc": "v1",
+    "line": 1059,
+    "chars": 57,
+    "fits": true,
+    "coversPhrase": null,
+    "hasPrice": false
+   },
+   "meta": {
+    "text": "Listen to approved Omnikom real estate caller samples, review how qualified seller opportunities are documented, and explore verified customer stories.",
+    "doc": "v2",
+    "line": 630,
+    "chars": 151,
+    "fits": true,
+    "coversPhrase": null,
+    "hasPrice": false
+   },
+   "otherTitles": [
+    {
+     "text": "Real Estate Cold Calling Results & Call Samples | Omnikom",
+     "doc": "v1",
+     "line": 585,
+     "chars": 57,
+     "fits": true,
+     "coversPhrase": null,
+     "hasPrice": false
+    },
+    {
+     "text": "Caller Samples, Seller Opportunity Examples & Client Results | Omnikom",
+     "doc": "v2",
+     "line": 629,
+     "chars": 70,
+     "fits": false,
+     "coversPhrase": null,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [
+    {
+     "text": "Explore real examples of how Omnikom documents seller conversations, manages cold calling quality, and supports real estate teams. Verified results published with context.",
+     "doc": "v1",
+     "line": 586,
+     "chars": 171,
+     "fits": false,
+     "coversPhrase": null,
+     "hasPrice": false
+    }
+   ],
+   "flags": [
+    "no phrase by design: noindex page: it is not meant to be found in search"
+   ]
+  },
+  {
+   "path": "/contact/",
+   "phrase": {
+    "phrase": "hire cold callers for real estate",
+    "level": "L3-solution",
+    "score": 69.7,
+    "lists": 21,
+    "google": 1,
+    "bing": 21,
+    "why": "hire phrases"
+   },
+   "runnersUp": [
+    "hire real estate cold callers (47.7)",
+    "hire real estate cold caller business (41.9)",
+    "hire real estate cold caller guide (41.9)"
+   ],
+   "title": {
+    "text": "Hire a Dedicated Real Estate Cold Caller — Omnikom",
+    "doc": "v1",
+    "line": 1061,
+    "chars": 50,
+    "fits": true,
+    "coversPhrase": 1,
+    "hasPrice": false
+   },
+   "meta": {
+    "text": "Tell Omnikom your real estate market and how many dedicated cold callers you need. Get started with a fully managed outbound calling operation.",
+    "doc": "v1",
+    "line": 702,
+    "chars": 143,
+    "fits": true,
+    "coversPhrase": 0.8,
+    "hasPrice": false
+   },
+   "otherTitles": [
+    {
+     "text": "Hire a Dedicated Real Estate Cold Caller | Omnikom",
+     "doc": "v1",
+     "line": 701,
+     "chars": 50,
+     "fits": true,
+     "coversPhrase": 1,
+     "hasPrice": false
+    },
+    {
+     "text": "Build Your Real Estate Calling Team | Omnikom",
+     "doc": "v2",
+     "line": 846,
+     "chars": 45,
+     "fits": true,
+     "coversPhrase": 0.6,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [
+    {
+     "text": "Tell Omnikom your real estate market and calling needs. Get a plan for a fully managed dedicated seller prospecting team.",
+     "doc": "v2",
+     "line": 847,
+     "chars": 121,
+     "fits": true,
+     "coversPhrase": 0.6,
+     "hasPrice": false
+    }
+   ],
+   "flags": [
+    "meta carries 80% of the phrase words"
+   ]
+  },
+  {
+   "path": "/thank-you/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": null,
+   "meta": null,
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "no phrase by design: noindex page",
+    "GAP title: neither CEO doc has a title for this page",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/about/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": {
+    "text": "About Omnikom | Managed Real Estate Prospecting Teams",
+    "doc": "v2",
+    "line": 804,
+    "chars": 53,
+    "fits": true,
+    "coversPhrase": null,
+    "hasPrice": false
+   },
+   "meta": {
+    "text": "Learn why Omnikom makes real estate cold calling simpler: dedicated callers, prospecting data, quality assurance, and structured seller lead handoff under one managed service.",
+    "doc": "v1",
+    "line": 655,
+    "chars": 175,
+    "fits": false,
+    "coversPhrase": null,
+    "hasPrice": false
+   },
+   "otherTitles": [
+    {
+     "text": "About Omnikom | Managed Real Estate Cold Calling Teams",
+     "doc": "v1",
+     "line": 654,
+     "chars": 54,
+     "fits": true,
+     "coversPhrase": null,
+     "hasPrice": false
+    },
+    {
+     "text": "About Omnikom — Managed Real Estate Cold Calling",
+     "doc": "v1",
+     "line": 1060,
+     "chars": 48,
+     "fits": true,
+     "coversPhrase": null,
+     "hasPrice": false
+    }
+   ],
+   "otherMetas": [],
+   "flags": [
+    "no phrase by design: a company page: no service phrase; brand searches are the only match (see the brand rows in search-data.json)",
+    "META OVER 160: 175 chars (closest)"
+   ]
+  },
+  {
+   "path": "/faq/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": null,
+   "meta": null,
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "no phrase by design: many questions, not one phrase: see the question list",
+    "GAP title: neither CEO doc has a title for this page",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/privacy/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": null,
+   "meta": null,
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "no phrase by design: legal page: no target phrase",
+    "GAP title: neither CEO doc has a title for this page",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/terms/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": null,
+   "meta": null,
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "no phrase by design: legal page: no target phrase",
+    "GAP title: neither CEO doc has a title for this page",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/cookies/",
+   "phrase": null,
+   "runnersUp": [],
+   "title": null,
+   "meta": null,
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "no phrase by design: legal page: no target phrase",
+    "GAP title: neither CEO doc has a title for this page",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  },
+  {
+   "path": "/compliance/",
+   "phrase": {
+    "phrase": "tcpa real estate cold calling rules",
+    "level": "L1-unaware",
+    "score": 41.9,
+    "lists": 1,
+    "google": 1,
+    "bing": 0,
+    "why": "legal phrases (a trust page: people asking this are mostly not buyers)"
+   },
+   "runnersUp": [
+    "is cold calling legal for real estate agents (41.9)",
+    "do not call list real estate cold calling list (41.9)",
+    "is real estate cold calling legal (38.2)"
+   ],
+   "title": null,
+   "meta": null,
+   "otherTitles": [],
+   "otherMetas": [],
+   "flags": [
+    "THIN: the phrase appears in 1 autocomplete list(s) only",
+    "GAP title: neither CEO doc has a title for this page",
+    "GAP meta: neither CEO doc has a meta description for this page"
+   ]
+  }
+ ]
+}

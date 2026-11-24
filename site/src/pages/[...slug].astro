@@ -1,0 +1,39 @@
+---
+/** The one page template: every page is its JSON's sections, in order, through Section. Nested paths (/vs/<slug>/, /situations/<slug>/) come from the page's own "path". */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { loadPages, type LoadedPage } from "../lib/pages";
+import { IS_PREVIEW } from "../lib/env";
+import { sectionRenders } from "../lib/items";
+import { cssForKinds } from "../lib/kindcss";
+import { pageCrumbs, pageDescription, pageGraph, pageTitle } from "../lib/seo";
+
+export async function getStaticPaths() {
+  const pages = await loadPages();
+  return pages.map((p) => ({
+    params: { slug: p.page.path === "/" ? undefined : p.page.path.slice(1, -1) },
+    props: p,
+  }));
+}
+type Props = LoadedPage;
+const { page, fixture } = Astro.props;
+/** Title: the doc pick, else "<H1 text> | Omnikom". Description: the doc pick, else the first verbatim lede/body sentence of 160 characters or fewer, else none (lib/seo.ts). */
+const title = pageTitle(page);
+const description = pageDescription(page);
+const crumbs = pageCrumbs(page);
+const graph = pageGraph(page, Astro.site!);
+/** Only the section kinds this build renders on this page contribute CSS (gap sections draw in preview only). */
+const kindCss = cssForKinds(page.sections.filter((s) => (s.kind === "gap" ? IS_PREVIEW : sectionRenders(s))).map((s) => s.kind));
+/** Motion sheet: at most two mark moments a page. The home logo intro is one; price peek and cta-band ring take the rest in order. */
+let budget = page.path === "/" ? 1 : 2;
+const animate = page.sections.map((s) => {
+  if (s.kind !== "price" && s.kind !== "cta-band") return false;
+  if (!sectionRenders(s)) return false; // not rendered in this build: spends nothing
+  if (budget <= 0) return false;
+  budget -= 1;
+  return true;
+});
+---
+<BaseLayout title={title} description={description} path={page.path} noindex={page.noindex} fixture={fixture} graph={graph} crumbs={crumbs} copyNew={page.copy === "new"} kindCss={kindCss}>
+  {page.sections.map((s, i) => <Section s={s} animateMark={animate[i]} />)}
+</BaseLayout>

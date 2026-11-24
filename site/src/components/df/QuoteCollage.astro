@@ -1,0 +1,33 @@
+---
+/** Overlapping tilted quote cards behind a centred heading; the middle card sits flat and on top (design-farm QuoteCollage).
+ *  Slots: "heading" (centred block above), default (the foot under the cards). Cards are only ever labelled slots here. */
+interface Quote { quote: string; name: string; role: string; placeholder?: boolean }
+interface Props { quotes?: Quote[] }
+const { quotes = [] } = Astro.props;
+const mid = Math.floor(quotes.length / 2);
+---
+<div class="ds-collage">
+  <div class="ds-collage__heading"><slot name="heading" /></div>
+  {quotes.length > 0 && (
+    <ul class="ds-collage__cards">
+      {quotes.map((q, i) => {
+        const off = i - mid;
+        return (
+          <li
+            class:list={["ds-collage__card", off === 0 && "is-featured", off < 0 && "is-left", off > 0 && "is-right", q.placeholder && "is-placeholder", Math.abs(off) === 2 && "is-outer"]}
+            style={`--ds-tilt:${off === 0 ? 0 : off * 3.2}deg;--ds-lift:${Math.abs(off) * 14}px`}
+          >
+            <blockquote>
+              <p class="ds-collage__quote">{q.quote}</p>
+              <footer>
+                <span class="ds-collage__name">{q.name}</span>
+                <span class="ds-collage__role">{q.role}</span>
+              </footer>
+            </blockquote>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+  {Astro.slots.has("default") && <div class="ds-collage__foot"><slot /></div>}
+</div>

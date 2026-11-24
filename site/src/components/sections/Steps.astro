@@ -1,0 +1,25 @@
+---
+/** steps: the design-farm StepFlow (pill, small visual card, title, sentence, dashed connectors). */
+import { inline } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import SectionHead from "../SectionHead.astro";
+import Actions from "../Actions.astro";
+import Body from "../Body.astro";
+import StepFlow from "../df/StepFlow.astro";
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const steps = visibleItems(s.items);
+---
+<SectionShell s={s} gate={gate} class="steps">
+  <SectionHead s={s} />
+  <Body body={s.body} />
+  <StepFlow steps={steps} />
+  <Actions cta={s.cta} secondary={s.secondaryCta} />
+  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+</SectionShell>

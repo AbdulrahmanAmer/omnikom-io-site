@@ -1,0 +1,210 @@
+{
+  "id": "how-it-works",
+  "path": "/how-it-works/",
+  "title": "How Omnikom Real Estate Cold Calling Works",
+  "description": "See how Omnikom builds a dedicated real estate cold calling operation: market targeting, caller setup, compliant outreach, seller qualification, CRM handoff and QA.",
+  "descriptionClaims": [
+    "C-10",
+    "C-23",
+    "C-24"
+  ],
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "You Choose the Market. We Run the Calling Operation.",
+      "body": [
+        "Getting a dedicated caller should not mean taking on another management job. Here's how Omnikom puts the team, tools, and process in place.",
+        "You focus on the deals. We handle the prospecting."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L454-458; v1 L428"
+    },
+    {
+      "kind": "steps",
+      "id": "steps",
+      "items": [
+        {
+          "title": "Tell Us About Your Business.",
+          "body": "We start with a straightforward conversation about your target cities or counties, property criteria, ideal seller, preferred calling schedule, and how your team handles opportunities today."
+        },
+        {
+          "title": "We Prepare Your Campaign.",
+          "body": "We align scripts and calling rules, organize eligible property-owner records, prepare the calling tools, and assign a caller trained for the work.",
+          "claim": "C-07"
+        },
+        {
+          "title": "Your Dedicated Caller Gets to Work.",
+          "body": "Your caller prospectively contacts property owners within the campaign's approved hours and rules, records conversations, and identifies relevant seller interest.",
+          "claim": "C-28"
+        },
+        {
+          "title": "Opportunities Reach Your Pipeline.",
+          "body": "When a prospect meets your agreed lead standard, the seller context, property information, notes, and follow-up recommendation are delivered through the agreed process.",
+          "claim": "C-24"
+        },
+        {
+          "title": "Review, Learn, and Improve.",
+          "body": "You receive activity and lead reporting so you can see how the campaign is progressing. We review the feedback, coach the caller, and improve targeting and approach where appropriate.",
+          "claim": "C-25"
+        }
+      ],
+      "claims": [
+        "C-23"
+      ],
+      "src": "v2 L460-486; v1 L432-462"
+    },
+    {
+      "kind": "cards",
+      "id": "step-details",
+      "copy": "new",
+      "tone": "paper",
+      "heading": "What Happens in Each Step",
+      "items": [
+        {
+          "title": "Tell Us About Your Business",
+          "body": "**You provide:** Market focus, qualification criteria, approved business contact details, your CRM preference, and a team member who can receive leads.\n\nTell us which markets you serve, the types of properties you're targeting, and what makes a seller opportunity valuable to your business. Whether you're looking for potential listings or off-market acquisitions, we tailor your calling brief to your objectives.\n\n**We'll align on:** locations, property types, owner profiles, target exclusions, contact rules, scripts, qualification questions, and lead handoff preferences.",
+          "span": 3
+        },
+        {
+          "title": "We Prepare Your Campaign",
+          "body": "You do not have to assemble a dialer, training program, QA process, and data workflow from different providers.\n\nOmnikom prepares the approved target data and dialing process, assigns your dedicated caller, and sets up campaign supervision and lead capture. Your operation is managed by a team—not left for you to troubleshoot.\n\n**Included:** caller assignment, approved scripts, dialer, data workflow, lead organization, and quality monitoring.",
+          "claim": "C-07",
+          "span": 3
+        },
+        {
+          "title": "Your Dedicated Caller Gets to Work",
+          "body": "We provide supervision, monitor quality, and adjust the workflow as the campaign develops.\n\nYour caller works through the approved campaign, introduces your business appropriately, and identifies whether a homeowner has relevant selling interest. Every meaningful conversation is documented, not simply counted as a dial.\n\n**We look to understand:** ownership and property context, whether selling is being considered, motivation when voluntarily shared, timing, relevant property facts, and the best next step.",
+          "claim": "C-28",
+          "span": 2
+        },
+        {
+          "title": "Opportunities Reach Your Pipeline",
+          "body": "You decide what to do next. Your sales or acquisition team owns the relationship and any licensed or transactional work.\n\nPotential seller opportunities are organized against agreed criteria and handed to you with the context you need for timely follow-up.\n\n**A lead handoff can contain:** owner/contact details, property information, conversation summary, stated seller interest, timeline, notes, call date, assigned caller, and recommended follow-up.\n\nWe only label a conversation qualified when it meets the agreed criteria. A voicemail, unanswered call, generic database record, or uninterested owner is not a qualified seller opportunity.",
+          "claim": "C-24",
+          "span": 2
+        },
+        {
+          "title": "Review, Learn, and Improve",
+          "body": "Successful outbound prospecting takes consistency. We review campaign activity and call quality, refine the workflow within approved rules, and make reporting part of the service—not something you chase.\n\n**You get:** visibility into calling activity, conversations, qualified opportunities, common objections, and next steps.",
+          "claim": "C-25",
+          "span": 2
+        }
+      ],
+      "src": "v2 L460-486; v1 L432-462"
+    },
+    {
+      "kind": "checklist",
+      "id": "rhythm",
+      "heading": "A Simple 30/60/90-Day Operating Rhythm",
+      "items": [
+        {
+          "title": "First 30 days: Establish the baseline.",
+          "body": "Align market, data, script, call quality, and handoff rules. Collect useful feedback from the first conversations."
+        },
+        {
+          "title": "By 60 days: Refine the approach.",
+          "body": "Review targeting, objections, disposition patterns, lead quality, and how quickly your team responds to opportunities."
+        },
+        {
+          "title": "By 90 days: Evaluate the operation.",
+          "body": "Assess campaign performance, coverage, the economics of seller follow-up, and whether to add capacity or shift the market strategy."
+        }
+      ],
+      "microcopy": "These are review milestones, not promised lead volumes or transaction outcomes.",
+      "claims": [
+        "C-30"
+      ],
+      "src": "v2 L488-496",
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "who-does-what",
+      "heading": "You Make the Real Estate Decisions. We Handle the Calling Work.",
+      "items": [
+        {
+          "title": "Omnikom handles",
+          "body": "Caller staffing, prospect data workflow, dialer and campaign execution, QA, coaching, documentation and lead handoff.",
+          "claim": "C-07"
+        },
+        {
+          "title": "Your team handles",
+          "body": "Markets and strategy approval, licensed real estate activity, valuation, negotiating, offers, contracts and closing."
+        }
+      ],
+      "cta": {
+        "label": "Build My Calling Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L498-503"
+    },
+    {
+      "kind": "comparison",
+      "id": "who-does-what-table",
+      "tone": "paper",
+      "heading": "Who Does What?",
+      "columns": [
+        "Omnikom",
+        "Your team"
+      ],
+      "rows": [
+        [
+          "Caller assignment, management, and QA",
+          "Target market and buying/listing criteria approval"
+        ],
+        [
+          "Approved data preparation and calling",
+          "Timely response to seller opportunities"
+        ],
+        [
+          "Lead notes and agreed CRM handoff",
+          "Appointments, property evaluations, offers"
+        ],
+        [
+          "Campaign reporting and feedback",
+          "Negotiations, licensed activities, closings"
+        ]
+      ],
+      "claims": [
+        "C-07"
+      ],
+      "src": "v1 L464-471"
+    },
+    {
+      "kind": "prose",
+      "id": "why-operation",
+      "tone": "band",
+      "heading": "Why an Entire Operation Beats Just Hiring a Caller.",
+      "body": [
+        "Hiring a caller is one task. Making the caller productive requires approved prospecting data, dialing tools, oversight, clear qualification standards, and reliable lead delivery. Omnikom puts those parts together so you don't have to."
+      ],
+      "cta": {
+        "label": "See Pricing",
+        "href": "/pricing/"
+      },
+      "secondaryCta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "claims": [
+        "C-07"
+      ],
+      "src": "v1 L473-477"
+    },
+    {
+      "kind": "prose",
+      "id": "prospecting-note",
+      "heading": "A Note on Real Estate Prospecting",
+      "body": [
+        "Cold calling performance depends on the market, quality and eligibility of records, prospect receptiveness, legal restrictions, and the client's follow-up. Our role is to operate the calling process professionally, not to promise a transaction outcome."
+      ],
+      "src": "v1 L479-481"
+    }
+  ]
+}

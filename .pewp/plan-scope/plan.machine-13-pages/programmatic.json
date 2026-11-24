@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "generatedAt": "2026-11-23",
+ "gate": {
+  "minWords": 1000,
+  "minUniqueWords": 600,
+  "minLocalFacts": 5,
+  "maxSimilarity": 0.4,
+  "shingleSize": 5,
+  "basis": "CODE-NEEDS-SEO §6: about 1,000 words of non-template text, publish blocked when a page is more than ~40% identical to another page of the template; MH M-05"
+ },
+ "definitions": {
+  "uniqueWords": "words of the page not inside any 5-word run that also appears on another page of the same group",
+  "similarity": "share of the page's 5-word runs that also appear on another page of the group",
+  "localFact": "a record value from programmatic-data.json that appears in the page text and carries a source and a date"
+ },
+ "source": {
+  "status": "TO DECIDE",
+  "description": "Choose where each page's local facts come from (public records, census tables, the owner's own notes). Every fact needs a source and a date. No MLS feed unless the business's rules allow it.",
+  "recordsFile": "plan/programmatic-data.json"
+ },
+ "groups": []
+}

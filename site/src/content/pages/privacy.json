@@ -1,0 +1,270 @@
+{
+  "id": "privacy",
+  "path": "/privacy/",
+  "title": "Privacy Policy | Omnikom",
+  "description": "How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Privacy Policy",
+      "src": "v2 L875",
+      "body": [
+        "This policy explains what information Omnikom collects through this website and our contact form, how we use it, and the choices you have. It covers our U.S. real estate cold calling service."
+      ],
+      "copy": "new"
+    },
+    {
+      "kind": "cards",
+      "id": "at-a-glance",
+      "copy": "new",
+      "tone": "paper",
+      "heading": "At a Glance",
+      "items": [
+        {
+          "title": "What we collect",
+          "label": "From the contact form",
+          "list": [
+            "Name, company, email and phone",
+            "Role, market, callers, goal and CRM",
+            "Your contact choices",
+            "Page and campaign tags",
+            "Browser type and referrer"
+          ],
+          "visual": "checklist",
+          "span": 2
+        },
+        {
+          "title": "How we use it",
+          "label": "Only for your request",
+          "list": [
+            "Answer your request",
+            "Discuss scope and onboarding",
+            "Send meeting details",
+            "Follow up on your contact choices"
+          ],
+          "visual": "checklist",
+          "span": 2
+        },
+        {
+          "title": "Your choices",
+          "label": "Any time",
+          "list": [
+            "Ask to see, correct or delete",
+            "Reply STOP to end texts",
+            "Withdraw any consent"
+          ],
+          "visual": "checklist",
+          "span": 2,
+          "claim": "C-39"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "scope",
+      "copy": "new",
+      "heading": "Who This Policy Covers",
+      "body": [
+        "This policy applies to visitors to omnikom.io and to people who send us a request through the contact form. It is written for the United States and in English only.",
+        "Omnikom provides dedicated outbound calling teams to real estate professionals. This website is where those professionals learn about the service and contact us."
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "collect",
+      "copy": "new",
+      "heading": "Information We Collect",
+      "body": [
+        "**What you give us.** When you use the contact form we receive your name, company, email address, phone number, role, market, how many callers you want, your goal, your CRM, and anything you write in the details box.",
+        "**Your contact choices.** The form has four optional boxes for email, phone calls, text messages and AI-assisted contact. They start unchecked. We keep a record of what you chose and when.",
+        "**Information sent by your browser.** When you submit the form we also receive the page you were on, any campaign tags in the link you came from, your browser type, the referring page, and the time of the request. We also receive your network address, which is kept with your consent record and used to protect the form from abuse."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "prospects",
+      "copy": "new",
+      "heading": "Information About Property Owners",
+      "body": [
+        "Our callers contact property owners on behalf of our clients. The records used for that work come through the agreed data workflow, and every list must satisfy the applicable consent, privacy, suppression, and outreach policies before use. Owners can ask us to stop contacting them at any time."
+      ],
+      "claims": [
+        "C-28"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "use",
+      "copy": "new",
+      "heading": "How We Use Information",
+      "body": [
+        "We use what you send to answer your request, discuss campaign scope and onboarding, send meeting details, and follow up using the contact choices you made."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "share",
+      "copy": "new",
+      "heading": "Who We Share It With",
+      "body": [
+        "We share information only with service providers that help us run the website and the form, such as hosting and security, form storage, and the calling and CRM tools we use to follow up. We may also share it when the law requires.",
+        "We do not sell personal information."
+      ],
+      "claims": [
+        "C-38"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "sms",
+      "copy": "new",
+      "heading": "Text Messages and Mobile Information",
+      "body": [
+        "If you tick the text message box, we may text you about your request, including meeting confirmations and reminders. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.",
+        "Consent is not a condition of purchase. You can withdraw it at any time."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "sms-sharing",
+      "copy": "new",
+      "heading": "Mobile Opt-In Data",
+      "body": [
+        "Mobile opt-in data and text messaging consent are not shared with third parties or affiliates for marketing or promotional purposes."
+      ],
+      "claims": [
+        "C-41"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "ai-calls",
+      "copy": "new",
+      "heading": "AI-Assisted Contact and Call Recording",
+      "body": [
+        "If you tick the AI assistant box, we may use automated technology, including an AI-generated voice, to call or text you to confirm your needs and book a meeting. Calls may be recorded. You can withdraw this consent at any time."
+      ],
+      "claims": [
+        "C-40"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "cookies",
+      "copy": "new",
+      "heading": "Cookies and Similar Technology",
+      "body": [
+        "Our website sets no first-party cookies and uses no analytics or advertising trackers. It keeps campaign tags in your browser for the length of your visit. Read the Cookies page for the details."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "prose",
+      "id": "retention",
+      "copy": "new",
+      "heading": "How Long We Keep It",
+      "body": [
+        "We keep contact form records only for as long as we need them to handle your request and to keep a record of your consent, and then delete them."
+      ],
+      "claims": [
+        "C-34"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "security",
+      "copy": "new",
+      "heading": "How We Protect It",
+      "body": [
+        "We use reasonable technical and organizational measures to protect information, but no system is perfectly secure."
+      ],
+      "claims": [
+        "C-37"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "choices",
+      "copy": "new",
+      "heading": "Your Choices and Rights",
+      "body": [
+        "You can ask us to show you the information we hold about you, correct it, delete it, or stop contacting you. Depending on the state where you live, you may have additional privacy rights. Use the contact page to make a request and we will respond.",
+        "To stop texts, reply STOP. To stop calls or email, tell us through the contact page or on the call."
+      ],
+      "tone": "paper",
+      "claims": [
+        "C-39"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "children",
+      "copy": "new",
+      "heading": "Children",
+      "body": [
+        "This website is for business users. It is not directed to children under thirteen and we do not knowingly collect their information."
+      ],
+      "claims": [
+        "C-37"
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "changes",
+      "copy": "new",
+      "heading": "Changes to This Policy",
+      "body": [
+        "We may update this policy. The effective date at the top of the final version tells you when it last changed."
+      ],
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "key-details",
+      "copy": "new",
+      "heading": "Details to Be Confirmed",
+      "lede": "These are filled in before launch.",
+      "claims": [
+        "C-42"
+      ],
+      "items": [
+        {
+          "title": "Effective date",
+          "body": "[Effective date: to be confirmed]"
+        },
+        {
+          "title": "Legal entity name and address",
+          "body": "[Legal entity name and mailing address: to be confirmed]"
+        },
+        {
+          "title": "Retention period",
+          "body": "[Retention period: to be confirmed]"
+        }
+      ]
+    },
+    {
+      "kind": "cta-band",
+      "id": "contact-us",
+      "copy": "new",
+      "heading": "Questions About This Page?",
+      "body": [
+        "Tell us what you need through the contact form and our team will follow up."
+      ],
+      "cta": {
+        "label": "Contact Us",
+        "href": "/contact/"
+      }
+    },
+    {
+      "kind": "gap",
+      "id": "legal-text-missing",
+      "gap": "This privacy policy is a draft; a lawyer has not reviewed it yet, and the effective date, how long records are kept, and the company's legal name and address are still to be filled in. Who supplies it: the owner and a lawyer."
+    }
+  ]
+}

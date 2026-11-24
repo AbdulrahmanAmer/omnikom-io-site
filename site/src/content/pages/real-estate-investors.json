@@ -1,0 +1,190 @@
+{
+  "id": "real-estate-investors",
+  "path": "/real-estate-investors/",
+  "title": "Cold Calling for Real Estate Investors | Omnikom",
+  "description": "Dedicated outbound callers who reach property owners in your target markets and record potential seller interest. $1,299 per caller/month.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Find Potential Off-Market Sellers While You Focus on Acquisitions.",
+      "body": [
+        "Finding your next property takes more than checking listings. Direct conversations with owners can uncover opportunities that deserve a closer look.",
+        "Omnikom gives you dedicated outbound prospecting capacity aligned with your market and investment criteria. Our team manages the calling and records useful conversations; yours evaluates the assets and makes the decisions."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L776-782"
+    },
+    {
+      "kind": "cards",
+      "id": "buy-box",
+      "items": [
+        {
+          "title": "Your Buy Box Sets the Direction.",
+          "body": "Define target locations, property types and relevant seller situations. We organize the calling workflow around your approved acquisition strategy."
+        },
+        {
+          "title": "All the Moving Parts Are Managed Together.",
+          "body": "Caller, data, dialer, QA, lead documentation and reporting are supported through one accountable service.",
+          "claim": "C-07"
+        },
+        {
+          "title": "You Own the Investment Decision.",
+          "body": "We do not promise off-market inventory, negotiate acquisition contracts, or substitute for local licensed professionals. We help you start conversations and organize the follow-up."
+        }
+      ],
+      "src": "v2 L784-794"
+    },
+    {
+      "kind": "prose",
+      "id": "audience-card",
+      "eyebrow": "Investors & Acquisition Teams",
+      "heading": "Built for the People Who Find, List, and Buy Real Estate.",
+      "body": [
+        "Prospect for potential acquisitions based on your buy box, target locations, and property criteria. Let your dealmakers spend more time underwriting and negotiating."
+      ],
+      "src": "v1 L259-271",
+      "tone": "band"
+    },
+    {
+      "kind": "checklist",
+      "id": "investor-callers",
+      "heading": "Cold Calling for Real Estate Investors & Acquisitions Teams",
+      "lede": "Spend More Time Evaluating Deals. Less Time Chasing Conversations.",
+      "body": [
+        "Whether you acquire rentals or look for value-add properties, direct owner outreach takes consistent work. Omnikom helps your investment team reach owners in your target markets, record potential seller interest, and keep opportunities organized for your own underwriting and follow-up."
+      ],
+      "items": [
+        {
+          "title": "Campaigns aligned to a buy box"
+        },
+        {
+          "title": "owner outreach"
+        },
+        {
+          "title": "documented opportunity details"
+        },
+        {
+          "title": "a managed prospecting operation"
+        }
+      ],
+      "src": "v1 L799-804",
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "included",
+      "heading": "Everything You Need. One Monthly Price.",
+      "items": [
+        {
+          "title": "A dedicated full-time caller",
+          "body": "A real estate-trained, fluent-English caller assigned to your business.",
+          "claim": "C-04",
+          "span": 4,
+          "tone": "inverse"
+        },
+        {
+          "title": "10,000 skip-traced records per caller, per month",
+          "body": "Property-owner contact data for agreed target markets, with data processing and list hygiene.",
+          "claim": "C-05",
+          "span": 2
+        },
+        {
+          "title": "Professional multiline dialer",
+          "body": "The calling technology your team uses to work through approved lists efficiently, subject to law and campaign settings.",
+          "claim": "C-23",
+          "span": 3
+        },
+        {
+          "title": "Caller management and quality assurance",
+          "body": "Supervision, call monitoring/reviews, feedback, coaching, and adherence to approved scripts.",
+          "claim": "C-23",
+          "span": 3
+        },
+        {
+          "title": "CRM-ready lead handoff",
+          "body": "A dedicated campaign lead workspace plus structured delivery into the client's existing CRM through agreed integration/import, or another approved handoff method.",
+          "claim": "C-10",
+          "span": 3
+        },
+        {
+          "title": "Activity and performance reporting",
+          "body": "Visibility into outreach activity, meaningful conversations, seller interest, qualified opportunities, and follow-up actions.",
+          "claim": "C-25",
+          "span": 3
+        }
+      ],
+      "src": "v1 L91-98, L762"
+    },
+    {
+      "kind": "price",
+      "id": "price-line",
+      "lede": "Dedicated real estate cold caller: $1,299/month.",
+      "cta": {
+        "label": "Get Started",
+        "href": "/contact/"
+      },
+      "claims": [
+        "C-15"
+      ],
+      "src": "v2 L796"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "tone": "paper",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "title": "What markets can you prospect?",
+          "body": "Tell us your target states and counties. We review the campaign's feasibility, data availability, relevant outreach rules, schedule and staffing coverage before accepting it."
+        },
+        {
+          "title": "How do you know when a seller is qualified?",
+          "body": "We use the definition agreed with you. A useful seller opportunity typically involves relevant owner interest and enough context for your team to decide on next steps. Simply answering a call is not enough.",
+          "claim": "C-24"
+        },
+        {
+          "title": "Do you close deals or negotiate with sellers?",
+          "body": "No. Offers, negotiation, licensed representation, legal advice and closing remain with the client and their appropriately authorized professionals."
+        },
+        {
+          "title": "Can I provide my own lists?",
+          "body": "Yes, subject to a data review, campaign fit, lawful sourcing and outreach restrictions. We'll align the qualification criteria and handling rules before dialing.",
+          "claim": "C-29"
+        },
+        {
+          "title": "Can you guarantee a certain number of motivated seller leads?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up. We commit to a managed process and transparent campaign reporting, not a fixed lead or deal count."
+        }
+      ],
+      "cta": {
+        "label": "Read All FAQs",
+        "href": "/faq/"
+      },
+      "src": "v2 L923-1031"
+    },
+    {
+      "kind": "cta-band",
+      "id": "final-cta",
+      "heading": "Not Just a Caller. A Fully Managed Prospecting Operation.",
+      "body": [
+        "One caller or an entire team. One straightforward monthly rate. Omnikom handles the operation."
+      ],
+      "cta": {
+        "label": "Hire My Acquisition Caller",
+        "href": "/contact/"
+      },
+      "secondaryCta": {
+        "label": "See How It Works",
+        "href": "/how-it-works/"
+      },
+      "src": "v2 L1353, L1370; v1 L806"
+    }
+  ]
+}

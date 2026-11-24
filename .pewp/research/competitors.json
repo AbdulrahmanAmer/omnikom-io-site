@@ -1,0 +1,417 @@
+{
+ "step": "competitors",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:57:32.207Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "licenceDetect": {
+  "from": "the default (a real-estate licence number): no industry pack with licenceDetect",
+  "kinds": [
+   "DRE",
+   "NMLS",
+   "CFL",
+   "DFPI"
+  ]
+ },
+ "audited": [
+  "assistantly.com",
+  "akcallers.com"
+ ],
+ "blockedSites": [],
+ "sites": [
+  {
+   "domain": "assistantly.com",
+   "input": "assistantly.com",
+   "fetchedAt": "2026-11-23T11:57:32.134Z",
+   "finalUrl": "https://assistantly.com/",
+   "status": 200,
+   "error": null,
+   "note": null,
+   "xRobotsTag": null,
+   "page": {
+    "title": "Assistantly · Hire proven global talent",
+    "description": "Get matched to a multi-skilled, AI-powered Unicorn Assistant in days—not weeks. These aren't task-doers—they're founder-minded operators trained across admin, ops, marketing & CX. Built to flex. Engineered to scale. #igotit #unlockyourunicorn #foundersupport",
+    "canonical": null,
+    "canonicalPointsElsewhere": null,
+    "robotsMeta": null,
+    "noindex": false,
+    "h1": [
+     "Hire proven global talent, matched to how you work"
+    ],
+    "h2": [
+     "Every bad hire you've made passed the interview",
+     "Everything a great hire needs, from day one to 100 and beyond",
+     "Meet the talent before you commit",
+     "Hire in three steps",
+     "Leaders who stopped guessing",
+     "How do you actually lead?",
+     "Priced around the person",
+     "Questions leaders ask first",
+     "Find your Unicorn"
+    ],
+    "words": 2249,
+    "mainWords": 2240,
+    "internalLinks": 37,
+    "externalLinks": 17,
+    "internalPaths": [
+     "/",
+     "/process",
+     "/pricing",
+     "/industries",
+     "/industries/accounting",
+     "/industries/property-management",
+     "/industries/real-estate",
+     "/industries/insurance",
+     "/industries/ecommerce",
+     "/industries/agencies",
+     "/industries/trades",
+     "/industries/legal",
+     "/industries/healthcare",
+     "/reviews",
+     "/careers",
+     "/leadership-avatar",
+     "/blog",
+     "/case-studies",
+     "/about-us",
+     "/privacy-policy",
+     "/terms-and-conditions"
+    ],
+    "equalHousing": false,
+    "licence": [],
+    "licences": [],
+    "googleVerified": false,
+    "bingVerified": false,
+    "trust": {
+     "googleBusinessLink": false,
+     "reviewWidget": []
+    },
+    "platform": "unknown"
+   },
+   "schema": {
+    "jsonLdBlocks": 0,
+    "unparsable": 0,
+    "types": [],
+    "questions": 0,
+    "reviews": 0,
+    "business": []
+   },
+   "robotsTxt": "present",
+   "crawlers": {
+    "Googlebot": "allowed (* rule) - Google Search + AI Overviews",
+    "Bingbot": "allowed (* rule) - Bing + Copilot + ChatGPT search (Bing index)",
+    "OAI-SearchBot": "allowed (* rule) - ChatGPT search",
+    "ChatGPT-User": "allowed (* rule) - ChatGPT browsing for a user",
+    "GPTBot": "allowed (* rule) - OpenAI training",
+    "Claude-SearchBot": "allowed (* rule) - Claude search",
+    "Claude-User": "allowed (* rule) - Claude browsing for a user",
+    "ClaudeBot": "allowed (* rule) - Anthropic training",
+    "PerplexityBot": "allowed (* rule) - Perplexity search",
+    "Perplexity-User": "allowed (* rule) - Perplexity browsing for a user",
+    "Google-Extended": "allowed (* rule) - Gemini training opt-out (NOT AI Overviews)",
+    "Applebot-Extended": "allowed (* rule) - Apple training opt-out",
+    "Bytespider": "allowed (* rule) - ByteDance",
+    "CCBot": "allowed (* rule) - Common Crawl (feeds many AI models)"
+   },
+   "sitemap": {
+    "pages": 349,
+    "sitemapsRead": 3,
+    "medianLastmodDays": 12,
+    "errors": [],
+    "byKind": {
+     "other": 40,
+     "service": 3,
+     "blog": 161
+    }
+   },
+   "llms": {
+    "llms.txt": "none (HTTP 404)"
+   },
+   "samples": [
+    {
+     "kind": "service",
+     "path": "/about-us",
+     "status": 200,
+     "licences": [],
+     "title": "About · Assistantly",
+     "h1": "Unicorns aren't found They're made",
+     "words": 444,
+     "mainWords": 438,
+     "h2": [
+      "A different kind of story",
+      "Real people, real lives",
+      "Happy Unicorns mean thriving clients",
+      "Three beliefs we don't bend on",
+      "The people who take care of you and Unicorns",
+      "This is Assistantly"
+     ],
+     "schema": [],
+     "faqQuestions": 0,
+     "noindex": false,
+     "internalLinks": 35
+    }
+   ],
+   "jsOnlyRisk": "low",
+   "seconds": 0,
+   "cacheFiles": [
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\15d2c84c16ef1971e50d0873.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\332d85f913272dc45e3943c8.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\637892b3f6c3cb07f28b839c.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\418cf3a2c3be3c393d9610d4.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\203c5c2b5af0aefeec193b09.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\a8c42e4e5e8c230eed860fbd.json"
+   ],
+   "facts": {
+    "homeWords": {
+     "value": 2249,
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "words of visible text in the raw HTML of the home page"
+    },
+    "sitemapPages": {
+     "value": 349,
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "URLs in the sitemap(s)"
+    },
+    "sitemapMedianAgeDays": {
+     "value": 12,
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "days since lastmod, median"
+    },
+    "cityPages": {
+     "value": 0,
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "sitemap/home URLs classified as city pages"
+    },
+    "faqQuestions": {
+     "value": 0,
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "Question items in the home page JSON-LD"
+    },
+    "licences": {
+     "value": [],
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "licence statements read on the home page and the sampled pages (kinds from the industry pack, see licenceDetect)"
+    },
+    "schemaTypes": {
+     "value": [],
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "JSON-LD types on the home page"
+    },
+    "aiSearchBotsBlocked": {
+     "value": [],
+     "source": "competitor raw-HTML audit of assistantly.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.134Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\684718390f53b8f3d220b763.json",
+     "unit": "AI search crawlers blocked at the site root by robots.txt"
+    }
+   }
+  },
+  {
+   "domain": "akcallers.com",
+   "input": "akcallers.com",
+   "fetchedAt": "2026-11-23T11:57:32.169Z",
+   "finalUrl": "https://akcallers.com/",
+   "status": 200,
+   "error": null,
+   "note": null,
+   "xRobotsTag": null,
+   "page": {
+    "title": "AK Callers | Cold Calling & Lead Gen Virtual Assistants",
+    "description": "AK Callers offers expert cold calling & virtual assistant services for real estate, solar, and more. From lead generation to appointment setting, we help you close more deals with skilled, industry-specific callers.",
+    "canonical": "https://akcallers.com/",
+    "canonicalPointsElsewhere": false,
+    "robotsMeta": "max-image-preview:large",
+    "noindex": false,
+    "h1": [
+     "Close More Deals with Expert Cold Callers"
+    ],
+    "h2": [],
+    "words": 1469,
+    "mainWords": null,
+    "internalLinks": 46,
+    "externalLinks": 27,
+    "internalPaths": [
+     "/",
+     "/about",
+     "/industries",
+     "/plans",
+     "/insights",
+     "/contact",
+     "/booking",
+     "/privacy-policy",
+     "/terms-and-conditions",
+     "/refund-policy"
+    ],
+    "equalHousing": false,
+    "licence": [],
+    "licences": [],
+    "googleVerified": false,
+    "bingVerified": false,
+    "trust": {
+     "googleBusinessLink": false,
+     "reviewWidget": []
+    },
+    "platform": "unknown"
+   },
+   "schema": {
+    "jsonLdBlocks": 0,
+    "unparsable": 0,
+    "types": [],
+    "questions": 0,
+    "reviews": 0,
+    "business": []
+   },
+   "robotsTxt": "present",
+   "crawlers": {
+    "Googlebot": "allowed (* rule) - Google Search + AI Overviews",
+    "Bingbot": "allowed (* rule) - Bing + Copilot + ChatGPT search (Bing index)",
+    "OAI-SearchBot": "allowed (* rule) - ChatGPT search",
+    "ChatGPT-User": "allowed (* rule) - ChatGPT browsing for a user",
+    "GPTBot": "allowed (* rule) - OpenAI training",
+    "Claude-SearchBot": "allowed (* rule) - Claude search",
+    "Claude-User": "allowed (* rule) - Claude browsing for a user",
+    "ClaudeBot": "allowed (* rule) - Anthropic training",
+    "PerplexityBot": "allowed (* rule) - Perplexity search",
+    "Perplexity-User": "allowed (* rule) - Perplexity browsing for a user",
+    "Google-Extended": "allowed (* rule) - Gemini training opt-out (NOT AI Overviews)",
+    "Applebot-Extended": "allowed (* rule) - Apple training opt-out",
+    "Bytespider": "allowed (* rule) - ByteDance",
+    "CCBot": "allowed (* rule) - Common Crawl (feeds many AI models)"
+   },
+   "sitemap": {
+    "pages": 19,
+    "sitemapsRead": 1,
+    "medianLastmodDays": null,
+    "errors": [],
+    "byKind": {
+     "other": 17,
+     "service": 1,
+     "contact": 1
+    }
+   },
+   "llms": {
+    "llms.txt": "none (HTTP 404)"
+   },
+   "samples": [
+    {
+     "kind": "service",
+     "path": "/about",
+     "status": 200,
+     "licences": [],
+     "title": "AK Callers | Cold Calling & Lead Gen Virtual Assistants",
+     "h1": "About AK Callers",
+     "words": 392,
+     "mainWords": null,
+     "h2": [],
+     "schema": [],
+     "faqQuestions": 0,
+     "noindex": false,
+     "internalLinks": 48
+    },
+    {
+     "kind": "contact",
+     "path": "/contact",
+     "status": 200,
+     "licences": [],
+     "title": "AK Callers | Cold Calling & Lead Gen Virtual Assistants",
+     "h1": "Get In Touch",
+     "words": 316,
+     "mainWords": null,
+     "h2": [],
+     "schema": [],
+     "faqQuestions": 0,
+     "noindex": false,
+     "internalLinks": 45
+    }
+   ],
+   "jsOnlyRisk": "low",
+   "seconds": 0,
+   "cacheFiles": [
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\92090ff426ab0e5ddd9607e7.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\8984ce79d2fabb6bf59e24a7.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\6a8a86c167f21593a487b31f.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\3f834e5518daedc0222a482e.json",
+    "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\14b471ec6954d56071eb064c.json"
+   ],
+   "facts": {
+    "homeWords": {
+     "value": 1469,
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "words of visible text in the raw HTML of the home page"
+    },
+    "sitemapPages": {
+     "value": 19,
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "URLs in the sitemap(s)"
+    },
+    "sitemapMedianAgeDays": {
+     "value": null,
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "days since lastmod, median"
+    },
+    "cityPages": {
+     "value": 0,
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "sitemap/home URLs classified as city pages"
+    },
+    "faqQuestions": {
+     "value": 0,
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "Question items in the home page JSON-LD"
+    },
+    "licences": {
+     "value": [],
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "licence statements read on the home page and the sampled pages (kinds from the industry pack, see licenceDetect)"
+    },
+    "schemaTypes": {
+     "value": [],
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "JSON-LD types on the home page"
+    },
+    "aiSearchBotsBlocked": {
+     "value": [],
+     "source": "competitor raw-HTML audit of akcallers.com (research-competitors.mjs, robots.txt obeyed)",
+     "fetchedAt": "2026-11-23T11:57:32.169Z",
+     "cacheFile": "E:\\omnikom.io new website\\.pewp\\cache\\competitors\\cf0bafada01e463df7ce0a73.json",
+     "unit": "AI search crawlers blocked at the site root by robots.txt"
+    }
+   }
+  }
+ ],
+ "authority": {
+  "status": "blocked",
+  "why": "no complete Common Crawl release in the cache (D:/seo-kit-cache): run authority.mjs --release <id> once (about 11 GB), see doctor.mjs"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "generatedAt": "2026-11-23T14:50:38.459Z",
+ "source": "Google Trends web endpoints (trends.google.com/trends/api), geo=US, time='today 12-m', via the laptop's own connection (geo=US is a request parameter, so the numbers are still US interest)",
+ "anchor": "real estate cold calling services",
+ "batches": [],
+ "phrases": {},
+ "blocked": "429 on the cookie page"
+}

@@ -1,0 +1,22 @@
+---
+/** design-farm ChecklistPanel: small white panel, optional title row, check-marked lines. */
+import { inline } from "../../lib/text";
+interface Props { title?: string; meta?: string; items: string[]; columns?: 1 | 2; class?: string }
+const { title, meta, items, columns = 1, class: cls } = Astro.props;
+---
+<div class:list={["ds-checklist", cls]}>
+  {(title || meta) && (
+    <div class="ds-checklist__head">
+      <span set:html={inline(title)} />
+      {meta && <span class="ds-checklist__meta" set:html={inline(meta)} />}
+    </div>
+  )}
+  <ul class:list={["ds-checklist__list", columns === 2 && "ds-checklist__list--2"]}>
+    {items.map((it) => (
+      <li>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <span set:html={inline(it)} />
+      </li>
+    ))}
+  </ul>
+</div>

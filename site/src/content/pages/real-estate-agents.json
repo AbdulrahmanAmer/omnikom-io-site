@@ -1,0 +1,191 @@
+{
+  "id": "real-estate-agents",
+  "path": "/real-estate-agents/",
+  "title": "Cold Calling for Realtors & Real Estate Agents | Omnikom",
+  "description": "Dedicated cold callers for real estate agents who want to reach property owners, identify potential sellers and spend more time listing and closing.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "More Seller Conversations. More Time to Be an Agent.",
+      "body": [
+        "You build relationships, advise sellers, price homes, and negotiate deals. You shouldn't have to spend your whole week doing the prospecting that makes those opportunities possible.",
+        "Omnikom gives you a dedicated caller to reach property owners in your chosen market and identify relevant seller interest. We handle the calling operation; you handle the relationship."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L686-692"
+    },
+    {
+      "kind": "cards",
+      "id": "listing-business",
+      "items": [
+        {
+          "title": "Designed Around Your Listing Business.",
+          "body": "Tell us the neighborhoods, property types and homeowner profiles that matter. Your caller works from the approved campaign, documents seller responses and passes useful conversations to you for follow-up."
+        },
+        {
+          "title": "Everything Behind the Caller Is Included.",
+          "body": "Prospect data, dialer, caller management, QA, and CRM handoff are built into the service—not extra projects for you to manage.",
+          "claim": "C-07"
+        },
+        {
+          "title": "You Focus on the Appointment and the Listing.",
+          "body": "A homeowner's interest needs judgment, preparation, and professional follow-through. Your role starts with that opportunity. Our role is to help initiate the conversation."
+        }
+      ],
+      "src": "v2 L694-704"
+    },
+    {
+      "kind": "prose",
+      "id": "audience-card",
+      "eyebrow": "Real Estate Agents & Teams",
+      "heading": "Built for the People Who Find, List, and Buy Real Estate.",
+      "body": [
+        "Start more conversations with homeowners who may be thinking about selling. Build opportunities for future listings and appointments in your territory."
+      ],
+      "src": "v1 L259-271",
+      "tone": "band"
+    },
+    {
+      "kind": "checklist",
+      "id": "for-realtors",
+      "heading": "Cold Calling for Realtors & Real Estate Agents",
+      "lede": "Talk to More Homeowners. Build Your Next Listing Pipeline.",
+      "body": [
+        "Winning listings starts with conversations. Omnikom gives real estate agents and teams dedicated cold calling capacity to reach homeowners in their chosen territory, identify potential selling interest, and pass along the information needed for follow-up. We manage the calling operation, so you can spend more time meeting clients, preparing listings and closing transactions."
+      ],
+      "items": [
+        {
+          "title": "More direct owner conversations"
+        },
+        {
+          "title": "focus on target neighborhoods"
+        },
+        {
+          "title": "organized seller handoff"
+        },
+        {
+          "title": "less time managing prospecting"
+        }
+      ],
+      "src": "v1 L766-771",
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "included",
+      "heading": "Everything You Need. One Monthly Price.",
+      "items": [
+        {
+          "title": "A dedicated full-time caller",
+          "body": "A real estate-trained, fluent-English caller assigned to your business.",
+          "claim": "C-04",
+          "span": 4,
+          "tone": "inverse"
+        },
+        {
+          "title": "10,000 skip-traced records per caller, per month",
+          "body": "Property-owner contact data for agreed target markets, with data processing and list hygiene.",
+          "claim": "C-05",
+          "span": 2
+        },
+        {
+          "title": "Professional multiline dialer",
+          "body": "The calling technology your team uses to work through approved lists efficiently, subject to law and campaign settings.",
+          "claim": "C-23",
+          "span": 3
+        },
+        {
+          "title": "Caller management and quality assurance",
+          "body": "Supervision, call monitoring/reviews, feedback, coaching, and adherence to approved scripts.",
+          "claim": "C-23",
+          "span": 3
+        },
+        {
+          "title": "CRM-ready lead handoff",
+          "body": "A dedicated campaign lead workspace plus structured delivery into the client's existing CRM through agreed integration/import, or another approved handoff method.",
+          "claim": "C-10",
+          "span": 3
+        },
+        {
+          "title": "Activity and performance reporting",
+          "body": "Visibility into outreach activity, meaningful conversations, seller interest, qualified opportunities, and follow-up actions.",
+          "claim": "C-25",
+          "span": 3
+        }
+      ],
+      "src": "v1 L91-98, L762"
+    },
+    {
+      "kind": "price",
+      "id": "price-line",
+      "lede": "Dedicated full-time caller: $1,299/month.",
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "claims": [
+        "C-06",
+        "C-15"
+      ],
+      "src": "v2 L706"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "tone": "paper",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "title": "Can I start with one caller?",
+          "body": "Yes. One caller is the standard starting point. You can discuss additional seats when you're ready to cover more markets or volume."
+        },
+        {
+          "title": "What information do I receive about a lead?",
+          "body": "Available property context, owner responses, expressed motivation or timing where provided, contact preferences, disposition and next-step notes, delivered under the campaign's agreed workflow.",
+          "claim": "C-24"
+        },
+        {
+          "title": "Does Omnikom replace my CRM?",
+          "body": "No. Your CRM remains your system of record. We agree on how lead records and follow-up notes are delivered to your existing workflow.",
+          "claim": "C-10"
+        },
+        {
+          "title": "Do you book seller appointments?",
+          "body": "Appointment handling can be aligned to your campaign and permitted role scope. Unless specifically agreed, the core offer is seller-interest prospecting and qualified lead handoff—not a guaranteed booked-appointment service."
+        },
+        {
+          "title": "Can you guarantee a certain number of motivated seller leads?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up. We commit to a managed process and transparent campaign reporting, not a fixed lead or deal count."
+        }
+      ],
+      "cta": {
+        "label": "Read All FAQs",
+        "href": "/faq/"
+      },
+      "src": "v2 L923-1031"
+    },
+    {
+      "kind": "cta-band",
+      "id": "final-cta",
+      "heading": "Your Next Deal Starts With a Conversation.",
+      "body": [
+        "Let Omnikom handle the daily work of reaching property owners so you can focus on turning seller interest into opportunities."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "secondaryCta": {
+        "label": "See How It Works",
+        "href": "/how-it-works/"
+      },
+      "src": "v1 L392-399"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "step": "research-cost",
+ "calls": {
+  "Search Console": 3,
+  "Bing Webmaster": 61,
+  "Wikipedia": 1,
+  "Reddit": 12,
+  "competitor sites (1 request/s each, ~14 requests)": 28
+ },
+ "total": 105,
+ "costInMoney": "$0 (free sources only)",
+ "competitors": {
+  "sites": [
+   "assistantly.com",
+   "akcallers.com"
+  ],
+  "sha256": "bebeff4815cd04e65a9a04b68ca6a1d069b7e58450c51ddb927fd6cf7cbc5e4f"
+ }
+}

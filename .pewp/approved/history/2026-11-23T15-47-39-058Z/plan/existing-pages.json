@@ -1,0 +1,57 @@
+{
+ "note": "Owner scope (wave A3, 2026-11-23): pages of the 17-page working list that are not planned for a search cluster. Noindex pages (/case-studies/, /thank-you/) are deliberately absent: they must stay out of sitemap.xml. Source: plan-scope/owner-pages.json.",
+ "pages": [
+  {
+   "path": "/real-estate-agents/",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3: v2's four audience pages). Not tied to a search cluster: no autocomplete suggestion or SERP exists for this phrasing (NOT MEASURED), so it rests on the CEO docs."
+  },
+  {
+   "path": "/brokerages-teams/",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3). Not tied to a search cluster: NOT MEASURED, rests on the CEO docs. The CEO docs give no meta description: a gap."
+  },
+  {
+   "path": "/wholesalers/",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3). Not tied to a search cluster: NOT MEASURED, rests on the CEO docs. No meta description in the CEO docs: a gap."
+  },
+  {
+   "path": "/real-estate-investors/",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3). Not tied to a search cluster: NOT MEASURED, rests on the CEO docs. No meta description in the CEO docs: a gap."
+  },
+  {
+   "path": "/pricing/",
+   "why": "Pricing page from the owner's 17-page list. Commercial page for the product itself; no separate search cluster. Price wording waits for claims-register C-15."
+  },
+  {
+   "path": "/how-it-works/",
+   "why": "Process page from the owner's 17-page list; the live site has /how-it-works. No separate search cluster."
+  },
+  {
+   "path": "/contact/",
+   "why": "The one lead-form URL (doc-conflicts row 2). Conversion page; the live site has /contact."
+  },
+  {
+   "path": "/about/",
+   "why": "Company page from the owner's 17-page list; the live site has /about. No separate search cluster."
+  },
+  {
+   "path": "/faq/",
+   "why": "Answer library from the owner's 17-page list. People Also Ask and AI-answer captures were not done, so the search value is UNPROVEN. No title or meta in the CEO docs: a gap."
+  },
+  {
+   "path": "/privacy/",
+   "why": "Legal page from the owner's 17-page list; the live site has /privacy. Indexing as counsel instructs."
+  },
+  {
+   "path": "/terms/",
+   "why": "Legal page from the owner's 17-page list; the live site has /terms. Indexing as counsel instructs."
+  },
+  {
+   "path": "/cookies/",
+   "why": "Legal page from the owner's 17-page list; the live site has /cookies. Indexing as counsel instructs."
+  },
+  {
+   "path": "/compliance/",
+   "why": "Compliance and data practices page from the owner's 17-page list; the live site has /compliance. Text reviewed by counsel before it ships."
+  }
+ ]
+}

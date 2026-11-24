@@ -1,0 +1,25 @@
+{
+  "name": "omnikom-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "omnikom.io relaunch: static Astro site (real-estate cold calling, USA).",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs production",
+    "build:preview": "node scripts/build.mjs preview",
+    "serve:preview": "node scripts/build.mjs serve-preview",
+    "check": "astro check",
+    "tokens": "node scripts/sync-tokens.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.12",
+    "@fontsource-variable/inter-tight": "5.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}

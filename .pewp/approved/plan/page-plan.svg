@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="962" viewBox="0 0 1400 962" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1400" height="962" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#14213d">Page plan: omnikom.io</text>
+<text x="30" y="66" font-size="14" fill="#4a5568">21 pages (20 new, 1 existing). Each box is one page, under the page it belongs to. 2026-11-23</text>
+<path d="M700 205 V217 H135 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/cold-calling/"/>
+<path d="M700 205 V217 H361 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/"/>
+<path d="M700 205 V217 H587 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/"/>
+<path d="M700 205 V217 H813 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/"/>
+<path d="M700 205 V217 H1039 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/situations/wholesalers-who-need-more-motivated-seller-conversations/"/>
+<path d="M135 381 V393 H361 V745" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/cold-calling/" data-to="/real-estate-agents/"/>
+<path d="M135 381 V393 H587 V745" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/cold-calling/" data-to="/brokerages-teams/"/>
+<path d="M135 381 V393 H813 V745" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/cold-calling/" data-to="/wholesalers/"/>
+<path d="M135 381 V393 H1039 V745" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/cold-calling/" data-to="/real-estate-investors/"/>
+<path d="M700 205 V217 H1265 V251" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/pricing/"/>
+<path d="M700 205 V217 H135 V427" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/how-it-works/"/>
+<path d="M700 205 V217 H361 V427" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/case-studies/"/>
+<path d="M700 205 V217 H587 V427" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/contact/"/>
+<path d="M700 205 V217 H813 V427" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/thank-you/"/>
+<path d="M700 205 V217 H1039 V427" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/about/"/>
+<path d="M700 205 V217 H1265 V427" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/faq/"/>
+<path d="M700 205 V217 H361 V586" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/privacy/"/>
+<path d="M700 205 V217 H587 V586" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/terms/"/>
+<path d="M700 205 V217 H813 V586" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/cookies/"/>
+<path d="M700 205 V217 H1039 V586" fill="none" stroke="#a0aec0" stroke-width="1.5" data-from="/" data-to="/compliance/"/>
+<g data-page="/">
+<rect x="595" y="92" width="210" height="113" rx="8" fill="#eef1f6" stroke="#718096" stroke-width="1.5"/>
+<text x="605" y="114" font-size="14" font-weight="700" fill="#14213d">/</text>
+<text x="605" y="131" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="605" y="148" font-size="13" fill="#2d3748">(support page)</text>
+<text x="605" y="165" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="605" y="182" font-size="13" font-weight="700" fill="#718096">EXISTING</text>
+</g>
+<g data-page="/cold-calling/">
+<rect x="30" y="251" width="210" height="130" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="40" y="273" font-size="14" font-weight="700" fill="#14213d">/cold-calling/</text>
+<text x="40" y="290" font-size="13" fill="#2d3748">Target search: cold callers</text>
+<text x="40" y="307" font-size="13" fill="#2d3748">for real estate</text>
+<text x="40" y="324" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="40" y="341" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/">
+<rect x="256" y="251" width="210" height="130" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="266" y="273" font-size="14" font-weight="700" fill="#14213d">/vs/in-house-isa-vs-outsour</text>
+<text x="266" y="290" font-size="14" font-weight="700" fill="#14213d">ced-cold-caller-for-real...</text>
+<text x="266" y="307" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="266" y="324" font-size="13" fill="#2d3748">(support page)</text>
+<text x="266" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="266" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/">
+<rect x="482" y="251" width="210" height="130" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="492" y="273" font-size="14" font-weight="700" fill="#14213d">/vs/virtual-assistant-vs-ma</text>
+<text x="492" y="290" font-size="14" font-weight="700" fill="#14213d">naged-cold-caller-for-re...</text>
+<text x="492" y="307" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="492" y="324" font-size="13" fill="#2d3748">(support page)</text>
+<text x="492" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="492" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/">
+<rect x="708" y="251" width="210" height="130" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="718" y="273" font-size="14" font-weight="700" fill="#14213d">/vs/cold-calling-vs-direct-</text>
+<text x="718" y="290" font-size="14" font-weight="700" fill="#14213d">mail-for-real-estate-sel...</text>
+<text x="718" y="307" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="718" y="324" font-size="13" fill="#2d3748">(support page)</text>
+<text x="718" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="718" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/situations/wholesalers-who-need-more-motivated-seller-conversations/">
+<rect x="934" y="251" width="210" height="130" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="944" y="273" font-size="14" font-weight="700" fill="#14213d">/situations/wholesalers-who</text>
+<text x="944" y="290" font-size="14" font-weight="700" fill="#14213d">-need-more-motivated-sel...</text>
+<text x="944" y="307" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="944" y="324" font-size="13" fill="#2d3748">(support page)</text>
+<text x="944" y="341" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="944" y="358" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/real-estate-agents/">
+<rect x="256" y="745" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="266" y="767" font-size="14" font-weight="700" fill="#14213d">/real-estate-agents/</text>
+<text x="266" y="784" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="266" y="801" font-size="13" fill="#2d3748">(support page)</text>
+<text x="266" y="818" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="266" y="835" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/brokerages-teams/">
+<rect x="482" y="745" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="492" y="767" font-size="14" font-weight="700" fill="#14213d">/brokerages-teams/</text>
+<text x="492" y="784" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="492" y="801" font-size="13" fill="#2d3748">(support page)</text>
+<text x="492" y="818" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="492" y="835" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/wholesalers/">
+<rect x="708" y="745" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="718" y="767" font-size="14" font-weight="700" fill="#14213d">/wholesalers/</text>
+<text x="718" y="784" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="718" y="801" font-size="13" fill="#2d3748">(support page)</text>
+<text x="718" y="818" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="718" y="835" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/real-estate-investors/">
+<rect x="934" y="745" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="944" y="767" font-size="14" font-weight="700" fill="#14213d">/real-estate-investors/</text>
+<text x="944" y="784" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="944" y="801" font-size="13" fill="#2d3748">(support page)</text>
+<text x="944" y="818" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="944" y="835" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/pricing/">
+<rect x="1160" y="251" width="210" height="130" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="1170" y="273" font-size="14" font-weight="700" fill="#14213d">/pricing/</text>
+<text x="1170" y="290" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="1170" y="307" font-size="13" fill="#2d3748">(support page)</text>
+<text x="1170" y="324" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="1170" y="341" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/how-it-works/">
+<rect x="30" y="427" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="40" y="449" font-size="14" font-weight="700" fill="#14213d">/how-it-works/</text>
+<text x="40" y="466" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="40" y="483" font-size="13" fill="#2d3748">(support page)</text>
+<text x="40" y="500" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="40" y="517" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/case-studies/">
+<rect x="256" y="427" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="266" y="449" font-size="14" font-weight="700" fill="#14213d">/case-studies/</text>
+<text x="266" y="466" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="266" y="483" font-size="13" fill="#2d3748">(support page)</text>
+<text x="266" y="500" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="266" y="517" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/contact/">
+<rect x="482" y="427" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="492" y="449" font-size="14" font-weight="700" fill="#14213d">/contact/</text>
+<text x="492" y="466" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="492" y="483" font-size="13" fill="#2d3748">(support page)</text>
+<text x="492" y="500" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="492" y="517" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/thank-you/">
+<rect x="708" y="427" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="718" y="449" font-size="14" font-weight="700" fill="#14213d">/thank-you/</text>
+<text x="718" y="466" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="718" y="483" font-size="13" fill="#2d3748">(support page)</text>
+<text x="718" y="500" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="718" y="517" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/about/">
+<rect x="934" y="427" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="944" y="449" font-size="14" font-weight="700" fill="#14213d">/about/</text>
+<text x="944" y="466" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="944" y="483" font-size="13" fill="#2d3748">(support page)</text>
+<text x="944" y="500" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="944" y="517" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/faq/">
+<rect x="1160" y="427" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="1170" y="449" font-size="14" font-weight="700" fill="#14213d">/faq/</text>
+<text x="1170" y="466" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="1170" y="483" font-size="13" fill="#2d3748">(support page)</text>
+<text x="1170" y="500" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="1170" y="517" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/privacy/">
+<rect x="256" y="586" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="266" y="608" font-size="14" font-weight="700" fill="#14213d">/privacy/</text>
+<text x="266" y="625" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="266" y="642" font-size="13" fill="#2d3748">(support page)</text>
+<text x="266" y="659" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="266" y="676" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/terms/">
+<rect x="482" y="586" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="492" y="608" font-size="14" font-weight="700" fill="#14213d">/terms/</text>
+<text x="492" y="625" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="492" y="642" font-size="13" fill="#2d3748">(support page)</text>
+<text x="492" y="659" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="492" y="676" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/cookies/">
+<rect x="708" y="586" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="718" y="608" font-size="14" font-weight="700" fill="#14213d">/cookies/</text>
+<text x="718" y="625" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="718" y="642" font-size="13" fill="#2d3748">(support page)</text>
+<text x="718" y="659" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="718" y="676" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-page="/compliance/">
+<rect x="934" y="586" width="210" height="113" rx="8" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+<text x="944" y="608" font-size="14" font-weight="700" fill="#14213d">/compliance/</text>
+<text x="944" y="625" font-size="13" fill="#2d3748">Target search: none</text>
+<text x="944" y="642" font-size="13" fill="#2d3748">(support page)</text>
+<text x="944" y="659" font-size="13" fill="#2d3748">Volume: no number</text>
+<text x="944" y="676" font-size="13" font-weight="700" fill="#2f855a">NEW</text>
+</g>
+<g data-legend="1">
+<rect x="30" y="874" width="22" height="16" rx="4" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/><text x="60" y="887" font-size="13" fill="#2d3748">NEW: a page that has to be built</text>
+<rect x="330" y="874" width="22" height="16" rx="4" fill="#eef1f6" stroke="#718096" stroke-width="1.5"/><text x="360" y="887" font-size="13" fill="#2d3748">EXISTING: a page the site already has</text>
+<text x="30" y="912" font-size="13" fill="#2d3748">Volume: how many people search for it (an estimate when it says so; "no number" means none was measured). A line joins a page to the page it sits under.</text>
+<text x="30" y="932" font-size="13" fill="#2d3748">This is the page plan, not the sitemap file that search engines read.</text>
+</g></svg>

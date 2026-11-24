@@ -1,0 +1,262 @@
+{
+ "generatedAt": "2026-11-23T11:57:32.400Z",
+ "steps": [
+  {
+   "step": "existing research",
+   "status": "skipped",
+   "note": "nothing to reuse"
+  },
+  {
+   "step": "seeds",
+   "status": "skipped",
+   "note": "24 seed queries from research/seeds.json"
+  },
+  {
+   "step": "Search Console",
+   "status": "blocked",
+   "unblock": "the token has expired and has no refresh_token/client_id/client_secret; the site owner adds our Google account (or the service-account email) as a user of the Search Console property, then we either set GSC_SERVICE_ACCOUNT_FILE (path to the service-account JSON) or GSC_SERVICE_ACCOUNT_JSON_B64 (the same JSON, base64), or save an OAuth token at ~/.config/pewp/gsc-token.json (or set GSC_TOKEN_FILE); see scripts/doctor.mjs"
+  },
+  {
+   "step": "Bing Webmaster",
+   "status": "blocked",
+   "unblock": "verify the site in Bing Webmaster Tools, create an API key (Settings > API access), set BING_WEBMASTER_KEY"
+  },
+  {
+   "step": "Keyword Planner CSV",
+   "status": "blocked",
+   "unblock": "in Google Ads > Tools > Keyword Planner > Discover new keywords, enter the seeds, set the location to the business market, download 'Keyword ideas' as CSV, and give its path (--file) or drop it in <pewp>/inputs/keyword-planner/"
+  },
+  {
+   "step": "Wikipedia pageviews",
+   "status": "skipped",
+   "note": "no --wiki-title given"
+  },
+  {
+   "step": "forum questions",
+   "status": "skipped",
+   "note": "not requested (--forums)"
+  },
+  {
+   "step": "SERP captures",
+   "status": "ok",
+   "note": "8 captures, 0 rejected, 0 stale"
+  },
+  {
+   "step": "autocomplete suggestions",
+   "status": "ok",
+   "note": "21 suggestions for 6 seeds, 0 rejected"
+  },
+  {
+   "step": "clusters",
+   "status": "ok",
+   "note": "15 clusters from 45 queries"
+  },
+  {
+   "step": "competitor audit",
+   "status": "ok",
+   "note": "2 sites; authority blocked"
+  },
+  {
+   "step": "winner pages",
+   "status": "ok",
+   "note": "0 page(s) fetched, 0 of 10 clusters with a word range"
+  },
+  {
+   "step": "AI citations",
+   "status": "blocked",
+   "unblock": "Gemini not run (pass --gemini with GEMINI_API_KEY set); or the main session captures ChatGPT/Perplexity answers in the owner's browser (human pace, no sign-in by agents) into <pewp>/captures/ai/*.json (format in stages/research.md)"
+  },
+  {
+   "step": "linkable-asset ideas",
+   "status": "ok",
+   "note": "0 ideas"
+  },
+  {
+   "step": "local citation sources",
+   "status": "ok",
+   "note": "1 candidates"
+  }
+ ],
+ "clusterWhy": {
+  "c-ai-cold-calling-for-realtors": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-best-skip-tracing-service-for-real-estate": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "token-overlap (no SERP of its own)",
+    "head term (no SERP of its own)",
+    "serp-overlap (0 shared of 0)"
+   ],
+   "winnersBasis": "not fetched: pass --from-serp to audit 3 top-ranking page(s)",
+   "topDomains": [
+    "reiskip.com",
+    "debtorinspector.com",
+    "tracerfy.com"
+   ],
+   "captureHasUrls": true
+  },
+  "c-cold-calling-for-realtors-success-rate": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "token-overlap (no SERP of its own)"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-cold-callers-for-real-estate": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "head term (no SERP of its own)",
+    "serp-overlap (0 shared of 0)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)"
+   ],
+   "winnersBasis": "not fetched: pass --from-serp to audit 3 top-ranking page(s)",
+   "topDomains": [
+    "upwork.com",
+    "getcallers.com",
+    "fiverr.com"
+   ],
+   "captureHasUrls": true
+  },
+  "c-cold-calling-for-realtors-scripts": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-cold-calling-for-realtors-strategies": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "token-overlap (no SERP of its own)"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-cold-calling-for-realtors-techniques": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-cold-calling-for-realtors-tips": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "token-overlap (no SERP of its own)"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-cold-calling-scripts-for-real-estate-agents": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "serp-overlap (0 shared of 0)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)",
+    "token-overlap (no SERP of its own)"
+   ],
+   "winnersBasis": "not fetched: pass --from-serp to audit 3 top-ranking page(s)",
+   "topDomains": [
+    "indeed.com",
+    "realestateskills.com",
+    "leadsquared.com"
+   ],
+   "captureHasUrls": true
+  },
+  "c-new-agents-real-estate-broker-call-center": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture"
+   ],
+   "winnersBasis": "no capture of this query",
+   "topDomains": [],
+   "captureHasUrls": false
+  },
+  "c-real-estate-call-center-jobs": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "serp-overlap (0 shared of 0)"
+   ],
+   "winnersBasis": null,
+   "topDomains": [
+    "therealestatecallcenter.com",
+    "crescendo.ai",
+    "expertcallers.com"
+   ],
+   "captureHasUrls": true
+  },
+  "c-virtual-assistant-cold-calling-real-estate": {
+   "targetWhy": "no existing page matches",
+   "basis": [
+    "no capture",
+    "serp-overlap (0 shared of 0)"
+   ],
+   "winnersBasis": null,
+   "topDomains": [
+    "upwork.com",
+    "fiverr.com",
+    "rapidassistants.com"
+   ],
+   "captureHasUrls": true
+  }
+ },
+ "unmeasured": 3,
+ "sharedClusters": [],
+ "refusedSections": [],
+ "droppedTemplates": [],
+ "tierEstimateClusters": [
+  "ai cold calling for realtors",
+  "best skip tracing service for real estate",
+  "cold calling for realtors success rate",
+  "cold callers for real estate",
+  "cold calling for realtors scripts",
+  "cold calling for realtors strategies",
+  "cold calling for realtors techniques",
+  "cold calling for realtors tips",
+  "cold calling scripts for real estate agents",
+  "new agents real estate broker call center",
+  "real estate call center jobs",
+  "virtual assistant cold calling real estate"
+ ],
+ "checks": {
+  "own": [],
+  "validator": "targets-validate.mjs exit 0"
+ }
+}

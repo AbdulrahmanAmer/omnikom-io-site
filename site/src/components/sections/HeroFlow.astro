@@ -1,0 +1,181 @@
+---
+/**
+ * hero-flow: the home hero "c3" (design-farm playground/pages/heroes/HeroFlow3.tsx), ported to Astro with no React.
+ * Desktop (owner change 2026-11-24): centred eyebrow + H1, then price + buttons in one centred row, the steps, and the lede
+ * + body under the steps in two columns across the width. The curved line through three nodes draws once on first view
+ * (armed by the inline script below before first paint, so nothing is hidden without JS).
+ * Phone (<= 760px): centred headline, vertical rail drawn by scrolling (CSS scroll timeline), turning into an arrow
+ * that points down at the centred price + lede + buttons + trust block.
+ * Content: heading/eyebrow/lede/body/cta/secondaryCta from the section; stepsHeading = the h2 above the steps; items = the three step titles; microcopy =
+ * the trust strip ("A · B · C"). The price lock-up is claim C-15 and follows the claim gate like any claim.
+ */
+import type { Section } from "../../lib/schema";
+import { gate as claimGate, type Gate } from "../../lib/claims";
+import { ALLOW_PLACEHOLDERS } from "../../lib/env";
+import { inline, splitNumbered, splitStrip } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import SectionShell from "../SectionShell.astro";
+import Headline from "../Headline.astro";
+import Icon from "../Icon.astro";
+import ItemTag from "../ItemTag.astro";
+import type { IconName } from "../Icon.astro";
+
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const steps = visibleItems(s.items).slice(0, 3);
+/** The c3 curve is drawn for exactly three steps. If claims hide any step, the diagram is left out entirely (a one- or
+    two-node "flow" reads as broken) and the build says which claims hid it. */
+const drawn = steps.length === 3;
+if (!drawn) {
+  const hidden = (s.items ?? []).filter((it) => !steps.some((st) => st.item === it)).map((it) => it.claim ?? "(no claim)");
+  console.warn(`[hero-flow] section "${s.id}": ${steps.length} of ${s.items?.length ?? 0} steps may render (hidden by ${hidden.join(", ")}); the flow diagram is left out of this build.`);
+}
+const ICONS: Array<IconName | "photo"> = ["target", "photo", "chat"];
+/** v2 L303 (PUBLIC COPY: HOME) "$1,299 / Caller / Month", set as the c3 lock-up. Claim C-15 (price) decides whether it renders. */
+const priceGate = claimGate(["C-15"], ["$1,299"]);
+const trust = splitStrip(s.microcopy);
+const PHOTO = { src: "/placeholder/caller-c.jpg", width: 432, height: 432 };
+const PHOTO_ALT = "Placeholder stock photo of a person on a phone call. Not an Omnikom caller.";
+---
+<SectionShell s={s} gate={gate} class="ds-flow3-hero">
+  <div class="ds-flow3-hero__frame">
+    <div class="ds-flow3-hero__top">
+      <div class="ds-flow3-hero__headline">
+        <Headline s={s} eyebrowClass="ds-flow3-hero__eyebrow" titleClass="ds-flow3-hero__title" />
+      </div>
+      <div class="ds-flow3-hero__aside">
+        {
+          priceGate.show && (
+            <p class:list={["ds-flow3-hero__price", priceGate.marked && "is-proposed"]} data-gate="price">
+              <ItemTag gate={priceGate} />
+              <span class="ds-flow3-hero__price-fig">
+                <span class="ds-flow3-hero__price-cur">$</span>1,299
+              </span>{" "}
+              <span class="ds-flow3-hero__price-unit">/ Caller / Month</span>
+            </p>
+          )
+        }
+        {
+          (s.cta || s.secondaryCta) && (
+            <div class="ds-flow3-hero__actions">
+              {s.cta && (
+                <a class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta ds-flow3-hero__btn" href={s.cta.href} data-gate="cta">
+                  <span class="ds-btn__label">{s.cta.label}</span>
+                  <span class="ds-cta__arrow"><Icon name="chevronRight" size={17} /></span>
+                </a>
+              )}
+              {s.secondaryCta && (
+                <a class="ds-btn ds-btn--outline ds-btn--xl ds-press ds-flow3-hero__btn" href={s.secondaryCta.href}>
+                  <span class="ds-btn__label">{s.secondaryCta.label}</span>
+                </a>
+              )}
+            </div>
+          )
+        }
+        {
+          trust.length > 0 && (
+            <ul class="ds-flow3-hero__trust">
+              {trust.map((t) => (
+                <li>
+                  <Icon name="check" size={16} strokeWidth={2.25} />
+                  <span set:html={inline(t)} />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+
+    {drawn && s.stepsHeading && <h2 class="ds-flow3-hero__steps-head" set:html={inline(s.stepsHeading)} />}
+    {
+      drawn && (
+    <div class="ds-flow3-hero__diagram">
+      <svg class="ds-flow3-hero__line" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="ds-flow3-hero__seg ds-flow3-hero__seg--1" pathLength="1" d="M0 64 H200" />
+        <path class="ds-flow3-hero__seg ds-flow3-hero__seg--2" pathLength="1" d="M200 64 C368 64 432 152 600 152" />
+        <path class="ds-flow3-hero__seg ds-flow3-hero__seg--3" pathLength="1" d="M600 152 C768 152 832 64 1000 64" />
+        <path class="ds-flow3-hero__seg ds-flow3-hero__seg--4" pathLength="1" d="M1000 64 H1188" />
+        <path class="ds-flow3-hero__seg ds-flow3-hero__seg--head" pathLength="1" d="M1189 64 L1176 56" />
+        <path class="ds-flow3-hero__seg ds-flow3-hero__seg--head" pathLength="1" d="M1189 64 L1176 72" data-intro-last="" />
+      </svg>
+      <ol class="ds-flow3-hero__steps">
+        {
+          steps.map(({ item, gate: g, index }, i) => {
+            const { num, text } = splitNumbered(item.title, index);
+            const kind = ICONS[i] ?? "target";
+            return (
+              <li class:list={[`ds-flow3-hero__step ds-flow3-hero__step--${i + 1}`, g.marked && "is-proposed"]}>
+                {kind === "photo" && ALLOW_PLACEHOLDERS ? (
+                  <figure class="ds-flow3-hero__node ds-flow3-hero__node--photo">
+                    <img src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={PHOTO_ALT} fetchpriority="high" decoding="async" />
+                    <span class="ds-photo-tag ds-flow3-hero__tag">Placeholder photo</span>
+                  </figure>
+                ) : kind === "photo" ? (
+                  <span class="ds-flow3-hero__node ds-flow3-hero__node--center">
+                    <Icon name="headset" size={40} strokeWidth={1.5} />
+                  </span>
+                ) : (
+                  <span class="ds-flow3-hero__node">
+                    <Icon name={kind} size={30} strokeWidth={1.5} />
+                  </span>
+                )}
+                <p class="ds-flow3-hero__label">
+                  <span class="ds-flow3-hero__num">{num}</span>
+                  <span class="ds-flow3-hero__step-title" set:html={inline(text)} />
+                </p>
+                <ItemTag gate={g} />
+              </li>
+            );
+          })
+        }
+      </ol>
+      <svg class="ds-flow3-hero__drop" aria-hidden="true" focusable="false">
+        <path class="ds-flow3-hero__drop-1" pathLength="1" d="M44 0 V8 A12 12 0 0 0 56 20" />
+        <svg x="-12" width="50%" height="100%" overflow="visible">
+          <line class="ds-flow3-hero__drop-2" pathLength="1" x1="68" y1="20" x2="100%" y2="20" />
+        </svg>
+        <svg x="50%" width="50%" height="100%" overflow="visible">
+          <path class="ds-flow3-hero__drop-3" pathLength="1" d="M-12 20 A12 12 0 0 1 0 32 V54" />
+          <path class="ds-flow3-hero__drop-4" pathLength="1" d="M0 55 L-7 48" />
+          <path class="ds-flow3-hero__drop-4" pathLength="1" d="M0 55 L7 48" />
+        </svg>
+      </svg>
+    </div>
+      )
+    }
+    {
+      (s.lede || s.body?.length) && (
+        <div class="ds-flow3-hero__text">
+          {s.lede && <p class="ds-flow3-hero__lede" set:html={inline(s.lede)} />}
+          {s.body?.map((p) => <p class="ds-flow3-hero__body" set:html={inline(p)} />)}
+        </div>
+      )
+    }
+  </div>
+  {
+    drawn && (
+  <script is:inline>
+    /* Desktop first-view draw (c3 useIntro). Armed before first paint; plays when the diagram is in view; removed when the
+       arrowhead finishes, leaving the static drawing. No layout reads (WG-4): IntersectionObserver only. */
+    (function () {
+      var f = document.querySelector(".ds-flow3-hero__frame");
+      if (!f || !window.matchMedia || !("IntersectionObserver" in window)) return;
+      if (!matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)").matches) return;
+      var d = f.querySelector(".ds-flow3-hero__diagram");
+      f.classList.add("is-armed");
+      f.addEventListener("animationend", function (e) {
+        if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-intro-last")) f.classList.remove("is-armed", "is-playing");
+      });
+      var io = new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { f.classList.add("is-playing"); io.disconnect(); return; }
+      }, { threshold: 0.25 });
+      io.observe(d);
+    })();
+  </script>
+    )
+  }
+</SectionShell>

@@ -1,0 +1,22 @@
+---
+/** ProblemRowsSection: prose variant "problem-rows" = the design page's "Why Omnikom" band. Items are the rows: title = problem, body = its sentence, label = the answer. */
+import { visibleItems } from "../../../lib/items";
+import type { Section } from "../../../lib/schema";
+import type { Gate } from "../../../lib/claims";
+import SectionShell from "../../SectionShell.astro";
+import SectionHead from "../../SectionHead.astro";
+import Actions from "../../Actions.astro";
+import Body from "../../Body.astro";
+import ProblemRows from "../../df/ProblemRows.astro";
+import { inline } from "../../../lib/text";
+interface Props { s: Section; gate: Gate; animateMark?: boolean }
+const { s, gate } = Astro.props;
+const rows = visibleItems(s.items).map(({ item, gate: g }) => ({ title: item.title ?? "", text: item.body, answer: (item as any).label, gate: g }));
+---
+<SectionShell s={s} gate={gate} class="prose problem-rows">
+  <SectionHead s={s} />
+  {rows.length > 0 && <ProblemRows rows={rows} />}
+  <Body body={s.body} />
+  <Actions cta={s.cta} secondary={s.secondaryCta} />
+  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+</SectionShell>

@@ -1,0 +1,24 @@
+/* price: a row of PriceCards (components/df/PriceCard, styles/df/proof.css). */
+.price__head { max-width: 52rem; margin-inline: auto; }
+.price__row { display: grid; grid-template-columns: repeat(var(--tiers, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: 1100px; margin: var(--ds-space-12) auto 0; align-items: stretch; }
+.price__row--solo { --tiers: 1; max-width: 34rem; margin-top: 0; }
+.price__row .ds-price { padding: var(--ds-space-8) var(--ds-space-6); }
+.price__row .ds-price__body { font-size: var(--ds-text-md); }
+.price__lead { margin: 0 0 var(--ds-space-2); color: var(--ds-text-secondary); font-size: var(--ds-text-md); }
+.price .ds-price__list li { position: relative; }
+.price__after { margin-top: var(--ds-space-8); text-align: center; font-size: var(--ds-text-md); color: var(--ds-text-secondary); }
+.price__after p { margin: 0 0 var(--ds-space-2); }
+.price__micro { margin-top: var(--ds-space-6); }
+@media (max-width: 900px) { .price__row { grid-template-columns: minmax(0, 1fr); max-width: 30rem; } }
+
+/* one price with an included list (pricing page), main session 2026-11-24: a single 34rem card sat alone in a wide empty band.
+   At desktop it becomes one wide card: figure and action on the left, the list on the right. */
+@media (min-width: 900px) {
+  .price__row--solo:has(.ds-price__list) { max-width: 64rem; }
+  .price__row--solo .ds-price:has(.ds-price__list) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--ds-space-12); row-gap: 0; align-items: start; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__eyebrow { grid-row: 1; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__amount { grid-row: 2; }
+  .price__row--solo .ds-price:has(.ds-price__list) > :not(.ds-price__body) { grid-column: 1; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__body { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__foot { grid-row: 4; align-self: end; margin: var(--ds-space-6) 0 0; }
+}

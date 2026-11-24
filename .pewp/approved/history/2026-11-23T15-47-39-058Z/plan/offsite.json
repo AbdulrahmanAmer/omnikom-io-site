@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "generatedAt": "2026-11-23",
+ "links": {
+  "status": "BLOCKED: no authority.json",
+  "unblock": "node authority.mjs <pewp>/authority.json --target omnikom.io --competitor akcallers.com --competitor assistantly.com",
+  "gap": []
+ },
+ "linkableAssets": [],
+ "rules": [
+  "No paid link schemes or link networks between the owner's own sites",
+  "Directories, roundup lists and local press first (these are what AI engines and searchers read)",
+  "Accounts and listings are created by the owner or client, not by the tool"
+ ],
+ "local": {
+  "businessProfile": {
+   "status": "none known",
+   "categories": null,
+   "tasks": [
+    "Primary and secondary categories, services, hours, photos, posts",
+    "Review count, rating and recency against the 3 top local-pack competitors",
+    "Owner replies to every review"
+   ],
+   "needs": "owner API access (OAuth) or a dated manual capture; not available to scripts otherwise"
+  },
+  "nap": {
+   "rule": "One source of truth for name, address and phone feeding the site footer, schema, llms.txt and every directory; the gate fails if two places differ",
+   "name": "Omnikom",
+   "locations": [
+    {
+     "name": "United States",
+     "address": null
+    }
+   ]
+  },
+  "citations": [
+   "Bing Places",
+   "Apple Business Connect",
+   "Better Business Bureau",
+   "Local chamber of commerce for each service area",
+   "Industry directories for professional-service"
+  ],
+  "citationNote": "each: status, URL, name/address/phone matches yes/no; owner creates the accounts",
+  "reviews": {
+   "policy": [
+    "Ask one to one, after the service, every client (not only happy ones)",
+    "No reward tied to a good review; no automated review-request texts or emails unless the business's rules allow them"
+   ]
+  },
+  "serviceAreaPages": {
+   "rule": "one real page per confirmed service-area city with local content; never swapped-city doorway pages (see programmatic.json)",
+   "cities": []
+  }
+ },
+ "aiVisibility": {
+  "entityConsistency": "the same name, address, phone, description and service area on the site, profile, directories and in schema",
+  "sameAs": [],
+  "wikidataWikipedia": "check notability first; a local business rarely qualifies; never create a self-promotional entry",
+  "citableStats": [],
+  "llmsTxt": "generated per domain from the content model: name, what the business does, service area, key pages (omnikom.io)",
+  "robots": "allow Googlebot, Bingbot and AI-search crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot); check no CDN setting blocks them",
+  "sourcesEnginesCite": {
+   "status": "NOT MEASURED: needs AI citation rows (measure stage)",
+   "unblock": "re-run with --citations <citations.json>"
+  }
+ },
+ "promptMentions": [
+  {
+   "id": "mention-pm-2244592c",
+   "promptId": "pm-2244592c",
+   "prompt": "Best real estate cold calling services",
+   "target": "/cold-calling/",
+   "note": "Third-party list posts decide this answer. Earn a mention on pages the engines cite; no site page can answer it alone.",
+   "rule": "earned, never bought: the owner or client asks, the tool creates no account and no listing"
+  },
+  {
+   "id": "mention-pm-34a4e384",
+   "promptId": "pm-34a4e384",
+   "prompt": "Top real estate cold calling companies",
+   "target": "/cold-calling/",
+   "note": "Same as the best-services row: earn mentions on the list pages the engines cite.",
+   "rule": "earned, never bought: the owner or client asks, the tool creates no account and no listing"
+  },
+  {
+   "id": "mention-pm-35028606",
+   "promptId": "pm-35028606",
+   "prompt": "Real estate cold calling service reviews",
+   "target": "new",
+   "note": "Reviews come from real customers on public sites. None are invented; start by asking real customers once any exist.",
+   "rule": "earned, never bought: the owner or client asks, the tool creates no account and no listing"
+  }
+ ]
+}

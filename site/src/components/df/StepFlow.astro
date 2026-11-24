@@ -1,0 +1,52 @@
+---
+/** design-farm StepFlow: numbered steps, a pill, a small visual card, a title and a sentence, joined by dashed connectors.
+    Steps with no visual (long text) become numbered cards on a dashed rail: pill, title, paragraphs, and "Label: text" lines as callouts. */
+import { inline, splitNumbered } from "../../lib/text";
+import type { Gate } from "../../lib/claims";
+import type { Item } from "../../lib/schema";
+import ItemTag from "../ItemTag.astro";
+import ItemVisual from "./ItemVisual.astro";
+import { hasVisual } from "./spans";
+interface Props { steps: Array<{ item: Item; gate: Gate; index: number }> }
+const { steps } = Astro.props;
+const plain = !steps.some((s) => hasVisual(s.item as never));
+const parts = (body?: string) =>
+  (body ?? "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => {
+    const m = /^\*\*([^*]+?):\*\*\s*(.+)$/s.exec(p);
+    return m ? { label: m[1], text: m[2] } : { text: p };
+  });
+---
+{
+  plain ? (
+    <ol class="ds-flow ds-flow--plain">
+      {steps.map(({ item, gate: g, index }, i) => (
+        <li class:list={["ds-flow__step ds-reveal", g.marked && "is-proposed"]}>
+          <span class="ds-flow__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div class="ds-flow__card">
+            <ItemTag gate={g} />
+            <h3><span class="sr-only">Step {i + 1}: </span><span set:html={inline(splitNumbered(item.title, index).text)} /></h3>
+            {parts(item.body).map((p) =>
+              p.label ? (
+                <p class="ds-flow__callout"><span class="ds-flow__callout-label">{p.label}</span><span set:html={inline(p.text)} /></p>
+              ) : (
+                <p class="ds-flow__text" set:html={inline(p.text)} />
+              )
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <ol class="ds-flow">
+      {steps.map(({ item, gate: g, index }, i) => (
+        <li class:list={["ds-flow__step ds-reveal", g.marked && "is-proposed"]}>
+          <ItemTag gate={g} />
+          <span class="ds-flow__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          {hasVisual(item as never) && <div class="ds-flow__visual"><ItemVisual item={item} /></div>}
+          <h3><span class="sr-only">Step {i + 1}: </span><span set:html={inline(splitNumbered(item.title, index).text)} /></h3>
+          {item.body && <p set:html={inline(item.body)} />}
+        </li>
+      ))}
+    </ol>
+  )
+}

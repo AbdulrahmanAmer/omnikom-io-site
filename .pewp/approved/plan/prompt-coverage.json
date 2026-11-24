@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "generatedAt": "2026-11-23",
+ "map": "82ebea77e4b7216ebe17285acd3cae732bbc8dd7c9f9e468b4f03a9664949925",
+ "mapFile": "approved/prompt-map.json",
+ "rows": [
+  {
+   "id": "pm-df91ffeb",
+   "coveredBy": "/cold-calling/",
+   "kind": "improve-page",
+   "reason": "Answer with the flat per-caller monthly price (claim C-15, APPROVED) and what it covers, in the first screen of the page."
+  },
+  {
+   "id": "pm-7a29e357",
+   "coveredBy": "/cold-calling/",
+   "kind": "improve-page",
+   "reason": "Answer plainly what a managed caller does and what is handed over. No result number until a claim for it is APPROVED."
+  },
+  {
+   "id": "pm-4caa39e7",
+   "coveredBy": "/",
+   "kind": "improve-page",
+   "reason": "Home answers worth-it with the buyer's own trade-off (time versus cost), without invented numbers."
+  },
+  {
+   "id": "pm-a4bc6b5a",
+   "coveredBy": "/cold-calling/",
+   "kind": "improve-page",
+   "reason": "A short how-to-outsource section: what to hand over, what to keep, what to ask a provider."
+  },
+  {
+   "id": "pm-098bf5f6",
+   "coveredBy": "/",
+   "kind": "improve-page",
+   "reason": "Home names the three options in plain words and where Omnikom fits."
+  },
+  {
+   "id": "pm-171e2865",
+   "coveredBy": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+   "kind": "new-page",
+   "reason": "ISA versus an outsourced cold caller. Comparison facts about the ISA option need sourced public pages (plan/comparison-facts.json); with none the page makes no claim about it."
+  },
+  {
+   "id": "pm-0e44b7f8",
+   "coveredBy": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+   "kind": "new-page",
+   "reason": "Virtual assistant versus a managed cold caller. Needs sourced facts about virtual assistants before any claim."
+  },
+  {
+   "id": "pm-7e828f80",
+   "coveredBy": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+   "kind": "new-page",
+   "reason": "Cold calling versus direct mail. Facts about direct mail must come from public sources with a URL and date."
+  },
+  {
+   "id": "pm-0815f60d",
+   "coveredBy": "/situations/wholesalers-who-need-more-motivated-seller-conversations/",
+   "kind": "new-page",
+   "reason": "A situation page for wholesalers who need more seller conversations; it must stay useful and not be a rewrite of /wholesalers/."
+  },
+  {
+   "id": "pm-46f846f3",
+   "coveredBy": "/cold-calling/",
+   "kind": "improve-page",
+   "reason": "One short section on reaching owners directly. The investors page is not part of the plan pages, so the flagship carries it."
+  },
+  {
+   "id": "pm-9de1f046",
+   "coveredBy": "/cold-calling/",
+   "kind": "improve-page",
+   "reason": "Link to /compliance/ and say who is responsible. No legal claim until the compliance wording is APPROVED in the claims register and counsel has reviewed it."
+  },
+  {
+   "id": "pm-2244592c",
+   "coveredBy": null,
+   "kind": "earn-mention",
+   "reason": "off-site item mention-pm-2244592c in plan/offsite.json: Third-party list posts decide this answer. Earn a mention on pages the engines cite; no site page can answer it alone."
+  },
+  {
+   "id": "pm-34a4e384",
+   "coveredBy": null,
+   "kind": "earn-mention",
+   "reason": "off-site item mention-pm-34a4e384 in plan/offsite.json: Same as the best-services row: earn mentions on the list pages the engines cite."
+  },
+  {
+   "id": "pm-35028606",
+   "coveredBy": null,
+   "kind": "earn-mention",
+   "reason": "off-site item mention-pm-35028606 in plan/offsite.json: Reviews come from real customers on public sites. None are invented; start by asking real customers once any exist."
+  }
+ ]
+}

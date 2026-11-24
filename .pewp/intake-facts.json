@@ -1,0 +1,54 @@
+{
+ "generatedAt": "2026-11-23T11:40:37.805Z",
+ "target": "E:\\omnikom.io new website",
+ "siteSource": "repo omnikom.io new website",
+ "facts": [],
+ "accepted": [],
+ "defaulted": [
+  {
+   "field": "rankTracking.locations",
+   "value": [
+    "United States"
+   ],
+   "why": "first three places of the first location; change by answering rankTracking.locations"
+  },
+  {
+   "field": "rankTracking.devices",
+   "value": [
+    "mobile"
+   ],
+   "why": "most local searches are on phones"
+  },
+  {
+   "field": "rankTracking.source",
+   "value": "browser-capture",
+   "why": "Search Console when connected, else captured in the browser"
+  }
+ ],
+ "missing": [],
+ "invalid": [],
+ "questions": [],
+ "provenance": {
+  "name": "unstated",
+  "domain": "unstated",
+  "kind": "unstated",
+  "offer": "unstated",
+  "audience": "unstated",
+  "market.country": "owner",
+  "market.language": "owner",
+  "locations": "unstated",
+  "goals": "unstated",
+  "competitors": "unstated",
+  "brand.constraints": "unstated",
+  "existing.site": "unstated",
+  "existing.searchConsole": "default",
+  "existing.businessProfile": "unstated",
+  "existing.socials": "default",
+  "launchState": "unstated",
+  "vocabulary": "unstated",
+  "notOffer": "unstated",
+  "rankTracking.source": "default",
+  "rankTracking.locations": "default",
+  "rankTracking.devices": "default"
+ }
+}

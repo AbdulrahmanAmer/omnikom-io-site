@@ -1,0 +1,96 @@
+{
+ "name": "Omnikom",
+ "domain": "omnikom.io",
+ "kind": "professional-service",
+ "industry": null,
+ "offer": "Fully managed, dedicated, human-led real estate cold calling that identifies potential off-market seller opportunities for agents, teams, brokerages, wholesalers, investors, and acquisition teams. $1,299 per dedicated full-time caller per month.",
+ "audience": "US real estate agents and teams, brokerages, wholesalers, and investors / acquisition teams (businesses, B2B)",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "locations": [
+  {
+   "name": "United States",
+   "address": null,
+   "serviceArea": []
+  }
+ ],
+ "contact": {
+  "name": {
+   "value": "Omnikom",
+   "source": "the owner"
+  }
+ },
+ "goals": [
+  "leads"
+ ],
+ "competitors": [
+  "akcallers.com",
+  "assistantly.com"
+ ],
+ "vocabulary": [
+  "dedicated caller",
+  "real estate prospecting",
+  "property owners",
+  "off-market",
+  "seller conversations",
+  "qualified opportunity",
+  "managed calling team",
+  "campaign manager",
+  "QA",
+  "prepared prospect data",
+  "handoff",
+  "pipeline visibility"
+ ],
+ "notOffer": "Not a do-it-yourself platform, CRM, recruitment-only placement, lead list or brokerage; not AI robocalling; no guaranteed leads or closed deals",
+ "brand": {
+  "constraints": [
+   "No guaranteed leads, seller motivation, closed contracts or profitability (brief 16)",
+   "Never state '100% TCPA compliant' or 'we can cold call any homeowner' (brief 16)",
+   "Do not name a competitor in public copy without a legally reviewed, dated comparison (brief 17)",
+   "Real humans make the calls: never position as AI robocalling or as a licensed brokerage (brief 1)",
+   "Do not invent testimonials, logos, numbers, call samples or customer names; unapproved claims render nothing (brief 18, v2 20)",
+   "Not a CRM replacement, lead list or VA staffing; roadmap roles (ISA, CRM ops) are not for sale yet (v2 01, 04)"
+  ]
+ },
+ "existing": {
+  "site": "https://omnikom.io",
+  "searchConsole": false,
+  "businessProfile": null,
+  "socials": []
+ },
+ "launchState": "planned",
+ "rankTracking": {
+  "source": "browser-capture",
+  "locations": [
+   "United States"
+  ],
+  "devices": [
+   "mobile"
+  ]
+ },
+ "provenance": {
+  "name": "unstated",
+  "domain": "unstated",
+  "kind": "unstated",
+  "offer": "unstated",
+  "audience": "unstated",
+  "market.country": "owner",
+  "market.language": "owner",
+  "locations": "unstated",
+  "goals": "unstated",
+  "competitors": "unstated",
+  "brand.constraints": "unstated",
+  "existing.site": "unstated",
+  "existing.searchConsole": "default",
+  "existing.businessProfile": "unstated",
+  "existing.socials": "default",
+  "launchState": "unstated",
+  "vocabulary": "unstated",
+  "notOffer": "unstated",
+  "rankTracking.source": "default",
+  "rankTracking.locations": "default",
+  "rankTracking.devices": "default"
+ }
+}

@@ -1,0 +1,11 @@
+---
+import { inline } from "../lib/text";
+interface Props {
+  body?: string[];
+  class?: string;
+}
+const { body, class: cls } = Astro.props;
+/** One or two short paragraphs read centred under a centred heading; anything longer is a reading column. */
+const short = !!body && body.length <= 2 && body.join("").length < 380;
+---
+{body && body.length > 0 && <div class:list={["sec__body ds-reveal", short && "sec__body--short", cls]}>{body.map((p) => <p set:html={inline(p)} />)}</div>}

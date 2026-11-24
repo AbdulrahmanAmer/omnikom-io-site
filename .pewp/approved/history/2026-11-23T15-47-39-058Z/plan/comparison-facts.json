@@ -1,0 +1,8 @@
+{
+ "note": "Facts about the OTHER option of each comparison page. A fact counts only with the fact text, a public source URL and a date (YYYY-MM-DD); no fact, no claim. Never overwritten by plan-site.mjs.",
+ "facts": {
+  "pm-171e2865": [],
+  "pm-0e44b7f8": [],
+  "pm-7e828f80": []
+ }
+}

@@ -1,0 +1,16 @@
+.sec--audience-grid .sec__actions { justify-content: center; margin-top: var(--ds-space-12); }
+/* every audience visible at once, one card each, the first dark as the featured one (Assistantly layout study) */
+.aud-cards { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--ds-space-5); margin: 0; padding: 0; list-style: none; }
+.aud-card { position: relative; display: flex; flex-direction: column; gap: var(--ds-space-3); min-height: 16rem; padding: var(--ds-space-8); border-radius: var(--ds-radius-xl); background: var(--ds-bg-app); box-shadow: var(--ds-shadow-1); transition: box-shadow var(--ds-duration-fast, 120ms) var(--ds-ease-out, ease-out); }
+.aud-card:hover { box-shadow: var(--ds-shadow-2); }
+.aud-card__title { margin: 0; font-family: var(--ds-font-display); font-size: var(--ds-text-title); font-weight: var(--ds-weight-display); line-height: 1.2; letter-spacing: calc(var(--ds-tracking-display) * 0.6); color: var(--ds-text-primary); }
+.aud-card__link { color: inherit; text-decoration: none; }
+.aud-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.aud-card__link:focus-visible { outline: none; }
+.aud-card:has(.aud-card__link:focus-visible) { outline: 2px solid var(--ds-border-focus); outline-offset: 3px; }
+.aud-card__text { margin: 0; font-size: var(--ds-text-md); line-height: 1.6; color: var(--ds-text-secondary); }
+.aud-card__go { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-top: auto; border-radius: var(--ds-radius-pill); background: var(--ds-bg-app); box-shadow: var(--ds-shadow-control); color: var(--ds-text-primary); }
+.aud-card--featured { --ds-text-primary: var(--ds-text-inverse); --ds-text-secondary: color-mix(in srgb, var(--ds-text-inverse) 78%, transparent); background: var(--ds-bg-band); color: var(--ds-text-inverse); box-shadow: var(--ds-shadow-2); }
+.aud-card--featured .aud-card__go { background: var(--ds-bg-accent); color: var(--ds-text-on-accent); box-shadow: none; }
+@media (max-width: 1023px) { .aud-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .aud-cards { grid-template-columns: minmax(0, 1fr); } .aud-card { min-height: 0; padding: var(--ds-space-6); } .aud-card__go { margin-top: var(--ds-space-2); } }

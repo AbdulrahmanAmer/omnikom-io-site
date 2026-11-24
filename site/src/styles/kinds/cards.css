@@ -1,0 +1,9 @@
+/* cards render as the design-farm bento: see styles/df/features.css */
+.sec--cards .ds-bento { margin-top: 0; }
+/* Assistantly layout study: every tile reads as one card (a raised design-farm surface), so the grid's edges line up with the heading. */
+.sec--cards .ds-bento__tile--sunken { background: var(--ds-bg-app); box-shadow: var(--ds-shadow-1); }
+/* review build: in a side-by-side tile the claim tag sits in the corner instead of pushing the text right */
+@media (min-width: 641px) { .sec--cards .ds-bento__tile--split > .rv-tab--item { position: absolute; top: var(--ds-space-4); left: var(--ds-space-6); margin: 0; } }
+/* A prose section followed by cards (e.g. /thank-you/): the two paddings stacked into one big empty band. Halve the join. */
+.sec--prose:has(+ .sec--cards) { padding-bottom: calc(var(--sec-space) * 0.4); }
+.sec--prose + .sec--cards { padding-top: calc(var(--sec-space) * 0.4); }

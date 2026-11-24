@@ -1,0 +1,198 @@
+/* Port of design-farm ui/motion/motion.css (approved Fable motion sheet). Changes: .ds-lift-grid--2 (two columns at
+   every width >= 720 px, used by the audience grid; its push rules are scoped so the 3-column rules never fire on it).
+   The 3-column push rules are scoped to grids without --2. */
+/* Motion system: hover lift and tilt, buttons, scroll reveal. Tokens only (tokens/base.css: durations, easings,
+   springs, --ds-lift, --ds-nudge, --ds-press, --ds-stagger, --ds-reveal-shift, --ds-tilt-max, --ds-magnet).
+   Only transform and opacity ever animate. Shadows never animate: a second shadow sits on its own layer and
+   fades in. Everything that moves is inside (prefers-reduced-motion: no-preference). */
+
+/* ==== Hover lift grid ======================================================================
+   The hovered card lifts and leans under the pointer; its row neighbours are pushed AWAY by --ds-nudge on a
+   spring, with transform only, so nothing reflows under the cursor. Hover is read from the cell, which never
+   moves, so the lift cannot pull the card out from under the pointer and flicker. The gap is always larger
+   than the nudge plus its overshoot, the lift and the lean, so neighbours can never meet. */
+.ds-lift-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: max(var(--ds-space-6), calc(var(--ds-nudge) * 2 + var(--ds-space-1)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) {
+  .ds-lift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .ds-lift-grid:not(.ds-lift-grid--2) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.ds-lift-grid__cell { display: flex; min-width: 0; perspective: var(--ds-perspective); }
+
+/* The card's face and resting shadow are ::after; the lifted shadow is ::before, underneath it, and only its
+   opacity and position change. */
+.ds-lift-card {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  padding: var(--ds-space-8) var(--ds-space-6);
+  border-radius: var(--ds-radius-xl);
+  color: var(--ds-text-primary);
+}
+.ds-lift-card::before,
+.ds-lift-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ds-lift-card::after { background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-1); }
+/* The far shadow's box sits 8px inside the card: a box-shadow paints nothing inside its own box, so when the
+   layer slides (at most 6px) the unpainted hole must stay hidden under the card face, or it shows as a hard
+   second edge below the card (measured). */
+.ds-lift-card::before { inset: 8px; box-shadow: var(--ds-shadow-3); opacity: 0; }
+.ds-lift-card:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 3px; }
+.ds-lift-card:focus-visible::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .ds-lift-grid__cell:hover > .ds-lift-card::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-lift-card { transition: transform var(--ds-spring-pop-ms) var(--ds-spring-pop); }
+  /* The far shadow slides away from the pointer as the card leans (--ds-card-sx/sy, set with the lean). */
+  .ds-lift-card::before {
+    transform: translate(var(--ds-card-sx, 0px), var(--ds-card-sy, 0px));
+    transition: opacity var(--ds-duration-base) var(--ds-ease-out), transform var(--ds-spring-pop-ms) var(--ds-spring-pop);
+  }
+  /* Cards carry a transform only while the grid is in use, so resting text is never on a 3D layer. */
+  .ds-lift-grid:focus-within .ds-lift-card {
+    transform: translate3d(var(--ds-card-x, 0px), var(--ds-card-y, 0px), 0);
+  }
+  /* Keyboard focus gets the same lift on every device. */
+  .ds-lift-card:focus-visible { --ds-card-y: var(--ds-lift); }
+
+  /* Touch: no hover, a press instead. */
+  @media (hover: none), (pointer: coarse) {
+    .ds-lift-card:active { transform: scale(var(--ds-press)); transition-duration: var(--ds-duration-fast); transition-timing-function: var(--ds-ease-out); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ds-lift-grid:is(:hover, :focus-within) .ds-lift-card {
+      transform: translate3d(var(--ds-card-x, 0px), var(--ds-card-y, 0px), 0) rotateX(var(--ds-card-rx, 0deg)) rotateY(var(--ds-card-ry, 0deg));
+    }
+    .ds-lift-grid__cell:hover > .ds-lift-card { --ds-card-y: var(--ds-lift); }
+  }
+
+  /* Two columns: the other card in the row is pushed away. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 720px) {
+    .ds-lift-grid--2 .ds-lift-grid__cell:nth-child(odd):hover + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid--2 .ds-lift-grid__cell:nth-child(odd):has(> .ds-lift-card:focus-visible) + .ds-lift-grid__cell > .ds-lift-card {
+      --ds-card-x: var(--ds-nudge);
+    }
+    .ds-lift-grid--2 .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(even):hover) > .ds-lift-card,
+    .ds-lift-grid--2 .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(even) > .ds-lift-card:focus-visible) > .ds-lift-card {
+      --ds-card-x: calc(var(--ds-nudge) * -1);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 720px) and (max-width: 1023.98px) {
+    .ds-lift-grid__cell:nth-child(odd):hover + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid__cell:nth-child(odd):has(> .ds-lift-card:focus-visible) + .ds-lift-grid__cell > .ds-lift-card {
+      --ds-card-x: var(--ds-nudge);
+    }
+    .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(even):hover) > .ds-lift-card,
+    .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(even) > .ds-lift-card:focus-visible) > .ds-lift-card {
+      --ds-card-x: calc(var(--ds-nudge) * -1);
+    }
+  }
+
+  /* Three columns: cards left of the hovered one are pushed left, cards right of it are pushed right. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:nth-child(3n+1):hover + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:nth-child(3n+1):has(> .ds-lift-card:focus-visible) + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:nth-child(3n+1):hover + .ds-lift-grid__cell + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:nth-child(3n+1):has(> .ds-lift-card:focus-visible) + .ds-lift-grid__cell + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:nth-child(3n+2):hover + .ds-lift-grid__cell > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:nth-child(3n+2):has(> .ds-lift-card:focus-visible) + .ds-lift-grid__cell > .ds-lift-card {
+      --ds-card-x: var(--ds-nudge);
+    }
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(3n+2):hover) > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(3n+2) > .ds-lift-card:focus-visible) > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(3n):hover) > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:has(+ .ds-lift-grid__cell:nth-child(3n) > .ds-lift-card:focus-visible) > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:has(+ .ds-lift-grid__cell + .ds-lift-grid__cell:nth-child(3n):hover) > .ds-lift-card,
+    .ds-lift-grid:not(.ds-lift-grid--2) .ds-lift-grid__cell:has(+ .ds-lift-grid__cell + .ds-lift-grid__cell:nth-child(3n) > .ds-lift-card:focus-visible) > .ds-lift-card {
+      --ds-card-x: calc(var(--ds-nudge) * -1);
+    }
+  }
+}
+
+/* ==== Buttons ==============================================================================
+   Add .ds-press to any .ds-btn. Pointer devices: a 1px rise plus a lean of at most --ds-magnet toward the
+   pointer (usePointerPhysics sets --ds-mag-x/y). Everyone: a press squashes the button and it springs back.
+   The hover colour and hover shadow are layers that fade (::after, ::before); the button's own background and
+   box-shadow never animate. .ds-cta + .ds-cta__arrow: the arrow steps forward on hover and keyboard focus. */
+.ds-btn.ds-press { position: relative; isolation: isolate; }
+.ds-btn.ds-press::before,
+.ds-btn.ds-press::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+.ds-btn--primary.ds-press::before { box-shadow: var(--ds-shadow-accent); }
+.ds-btn--outline.ds-press::before,
+.ds-btn--inverse.ds-press::before { box-shadow: var(--ds-shadow-control); }
+.ds-btn--primary.ds-press::after { background: var(--ds-bg-accent-hover); }
+.ds-btn--outline.ds-press::after { background: var(--ds-bg-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-btn--primary.ds-press:hover { background: var(--ds-bg-accent); }
+  .ds-btn--outline.ds-press:hover { background: transparent; }
+  .ds-btn.ds-press:hover::before,
+  .ds-btn.ds-press:hover::after { opacity: 1; }
+  /* pressed into the surface: the raised shadow goes */
+  .ds-btn.ds-press:hover:active::before { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-btn.ds-press { transition: transform var(--ds-spring-pop-ms) var(--ds-spring-pop), opacity var(--ds-duration-fast) var(--ds-ease-out); }
+  .ds-btn.ds-press::before,
+  .ds-btn.ds-press::after { transition: opacity var(--ds-duration-base) var(--ds-ease-out); }
+  /* in fast, out on the spring */
+  .ds-btn.ds-press:active {
+    transform: scale(var(--ds-squash-x), var(--ds-squash-y));
+    transition: transform var(--ds-duration-fast) var(--ds-ease-out), opacity var(--ds-duration-fast) var(--ds-ease-out);
+  }
+  .ds-cta__arrow { transition: transform var(--ds-spring-pop-ms) var(--ds-spring-pop); }
+  .ds-cta:focus-visible .ds-cta__arrow { transform: translateX(calc(var(--ds-nudge) / 2)); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ds-btn.ds-press:hover {
+      transform: translate(var(--ds-mag-x, 0px), calc(var(--ds-mag-y, 0px) + var(--ds-lift) / 4));
+    }
+    .ds-btn.ds-press:hover:active {
+      transform: translate(var(--ds-mag-x, 0px), var(--ds-mag-y, 0px)) scale(var(--ds-squash-x), var(--ds-squash-y));
+    }
+    .ds-cta:hover .ds-cta__arrow { transform: translateX(calc(var(--ds-nudge) / 2)); }
+  }
+}
+.ds-cta__arrow { display: inline-flex; margin-right: calc(var(--ds-space-1) * -1); }
+.ds-btn.ds-press:focus-visible { box-shadow: 0 0 0 2px var(--ds-bg-app), 0 0 0 4px var(--ds-border-focus); }
+
+/* ==== Scroll reveal ========================================================================
+   Progressive: everything is visible until JS adds .is-armed to a .ds-reveal-root. Then each
+   .ds-reveal fades in and springs up --ds-reveal-shift once as it enters, siblings --ds-stagger apart. */
+.ds-reveal-root.is-armed .ds-reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(var(--ds-reveal-shift));
+}
+.ds-reveal-root.is-armed .ds-reveal.is-revealed {
+  transition: opacity var(--ds-duration-slow) var(--ds-ease-out), transform var(--ds-spring-heavy-ms) var(--ds-spring-heavy);
+  transition-delay: calc(var(--ds-reveal-i, 0) * var(--ds-stagger));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-reveal-root.is-armed .ds-reveal { opacity: 1; transform: none; transition: none; }
+}

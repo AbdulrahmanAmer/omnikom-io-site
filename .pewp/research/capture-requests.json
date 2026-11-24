@@ -1,0 +1,554 @@
+{
+ "generatedAt": "2026-11-23T11:57:32.271Z",
+ "universe": "clusters",
+ "autocompleteRequests": [
+  {
+   "seed": "ai cold calling for realtors",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "ai cold calling for realtors",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "best skip tracing service for real estate",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "best skip tracing service for real estate",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold callers for real estate",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold callers for real estate",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling for realtors scripts",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold calling for realtors scripts",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling for realtors strategies",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold calling for realtors strategies",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling for realtors success rate",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold calling for realtors success rate",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling for realtors techniques",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold calling for realtors techniques",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling for realtors tips",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold calling for realtors tips",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling scripts for real estate agents",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "cold calling scripts for real estate agents",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "new agents real estate broker call center",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "new agents real estate broker call center",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "real estate call center jobs",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "real estate call center jobs",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "virtual assistant cold calling real estate",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "virtual assistant cold calling real estate",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "cold calling for realtors",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "off market real estate leads cold calling",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "off market real estate leads cold calling",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  },
+  {
+   "seed": "outsourced real estate lead generation",
+   "engine": "google",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.google.json"
+  },
+  {
+   "seed": "outsourced real estate lead generation",
+   "engine": "bing",
+   "location": "United States",
+   "language": "en",
+   "how": "type the seed slowly into the search box, do not press Enter, save the suggestion list",
+   "saveAs": "captures/autocomplete/<id>.bing.json"
+  }
+ ],
+ "rules": "one page at a time, at least 45 s apart, stop at the first robot check, never sign in or accept terms, record date/browser/location/device in each file",
+ "saveAs": "<pewp>/captures/serp/<id>.<engine>.json and <pewp>/captures/ai/<id>.json (formats in stages/research.md)",
+ "paceSeconds": 45,
+ "count": 30,
+ "items": [
+  {
+   "query": "ai cold calling for realtors",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "ai cold calling for realtors",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "best skip tracing service for real estate",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "best skip tracing service for real estate",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold callers for real estate",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold callers for real estate",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors scripts",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors scripts",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors strategies",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors strategies",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors success rate",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors success rate",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors techniques",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors techniques",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors tips",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors tips",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling scripts for real estate agents",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling scripts for real estate agents",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "new agents real estate broker call center",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "new agents real estate broker call center",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "real estate call center jobs",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "real estate call center jobs",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "virtual assistant cold calling real estate",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "virtual assistant cold calling real estate",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "cold calling for realtors",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "off market real estate leads cold calling",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "off market real estate leads cold calling",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "outsourced real estate lead generation",
+   "engine": "google",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  },
+  {
+   "query": "outsourced real estate lead generation",
+   "engine": "bing",
+   "device": "mobile",
+   "location": "United States",
+   "language": "en"
+  }
+ ],
+ "truncated": 0,
+ "estimatedMinutes": 23,
+ "aiRequests": [
+  {
+   "question": "ai cold calling for realtors",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "ai cold calling for realtors",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "best skip tracing service for real estate",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "best skip tracing service for real estate",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold callers for real estate",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold callers for real estate",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors scripts",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors scripts",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors strategies",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors strategies",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors success rate",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors success rate",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors techniques",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors techniques",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors tips",
+   "engine": "chatgpt",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  },
+  {
+   "question": "cold calling for realtors tips",
+   "engine": "perplexity",
+   "runs": 3,
+   "fresh": "new chat, memory off"
+  }
+ ]
+}

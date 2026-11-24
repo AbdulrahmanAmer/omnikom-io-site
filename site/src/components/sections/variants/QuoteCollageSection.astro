@@ -1,0 +1,29 @@
+---
+/** QuoteCollageSection: prose variant "quote-collage" = the design page's testimonial collage. body[0] is the lede under the heading,
+ *  the other paragraphs sit under the cards with the CTA. The five quote cards are labelled proof slots, preview builds only:
+ *  no quote, name or company is ever invented. */
+import { inline } from "../../../lib/text";
+import { ALLOW_PLACEHOLDERS } from "../../../lib/env";
+import type { Section } from "../../../lib/schema";
+import type { Gate } from "../../../lib/claims";
+import SectionShell from "../../SectionShell.astro";
+import SectionHead from "../../SectionHead.astro";
+import Actions from "../../Actions.astro";
+import QuoteCollage from "../../df/QuoteCollage.astro";
+interface Props { s: Section; gate: Gate; animateMark?: boolean }
+const { s, gate } = Astro.props;
+const body = s.body ?? [];
+const head = { ...s, lede: s.lede ?? body[0] };
+const rest = s.lede ? body : body.slice(1);
+const quotes = ALLOW_PLACEHOLDERS
+  ? Array.from({ length: 5 }, () => ({ quote: "Proof slot: verified testimonial pending approval", name: "Client name pending", role: "Company pending", placeholder: true }))
+  : [];
+---
+<SectionShell s={s} gate={gate} class="prose sec--collage">
+  <QuoteCollage quotes={quotes}>
+    <SectionHead s={head} slot="heading" />
+    {rest.map((p) => <p class="ds-reveal" set:html={inline(p)} />)}
+    <Actions cta={s.cta} secondary={s.secondaryCta} />
+    {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  </QuoteCollage>
+</SectionShell>

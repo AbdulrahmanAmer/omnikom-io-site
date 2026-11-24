@@ -1,0 +1,162 @@
+{
+ "step": "seeds",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:41:55.761Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "serviceListFrom": null,
+ "placesUsed": [],
+ "patterns": [
+  "{service} in {city}",
+  "best {service} in {city}"
+ ],
+ "droppedTemplates": [],
+ "queries": [
+  {
+   "query": "real estate cold calling",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold calling service",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold calling services",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "outsourced real estate cold calling",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold callers",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "hire real estate cold caller",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold calling company",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold calling cost",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold caller cost",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "cold calling for realtors",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "cold calling for real estate agents",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate brokerage cold calling",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate wholesaling cold calling",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "wholesale real estate cold callers",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "cold calling for real estate investors",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate investor cold calling service",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate virtual assistant cold calling",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "outsourced real estate lead generation",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "off market real estate leads cold calling",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate skip tracing service",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate call center",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold calling team",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "real estate cold calling scripts",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  },
+  {
+   "query": "does cold calling work for real estate",
+   "source": "given by the main session",
+   "from": "--query (given by the main session)",
+   "location": null
+  }
+ ]
+}

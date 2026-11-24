@@ -1,0 +1,41 @@
+{
+ "generatedAt": "2026-11-23T14:16:23.581Z",
+ "commoncrawl": {
+  "crawls": [
+   {
+    "id": "CC-MAIN-2026-43",
+    "http": 504,
+    "rows": null,
+    "note": "ERROR: the index did not answer; this is NOT 'no captures'"
+   },
+   {
+    "id": "CC-MAIN-2026-39",
+    "http": 504,
+    "rows": null,
+    "note": "ERROR: the index did not answer; this is NOT 'no captures'"
+   }
+  ],
+  "rows": [],
+  "stopped": "two crawls in a row answered HTTP 504: BLOCKED, no Common Crawl signal"
+ },
+ "wayback": {
+  "rows": 270,
+  "htmlPaths": {
+   "/": [
+    "20240324:200",
+    "20240324:301",
+    "20240729:200",
+    "20240729:301",
+    "20240923:301",
+    "20240923:301",
+    "20240923:200",
+    "20240923:200",
+    "20241125:301",
+    "20241125:200",
+    "20250126:200",
+    "20250126:301",
+    "20250126:200"
+   ]
+  }
+ }
+}

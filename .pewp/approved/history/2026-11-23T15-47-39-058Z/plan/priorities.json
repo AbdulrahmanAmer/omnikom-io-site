@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "generatedAt": "2026-11-23",
+ "rule": "quick wins (effort 1, impact >= 2) first, then impact / effort, then the cluster priority from targets.json",
+ "items": [
+  {
+   "rank": 1,
+   "id": "c-cold-callers-for-real-estate",
+   "kind": "page",
+   "what": "Build /cold-calling/ (new page)",
+   "page": "/cold-calling/",
+   "impact": 3,
+   "effort": 1,
+   "clusterPriority": 2.5,
+   "score": 3,
+   "quickWin": true
+  },
+  {
+   "rank": 2,
+   "id": "ai-visibility",
+   "kind": "ai",
+   "what": "Entity consistency, sameAs, llms.txt, robots for AI crawlers",
+   "impact": 2,
+   "effort": 1,
+   "clusterPriority": 0,
+   "score": 2,
+   "quickWin": true
+  },
+  {
+   "rank": 3,
+   "id": "local-profile",
+   "kind": "local",
+   "what": "Business Profile categories, reviews, NAP everywhere",
+   "impact": 3,
+   "effort": 2,
+   "clusterPriority": 0,
+   "score": 1.5,
+   "quickWin": false
+  },
+  {
+   "rank": 4,
+   "id": "offsite-links",
+   "kind": "offsite",
+   "what": "Link gap outreach: lists, directories, local press",
+   "impact": 3,
+   "effort": 3,
+   "clusterPriority": 0,
+   "score": 1,
+   "quickWin": false
+  },
+  {
+   "rank": 5,
+   "id": "support-home",
+   "kind": "page",
+   "what": "Improve /",
+   "page": "/",
+   "impact": 1,
+   "effort": 1,
+   "clusterPriority": 0,
+   "score": 1,
+   "quickWin": false
+  },
+  {
+   "rank": 6,
+   "id": "support-situations-wholesalers-who-need-more-motivated-seller-conversations",
+   "kind": "page",
+   "what": "Build /situations/wholesalers-who-need-more-motivated-seller-conversations/",
+   "page": "/situations/wholesalers-who-need-more-motivated-seller-conversations/",
+   "impact": 1,
+   "effort": 2,
+   "clusterPriority": 0,
+   "score": 0.5,
+   "quickWin": false
+  },
+  {
+   "rank": 7,
+   "id": "support-vs-cold-calling-vs-direct-mail-for-real-estate-seller-leads",
+   "kind": "page",
+   "what": "Build /vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+   "page": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+   "impact": 1,
+   "effort": 2,
+   "clusterPriority": 0,
+   "score": 0.5,
+   "quickWin": false
+  },
+  {
+   "rank": 8,
+   "id": "support-vs-in-house-isa-vs-outsourced-cold-caller-for-real-estate",
+   "kind": "page",
+   "what": "Build /vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+   "page": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+   "impact": 1,
+   "effort": 2,
+   "clusterPriority": 0,
+   "score": 0.5,
+   "quickWin": false
+  },
+  {
+   "rank": 9,
+   "id": "support-vs-virtual-assistant-vs-managed-cold-caller-for-real-estate",
+   "kind": "page",
+   "what": "Build /vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+   "page": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+   "impact": 1,
+   "effort": 2,
+   "clusterPriority": 0,
+   "score": 0.5,
+   "quickWin": false
+  }
+ ]
+}

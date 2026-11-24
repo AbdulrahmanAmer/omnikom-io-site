@@ -1,0 +1,855 @@
+{
+ "version": 1,
+ "business": "omnikom.io",
+ "generatedAt": "2026-11-23",
+ "source": "targets.json",
+ "summary": {
+  "pages": 13,
+  "clusterPages": 12,
+  "supportPages": 1,
+  "links": 81,
+  "programmaticPages": 0
+ },
+ "pages": [
+  {
+   "path": "/",
+   "slug": "home",
+   "cluster": null,
+   "role": "home",
+   "kind": "home",
+   "parent": null,
+   "children": [
+    "/ai-cold-calling-for-realtors/",
+    "/best-skip-tracing-service-for-real-estate/",
+    "/cold-calling-for-realtors-success-rate/",
+    "/guides/cold-callers-for-real-estate/",
+    "/guides/cold-calling-for-realtors-scripts/",
+    "/guides/cold-calling-for-realtors-strategies/",
+    "/guides/cold-calling-for-realtors-techniques/",
+    "/guides/cold-calling-for-realtors-tips/",
+    "/guides/cold-calling-scripts-for-real-estate-agents/",
+    "/guides/new-agents-real-estate-broker-call-center/",
+    "/guides/real-estate-call-center-jobs/",
+    "/guides/virtual-assistant-cold-calling-real-estate/"
+   ],
+   "primaryQuery": null,
+   "intent": null,
+   "location": null,
+   "title": "Omnikom",
+   "h1": "Omnikom",
+   "metaDescription": "Omnikom helps US real estate agents and teams, brokerages, wholesalers, and investors / acquisition teams (businesses, B2B). Get a free consultation.",
+   "schema": [
+    "LocalBusiness",
+    "WebSite"
+   ],
+   "programmatic": null,
+   "isNew": false,
+   "wordRange": {
+    "min": 600,
+    "max": 1200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/home.md"
+  },
+  {
+   "path": "/ai-cold-calling-for-realtors/",
+   "slug": "ai-cold-calling-for-realtors",
+   "cluster": "c-ai-cold-calling-for-realtors",
+   "role": "spoke",
+   "kind": "money",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "ai cold calling for realtors",
+   "intent": "local",
+   "location": "United States",
+   "title": "Ai Cold Calling for Realtors | Omnikom",
+   "h1": "Ai Cold Calling for Realtors",
+   "metaDescription": "Ai Cold Calling for Realtors: how it works, what you get and what to do next with Omnikom. Get a free consultation.",
+   "schema": [
+    "Service"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 700,
+    "max": 1400,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/ai-cold-calling-for-realtors.md"
+  },
+  {
+   "path": "/best-skip-tracing-service-for-real-estate/",
+   "slug": "best-skip-tracing-service-for-real-estate",
+   "cluster": "c-best-skip-tracing-service-for-real-estate",
+   "role": "spoke",
+   "kind": "money",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "best skip tracing service for real estate",
+   "intent": "commercial",
+   "location": null,
+   "title": "Best Skip Tracing Service for Real Estate | Omnikom",
+   "h1": "Best Skip Tracing Service for Real Estate",
+   "metaDescription": "Best Skip Tracing Service for Real Estate: how it works, what you get and what to do next with Omnikom. Get a free consultation.",
+   "schema": [
+    "Service"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 700,
+    "max": 1400,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/best-skip-tracing-service-for-real-estate.md"
+  },
+  {
+   "path": "/cold-calling-for-realtors-success-rate/",
+   "slug": "cold-calling-for-realtors-success-rate",
+   "cluster": "c-cold-calling-for-realtors-success-rate",
+   "role": "spoke",
+   "kind": "money",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold calling for realtors success rate",
+   "intent": "commercial",
+   "location": null,
+   "title": "Cold Calling for Realtors Success Rate | Omnikom",
+   "h1": "Cold Calling for Realtors Success Rate",
+   "metaDescription": "Cold Calling for Realtors Success Rate: how it works, what you get and what to do next with Omnikom. Get a free consultation.",
+   "schema": [
+    "Service"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 700,
+    "max": 1400,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/cold-calling-for-realtors-success-rate.md"
+  },
+  {
+   "path": "/guides/cold-callers-for-real-estate/",
+   "slug": "guides-cold-callers-for-real-estate",
+   "cluster": "c-cold-callers-for-real-estate",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold callers for real estate",
+   "intent": "informational",
+   "location": null,
+   "title": "Cold Callers for Real Estate | Omnikom",
+   "h1": "Cold Callers for Real Estate",
+   "metaDescription": "Cold Callers for Real Estate. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-cold-callers-for-real-estate.md"
+  },
+  {
+   "path": "/guides/cold-calling-for-realtors-scripts/",
+   "slug": "guides-cold-calling-for-realtors-scripts",
+   "cluster": "c-cold-calling-for-realtors-scripts",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold calling for realtors scripts",
+   "intent": "informational",
+   "location": null,
+   "title": "Cold Calling for Realtors Scripts | Omnikom",
+   "h1": "Cold Calling for Realtors Scripts",
+   "metaDescription": "Cold Calling for Realtors Scripts. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-cold-calling-for-realtors-scripts.md"
+  },
+  {
+   "path": "/guides/cold-calling-for-realtors-strategies/",
+   "slug": "guides-cold-calling-for-realtors-strategies",
+   "cluster": "c-cold-calling-for-realtors-strategies",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold calling for realtors strategies",
+   "intent": "informational",
+   "location": null,
+   "title": "Cold Calling for Realtors Strategies | Omnikom",
+   "h1": "Cold Calling for Realtors Strategies",
+   "metaDescription": "Cold Calling for Realtors Strategies. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-cold-calling-for-realtors-strategies.md"
+  },
+  {
+   "path": "/guides/cold-calling-for-realtors-techniques/",
+   "slug": "guides-cold-calling-for-realtors-techniques",
+   "cluster": "c-cold-calling-for-realtors-techniques",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold calling for realtors techniques",
+   "intent": "informational",
+   "location": null,
+   "title": "Cold Calling for Realtors Techniques | Omnikom",
+   "h1": "Cold Calling for Realtors Techniques",
+   "metaDescription": "Cold Calling for Realtors Techniques. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-cold-calling-for-realtors-techniques.md"
+  },
+  {
+   "path": "/guides/cold-calling-for-realtors-tips/",
+   "slug": "guides-cold-calling-for-realtors-tips",
+   "cluster": "c-cold-calling-for-realtors-tips",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold calling for realtors tips",
+   "intent": "informational",
+   "location": null,
+   "title": "Cold Calling for Realtors Tips | Omnikom",
+   "h1": "Cold Calling for Realtors Tips",
+   "metaDescription": "Cold Calling for Realtors Tips. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-cold-calling-for-realtors-tips.md"
+  },
+  {
+   "path": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "slug": "guides-cold-calling-scripts-for-real-estate-agents",
+   "cluster": "c-cold-calling-scripts-for-real-estate-agents",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold calling scripts for real estate agents",
+   "intent": "informational",
+   "location": null,
+   "title": "Cold Calling Scripts for Real Estate Agents | Omnikom",
+   "h1": "Cold Calling Scripts for Real Estate Agents",
+   "metaDescription": "Cold Calling Scripts for Real Estate Agents. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-cold-calling-scripts-for-real-estate-agents.md"
+  },
+  {
+   "path": "/guides/new-agents-real-estate-broker-call-center/",
+   "slug": "guides-new-agents-real-estate-broker-call-center",
+   "cluster": "c-new-agents-real-estate-broker-call-center",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "new agents real estate broker call center",
+   "intent": "informational",
+   "location": null,
+   "title": "New Agents Real Estate Broker Call Center | Omnikom",
+   "h1": "New Agents Real Estate Broker Call Center",
+   "metaDescription": "New Agents Real Estate Broker Call Center. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-new-agents-real-estate-broker-call-center.md"
+  },
+  {
+   "path": "/guides/real-estate-call-center-jobs/",
+   "slug": "guides-real-estate-call-center-jobs",
+   "cluster": "c-real-estate-call-center-jobs",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "real estate call center jobs",
+   "intent": "informational",
+   "location": null,
+   "title": "Real Estate Call Center Jobs | Omnikom",
+   "h1": "Real Estate Call Center Jobs",
+   "metaDescription": "Real Estate Call Center Jobs. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-real-estate-call-center-jobs.md"
+  },
+  {
+   "path": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "slug": "guides-virtual-assistant-cold-calling-real-estate",
+   "cluster": "c-virtual-assistant-cold-calling-real-estate",
+   "role": "spoke",
+   "kind": "guide",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "virtual assistant cold calling real estate",
+   "intent": "informational",
+   "location": null,
+   "title": "Virtual Assistant Cold Calling Real Estate | Omnikom",
+   "h1": "Virtual Assistant Cold Calling Real Estate",
+   "metaDescription": "Virtual Assistant Cold Calling Real Estate. The plain answer, what changes it and the next step, from Omnikom.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 900,
+    "max": 2200,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/guides-virtual-assistant-cold-calling-real-estate.md"
+  }
+ ],
+ "links": [
+  {
+   "from": "/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/best-skip-tracing-service-for-real-estate/",
+   "anchor": "best skip tracing service for real estate",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success rate",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate cold callers",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "cold calling for realtors strategies",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/cold-calling-for-realtors-techniques/",
+   "anchor": "cold calling for realtors techniques",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/cold-calling-for-realtors-tips/",
+   "anchor": "cold calling for realtors tips",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "anchor": "cold calling scripts for real estate agents",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/new-agents-real-estate-broker-call-center/",
+   "anchor": "new agents real estate broker call center",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/real-estate-call-center-jobs/",
+   "anchor": "real estate call center jobs",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "anchor": "virtual assistant cold calling real estate",
+   "type": "home"
+  },
+  {
+   "from": "/ai-cold-calling-for-realtors/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/best-skip-tracing-service-for-real-estate/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/cold-calling-for-realtors-success-rate/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/cold-callers-for-real-estate/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-scripts/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-strategies/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-techniques/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-tips/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/new-agents-real-estate-broker-call-center/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/real-estate-call-center-jobs/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/ai-cold-calling-for-realtors/",
+   "to": "/best-skip-tracing-service-for-real-estate/",
+   "anchor": "best skip tracing service for real estate",
+   "type": "sibling"
+  },
+  {
+   "from": "/ai-cold-calling-for-realtors/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success rate",
+   "type": "sibling"
+  },
+  {
+   "from": "/best-skip-tracing-service-for-real-estate/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "sibling"
+  },
+  {
+   "from": "/best-skip-tracing-service-for-real-estate/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success rate",
+   "type": "sibling"
+  },
+  {
+   "from": "/cold-calling-for-realtors-success-rate/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "sibling"
+  },
+  {
+   "from": "/cold-calling-for-realtors-success-rate/",
+   "to": "/best-skip-tracing-service-for-real-estate/",
+   "anchor": "best skip tracing service for real estate",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-callers-for-real-estate/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-callers-for-real-estate/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "cold calling for realtors strategies",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-scripts/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate investor cold calling service",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-scripts/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "cold calling for realtors strategies",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-strategies/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate cold calling scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-strategies/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-techniques/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "cold callers for real estate",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-techniques/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-tips/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate cold calling cost",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-tips/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate cold calling service",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/new-agents-real-estate-broker-call-center/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate cold calling team",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/new-agents-real-estate-broker-call-center/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/real-estate-call-center-jobs/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "real estate cold calling services",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/real-estate-call-center-jobs/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "cold callers for real estate",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "sibling"
+  },
+  {
+   "from": "/guides/cold-callers-for-real-estate/",
+   "to": "/best-skip-tracing-service-for-real-estate/",
+   "anchor": "skip tracing services for real estate",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-scripts/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-strategies/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-techniques/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-tips/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/new-agents-real-estate-broker-call-center/",
+   "to": "/best-skip-tracing-service-for-real-estate/",
+   "anchor": "real estate skip tracing service",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/real-estate-call-center-jobs/",
+   "to": "/best-skip-tracing-service-for-real-estate/",
+   "anchor": "skip tracing services for real estate",
+   "type": "supports"
+  },
+  {
+   "from": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "to": "/ai-cold-calling-for-realtors/",
+   "anchor": "ai cold calling for realtors",
+   "type": "supports"
+  },
+  {
+   "from": "/ai-cold-calling-for-realtors/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "cross"
+  },
+  {
+   "from": "/ai-cold-calling-for-realtors/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "cold calling for realtors strategies",
+   "type": "cross"
+  },
+  {
+   "from": "/best-skip-tracing-service-for-real-estate/",
+   "to": "/guides/cold-callers-for-real-estate/",
+   "anchor": "hire real estate cold caller",
+   "type": "cross"
+  },
+  {
+   "from": "/best-skip-tracing-service-for-real-estate/",
+   "to": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "anchor": "what is cold calling in real estate",
+   "type": "cross"
+  },
+  {
+   "from": "/cold-calling-for-realtors-success-rate/",
+   "to": "/guides/cold-calling-for-realtors-scripts/",
+   "anchor": "cold calling for realtors scripts",
+   "type": "cross"
+  },
+  {
+   "from": "/cold-calling-for-realtors-success-rate/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "cold calling for realtors strategies",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-callers-for-real-estate/",
+   "to": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "anchor": "what is cold calling in real estate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-callers-for-real-estate/",
+   "to": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "anchor": "virtual assistant cold calling real estate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-scripts/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success rate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-scripts/",
+   "to": "/guides/cold-calling-for-realtors-techniques/",
+   "anchor": "cold calling for realtors techniques",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-strategies/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success stories",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-strategies/",
+   "to": "/guides/cold-calling-for-realtors-techniques/",
+   "anchor": "cold calling for realtors techniques",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-techniques/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success stories",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-techniques/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "realtor cold calling strategies",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-tips/",
+   "to": "/cold-calling-for-realtors-success-rate/",
+   "anchor": "cold calling for realtors success rate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-for-realtors-tips/",
+   "to": "/guides/cold-calling-for-realtors-strategies/",
+   "anchor": "cold calling for realtors strategies",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "to": "/guides/new-agents-real-estate-broker-call-center/",
+   "anchor": "new agents real estate broker call center",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "to": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "anchor": "virtual assistant cold calling real estate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/new-agents-real-estate-broker-call-center/",
+   "to": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "anchor": "real estate cold calling",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/new-agents-real-estate-broker-call-center/",
+   "to": "/guides/real-estate-call-center-jobs/",
+   "anchor": "real estate call center",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/real-estate-call-center-jobs/",
+   "to": "/guides/new-agents-real-estate-broker-call-center/",
+   "anchor": "new agents real estate broker call center",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/real-estate-call-center-jobs/",
+   "to": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "anchor": "does cold calling work for real estate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "to": "/guides/cold-calling-scripts-for-real-estate-agents/",
+   "anchor": "what is cold calling in real estate",
+   "type": "cross"
+  },
+  {
+   "from": "/guides/virtual-assistant-cold-calling-real-estate/",
+   "to": "/guides/new-agents-real-estate-broker-call-center/",
+   "anchor": "new agents real estate broker call center",
+   "type": "cross"
+  }
+ ]
+}

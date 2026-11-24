@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.wrangler/
+migration/old-site/
+site-checks/
+.checks/
+dist/
+*.log
+# browser tool logs and PEWP live-audit output (client content)
+.playwright-mcp/
+# other people's sites, captured for internal design study only (CLAUDE.md): never committed or shipped
+ref/
+# A2 site build: stock placeholder photos never ship; preview output is never deployed
+site/public/placeholder/
+site/dist-preview/
+site/.astro/
+# raw search captures (third-party pages); the derived results live in .pewp/research/
+.pewp/captures/
+# scratch gate outputs from manual runs
+site/gate-*.json

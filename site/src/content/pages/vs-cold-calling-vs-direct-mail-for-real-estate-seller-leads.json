@@ -1,0 +1,230 @@
+{
+  "id": "vs-cold-calling-vs-direct-mail-for-real-estate-seller-leads",
+  "path": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+  "copy": "new",
+  "title": "Cold calling vs direct mail for real estate seller leads",
+  "description": "Cold calling or direct mail for real estate seller leads? How each reaches owners, what each needs first, how soon you talk to a seller, and who each suits.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "eyebrow": "For investors and agents choosing a first channel",
+      "heading": "Cold Calling vs Direct Mail for Real Estate Seller Leads",
+      "lede": "Direct mail puts your message in front of owners and waits for them to respond. Cold calling starts the conversation the moment an owner picks up. If speed to a first real conversation matters most, calling gets you there more directly. Mail fits when you only have addresses or want to cover whole neighborhoods.",
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "short-answer",
+      "heading": "The Short Answer Starts With What You Need First",
+      "body": [
+        "You have a set of owners in a neighborhood you want to work. You can mail them, call them, or both. Each choice asks something different of your budget and your week."
+      ],
+      "items": [
+        {
+          "title": "How soon do you need a conversation?",
+          "body": "Mail has to be designed, printed, mailed and delivered before anyone can respond. A call becomes a conversation the moment someone answers."
+        },
+        {
+          "title": "Do you have phone numbers, or only addresses?",
+          "body": "Calling needs numbers for the owners you want to reach. Mail needs addresses, and with USPS Every Door Direct Mail it doesn't even need names, because the pieces go to every address on the routes you choose."
+        },
+        {
+          "title": "Who handles the response?",
+          "body": "Mail only pays off if someone is ready when owners call back. Calling needs someone making the calls. Either way, someone on your side does the talking."
+        },
+        {
+          "title": "What does your budget pay for?",
+          "body": "With mail you pay for the design once, then printing and postage on every piece. With calling you pay for a caller's time, the data and the calling tools."
+        }
+      ],
+      "src": "new copy (B3); fact pm-7e828f80#1"
+    },
+    {
+      "kind": "comparison",
+      "id": "side-by-side",
+      "heading": "The Options Side by Side",
+      "columns": [
+        "What you're weighing",
+        "Direct mail",
+        "Cold calling"
+      ],
+      "rows": [
+        [
+          "How you reach owners",
+          "A printed piece in the mailbox. With USPS Every Door Direct Mail, every address on the routes you pick, addressed to \"Postal Customer\".",
+          "A phone call to an owner whose number you have."
+        ],
+        [
+          "What you need first",
+          "A design, printing, and a mailing list or chosen carrier routes.",
+          "Owner phone numbers, a script, a dialer and someone to make the calls."
+        ],
+        [
+          "Postage",
+          "USPS describes Marketing Mail postage as very low, and EDDM flyers and postcards are Marketing Mail.",
+          "None. The cost is the caller and the tools."
+        ],
+        [
+          "Time to a first conversation",
+          "The piece has to arrive and the owner has to decide to respond. USPS says Marketing Mail is typically delivered within a window of business days that depends on where the mail is entered and where it is going.",
+          "A conversation can start on the first call that is answered."
+        ],
+        [
+          "Minimum size",
+          "USPS sets a minimum quantity for each Marketing Mail mailing.",
+          "You can start small, with one person calling."
+        ],
+        [
+          "What you learn",
+          "Who responded.",
+          "What the owner said, including timing and reasons, even when the answer is no."
+        ]
+      ],
+      "body": [
+        "Sources: the [USPS Every Door Direct Mail page](https://www.usps.com/business/every-door-direct-mail.htm) and the [USPS Postal Customer Guide](https://pe.usps.com/resources/Misc/2024_USPS%20Postal%20Customer%20Guide_052924.pdf)."
+      ],
+      "src": "new copy (B3); fact pm-7e828f80#1, fact pm-7e828f80#2, fact pm-7e828f80#3"
+    },
+    {
+      "kind": "prose",
+      "id": "stronger",
+      "heading": "Where Each Option Is Stronger",
+      "items": [
+        {
+          "title": "Direct mail reaches owners without a phone list",
+          "body": "Mail can reach owners whose numbers you never found. Every Door Direct Mail goes to every address on a route without a list of names, and USPS lets you pick routes by age, household size and income."
+        },
+        {
+          "title": "Direct mail waits for the owner",
+          "body": "An owner who doesn't answer unknown numbers can still read a postcard on their own time."
+        },
+        {
+          "title": "Cold calling gets to a real conversation sooner",
+          "body": "When someone answers, you find out right away whether there's interest, what the timing looks like and what the owner needs."
+        },
+        {
+          "title": "Cold calling is a two-way exchange",
+          "body": "A caller can ask a follow-up question, hear hesitation and note the details your team needs. A postcard can't ask anything."
+        },
+        {
+          "title": "Calling keeps going without you on the phone",
+          "body": "Omnikom assigns a dedicated, full-time caller to your campaign, so calls happen every working day while you work your deals.",
+          "claim": "C-06"
+        },
+        {
+          "title": "Callers who know the conversation",
+          "body": "Omnikom's callers are experienced in real estate calling, so owners hear someone who knows how these conversations go.",
+          "claim": "C-21"
+        }
+      ],
+      "src": "new copy (B3); fact pm-7e828f80#1, fact pm-7e828f80#2"
+    },
+    {
+      "kind": "cards",
+      "id": "who-suits",
+      "heading": "Who Each Option Suits",
+      "items": [
+        {
+          "title": "Direct mail suits you if",
+          "body": "you want to cover a whole neighborhood, you don't have phone numbers for the owners, and someone on your team is ready to answer when they call back."
+        },
+        {
+          "title": "Cold calling suits you if",
+          "body": "you want conversations soon, you have or can get phone numbers for the owners you want, and you want to hear seller timing and reasons directly."
+        },
+        {
+          "title": "Mail and calls together",
+          "body": "Both can work the same list of owners. A postcard can make your name familiar, and a call can start the conversation."
+        }
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "cost",
+      "heading": "What Calling Costs With Omnikom",
+      "body": [
+        "Omnikom's price is $1,299 per caller per month for a dedicated, full-time caller.",
+        "To compare it with mail, put the monthly cost of a caller next to the design, printing and postage for the pieces you would send in the same month, and ask which one gets you more owners to talk to."
+      ],
+      "claims": [
+        "C-06",
+        "C-15"
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Questions About Calling and Mailing Sellers",
+      "items": [
+        {
+          "title": "Is cold calling or direct mail better for seller leads?",
+          "body": "It depends on what you have and what you need first. If you have phone numbers and want conversations soon, calling is the more direct path. If you only have addresses or want to cover a whole neighborhood, mail can reach every door on a route without a list of names."
+        },
+        {
+          "title": "What is Every Door Direct Mail?",
+          "body": "A USPS service that delivers your mailpiece to every address on the carrier routes you choose. Pieces are addressed to \"Postal Customer\", so you don't need names or a mailing list."
+        },
+        {
+          "title": "Are there rules for calling homeowners?",
+          "body": "Campaigns are subject to applicable telemarketing, privacy, calling-hour, consent, recording and opt-out rules, along with client and market-specific restrictions. We review responsibilities with you before outreach and do not promise a campaign is lawful without the required checks.",
+          "claim": "C-28"
+        },
+        {
+          "title": "Do you guarantee a number of leads?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up."
+        }
+      ],
+      "src": "new copy (B3); v2 L1027, L991; fact pm-7e828f80#1"
+    },
+    {
+      "kind": "cards",
+      "id": "compare-more",
+      "heading": "Compare Other Ways to Reach Sellers",
+      "items": [
+        {
+          "title": "In-house ISA or outsourced cold caller",
+          "body": "For agents growing a team and wondering whether to hire.",
+          "href": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/"
+        },
+        {
+          "title": "Virtual assistant or managed cold caller",
+          "body": "For anyone tempted to hand seller calls to a VA.",
+          "href": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/"
+        },
+        {
+          "title": "Wholesalers who need more seller conversations",
+          "body": "For small teams that want a steadier flow of owners to talk to.",
+          "href": "/situations/wholesalers-who-need-more-motivated-seller-conversations/"
+        },
+        {
+          "title": "Real estate cold calling services",
+          "body": "What the Omnikom cold-calling service is and how it works.",
+          "href": "/cold-calling/"
+        }
+      ],
+      "src": "new copy (B3): links between the search-plan pages"
+    },
+    {
+      "kind": "cta-band",
+      "id": "next-step",
+      "heading": "Your Next Step",
+      "body": [
+        "Tell us your market and how many callers you need. We'll take it from there."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v1 L399"
+    }
+  ]
+}

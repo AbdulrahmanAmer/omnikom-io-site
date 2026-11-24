@@ -1,0 +1,72 @@
+---
+/**
+ * seat-selector: how many callers. Radios (no JS needed) dressed as PriceCards: the chosen one flips to the inverse card and reveals its
+ * own CTA link, which carries ?callers=N to the lead form. Without :has() support the plain CTA shows instead.
+ * Items: title = option label, body = its price line, both verbatim from the docs.
+ */
+import { inline } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import ItemTag from "../ItemTag.astro";
+import Icon from "../Icon.astro";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import SectionHead from "../SectionHead.astro";
+import Body from "../Body.astro";
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const options = visibleItems(s.items).slice(0, 6);
+const name = `${s.id}-seats`;
+const split = (t = "") => {
+  const m = t.match(/^\s*(\$\d[\d,]*(?:\.\d+)?)\s*([\s\S]*)$/);
+  return m ? { price: m[1], unit: m[2].trim().replace(/^\/\s*/, "/ ") } : { price: t, unit: "" };
+};
+---
+<SectionShell s={s} gate={gate} class="seats">
+  <SectionHead s={s} />
+  <Body body={s.body} />
+  <fieldset class="seats__set ds-reveal pf-after" style="margin-top: var(--ds-space-10)">
+    <legend class="sr-only">{s.heading ?? "Callers"}</legend>
+    <div class="seats__options">
+      {
+        options.map(({ item, gate: g }, i) => {
+          const p = split(item.body);
+          return (
+            <label class:list={["seats__option", g.marked && "is-proposed"]}>
+              <ItemTag gate={g} />
+              <input type="radio" name={name} value={String(i + 1)} checked={i === 0} data-n={i + 1} />
+              <span class="seats__title" set:html={inline(item.title)} />
+              {item.body && (
+                <span class="seats__body">
+                  <span set:html={inline(p.price)} />
+                  {p.unit && <span class="seats__unit" set:html={inline(p.unit)} />}
+                </span>
+              )}
+            </label>
+          );
+        })
+      }
+    </div>
+  </fieldset>
+  {
+    s.cta && (
+      <div class="sec__actions seats__actions ds-reveal">
+        {options.map((_, i) => (
+          <a class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta seats__cta" data-n={i + 1} href={`${s.cta!.href}?callers=${i + 1}`}>
+            <span>{s.cta!.label}</span>
+            <span class="ds-cta__arrow"><Icon name="chevronRight" size={17} /></span>
+          </a>
+        ))}
+        <a class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta seats__cta" data-n="0" href={s.cta.href}>
+          <span>{s.cta.label}</span>
+          <span class="ds-cta__arrow"><Icon name="chevronRight" size={17} /></span>
+        </a>
+        {s.secondaryCta && <a class="ds-btn ds-btn--outline ds-btn--xl ds-press" href={s.secondaryCta.href}>{s.secondaryCta.label}</a>}
+      </div>
+    )
+  }
+  {s.microcopy && <p class="sec__micro pf-fine pf-fine--lead" set:html={inline(s.microcopy)} />}
+</SectionShell>

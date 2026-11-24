@@ -1,0 +1,48 @@
+{
+ "generatedAt": "2026-11-23T11:57:32.299Z",
+ "why": "no free source gave a volume for these searches (Keyword Planner export, Bing key or Search Console would); they are not in targets.json",
+ "searches": [
+  {
+   "primaryQuery": "outsourced real estate lead generation",
+   "queries": [
+    "outsourced real estate lead generation"
+   ],
+   "intent": "local",
+   "location": "United States",
+   "volume": {
+    "value": null,
+    "source": "NOT MEASURED: no volume source has this query (Keyword Planner export, Bing key or Search Console would give one)",
+    "fetchedAt": "2026-11-23T11:57:31.795Z",
+    "cacheFile": null
+   }
+  },
+  {
+   "primaryQuery": "cold calling for realtors",
+   "queries": [
+    "cold calling for realtors"
+   ],
+   "intent": "informational",
+   "location": null,
+   "volume": {
+    "value": null,
+    "source": "NOT MEASURED: no volume source has this query (Keyword Planner export, Bing key or Search Console would give one)",
+    "fetchedAt": "2026-11-23T11:57:31.795Z",
+    "cacheFile": null
+   }
+  },
+  {
+   "primaryQuery": "off market real estate leads cold calling",
+   "queries": [
+    "off market real estate leads cold calling"
+   ],
+   "intent": "informational",
+   "location": null,
+   "volume": {
+    "value": null,
+    "source": "NOT MEASURED: no volume source has this query (Keyword Planner export, Bing key or Search Console would give one)",
+    "fetchedAt": "2026-11-23T11:57:31.795Z",
+    "cacheFile": null
+   }
+  }
+ ]
+}

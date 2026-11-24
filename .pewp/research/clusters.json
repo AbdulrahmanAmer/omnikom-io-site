@@ -1,0 +1,640 @@
+{
+ "step": "clusters",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:57:32.129Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "engine": "google",
+ "shared": 4,
+ "universe": 45,
+ "droppedTemplates": [],
+ "withCapture": 8,
+ "droppedByCap": 0,
+ "portals": [],
+ "clusters": [
+  {
+   "id": "c-ai-cold-calling-for-realtors",
+   "sharedWith": [],
+   "head": "ai cold calling for realtors",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "ai cold calling for realtors",
+     "basis": "no capture"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"ai cold calling for realtors\" is suggested for the seed \"cold calling for realtors\", position 7; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-best-skip-tracing-service-for-real-estate",
+   "sharedWith": [],
+   "head": "best skip tracing service for real estate",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "real-estate-skip-tracing-service.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:49:06.832Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-skip-tracing-service.bing.json",
+    "fromMember": "real estate skip tracing service"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "best skip tracing service for real estate",
+     "basis": "no capture"
+    },
+    {
+     "query": "real estate skip tracing course",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "skip tracing services for real estate",
+     "basis": "head term (no SERP of its own)"
+    },
+    {
+     "query": "real estate skip tracing service",
+     "basis": "serp-overlap (0 shared of 0)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"best skip tracing service for real estate\" is suggested for the seed \"real estate skip tracing service\", position 2; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:56:27.192Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\real-estate-skip-tracing-service.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-callers-for-real-estate",
+   "sharedWith": [],
+   "head": "cold callers for real estate",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "hire-real-estate-cold-caller.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:45:27.150Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\hire-real-estate-cold-caller.bing.json",
+    "fromMember": "hire real estate cold caller"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "cold callers for real estate",
+     "basis": "no capture"
+    },
+    {
+     "query": "hire cold callers for real estate",
+     "basis": "head term (no SERP of its own)"
+    },
+    {
+     "query": "hire real estate cold caller",
+     "basis": "serp-overlap (0 shared of 0)"
+    },
+    {
+     "query": "real estate cold caller cost",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold callers",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling cost",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling scripts",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling service",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling services",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling team",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate investor cold calling service",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate wholesaling cold calling",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "wholesale real estate cold callers",
+     "basis": "token-overlap (no SERP of its own)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold callers for real estate\" is suggested for the seed \"cold calling for realtors\", position 12; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-for-realtors-scripts",
+   "sharedWith": [],
+   "head": "cold calling for realtors scripts",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "cold calling for realtors scripts",
+     "basis": "no capture"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold calling for realtors scripts\" is suggested for the seed \"cold calling for realtors\", position 5; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-for-realtors-strategies",
+   "sharedWith": [],
+   "head": "cold calling for realtors strategies",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "cold calling for realtors strategies",
+     "basis": "no capture"
+    },
+    {
+     "query": "realtor cold calling strategies",
+     "basis": "token-overlap (no SERP of its own)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold calling for realtors strategies\" is suggested for the seed \"cold calling for realtors\", position 3; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-for-realtors-success-rate",
+   "sharedWith": [],
+   "head": "cold calling for realtors success rate",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "cold calling for realtors success rate",
+     "basis": "no capture"
+    },
+    {
+     "query": "cold calling for realtors success stories",
+     "basis": "token-overlap (no SERP of its own)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold calling for realtors success rate\" is suggested for the seed \"cold calling for realtors\", position 6; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-for-realtors-techniques",
+   "sharedWith": [],
+   "head": "cold calling for realtors techniques",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "cold calling for realtors techniques",
+     "basis": "no capture"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold calling for realtors techniques\" is suggested for the seed \"cold calling for realtors\", position 4; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-for-realtors-tips",
+   "sharedWith": [],
+   "head": "cold calling for realtors tips",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "cold calling for realtors tips",
+     "basis": "no capture"
+    },
+    {
+     "query": "realtor cold calling tips",
+     "basis": "token-overlap (no SERP of its own)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold calling for realtors tips\" is suggested for the seed \"cold calling for realtors\", position 1; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-scripts-for-real-estate-agents",
+   "sharedWith": [],
+   "head": "cold calling scripts for real estate agents",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "cold-calling-for-real-estate-agents.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:43:35.989Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\cold-calling-for-real-estate-agents.bing.json",
+    "fromMember": "cold calling for real estate agents"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "cold calling scripts for real estate agents",
+     "basis": "no capture"
+    },
+    {
+     "query": "cold calling scripts real estate agents use",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "cold calling services real estate",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "what is cold calling in real estate",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "cold calling for real estate agents",
+     "basis": "serp-overlap (0 shared of 0)"
+    },
+    {
+     "query": "cold calling for real estate investors",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "does cold calling work for real estate",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "outsourced real estate cold calling",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate brokerage cold calling",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling",
+     "basis": "token-overlap (no SERP of its own)"
+    },
+    {
+     "query": "real estate cold calling company",
+     "basis": "token-overlap (no SERP of its own)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold calling scripts for real estate agents\" is suggested for the seed \"cold calling for real estate agents\", position 2; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:27.720Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-real-estate-agents.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-new-agents-real-estate-broker-call-center",
+   "sharedWith": [],
+   "head": "new agents real estate broker call center",
+   "place": null,
+   "serp": false,
+   "captureOfHead": null,
+   "identity": null,
+   "queries": [
+    {
+     "query": "new agents real estate broker call center",
+     "basis": "no capture"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"new agents real estate broker call center\" is suggested for the seed \"real estate call center\", position 2; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:55:30.285Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\real-estate-call-center.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-real-estate-call-center-jobs",
+   "sharedWith": [],
+   "head": "real estate call center jobs",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "real-estate-call-center.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:48:13.155Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-call-center.bing.json",
+    "fromMember": "real estate call center"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "real estate call center jobs",
+     "basis": "no capture"
+    },
+    {
+     "query": "real estate call center",
+     "basis": "serp-overlap (0 shared of 0)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"real estate call center jobs\" is suggested for the seed \"real estate call center\", position 1; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:55:30.285Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\real-estate-call-center.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-virtual-assistant-cold-calling-real-estate",
+   "sharedWith": [],
+   "head": "virtual assistant cold calling real estate",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "real-estate-virtual-assistant-cold-calling.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:50:00.682Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-virtual-assistant-cold-calling.bing.json",
+    "fromMember": "real estate virtual assistant cold calling"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "virtual assistant cold calling real estate",
+     "basis": "no capture"
+    },
+    {
+     "query": "real estate virtual assistant cold calling",
+     "basis": "serp-overlap (0 shared of 0)"
+    }
+   ],
+   "sources": [
+    "autocomplete"
+   ],
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"virtual assistant cold calling real estate\" is suggested for the seed \"real estate virtual assistant cold calling\", position 1; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:57:25.945Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\real-estate-virtual-assistant-cold-calling.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "volumeSource": "autocomplete",
+   "value": null
+  },
+  {
+   "id": "c-cold-calling-for-realtors",
+   "sharedWith": [],
+   "head": "cold calling for realtors",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "cold-calling-for-realtors.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:44:33.339Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\cold-calling-for-realtors.bing.json"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "cold calling for realtors",
+     "basis": "head"
+    }
+   ],
+   "sources": [
+    "seed",
+    "serp"
+   ],
+   "volume": {
+    "value": null,
+    "source": "NOT MEASURED: no volume source has this query (Keyword Planner export, Bing key or Search Console would give one)",
+    "fetchedAt": "2026-11-23T11:57:31.795Z",
+    "cacheFile": null
+   },
+   "volumeSource": null,
+   "value": null
+  },
+  {
+   "id": "c-off-market-real-estate-leads-cold-calling",
+   "sharedWith": [],
+   "head": "off market real estate leads cold calling",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "off-market-real-estate-leads-cold-calling.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:46:20.937Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\off-market-real-estate-leads-cold-calling.bing.json"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "off market real estate leads cold calling",
+     "basis": "head"
+    }
+   ],
+   "sources": [
+    "seed",
+    "serp"
+   ],
+   "volume": {
+    "value": null,
+    "source": "NOT MEASURED: no volume source has this query (Keyword Planner export, Bing key or Search Console would give one)",
+    "fetchedAt": "2026-11-23T11:57:31.795Z",
+    "cacheFile": null
+   },
+   "volumeSource": null,
+   "value": null
+  },
+  {
+   "id": "c-outsourced-real-estate-lead-generation",
+   "sharedWith": [],
+   "head": "outsourced real estate lead generation",
+   "place": null,
+   "serp": true,
+   "captureOfHead": {
+    "id": "outsourced-real-estate-lead-generation.bing",
+    "engine": "bing",
+    "capturedAt": "2026-11-23T11:47:17.841Z",
+    "device": "desktop",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\outsourced-real-estate-lead-generation.bing.json"
+   },
+   "identity": "url",
+   "queries": [
+    {
+     "query": "outsourced real estate lead generation",
+     "basis": "head"
+    }
+   ],
+   "sources": [
+    "seed",
+    "serp"
+   ],
+   "volume": {
+    "value": null,
+    "source": "NOT MEASURED: no volume source has this query (Keyword Planner export, Bing key or Search Console would give one)",
+    "fetchedAt": "2026-11-23T11:57:31.795Z",
+    "cacheFile": null
+   },
+   "volumeSource": null,
+   "value": null
+  }
+ ]
+}

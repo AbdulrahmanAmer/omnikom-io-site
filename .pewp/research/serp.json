@@ -1,0 +1,680 @@
+{
+ "step": "serp",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:57:31.787Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "dirs": [
+  "E:\\omnikom.io new website\\.pewp\\captures\\serp"
+ ],
+ "maxAgeDays": 30,
+ "counts": {
+  "files": 8,
+  "duplicates": 0,
+  "captures": 8,
+  "rejected": 0,
+  "blocked": 0,
+  "partial": 3,
+  "stale": 0,
+  "notLocalized": 8,
+  "aiOverviewWithoutSources": 0
+ },
+ "captures": [
+  {
+   "id": "cold-calling-for-real-estate-agents.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\cold-calling-for-real-estate-agents.bing.json",
+   "query": "cold calling for real estate agents",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:43:35.989Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.indeed.com/career-advice/career-development/real-estate-cold-call",
+     "domain": "indeed.com",
+     "title": "Cold Calling for Real Estate: 5 Scripts for Success - Indeed"
+    },
+    {
+     "position": 2,
+     "url": "https://www.realestateskills.com/blog/real-estate-cold-calling-scripts",
+     "domain": "realestateskills.com",
+     "title": "Real Estate Cold Calling Scripts: Proven Examples"
+    },
+    {
+     "position": 3,
+     "url": "https://www.leadsquared.com/industries/real-estate/real-estate-cold-calling-scripts/",
+     "domain": "leadsquared.com",
+     "title": "15 Real Estate Cold Calling Scripts (Free PDF) - LeadSquared"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [
+    "cold calling real estate scripts",
+    "real estate cold calling services",
+    "real estate cold calling lists",
+    "free real estate cold calling scripts",
+    "real estate cold calling database",
+    "realtor scripts for cold calling",
+    "real estate cold call script",
+    "real estate scripts for beginners",
+    "free real estate calling scripts",
+    "listing scripts for real estate"
+   ],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "PARTIAL",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:43:35.989Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\cold-calling-for-real-estate-agents.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 3 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "cold-calling-for-realtors.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\cold-calling-for-realtors.bing.json",
+   "query": "cold calling for realtors",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:44:33.339Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.indeed.com/career-advice/career-development/real-estate-cold-call",
+     "domain": "indeed.com",
+     "title": "Cold Calling for Real Estate: 5 Scripts for Success - Indeed"
+    },
+    {
+     "position": 2,
+     "url": "https://www.realestateskills.com/blog/real-estate-cold-calling-scripts",
+     "domain": "realestateskills.com",
+     "title": "Real Estate Cold Calling Scripts: Proven Examples"
+    },
+    {
+     "position": 3,
+     "url": "https://www.leadsquared.com/industries/real-estate/real-estate-cold-calling-scripts/",
+     "domain": "leadsquared.com",
+     "title": "15 Real Estate Cold Calling Scripts (Free PDF) - LeadSquared"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [
+    "real estate cold calling services",
+    "successful cold calling real estate",
+    "real estate cold calling scripts",
+    "cold call scripts for realtors",
+    "cold call scripts real estate",
+    "real estate calling script",
+    "real estate scripts for buyers",
+    "real estate cold caller",
+    "real estate call date lest",
+    "real estate script example"
+   ],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "PARTIAL",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:44:33.339Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 3 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "hire-real-estate-cold-caller.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\hire-real-estate-cold-caller.bing.json",
+   "query": "hire real estate cold caller",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:45:27.150Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.upwork.com/hire/cold-callers/",
+     "domain": "upwork.com",
+     "title": "Best Freelance Cold Callers for Hire (Nov 2026) - Upwork"
+    },
+    {
+     "position": 2,
+     "url": "https://getcallers.com/real-estate",
+     "domain": "getcallers.com",
+     "title": "Scale Real Estate Deals with Dedicated Cold Callers from $5/hr"
+    },
+    {
+     "position": 3,
+     "url": "https://www.fiverr.com/categories/business/buy/virtual-assistant-services/real-estate",
+     "domain": "fiverr.com",
+     "title": "Real estate cold calling services | Fiverr"
+    },
+    {
+     "position": 4,
+     "url": "https://revaglobal.com/coldcalling/",
+     "domain": "revaglobal.com",
+     "title": "Real Estate Cold Calling Services - REVA Global"
+    },
+    {
+     "position": 5,
+     "url": "https://callingagency.com/",
+     "domain": "callingagency.com",
+     "title": "Cold Calling Services | B2B Cold Calling Agency"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [
+    "real estate cold calling services",
+    "freelance cold callers for hire",
+    "real estate cold calls",
+    "cold caller hire",
+    "free cold call agents for hire",
+    "freelance cold callers near me",
+    "fiverr cold calling services",
+    "freelance call centers for hire"
+   ],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "CAPTURED",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:45:27.150Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\hire-real-estate-cold-caller.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 5 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "off-market-real-estate-leads-cold-calling.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\off-market-real-estate-leads-cold-calling.bing.json",
+   "query": "off market real estate leads cold calling",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:46:20.937Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.dealmachine.com/blog/cold-calling-secrets-for-finding-off-market-deals",
+     "domain": "dealmachine.com",
+     "title": "Cold Calling Secrets for Finding Off-Market Deals"
+    },
+    {
+     "position": 2,
+     "url": "https://www.realestateskills.com/blog/real-estate-cold-calling-scripts",
+     "domain": "realestateskills.com",
+     "title": "Real Estate Cold Calling Scripts: Proven Examples"
+    },
+    {
+     "position": 3,
+     "url": "https://www.leadsquared.com/industries/real-estate/real-estate-cold-calling-scripts/",
+     "domain": "leadsquared.com",
+     "title": "15 Real Estate Cold Calling Scripts (Free PDF) - LeadSquared"
+    },
+    {
+     "position": 4,
+     "url": "https://www.saleswise.ai/blog/real-estate-cold-call-scripts",
+     "domain": "saleswise.ai",
+     "title": "10 Proven Real Estate Cold Call Scripts That Actually Work in 2026"
+    },
+    {
+     "position": 5,
+     "url": "https://www.saleshandy.com/blog/how-to-cold-call-in-real-estate/",
+     "domain": "saleshandy.com",
+     "title": "How to Cold Call in Real Estate: A Step-by-Step Guide"
+    },
+    {
+     "position": 6,
+     "url": "https://theclose.com/real-estate-cold-calling-scripts/",
+     "domain": "theclose.com",
+     "title": "7 Proven Real Estate Cold Calling Scripts for Lead Gen - The Close"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "CAPTURED",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:46:20.937Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\off-market-real-estate-leads-cold-calling.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 6 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "outsourced-real-estate-lead-generation.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\outsourced-real-estate-lead-generation.bing.json",
+   "query": "outsourced real estate lead generation",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:47:17.841Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.housingwire.com/articles/top-real-estate-lead-generation-companies/",
+     "domain": "housingwire.com",
+     "title": "8 Top Real Estate Lead Generation Companies for 2026 - HousingWire"
+    },
+    {
+     "position": 2,
+     "url": "https://www.callsavvys.com/blog/outsourced-lead-generation-real-estate",
+     "domain": "callsavvys.com",
+     "title": "Outsourced Real Estate Lead Generation Guide (2026)"
+    },
+    {
+     "position": 3,
+     "url": "https://networkingtherightway.com/real-estate-lead-generation-services/",
+     "domain": "networkingtherightway.com",
+     "title": "9 Best Real Estate Lead Generation Services, Ranked (2026)"
+    },
+    {
+     "position": 4,
+     "url": "https://realtyoutsourcing.com/lead-generation/",
+     "domain": "realtyoutsourcing.com",
+     "title": "LEAD GENERATION - REALTY OUTSOURCING"
+    },
+    {
+     "position": 5,
+     "url": "https://www.luxurypresence.com/blogs/real-estate-lead-generation-platforms/",
+     "domain": "luxurypresence.com",
+     "title": "Best Real Estate Lead Generation Platforms in 2026"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "CAPTURED",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:47:17.841Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\outsourced-real-estate-lead-generation.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 5 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "real-estate-call-center.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-call-center.bing.json",
+   "query": "real estate call center",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:48:13.155Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "http://therealestatecallcenter.com/",
+     "domain": "therealestatecallcenter.com",
+     "title": "Real Estate Call Center"
+    },
+    {
+     "position": 2,
+     "url": "https://www.crescendo.ai/blog/real-estate-call-centers-for-outsourcing",
+     "domain": "crescendo.ai",
+     "title": "10 Best Real Estate Call Centers for Outsourcing - 2025"
+    },
+    {
+     "position": 3,
+     "url": "https://www.expertcallers.com/industries/real-estate.php",
+     "domain": "expertcallers.com",
+     "title": "Real Estate Call Center for Faster Sales | ExpertCallers"
+    },
+    {
+     "position": 4,
+     "url": "https://zipdo.co/service/real-estate-call-center/",
+     "domain": "zipdo.co",
+     "title": "Best Real Estate Call Center Services (2026) - zipdo.co"
+    },
+    {
+     "position": 5,
+     "url": "https://worldmetrics.org/service/real-estate-call-center/",
+     "domain": "worldmetrics.org",
+     "title": "Best Real Estate Call Center Services 2026 - worldmetrics.org"
+    },
+    {
+     "position": 6,
+     "url": "https://www.upcall.com/real-estate-call-center",
+     "domain": "upcall.com",
+     "title": "Real Estate Call Center | Upcall"
+    },
+    {
+     "position": 7,
+     "url": "https://clutch.co/call-centers/real-estate-industry",
+     "domain": "clutch.co",
+     "title": "Top Call Center Companies & Services for Real Estate - Clutch"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [
+    "real estate call center outsourcing",
+    "real estate outsourcing services",
+    "real estate dealers near me",
+    "call centers for realtors"
+   ],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "CAPTURED",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:48:13.155Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-call-center.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 7 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "real-estate-skip-tracing-service.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-skip-tracing-service.bing.json",
+   "query": "real estate skip tracing service",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:49:06.832Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.reiskip.com/",
+     "domain": "reiskip.com",
+     "title": "REISkip | Skip Tracing Software for Real Estate"
+    },
+    {
+     "position": 2,
+     "url": "https://debtorinspector.com/best-skip-tracing-services/",
+     "domain": "debtorinspector.com",
+     "title": "7 Best Skip Tracing Services for Professionals (Updated For 2026)"
+    },
+    {
+     "position": 3,
+     "url": "https://www.tracerfy.com/Skip-Tracing-for-Beginners-Complete-2026-Guide",
+     "domain": "tracerfy.com",
+     "title": "What Does Skip Tracing Mean? Guide for Beginners in 2026"
+    },
+    {
+     "position": 4,
+     "url": "https://skipify.ai/",
+     "domain": "skipify.ai",
+     "title": "Premier Skip Tracing Service for Wholesale Real Estate | Skipify.ai"
+    },
+    {
+     "position": 5,
+     "url": "https://needtoskip.com/",
+     "domain": "needtoskip.com",
+     "title": "NeedToSkip"
+    },
+    {
+     "position": 6,
+     "url": "https://www.tracerfy.com/Best-Skip-Tracing-Service-for-Real-Estate-Professionals",
+     "domain": "tracerfy.com",
+     "title": "Best Skip Tracing Service 2025: Compare Top Real Estate Tools"
+    },
+    {
+     "position": 7,
+     "url": "https://www.realestateskills.com/blog/skip-genie-review",
+     "domain": "realestateskills.com",
+     "title": "Skip Genie Review | Real Estate Skills"
+    },
+    {
+     "position": 8,
+     "url": "https://gate.ahram.org.eg/daily/Index.aspx",
+     "domain": "gate.ahram.org.eg",
+     "title": "الرئيسية - الأهرام اليومي"
+    },
+    {
+     "position": 9,
+     "url": "https://gate.ahram.org.eg/Daily/",
+     "domain": "gate.ahram.org.eg",
+     "title": "الرئيسية - الأهرام اليومي"
+    },
+    {
+     "position": 10,
+     "url": "https://www.msn.com/ar-eg/weather/forecast/in-Qesm-El-Ahram,%20%20Al-Jizah",
+     "domain": "msn.com",
+     "title": "التنبؤ بحالة الطقس لـ Qesm-El-Ahram, Al-Jizah - MSN"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "CAPTURED",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:49:06.832Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-skip-tracing-service.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 10 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  },
+  {
+   "id": "real-estate-virtual-assistant-cold-calling.bing",
+   "file": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-virtual-assistant-cold-calling.bing.json",
+   "query": "real estate virtual assistant cold calling",
+   "engine": "bing",
+   "capturedAt": "2026-11-23T11:50:00.682Z",
+   "browser": "work browser",
+   "device": "desktop",
+   "language": "en",
+   "location": {
+    "requested": "United States",
+    "footer": "",
+    "method": "work browser's own exit",
+    "localized": false
+   },
+   "organic": [
+    {
+     "position": 1,
+     "url": "https://www.upwork.com/hire/cold-callers/",
+     "domain": "upwork.com",
+     "title": "Best Freelance Cold Callers for Hire (Nov 2026) - Upwork"
+    },
+    {
+     "position": 2,
+     "url": "https://www.fiverr.com/categories/business/buy/virtual-assistant-services/real-estate",
+     "domain": "fiverr.com",
+     "title": "Real estate cold calling services | Fiverr"
+    },
+    {
+     "position": 3,
+     "url": "https://www.rapidassistants.com/coldcall",
+     "domain": "rapidassistants.com",
+     "title": "Cold Calling Virtual Assistant"
+    }
+   ],
+   "localPack": [],
+   "paa": [],
+   "aiOverview": {
+    "present": false
+   },
+   "relatedSearches": [
+    "real estate cold calling services",
+    "freelance cold callers",
+    "free cold call agents for hire",
+    "free cold caller hire"
+   ],
+   "robotCheck": false,
+   "notes": "read by script in the work browser. asked for mobile; read in a desktop window",
+   "deviceSource": "capture",
+   "locationLabel": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+   "status": "PARTIAL",
+   "features": [],
+   "source": "captured in browser",
+   "aiSourcesMissing": false,
+   "ourPosition": {
+    "value": null,
+    "source": "bing results captured in browser (work browser) 2026-11-23T11:50:00.682Z",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\real-estate-virtual-assistant-cold-calling.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop",
+    "unit": "not in the 3 organic results captured"
+   },
+   "ageDays": 0,
+   "stale": false
+  }
+ ],
+ "rejected": [],
+ "deviceMismatch": {
+  "captured": [
+   "desktop"
+  ],
+  "wanted": [
+   "mobile"
+  ],
+  "count": 8,
+  "missing": [
+   "mobile"
+  ]
+ },
+ "notes": [
+  "device mismatch: business.json rankTracking.devices wants mobile, 8 of 8 capture(s) were taken on desktop; capture again on the wanted device",
+  "baseline captures cannot support city ranking claims: every capture is NOT LOCALIZED (the page footer did not show the requested city)"
+ ]
+}

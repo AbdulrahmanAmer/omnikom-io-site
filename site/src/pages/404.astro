@@ -1,0 +1,19 @@
+---
+/** Cloudflare Pages serves this file (404.html) for every unknown path. Without a top-level 404.html Pages treats the project as a
+    single-page app and answers unknown URLs with the home page and status 200, which would make every dead link look alive. noindex. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found | Omnikom" description="" path="/404.html" noindex={true}>
+  <section class="sec nf">
+    <div class="wrap nf__inner">
+      <h1 class="nf__title">Page not found</h1>
+      <a class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta" href="/"><span class="ds-btn__label">Back to Omnikom</span></a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { display: grid; align-items: center; min-height: 50vh; }
+  .nf__inner { display: grid; justify-items: start; gap: var(--ds-space-8); }
+  .nf__title { font-size: var(--ds-text-headline); font-weight: var(--ds-weight-display); letter-spacing: var(--ds-tracking-display); line-height: 1.05; }
+  @media (max-width: 760px) { .nf__inner { justify-items: center; text-align: center; } }
+</style>

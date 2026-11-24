@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "business": "omnikom.io",
+ "generatedAt": "2026-11-23",
+ "source": "targets.json",
+ "summary": {
+  "pages": 6,
+  "clusterPages": 1,
+  "supportPages": 5,
+  "links": 10,
+  "programmaticPages": 0
+ },
+ "pages": [
+  {
+   "path": "/",
+   "slug": "home",
+   "cluster": null,
+   "role": "home",
+   "kind": "home",
+   "parent": null,
+   "children": [
+    "/cold-calling/",
+    "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+    "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+    "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+    "/situations/wholesalers-who-need-more-motivated-seller-conversations/"
+   ],
+   "primaryQuery": null,
+   "intent": null,
+   "location": null,
+   "title": "Dedicated Real Estate Cold Callers From $1,299/Mo — Omnikom",
+   "h1": "Your Real Estate Growth Team. Built and Managed for You.",
+   "metaDescription": "Hire a dedicated real estate cold caller for $1,299/month. Omnikom includes prospecting data, multiline dialer, QA, management, and organized seller lead handoff.",
+   "schema": [
+    "LocalBusiness",
+    "WebSite"
+   ],
+   "programmatic": null,
+   "isNew": false,
+   "wordRange": {
+    "min": 830,
+    "max": 1570,
+    "source": "owner scope: the CEO home copy measured 1045 words (v2 lines 190-367); min is 80% of that, max 150%. A guess, not SERP depth data"
+   },
+   "brief": "plan/briefs/home.md",
+   "prompts": [
+    "pm-4caa39e7",
+    "pm-098bf5f6"
+   ]
+  },
+  {
+   "path": "/cold-calling/",
+   "slug": "cold-calling",
+   "cluster": "c-cold-callers-for-real-estate",
+   "role": "spoke",
+   "kind": "money",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": "cold callers for real estate",
+   "intent": "commercial",
+   "location": null,
+   "title": "Real Estate Cold Calling Services | Dedicated Callers | Omnikom",
+   "h1": "Real Estate Cold Calling Services",
+   "metaDescription": "Hire full-time dedicated real estate cold callers with prospect data, multiline dialer, QA, management, and lead handoff included. $1,299 per caller/month.",
+   "schema": [
+    "Service"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 370,
+    "max": 700,
+    "source": "owner scope: the CEO flagship copy measured 467 words (v2 lines 369-445); min is 80% of that. UNPROVEN: no SERP depth data, and 467 words may be thin against the pages that rank"
+   },
+   "brief": "plan/briefs/cold-calling.md",
+   "prompts": [
+    "pm-df91ffeb",
+    "pm-7a29e357",
+    "pm-a4bc6b5a",
+    "pm-46f846f3",
+    "pm-9de1f046"
+   ]
+  },
+  {
+   "path": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+   "slug": "vs-in-house-isa-vs-outsourced-cold-caller-for-real-estate",
+   "cluster": null,
+   "role": "support",
+   "kind": "comparison",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": null,
+   "intent": null,
+   "location": null,
+   "title": "In-house ISA vs outsourced cold caller for real estate",
+   "h1": "In-house ISA vs outsourced cold caller for real estate: Agents growing a team and wondering if now is the time to hire an inside sales agent., Cost of a salaried hire and the time to manage one.",
+   "metaDescription": "In-house ISA vs outsourced cold caller for real estate: Agents growing a team and wondering if now is the time to hire an inside sales agent., Cost of a",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 800,
+    "max": 1800,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/vs-in-house-isa-vs-outsourced-cold-caller-for-real-estate.md",
+   "prompts": [
+    "pm-171e2865"
+   ]
+  },
+  {
+   "path": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+   "slug": "vs-virtual-assistant-vs-managed-cold-caller-for-real-estate",
+   "cluster": null,
+   "role": "support",
+   "kind": "comparison",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": null,
+   "intent": null,
+   "location": null,
+   "title": "Virtual assistant vs managed cold caller for real estate",
+   "h1": "Virtual assistant vs managed cold caller for real estate: Investors and agents thinking of a virtual assistant to make seller calls., Low cost; worried about call quality and management time.",
+   "metaDescription": "Virtual assistant vs managed cold caller for real estate: Investors and agents thinking of a virtual assistant to make seller calls., Low cost; worried",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 800,
+    "max": 1800,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/vs-virtual-assistant-vs-managed-cold-caller-for-real-estate.md",
+   "prompts": [
+    "pm-0e44b7f8"
+   ]
+  },
+  {
+   "path": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+   "slug": "vs-cold-calling-vs-direct-mail-for-real-estate-seller-leads",
+   "cluster": null,
+   "role": "support",
+   "kind": "comparison",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": null,
+   "intent": null,
+   "location": null,
+   "title": "Cold calling vs direct mail for real estate seller leads",
+   "h1": "Cold calling vs direct mail for real estate seller leads: Investors and agents choosing a first seller-lead channel., Budget and speed to the first conversation.",
+   "metaDescription": "Cold calling vs direct mail for real estate seller leads: Investors and agents choosing a first seller-lead channel., Budget and speed to the first",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 800,
+    "max": 1800,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/vs-cold-calling-vs-direct-mail-for-real-estate-seller-leads.md",
+   "prompts": [
+    "pm-7e828f80"
+   ]
+  },
+  {
+   "path": "/situations/wholesalers-who-need-more-motivated-seller-conversations/",
+   "slug": "situations-wholesalers-who-need-more-motivated-seller-conversations",
+   "cluster": null,
+   "role": "support",
+   "kind": "situation",
+   "parent": "/",
+   "children": [],
+   "primaryQuery": null,
+   "intent": null,
+   "location": null,
+   "title": "Wholesalers who need more motivated seller conversations",
+   "h1": "Wholesalers who need more motivated seller conversations without a steady flow of them.: Lists, calling, mail and marketplaces as ways to reach sellers., Small team, wants volume of conversations.",
+   "metaDescription": "Wholesalers who need more motivated seller conversations without a steady flow of them.: Lists, calling, mail and marketplaces as ways to reach sellers.",
+   "schema": [
+    "Article"
+   ],
+   "programmatic": null,
+   "isNew": true,
+   "wordRange": {
+    "min": 700,
+    "max": 1600,
+    "source": "default for this page kind (no SERP depth data in targets.json); adjust when SERP depth is measured"
+   },
+   "brief": "plan/briefs/situations-wholesalers-who-need-more-motivated-seller-conversations.md",
+   "prompts": [
+    "pm-0815f60d"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "/",
+   "to": "/cold-calling/",
+   "anchor": "real estate cold callers",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/situations/wholesalers-who-need-more-motivated-seller-conversations/",
+   "anchor": "wholesalers who need more motivated seller conversations without a steady flow of them.: lists, calling, mail and marketplaces as ways to reach sellers., small team, wants volume of conversations.",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+   "anchor": "cold calling vs direct mail for real estate seller leads: investors and agents choosing a first seller-lead channel., budget and speed to the first conversation.",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+   "anchor": "in-house isa vs outsourced cold caller for real estate: agents growing a team and wondering if now is the time to hire an inside sales agent., cost of a salaried hire and the time to manage one.",
+   "type": "home"
+  },
+  {
+   "from": "/",
+   "to": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+   "anchor": "virtual assistant vs managed cold caller for real estate: investors and agents thinking of a virtual assistant to make seller calls., low cost; worried about call quality and management time.",
+   "type": "home"
+  },
+  {
+   "from": "/cold-calling/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  },
+  {
+   "from": "/situations/wholesalers-who-need-more-motivated-seller-conversations/",
+   "to": "/",
+   "anchor": "omnikom",
+   "type": "up"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+  "id": "brokerages-teams",
+  "path": "/brokerages-teams/",
+  "title": "Brokerage & Real Estate Team Cold Calling | Omnikom",
+  "description": "Give your agents seller prospecting support without building a call center. Dedicated outbound callers for brokerages and teams, $1,299 per caller/month.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Give Your Agents a Prospecting Team Without Building a Call Center.",
+      "body": [
+        "As your brokerage or team grows, seller prospecting becomes harder to run consistently. Agents have showings and appointments. Managers have training, recruiting and production to handle.",
+        "Omnikom gives you dedicated outbound capacity supported by a managed calling operation. Add one caller or multiple full-time seats, with a common approach to campaign quality and lead handoff."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L716-722"
+    },
+    {
+      "kind": "cards",
+      "id": "operating-standard",
+      "items": [
+        {
+          "title": "One Operating Standard Across Your Markets.",
+          "body": "Set up campaigns around territories, property criteria, agent groups or acquisition priorities. Define how opportunities should be documented and routed to the right person."
+        },
+        {
+          "title": "Less Management. More Visibility.",
+          "body": "We handle caller execution, supervision, QA and reporting. Your management team retains control of brokerage strategy, lead ownership, licensed activities and agent performance.",
+          "claim": "C-23"
+        },
+        {
+          "title": "Expand Capacity as You Need It.",
+          "body": "Each additional caller comes with the same underlying service and a transparent per-seat price.",
+          "claim": "C-26"
+        }
+      ],
+      "src": "v2 L724-734"
+    },
+    {
+      "kind": "prose",
+      "id": "audience-card",
+      "eyebrow": "Brokerages",
+      "heading": "Built for the People Who Find, List, and Buy Real Estate.",
+      "body": [
+        "Give your agents consistent prospecting capacity without building a call center inside the brokerage. Add callers as your teams and markets grow."
+      ],
+      "claims": [
+        "C-26"
+      ],
+      "src": "v1 L259-271",
+      "tone": "band"
+    },
+    {
+      "kind": "checklist",
+      "id": "brokerage-teams",
+      "heading": "Real Estate Brokerage Cold Calling Teams",
+      "lede": "Give Your Agents Prospecting Support Without Building a Call Center.",
+      "body": [
+        "Your agents need a steady process for starting new seller conversations. Your brokerage doesn't need the added work of hiring, training, and supervising a calling department. Omnikom provides dedicated real estate callers with the data, tools, QA and lead handoff that keep prospecting organized as your team expands."
+      ],
+      "items": [
+        {
+          "title": "Add callers as needed",
+          "claim": "C-26"
+        },
+        {
+          "title": "align campaigns by territory/team"
+        },
+        {
+          "title": "share relevant leads through agreed workflows"
+        },
+        {
+          "title": "clear oversight"
+        }
+      ],
+      "claims": [
+        "C-07"
+      ],
+      "src": "v1 L777-782",
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "included",
+      "heading": "Everything You Need. One Monthly Price.",
+      "items": [
+        {
+          "title": "A dedicated full-time caller",
+          "body": "A real estate-trained, fluent-English caller assigned to your business.",
+          "claim": "C-04",
+          "span": 4,
+          "tone": "inverse"
+        },
+        {
+          "title": "10,000 skip-traced records per caller, per month",
+          "body": "Property-owner contact data for agreed target markets, with data processing and list hygiene.",
+          "claim": "C-05",
+          "span": 2
+        },
+        {
+          "title": "Professional multiline dialer",
+          "body": "The calling technology your team uses to work through approved lists efficiently, subject to law and campaign settings.",
+          "claim": "C-23",
+          "span": 3
+        },
+        {
+          "title": "Caller management and quality assurance",
+          "body": "Supervision, call monitoring/reviews, feedback, coaching, and adherence to approved scripts.",
+          "claim": "C-23",
+          "span": 3
+        },
+        {
+          "title": "CRM-ready lead handoff",
+          "body": "A dedicated campaign lead workspace plus structured delivery into the client's existing CRM through agreed integration/import, or another approved handoff method.",
+          "claim": "C-10",
+          "span": 3
+        },
+        {
+          "title": "Activity and performance reporting",
+          "body": "Visibility into outreach activity, meaningful conversations, seller interest, qualified opportunities, and follow-up actions.",
+          "claim": "C-25",
+          "span": 3
+        }
+      ],
+      "src": "v1 L91-98, L762"
+    },
+    {
+      "kind": "price",
+      "id": "price-line",
+      "lede": "$1,299 per caller/month.",
+      "cta": {
+        "label": "Discuss Your Team",
+        "href": "/contact/"
+      },
+      "claims": [
+        "C-15"
+      ],
+      "src": "v2 L736"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "tone": "paper",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "title": "Is that per caller or per team?",
+          "body": "The price is per dedicated caller per month. Two callers cost $2,598 per month; three callers cost $3,897.",
+          "claim": "C-26"
+        },
+        {
+          "title": "What if I want more than one caller?",
+          "body": "You can request multiple dedicated callers at the same $1,299 monthly per-caller rate, subject to onboarding and staffing availability.",
+          "claim": "C-26"
+        },
+        {
+          "title": "Who supervises the callers?",
+          "body": "Omnikom oversees the calling operation with campaign management and quality review according to the service scope.",
+          "claim": "C-23"
+        },
+        {
+          "title": "What will I see in reports?",
+          "body": "Available activity and campaign measures, meaningful conversation outcomes, qualified lead handoffs, and observations that help improve the campaign.",
+          "claim": "C-25"
+        },
+        {
+          "title": "Does Omnikom replace my CRM?",
+          "body": "No. Your CRM remains your system of record. We agree on how lead records and follow-up notes are delivered to your existing workflow.",
+          "claim": "C-10"
+        }
+      ],
+      "cta": {
+        "label": "Read All FAQs",
+        "href": "/faq/"
+      },
+      "src": "v2 L923-1031"
+    },
+    {
+      "kind": "cta-band",
+      "id": "final-cta",
+      "heading": "Make Seller Prospecting One Less Thing You Have to Manage.",
+      "body": [
+        "Tell us the markets you want to work and the callers you need. We'll map out the right outbound setup for your real estate business."
+      ],
+      "cta": {
+        "label": "Build Our Brokerage Calling Team",
+        "href": "/contact/"
+      },
+      "secondaryCta": {
+        "label": "See How It Works",
+        "href": "/how-it-works/"
+      },
+      "src": "v2 L357-361; v1 L784"
+    }
+  ]
+}

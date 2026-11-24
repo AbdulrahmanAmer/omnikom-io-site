@@ -1,0 +1,248 @@
+{
+  "id": "case-studies",
+  "path": "/case-studies/",
+  "title": "Real Estate Cold Calling Results & Call Samples — Omnikom",
+  "description": "Listen to approved Omnikom real estate caller samples, review how qualified seller opportunities are documented, and explore verified customer stories.",
+  "descriptionClaims": ["C-12","C-13"],
+  "noindex": true,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "heading": "Don't Take Our Word for It. See How We Work.",
+      "body": [
+        "A serious prospecting partner should be able to show you what professional seller outreach sounds like, what a useful lead handoff looks like, and how the operation is managed."
+      ],
+      "src": "v2 L634-636"
+    },
+    {
+      "kind": "prose",
+      "id": "real-conversations",
+      "tone": "paper",
+      "heading": "Real Conversations. Real Opportunities.",
+      "body": [
+        "The value of a cold calling operation isn't a big dialing number on its own. It's the quality of the conversations, the information captured, and whether your team can act on the opportunity.",
+        "At Omnikom, we believe results should be shown with context—not exaggerated promises."
+      ],
+      "src": "v1 L591-595"
+    },
+    {
+      "kind": "prose",
+      "id": "hear-our-callers",
+      "heading": "Hear Our Callers.",
+      "body": [
+        "Listen to approved real estate outreach examples and get a feel for the communication style, professionalism, and questions we use to understand seller interest.",
+        "Every example should help visitors judge professionalism, clarity, objection handling and note capture—not imply guaranteed conversion."
+      ],
+      "claims": [
+        "C-12"
+      ],
+      "src": "v2 L638-640; v1 L597-607",
+      "eyebrow": "Hear Our Callers in Action.",
+      "items": [
+        {
+          "title": "Opening the Conversation",
+          "body": "How a caller starts a respectful property-owner discussion.",
+          "status": "Audio pending"
+        },
+        {
+          "title": "Understanding Seller Interest",
+          "body": "How a caller listens and asks relevant questions.",
+          "status": "Audio pending"
+        },
+        {
+          "title": "Documenting the Opportunity",
+          "body": "How notes and next steps get captured for the client.",
+          "status": "Audio pending"
+        }
+      ],
+      "variant": "profiles",
+      "copy": "new"
+    },
+    {
+      "kind": "gap",
+      "id": "call-samples-missing",
+      "gap": "Real caller recordings go here: short samples with a title, length and written transcript, recorded with consent or clearly labelled as a training demo. Who supplies it: the operations team records or picks the samples, and a lawyer approves consent before anything is published."
+    },
+    {
+      "kind": "checklist",
+      "id": "handoff",
+      "heading": "See a Seller Opportunity Handoff.",
+      "body": [
+        "A useful opportunity is more than a phone number. It should help your team understand the property, the owner's situation, and the next step.",
+        "Example fields we document when available:"
+      ],
+      "items": [
+        {
+          "title": "Property city, state and relevant property details"
+        },
+        {
+          "title": "Contact and source information lawfully obtained",
+          "claim": "C-28"
+        },
+        {
+          "title": "Confirmed owner identity, where reasonably verified"
+        },
+        {
+          "title": "Seller's stated interest and motivation"
+        },
+        {
+          "title": "Known timing and requested contact preferences"
+        },
+        {
+          "title": "Notes, disposition and assigned next step"
+        }
+      ],
+      "src": "v2 L644-655",
+      "tone": "paper"
+    },
+    {
+      "kind": "cards",
+      "id": "illustrative-example",
+      "heading": "What a Seller Opportunity Looks Like.",
+      "lede": "Illustrative example — not an actual customer result:",
+      "items": [
+        {
+          "title": "Property",
+          "body": "Residential property, example market",
+          "span": 2
+        },
+        {
+          "title": "Contact",
+          "body": "Property owner (identity withheld)",
+          "span": 2
+        },
+        {
+          "title": "Seller interest",
+          "body": "Considering selling; requests follow-up",
+          "span": 2
+        },
+        {
+          "title": "Timing",
+          "body": "Timeline discussed, pending client confirmation",
+          "span": 2
+        },
+        {
+          "title": "Notes",
+          "body": "Conversation summary and key property details",
+          "span": 2
+        },
+        {
+          "title": "Next step",
+          "body": "Client to follow up directly",
+          "span": 2
+        }
+      ],
+      "microcopy": "This is an example of the information format—not a claim that this particular transaction occurred.",
+      "claims": [
+        "C-32"
+      ],
+      "src": "v1 L609-620"
+    },
+    {
+      "kind": "prose",
+      "id": "customer-stories",
+      "heading": "The Stories Behind the Conversations.",
+      "body": [
+        "Explore how real estate professionals use dedicated prospecting to free up their time, expand coverage, and work more seller opportunities."
+      ],
+      "claims": [
+        "C-13"
+      ],
+      "src": "v2 L659-661; v1 L622; v1 L626-634",
+      "eyebrow": "Customer Stories. Verified Before Published.",
+      "variant": "profiles",
+      "copy": "new",
+      "items": [
+        {
+          "title": "Customer category and market (with permission)",
+          "body": "Added only with client permission and real evidence.",
+          "status": "Pending"
+        },
+        {
+          "title": "Prospecting challenge before Omnikom",
+          "body": "Added only with client permission and real evidence.",
+          "status": "Pending"
+        },
+        {
+          "title": "Verified activity and qualified opportunity counts, with definitions",
+          "body": "Added only with client permission and real evidence.",
+          "status": "Pending"
+        },
+        {
+          "title": "Direct quote, consented call excerpt or anonymized CRM evidence",
+          "body": "Added only with client permission and real evidence.",
+          "status": "Pending"
+        }
+      ]
+    },
+    {
+      "kind": "gap",
+      "id": "case-studies-missing",
+      "gap": "Written customer stories go here: a real client, a stated timeframe, real roles and results, and a quote the client has approved in writing. Who supplies it: the owner, with each client's written permission."
+    },
+    {
+      "kind": "prose",
+      "id": "how-we-measure",
+      "heading": "How We Measure Progress.",
+      "body": [
+        "We track what the campaign does, not just what sounds impressive: approved call activity, reached owners, meaningful conversations, qualifications, lead acceptance, and handoff completeness."
+      ],
+      "src": "v2 L665-667",
+      "tone": "band"
+    },
+    {
+      "kind": "prose",
+      "id": "what-we-measure",
+      "tone": "paper",
+      "heading": "What We Measure.",
+      "body": [
+        "We focus reporting on calling activity, meaningful conversations, seller interest, qualification quality, and how quickly opportunities reach the client. Deals closed by the client's team may be reported only if verified and attributed responsibly."
+      ],
+      "claims": [
+        "C-25"
+      ],
+      "src": "v1 L638-640"
+    },
+    {
+      "kind": "cards",
+      "id": "start-here",
+      "copy": "new",
+      "heading": "While Proof Is Being Collected, Start With How the Work Is Run.",
+      "items": [
+        {
+          "title": "See how it works",
+          "body": "The steps from your first conversation to opportunities in your pipeline, and who does what.",
+          "href": "/how-it-works/",
+          "span": 2
+        },
+        {
+          "title": "See pricing",
+          "body": "One monthly rate per caller, and what each seat includes.",
+          "href": "/pricing/",
+          "span": 2
+        },
+        {
+          "title": "Read the FAQ",
+          "body": "Answers about callers, data, lead handoff, reporting and terms.",
+          "href": "/faq/",
+          "span": 2
+        }
+      ]
+    },
+    {
+      "kind": "cta-band",
+      "id": "next-campaign",
+      "heading": "Let's Build Your Next Prospecting Campaign.",
+      "body": [
+        "You don't need a perfect market. You need a defined target, a clear qualification standard, and an operation that consistently does the work."
+      ],
+      "cta": {
+        "label": "Talk to Us About Your Market",
+        "href": "/contact/"
+      },
+      "src": "v2 L669; v1 L642-644"
+    }
+  ]
+}

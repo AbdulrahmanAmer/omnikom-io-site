@@ -1,0 +1,81 @@
+# DRAFT _redirects for Cloudflare Pages. NOT SIGNED. Source of truth: migration/redirect-map.md (the owner signs that).
+# Goes in the ROOT of the build output (site/dist/_redirects), not the repo root. Pages limits: 2,000 static rules, 100 dynamic. This file has 38 static rules and no wildcards.
+# Format: <from> <to> <status>. 301 only, one hop, no target is itself redirected, none goes to "/".
+# Both the no-slash and the trailing-slash form of each old URL are listed.
+# Old URLs the new site keeps at the same path (no rule needed; Pages sends /about to /about/ itself, UNPROVEN until seen on a preview): / /about /case-studies /compliance /contact /cookies /how-it-works /privacy /terms
+
+/pricing-explained                     /pricing/             301
+/pricing-explained/                    /pricing/             301
+/consultation                          /contact/             301
+/consultation/                         /contact/             301
+/why-omnikom                           /about/               301
+/why-omnikom/                          /about/               301
+/industries/real-estate                /cold-calling/        301
+/industries/real-estate/               /cold-calling/        301
+/realestaterell                        /real-estate-investors/ 301
+/realestaterell/                       /real-estate-investors/ 301
+/vs/in-house-isa-vs-outsourced         /brokerages-teams/    301
+/vs/in-house-isa-vs-outsourced/        /brokerages-teams/    301
+/alternatives/cold-calling-agencies    /cold-calling/        301
+/alternatives/cold-calling-agencies/   /cold-calling/        301
+/alternatives/outbound-call-centers    /cold-calling/        301
+/alternatives/outbound-call-centers/   /cold-calling/        301
+/alternatives/va-staffing-agencies     /cold-calling/        301
+/alternatives/va-staffing-agencies/    /cold-calling/        301
+/vs/call-center-vs-virtual-assistant   /cold-calling/        301
+/vs/call-center-vs-virtual-assistant/  /cold-calling/        301
+/technology                            /cold-calling/        301
+/technology/                           /cold-calling/        301
+/data-infrastructure                   /cold-calling/        301
+/data-infrastructure/                  /cold-calling/        301
+/outbound-operations                   /how-it-works/        301
+/outbound-operations/                  /how-it-works/        301
+/qualification-routing                 /how-it-works/        301
+/qualification-routing/                /how-it-works/        301
+/reporting-optimization                /how-it-works/        301
+/reporting-optimization/               /how-it-works/        301
+/platform                              /how-it-works/        301
+/platform/                             /how-it-works/        301
+/revenue-lanes                         /how-it-works/        301
+/revenue-lanes/                        /how-it-works/        301
+/revenue-lanes/growth                  /pricing/             301
+/revenue-lanes/growth/                 /pricing/             301
+/riserealestatesolutions               /real-estate-investors/ 301
+/riserealestatesolutions/              /real-estate-investors/ 301
+
+# 410 GONE: Pages _redirects cannot return 410 (it needs a Pages Function), so these are NOT rules. Until a Function exists they answer 404.
+# /ai-automation
+# /alternatives/ai-answering-services
+# /industries
+# /industries/automotive
+# /industries/b2b
+# /industries/commercial-services
+# /industries/dental
+# /industries/education
+# /industries/financial-services
+# /industries/hvac
+# /industries/legal
+# /industries/med-spa
+# /industries/roofing
+# /industries/solar
+# /industries/staffing
+# /partnerships
+# /reactivation/automotive-equity-mining
+# /reactivation/dental-hygiene
+# /reactivation/hvac-database
+# /reactivation/med-spa-leads
+# /reactivation/solar-aged-leads
+# /revenue-infrastructure
+# /revenue-lanes/enterprise
+# /revenue-lanes/expansion
+# /revenue-lanes/multi-market
+# /revenue-lanes/reactivation
+# /revenue-lanes/validation
+# /revenue-lanes/white-label
+# /speed-to-lead
+# /vs/ai-answering-service-vs-outbound-engine
+# /vs/in-house-bdc-vs-outsourced-bdc
+# /vs/lead-gen-agency-vs-owned-outbound
+# /vs/outsourced-sdr-vs-in-house
+# /industries/insurance
+# /alternatives/shared-lead-marketplaces

@@ -1,0 +1,22 @@
+---
+/** Preview-only review mark on one item whose claim is not approved. float: a small tab hanging from the top edge of the card
+    (the card needs position: relative); not float: a compact inline chip. Production renders nothing. */
+import type { Gate } from "../lib/claims";
+interface Props {
+  gate: Gate;
+  float?: boolean;
+}
+const { gate, float = true } = Astro.props;
+const ids = gate.ids;
+---
+{
+  gate.marked &&
+    (float ? (
+      <p class="rv-tab rv-tab--item" data-review>
+        <span class="rv-tab__line">Proposed</span>
+        {ids.length > 0 && <span class="rv-tab__line">{ids.join(" ")}</span>}
+      </p>
+    ) : (
+      <span class="proposed-tag proposed-tag--inline" data-review>Proposed {ids.join(" ")}</span>
+    ))
+}

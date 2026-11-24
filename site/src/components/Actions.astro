@@ -1,0 +1,38 @@
+---
+/** A section's cta + secondaryCta. The lead-form CTA (/contact/) is the lime primary; every other link is outline. */
+import type { Link } from "../lib/schema";
+import Icon from "./Icon.astro";
+interface Props {
+  cta?: Link;
+  secondary?: Link;
+  class?: string;
+  tone?: "light" | "dark";
+}
+const { cta, secondary, class: cls, tone = "light" } = Astro.props;
+const kind = (l: Link) => l.style ?? (l.href.startsWith("/contact/") ? "primary" : tone === "dark" ? "dark-outline" : "outline");
+const isPrimary = (l: Link) => kind(l) === "primary";
+const klass: Record<string, string> = { primary: "ds-btn--primary", outline: "ds-btn--outline", ghost: "ds-btn--ghost", inverse: "ds-btn--inverse", "dark-outline": "ds-btn--inverse-outline" };
+const links = [cta, secondary].filter((l): l is Link => !!l);
+---
+{
+  links.length > 0 && (
+    <div class:list={["ds-actions ds-actions--center sec__actions ds-reveal", cls]}>
+      {links.map((l) => (
+        <a
+          class:list={[
+            "ds-btn ds-btn--xl ds-press ds-cta",
+            klass[kind(l)],
+          ]}
+          href={l.href}
+        >
+          <span>{l.label}</span>
+          {(isPrimary(l) || l.style === "ghost") && (
+            <span class="ds-cta__arrow">
+              <Icon name="chevronRight" size={17} />
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  )
+}

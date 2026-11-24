@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "business": "omnikom.io",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "createdAt": "2026-11-23T11:57:32.299Z",
+ "clusters": [
+  {
+   "id": "c-cold-callers-for-real-estate",
+   "primaryQuery": "cold callers for real estate",
+   "queries": [
+    "cold callers for real estate",
+    "hire cold callers for real estate",
+    "hire real estate cold caller",
+    "real estate cold caller cost",
+    "real estate cold callers",
+    "real estate cold calling cost",
+    "real estate cold calling scripts",
+    "real estate cold calling service",
+    "real estate cold calling services",
+    "real estate cold calling team",
+    "real estate investor cold calling service",
+    "real estate wholesaling cold calling",
+    "wholesale real estate cold callers"
+   ],
+   "intent": "commercial",
+   "location": null,
+   "volume": {
+    "value": "T1 (autocomplete suggestion)",
+    "rank": 3,
+    "estimate": true,
+    "source": "bing autocomplete captured in the browser (work browser (US exit 34.42.198.254)) 2026-11-23: \"cold callers for real estate\" is suggested for the seed \"cold calling for realtors\", position 12; people type this phrase, it is not a search count",
+    "fetchedAt": "2026-11-23T11:51:42.233Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\autocomplete\\cold-calling-for-realtors.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded",
+    "unit": "ordinal demand tier from autocomplete: T1 = the engine suggests the phrase"
+   },
+   "difficulty": null,
+   "value": null,
+   "serpFeatures": {
+    "value": [],
+    "source": "bing results captured in the browser (work browser), 1 capture(s) of this cluster's queries, head CAPTURED",
+    "fetchedAt": "2026-11-23T00:00:00.000Z",
+    "cacheFile": "E:\\omnikom.io new website\\.pewp\\captures\\serp\\hire-real-estate-cold-caller.bing.json",
+    "location": "NOT LOCALIZED (baseline): no footer location recorded (asked for United States)",
+    "device": "desktop"
+   },
+   "winningFormat": "service or city landing page",
+   "winningPageType": "page",
+   "requiredTerms": [],
+   "competitorsTop3": [
+    {
+     "url": "https://www.upwork.com/hire/cold-callers/",
+     "domain": "upwork.com"
+    },
+    {
+     "url": "https://getcallers.com/real-estate",
+     "domain": "getcallers.com"
+    },
+    {
+     "url": "https://www.fiverr.com/categories/business/buy/virtual-assistant-services/real-estate",
+     "domain": "fiverr.com"
+    }
+   ],
+   "requiredEntities": [],
+   "questions": [],
+   "targetPage": "/cold-calling/",
+   "priority": 2.5
+  }
+ ]
+}

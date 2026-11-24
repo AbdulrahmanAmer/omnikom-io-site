@@ -1,0 +1,88 @@
+---
+import fontUrl from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
+import globalCss from "../styles/global.css?inline";
+import dfCss from "../styles/df/index.css?inline";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { IS_PREVIEW } from "../lib/env";
+import { ldScript, siteGraph, type Crumb } from "../lib/seo";
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  /** Set while the page renders from src/fixtures/ (the content agent's JSON has not landed). */
+  fixture?: boolean;
+  /** Page-level JSON-LD nodes (lib/seo.ts pageGraph); the Organization and WebSite nodes are added here. */
+  graph?: Record<string, unknown>[];
+  /** Visible breadcrumb trail; empty on the home page and on noindex pages. */
+  crumbs?: Crumb[];
+  /** Page-level "copy":"new" (words not in the CEO docs): preview shows the owner-review marker. */
+  copyNew?: boolean;
+  /** CSS of the section kinds this page renders (lib/kindcss.ts), printed after the global sheet. */
+  kindCss?: string;
+}
+const { title, description, path, noindex = false, fixture = false, graph = [], crumbs = [], copyNew = false, kindCss = "" } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const jsonld = ldScript([...siteGraph(Astro.site!), ...graph]);
+// Inter Tight (OFL-1.1, @fontsource-variable/inter-tight 5.3.0), self-hosted: the Latin subset only (English site).
+const fontFace = `@font-face{font-family:"Inter Tight";font-style:normal;font-display:swap;font-weight:100 900;src:url(${fontUrl}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+---
+<!doctype html>
+<html lang="en" class="no-js" data-build={IS_PREVIEW ? "preview" : undefined} data-fixture={fixture ? "home" : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {(noindex || IS_PREVIEW) && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#e5e6eb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
+    <style is:inline set:html={fontFace}></style>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Omnikom" />
+    <script type="application/ld+json" set:html={jsonld} />
+    <!-- Order matters: the global sheet first, then the section kinds this page renders (same specificity, later wins), then anything a page adds in the head slot.
+         Both are printed here, not bundled by Astro, because Astro injects its own bundled sheets last, which would put the section CSS under the global CSS. -->
+    <style set:html={globalCss} />
+    <style set:html={dfCss} />
+    {kindCss && <style set:html={kindCss} />}
+    <slot name="head" />
+    <script is:inline>
+      /* UTM capture, site-wide: keep utm_* from the landing URL for this tab's session; on /contact/ put them back in the address
+         when it has none, so the lead form (which sends location.search as the page field) carries them to the sheet. */
+      (function () {
+        try {
+          var K = "omnikom_utm", p = new URLSearchParams(location.search), u = new URLSearchParams();
+          p.forEach(function (v, k) { if (v && /^utm_(source|medium|campaign|term|content)$/.test(k)) u.set(k, v.slice(0, 200)); });
+          if (u.toString()) { sessionStorage.setItem(K, u.toString()); return; }
+          if (location.pathname !== "/contact/") return;
+          var s = sessionStorage.getItem(K);
+          if (!s) return;
+          new URLSearchParams(s).forEach(function (v, k) { p.set(k, v); });
+          history.replaceState(history.state, "", location.pathname + "?" + p.toString() + location.hash);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header path={path} intro={path === "/"} />
+    <main id="main" class="ds-reveal-root" tabindex="-1" style="position:relative">
+      <Breadcrumbs crumbs={crumbs} />
+      {IS_PREVIEW && copyNew && <p class="rv-tab rv-tab--page" data-review><span class="rv-tab__line rv-tab__line--copy">New copy</span><span class="rv-tab__line">Page</span></p>}
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+[
+ {
+  "id": "pm-df91ffeb",
+  "prompt": "How much does real estate cold calling cost?",
+  "fix": "improve-page /cold-calling/",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L4-product"
+  }
+ },
+ {
+  "id": "pm-7a29e357",
+  "prompt": "Does real estate cold calling work?",
+  "fix": "improve-page /cold-calling/",
+  "evidence": {
+   "lists": 7,
+   "google": 7,
+   "bing": 0,
+   "level": "L1-unaware"
+  }
+ },
+ {
+  "id": "pm-4caa39e7",
+  "prompt": "Is cold calling worth it for real estate agents?",
+  "fix": "improve-page /",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L4-product"
+  }
+ },
+ {
+  "id": "pm-a4bc6b5a",
+  "prompt": "How to outsource real estate prospecting services?",
+  "fix": "improve-page /cold-calling/",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L2-problem"
+  }
+ },
+ {
+  "id": "pm-098bf5f6",
+  "prompt": "Who should do cold calling for my real estate teams?",
+  "fix": "improve-page /",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L2-problem"
+  }
+ },
+ {
+  "id": "pm-171e2865",
+  "prompt": "When to hire an isa real estate agent?",
+  "fix": "new-page new (comparison)",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L3-solution"
+  }
+ },
+ {
+  "id": "pm-0e44b7f8",
+  "prompt": "Real estate cold calling virtual assistant",
+  "fix": "new-page new (comparison)",
+  "evidence": {
+   "lists": 43,
+   "google": 6,
+   "bing": 37,
+   "level": "L2-problem"
+  }
+ },
+ {
+  "id": "pm-7e828f80",
+  "prompt": "Cold calling vs direct mail real estate",
+  "fix": "new-page new (comparison)",
+  "evidence": null
+ },
+ {
+  "id": "pm-0815f60d",
+  "prompt": "How to find motivated sellers for wholesaling?",
+  "fix": "new-page new (situation)",
+  "evidence": {
+   "lists": 2,
+   "google": 1,
+   "bing": 1,
+   "level": "L1-unaware"
+  }
+ },
+ {
+  "id": "pm-46f846f3",
+  "prompt": "How to find off market properties for sale?",
+  "fix": "improve-page /cold-calling/",
+  "evidence": {
+   "lists": 2,
+   "google": 1,
+   "bing": 1,
+   "level": "L1-unaware"
+  }
+ },
+ {
+  "id": "pm-9de1f046",
+  "prompt": "Is cold calling legal for real estate agents?",
+  "fix": "improve-page /cold-calling/",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L1-unaware"
+  }
+ },
+ {
+  "id": "pm-2244592c",
+  "prompt": "Best real estate cold calling services",
+  "fix": "earn-mention /cold-calling/",
+  "evidence": {
+   "lists": 7,
+   "google": 7,
+   "bing": 0,
+   "level": "L4-product"
+  }
+ },
+ {
+  "id": "pm-34a4e384",
+  "prompt": "Top real estate cold calling companies",
+  "fix": "earn-mention /cold-calling/",
+  "evidence": {
+   "lists": 9,
+   "google": 9,
+   "bing": 0,
+   "level": "L4-product"
+  }
+ },
+ {
+  "id": "pm-35028606",
+  "prompt": "Real estate cold calling service reviews",
+  "fix": "earn-mention new",
+  "evidence": {
+   "lists": 1,
+   "google": 1,
+   "bing": 0,
+   "level": "L4-product"
+  }
+ }
+]

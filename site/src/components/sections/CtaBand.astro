@@ -1,0 +1,28 @@
+---
+/** cta-band: the design page's final CTA: a centred section heading (display), lede, and big buttons. tone "band" makes it dark. */
+import Headline from "../Headline.astro";
+import { inline } from "../../lib/text";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import Actions from "../Actions.astro";
+import Body from "../Body.astro";
+interface Props {
+  s: Section;
+  gate: Gate;
+  /** Kept for the page renderer's mark budget; the design page's final CTA carries no mark. */
+  animateMark?: boolean;
+}
+const { s, gate } = Astro.props;
+---
+<SectionShell s={s} gate={gate} class="band">
+  <div class="band__panel ds-reveal">
+    <div class="band__copy ds-heading ds-heading--center ds-heading--headline">
+      <Headline s={s} eyebrowClass="ds-heading__eyebrow" titleClass="ds-heading__title band__title" />
+      {s.lede && <p class="ds-heading__lede band__lede" set:html={inline(s.lede)} />}
+      <Body body={s.body} class="band__body" />
+    </div>
+    <Actions cta={s.cta} secondary={s.secondaryCta} tone={s.tone === "band" ? "dark" : "light"} class="band__actions" />
+    {s.microcopy && <p class="sec__micro band__micro" set:html={inline(s.microcopy)} />}
+  </div>
+</SectionShell>

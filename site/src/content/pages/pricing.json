@@ -1,0 +1,245 @@
+{
+  "id": "pricing",
+  "path": "/pricing/",
+  "title": "Real Estate Cold Calling Pricing — $1,299/Caller | Omnikom",
+  "description": "One clear monthly price for dedicated, fully managed real estate cold callers. Explore what's included with each $1,299-per-month Omnikom calling seat.",
+  "descriptionClaims": [
+    "C-15"
+  ],
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "eyebrow": "ONE SERVICE. ONE MONTHLY RATE.",
+      "heading": "Your Calling Team. No Complicated Packages.",
+      "body": [
+        "Every seat includes a dedicated full-time real estate cold caller and the operating support needed to run the campaign."
+      ],
+      "src": "v2 L516-520"
+    },
+    {
+      "kind": "price",
+      "id": "price",
+      "lede": "$1,299 / Caller / Month",
+      "body": [
+        "Included with every caller:"
+      ],
+      "items": [
+        {
+          "title": "Dedicated full-time prospecting caller",
+          "claim": "C-06"
+        },
+        {
+          "title": "Real estate-focused training and professional English communication",
+          "claim": "C-04"
+        },
+        {
+          "title": "Up to 10,000 skip-traced property-owner records per caller per month",
+          "claim": "C-20"
+        },
+        {
+          "title": "Managed dialing tools and workflow",
+          "claim": "C-23"
+        },
+        {
+          "title": "Campaign supervision and quality reviews",
+          "claim": "C-23"
+        },
+        {
+          "title": "Seller-interest qualification and lead documentation",
+          "claim": "C-24"
+        },
+        {
+          "title": "CRM or lead-workflow handoff",
+          "claim": "C-10"
+        },
+        {
+          "title": "Campaign activity and progress reporting",
+          "claim": "C-25"
+        }
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "microcopy": "Service terms, data definitions, operating hours, and legal requirements are governed by the service agreement. All prices in USD.",
+      "claims": [
+        "C-15"
+      ],
+      "src": "v2 L522-535; v1 L577"
+    },
+    {
+      "kind": "seat-selector",
+      "id": "team-size",
+      "heading": "Build Your Team at Your Own Pace.",
+      "items": [
+        {
+          "title": "One dedicated caller",
+          "body": "$1,299"
+        },
+        {
+          "title": "Two dedicated callers",
+          "body": "$2,598"
+        },
+        {
+          "title": "Three dedicated callers",
+          "body": "$3,897"
+        },
+        {
+          "title": "Four dedicated callers",
+          "body": "$5,196"
+        }
+      ],
+      "microcopy": "Need more? Add another caller at the same monthly rate.",
+      "claims": [
+        "C-15",
+        "C-26"
+      ],
+      "src": "v2 L537-546"
+    },
+    {
+      "kind": "prose",
+      "id": "paying-for",
+      "tone": "paper",
+      "eyebrow": "What Are You Actually Paying For?",
+      "heading": "One dedicated caller. One fully managed operation.",
+      "body": [
+        "Every caller includes the same tools, data allocation, and management standard.",
+        "Not just a person dialing numbers. You're paying for an ongoing seller prospecting operation: people, approved data, technology, supervision, organized delivery, and performance visibility.",
+        "**The result:** fewer operational tasks for your team and more time to spend on the opportunities that matter."
+      ],
+      "claims": [
+        "C-07"
+      ],
+      "src": "v1 L503, L526, L530-534"
+    },
+    {
+      "kind": "prose",
+      "id": "what-you-dont-manage",
+      "heading": "What You Don't Need to Manage.",
+      "body": [
+        "No confusing service tiers. No separate dialer bill. No need to assemble vendors."
+      ],
+      "claims": [
+        "C-07"
+      ],
+      "src": "v2 L548-550; v1 L497",
+      "variant": "problem-rows",
+      "tone": "band",
+      "copy": "new",
+      "items": [
+        {
+          "title": "No separate recruiting workflow.",
+          "label": "Omnikom handles it"
+        },
+        {
+          "title": "No independent dialer setup.",
+          "label": "Omnikom handles it"
+        },
+        {
+          "title": "No juggling data providers, QA supervisors, and caller schedules.",
+          "label": "Omnikom handles it"
+        },
+        {
+          "title": "No building your own call center to get consistent prospecting capacity.",
+          "label": "Omnikom handles it"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "id": "success",
+      "heading": "What Does Success Look Like?",
+      "body": [
+        "A good prospecting service should give you visibility into the activity, the conversations, and what gets handed to your team. We agree on the definition of a useful seller opportunity before outreach starts and report against that standard.",
+        "We do not promise a fixed number of leads or completed deals, because owner response, data availability, market conditions, and your team's follow-up all influence outcomes."
+      ],
+      "src": "v2 L552-556",
+      "tone": "paper"
+    },
+    {
+      "kind": "faq",
+      "id": "pricing-faq",
+      "heading": "Questions Before You Start?",
+      "items": [
+        {
+          "title": "Is the price per person or per team?",
+          "body": "Per full-time dedicated caller. Multiply $1,299 by the number of callers you need.",
+          "claim": "C-15"
+        },
+        {
+          "title": "Is there a separate charge for the dialer?",
+          "body": "The standard managed calling setup is included in the cold-calling offer.",
+          "claim": "C-23"
+        },
+        {
+          "title": "Are property records included?",
+          "body": "Yes, within the defined monthly data allowance and applicable record eligibility rules confirmed during onboarding.",
+          "claim": "C-20"
+        },
+        {
+          "title": "Can you work with my CRM?",
+          "body": "We support an agreed lead handoff to your existing CRM or workflow. A custom integration beyond the standard setup is scoped before activation.",
+          "claim": "C-10"
+        },
+        {
+          "title": "Is this pay-per-lead?",
+          "body": "No. You hire dedicated prospecting capacity and a managed operation, with transparent reporting—not a batch of leads bought from a marketplace."
+        },
+        {
+          "title": "Do you guarantee transactions?",
+          "body": "No. Your team manages follow-up, property review, negotiation and closing. We manage the agreed prospecting scope."
+        },
+        {
+          "title": "Do I pay less for additional callers?",
+          "body": "Each caller has the same simple $1,299 monthly rate. Add seats based on how much outreach capacity you need.",
+          "claim": "C-26"
+        },
+        {
+          "title": "Does the cost include data and a dialer?",
+          "body": "Yes, within the agreed standard service and data allocation. Applicable data eligibility and calling restrictions still apply.",
+          "claim": "C-20"
+        },
+        {
+          "title": "Can I start with one caller and add more later?",
+          "body": "Yes, additional seats can be added subject to available staffing, campaign fit and service terms.",
+          "claim": "C-26"
+        },
+        {
+          "title": "Can I use my own data?",
+          "body": "You can discuss eligible client-provided data during onboarding. Every list must satisfy the applicable consent, privacy, suppression, and outreach policies before use.",
+          "claim": "C-29"
+        },
+        {
+          "title": "What happens if a caller is absent or underperforms?",
+          "body": "Omnikom manages quality and staffing issues under the service agreement. Details of coverage, replacement criteria, service credits if any, and escalation channels will be documented during onboarding.",
+          "claim": "C-31"
+        },
+        {
+          "title": "How soon can we start?",
+          "body": "Start dates depend on market approval, eligible data, staffing, script review, and workflow setup. We will confirm a launch date before activation"
+        }
+      ],
+      "cta": {
+        "label": "Read All FAQs",
+        "href": "/faq/"
+      },
+      "src": "v2 L558-576; v1 L536-569"
+    },
+    {
+      "kind": "cta-band",
+      "id": "ready",
+      "heading": "Ready to Put Your Prospecting on a Schedule?",
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v2 L578-580; v1 L399",
+      "body": [
+        "Tell us your market and how many callers you need. We'll take it from there."
+      ]
+    }
+  ]
+}

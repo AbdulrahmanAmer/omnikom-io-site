@@ -1,0 +1,158 @@
+---
+/**
+ * form: the lead form (v2 §13), owner B1. Plain HTML first: it POSTs to /api/lead (functions/api/lead.js) and works
+ * with JavaScript off; the Function answers 303 -> /thank-you/, or an error page that shows every detail typed.
+ * Form.ts enhances it: our own messages tied to each field (aria-describedby), fetch with Accept: application/json,
+ * the button disabled and the mark "working" while sending, "done" then /thank-you/ ONLY when the Function says the
+ * sheet stored the row. Any failure keeps the visitor here, input intact, with a visible error.
+ * Labels, options, the submit label and every message come from contact.json through FormFields.mjs, the model the
+ * Function validates with, so the two can never disagree.
+ * Turnstile: sitekey from PUBLIC_TURNSTILE_SITEKEY at build time. Unset = Cloudflare's always-pass test key, and a
+ * production build says so loudly (it must never deploy that way).
+ * Consent (owner 2026-11-24 05:10): the fieldset "How may we contact you?" holds four UNCHECKED, OPTIONAL boxes (email,
+ * calls, texts, AI assistant). None is required; consent is never a condition of the request. The wording is in
+ * contact.json _consent, the exact text per version in doc/consent/, and lead.js records what was ticked. Counsel has
+ * not reviewed the wording yet (claims register I-05).
+ * Not here yet (copy gap in contact.json): the CEO's wording for the messages (I-09).
+ */
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import SectionHead from "../SectionHead.astro";
+import Body from "../Body.astro";
+import Mark from "../Mark.astro";
+import Icon from "../Icon.astro";
+import { IS_PREVIEW } from "../../lib/env";
+import { inline } from "../../lib/text";
+import { formModel, TURNSTILE_TEST_SITEKEY } from "./FormFields.mjs";
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const model = formModel(s);
+const envKey = String(import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "").trim();
+const sitekey = envKey || TURNSTILE_TEST_SITEKEY;
+if (!envKey && !IS_PREVIEW) {
+  const bar = "!".repeat(100);
+  console.warn(
+    `\n${bar}\n[form] WARNING: PUBLIC_TURNSTILE_SITEKEY is not set for this PRODUCTION build.\n` +
+      `[form] ${Astro.url.pathname} carries Cloudflare's always-pass TEST sitekey ${TURNSTILE_TEST_SITEKEY}.\n` +
+      `[form] With a real TURNSTILE_SECRET on the Function, every submission from this build is rejected (403).\n` +
+      `[form] Set PUBLIC_TURNSTILE_SITEKEY to the real widget's sitekey and rebuild before any deploy.\n${bar}`,
+  );
+}
+const fid = (name: string) => `${s.id}-${name}`;
+const micro = s.microcopy ? inline(s.microcopy).replace("Privacy Policy", '<a href="/privacy/">Privacy Policy</a>') : "";
+const titleId = s.heading ? `${s.id}-title` : undefined;
+---
+<SectionShell s={s} gate={gate} class="lead">
+  <SectionHead s={s} />
+  <Body body={s.body} />
+  <form
+    class="lead__form"
+    method="post"
+    action="/api/lead"
+    aria-labelledby={titleId}
+    data-lead-form=""
+    data-success={model.successHref}
+    data-sitekey={sitekey}
+    data-messages={JSON.stringify(model.messages)}
+  >
+    <div class="lead__grid">
+      {
+        model.fields.map((f) => {
+          const id = fid(f.name);
+          const err = `${id}-err`;
+          const req = f.required ? <span class="lead__req" aria-hidden="true">{" *"}</span> : null;
+          if (f.type === "radio") {
+            return (
+              <fieldset class="lead__field lead__field--full lead__group" data-field={f.name}>
+                <legend class="lead__label">
+                  {f.label}
+                  {req}
+                </legend>
+                <div class="lead__pills">
+                  {f.options!.map((o, i) => (
+                    <label class="lead__pill">
+                      <input type="radio" name={f.name} value={o} id={`${id}-${i}`} required={f.required} aria-describedby={err} />
+                      <span>{o}</span>
+                    </label>
+                  ))}
+                </div>
+                <p id={err} class="lead__err" hidden />
+              </fieldset>
+            );
+          }
+          return (
+            <div class:list={["lead__field", (f.type === "textarea" || f.name === "market" || f.name === "crm") && "lead__field--full"]} data-field={f.name}>
+              <label class="lead__label" for={id}>
+                {f.label}
+                {req}
+              </label>
+              {f.type === "textarea" ? (
+                <textarea id={id} name={f.name} rows="4" maxlength={f.max} autocomplete={f.autocomplete} required={f.required} aria-describedby={err} />
+              ) : (
+                <input
+                  id={id}
+                  name={f.name}
+                  type={f.type}
+                  maxlength={f.max}
+                  autocomplete={f.autocomplete}
+                  inputmode={f.type === "email" ? "email" : f.type === "tel" ? "tel" : undefined}
+                  spellcheck={f.type === "email" ? "false" : undefined}
+                  required={f.required}
+                  aria-describedby={err}
+                />
+              )}
+              <p id={err} class="lead__err" hidden />
+            </div>
+          );
+        })
+      }
+    </div>
+    <fieldset class="lead__consent" data-consent-version={model.consent.version}>
+      <legend class="lead__label lead__consent-legend">{model.consent.legend}</legend>
+      <div class="lead__consent-list">
+        {
+          model.consent.boxes.map((b) => (
+            <label class="lead__check">
+              <input type="checkbox" name={b.name} id={fid(b.name)} />
+              <span class="lead__check-box" aria-hidden="true" />
+              <span class="lead__check-text">
+                <span class="lead__check-label">{b.label}</span>
+                <span class="lead__check-desc">{b.text}</span>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="lead__consent-note">
+        {model.consent.note}{" "}
+        <a href="/privacy/">{model.consent.privacyLabel}</a>
+        {" · "}
+        <a href="/terms/">{model.consent.termsLabel}</a>
+      </p>
+    </fieldset>
+    <input type="hidden" name="page" value={Astro.url.pathname} />
+    <input type="hidden" name="seats" value="" />
+    <input type="hidden" name="referrer" value="" />
+    <div class="lead__hp" aria-hidden="true">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="lead__ts" data-turnstile=""></div>
+    <p class="lead__alert" role="alert" tabindex="-1" data-lead-alert=""></p>
+    <div class="lead__submit">
+      <button type="submit" class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta">
+        <span>{model.submitLabel}</span>
+        <span class="ds-cta__arrow"><Icon name="chevronRight" size={17} /></span>
+      </button>
+      <Mark id={fid("mark")} size={36} class="lead__mark" />
+      <p class="lead__status" role="status" data-lead-status=""></p>
+    </div>
+    {micro && <p class="sec__micro lead__micro" set:html={micro} />}
+  </form>
+</SectionShell>
+<script>
+  import "./Form.ts";
+</script>

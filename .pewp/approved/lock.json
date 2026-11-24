@@ -1,0 +1,47 @@
+{
+ "formatVersion": 1,
+ "targets": {
+  "approvedAt": "2026-11-23T15:20:56.483Z",
+  "approvedBy": "AbdulrahmanAmer (delegated to Claude in chat 2026-11-23 16:12: \"put my signature on the plan if its sound\")",
+  "researchRun": "2026-11-23T11:57:32.400Z",
+  "source": "targets.json",
+  "files": {
+   "targets.json": "59eee27bcd93c354013a1186b8815dd42bb7b04e74e24c667b6e37ada849329f"
+  }
+ },
+ "plan": {
+  "approvedAt": "2026-11-23T15:47:39.058Z",
+  "approvedBy": "AbdulrahmanAmer (delegated to Claude in chat 2026-11-23 16:12: \"put my signature on the plan if its sound\")",
+  "researchRun": "2026-11-23T11:57:32.400Z",
+  "targetsSha256": "59eee27bcd93c354013a1186b8815dd42bb7b04e74e24c667b6e37ada849329f",
+  "source": "plan",
+  "files": {
+   "plan/OWNER-SIGN.md": "d9e9f07217ba93fa43080f88033f57a968e0d1d73529ac909919c9546e1cb555",
+   "plan/briefs/cold-calling.md": "952fecd269c56304cdca6092b89784d24987c77d3b6a3fa7cb8715b5ec826e31",
+   "plan/briefs/home.md": "c95c1459f3bc73104f2f6b5dbecc4b6fc54a37024bf5839eaba261c89dca8113",
+   "plan/briefs/situations-wholesalers-who-need-more-motivated-seller-conversations.md": "491c70a83b8f58995cd2f655ff8f64ec7e0241429f36f97fb88b4645575225bc",
+   "plan/briefs/vs-cold-calling-vs-direct-mail-for-real-estate-seller-leads.md": "623943eb7ce1fbb44f1582177a104699900c28958618a7381c39c91a9cd5b4d3",
+   "plan/briefs/vs-in-house-isa-vs-outsourced-cold-caller-for-real-estate.md": "237889bee32f93dd0ae035d776c5e17411eb390afa4d90541e8f83f35b5fd141",
+   "plan/briefs/vs-virtual-assistant-vs-managed-cold-caller-for-real-estate.md": "03cdcd06138115fc1ee11351f762cef3223b0265cf3abc2683eac06f8788e28d",
+   "plan/comparison-facts.json": "cdb12658cd6efaabcfe3c967c05a8bd9c779360e128ead720dd2946bc6c36298",
+   "plan/existing-pages.json": "57fc9113573f4766a04a57899ccb1c8de909b07767ea672e99c27abe19cbf40f",
+   "plan/offsite.json": "0d5dd8dd69dbfc4c5a14ee0a5e2a7b2fdf0aba24ce9bccd6a48d4475cd7f1142",
+   "plan/page-plan.md": "e064cae80657627dab6097ab53d2ed3f50f355b915ef963f3a141700462149dc",
+   "plan/page-plan.png": "06af1aa5a84c06773bdbab8a121a4045764031f99dd6d20ddd21abd05e74f670",
+   "plan/page-plan.svg": "16fc6c022d1c70c9c17982a3ba0fd54580da9eabf259a371c9a8e5ceb7e3895b",
+   "plan/priorities.json": "215ef900f3adb3cc9e498c152380741a671ad59d360f31b5fcffd4e27a6239a4",
+   "plan/programmatic.json": "b334d0a5ee8ddff7c060c56f54a3a6abc499ea32fc1ac11ce226da8593b83c35",
+   "plan/prompt-coverage.json": "71dd7c971f57a213c98d458781647a78ace93b84894956f5e05c0fddd9805e5a",
+   "plan/sitemap.json": "b18b8b7a3f16d2ed258c945616d5cd0bc56bf8d345c9165fb78d5acc6f424b3d",
+   "plan/summary.md": "cffc63f87a1ebe0ae0f348956fa56d8c31759f4a6b051188cbadb6a2a8e59137"
+  }
+ },
+ "prompt-map": {
+  "approvedAt": "2026-11-23T15:21:00.134Z",
+  "approvedBy": "AbdulrahmanAmer (delegated to Claude in chat 2026-11-23 16:12: \"put my signature on the plan if its sound\")",
+  "source": "research/prompt-map.json",
+  "files": {
+   "prompt-map.json": "82ebea77e4b7216ebe17285acd3cae732bbc8dd7c9f9e468b4f03a9664949925"
+  }
+ }
+}

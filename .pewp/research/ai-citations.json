@@ -1,0 +1,10 @@
+{
+ "step": "ai-citations",
+ "status": "blocked",
+ "generatedAt": "2026-11-23T11:57:32.253Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "blocked": "Gemini not run (pass --gemini with GEMINI_API_KEY set); or the main session captures ChatGPT/Perplexity answers in the owner's browser (human pace, no sign-in by agents) into <pewp>/captures/ai/*.json (format in stages/research.md)"
+}

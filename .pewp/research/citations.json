@@ -1,0 +1,29 @@
+{
+ "step": "citations",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:57:32.263Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "inputs": {
+  "captures": 8,
+  "authority": false
+ },
+ "sources": [
+  {
+   "domain": "upwork.com",
+   "why": "its pages read like a directory or list in several captured searches",
+   "searches": 2,
+   "bestPosition": 1,
+   "linkedCompetitors": 0,
+   "inLinkGap": false,
+   "status": "unknown",
+   "statusEvidence": "not checked: look the business up on this site by hand",
+   "evidence": [
+    "bing #1 \"hire real estate cold caller\": Best Freelance Cold Callers for Hire (Nov 2026) - Upwork",
+    "bing #1 \"real estate virtual assistant cold calling\": Best Freelance Cold Callers for Hire (Nov 2026) - Upwork"
+   ]
+  }
+ ]
+}

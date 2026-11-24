@@ -1,0 +1,48 @@
+---
+/** One section: gap -> Gap (preview only); otherwise the section-level claim gate and the orphan rule (lib/items.ts sectionRenders), then the renderer for its kind. */
+import type { Section as S } from "../lib/schema";
+import { gate as claimGate, sectionTexts } from "../lib/claims";
+import { sectionRenders } from "../lib/items";
+import HeroFlow from "./sections/HeroFlow.astro";
+import PageHero from "./sections/PageHero.astro";
+import Steps from "./sections/Steps.astro";
+import Cards from "./sections/Cards.astro";
+import Checklist from "./sections/Checklist.astro";
+import Price from "./sections/Price.astro";
+import SeatSelector from "./sections/SeatSelector.astro";
+import Comparison from "./sections/Comparison.astro";
+import Faq from "./sections/Faq.astro";
+import CtaBand from "./sections/CtaBand.astro";
+import Prose from "./sections/Prose.astro";
+import Form from "./sections/Form.astro";
+import AudienceGrid from "./sections/AudienceGrid.astro";
+import Gap from "./sections/Gap.astro";
+import ProblemRowsSection from "./sections/variants/ProblemRowsSection.astro";
+import QuoteCollageSection from "./sections/variants/QuoteCollageSection.astro";
+import ProfilesSection from "./sections/variants/ProfilesSection.astro";
+interface Props {
+  s: S;
+  animateMark?: boolean;
+}
+const { s, animateMark = false } = Astro.props;
+const g = s.kind === "gap" ? undefined : claimGate(s.claims, sectionTexts(s));
+const R = {
+  "hero-flow": HeroFlow,
+  "page-hero": PageHero,
+  steps: Steps,
+  cards: Cards,
+  checklist: Checklist,
+  price: Price,
+  "seat-selector": SeatSelector,
+  comparison: Comparison,
+  faq: Faq,
+  "cta-band": CtaBand,
+  prose: Prose,
+  form: Form,
+  "audience-grid": AudienceGrid,
+} as const;
+/** prose variants (doc/build/full-draft-contract.md): the design-farm compositions a prose section can render as */
+const V = { "problem-rows": ProblemRowsSection, "quote-collage": QuoteCollageSection, profiles: ProfilesSection } as const;
+const Kind = s.kind === "gap" ? undefined : s.kind === "prose" && s.variant && s.variant in V ? V[s.variant as keyof typeof V] : R[s.kind];
+---
+{s.kind === "gap" ? <Gap s={s} /> : g && Kind && sectionRenders(s) && <Kind s={s} gate={g} animateMark={animateMark} />}

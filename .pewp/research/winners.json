@@ -1,0 +1,128 @@
+{
+ "step": "winners",
+ "status": "ok",
+ "generatedAt": "2026-11-23T11:57:32.219Z",
+ "market": {
+  "country": "US",
+  "language": "en"
+ },
+ "fromSerp": false,
+ "maxPages": 20,
+ "perCluster": 3,
+ "topClusters": 10,
+ "pagesFetched": 0,
+ "budgetStopped": false,
+ "blockedHosts": [],
+ "clusters": [
+  {
+   "clusterId": "c-ai-cold-calling-for-realtors",
+   "head": "ai cold calling for realtors",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-best-skip-tracing-service-for-real-estate",
+   "head": "best skip tracing service for real estate",
+   "basis": "not fetched: pass --from-serp to audit 3 top-ranking page(s)",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-callers-for-real-estate",
+   "head": "cold callers for real estate",
+   "basis": "not fetched: pass --from-serp to audit 3 top-ranking page(s)",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-calling-for-realtors-scripts",
+   "head": "cold calling for realtors scripts",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-calling-for-realtors-strategies",
+   "head": "cold calling for realtors strategies",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-calling-for-realtors-success-rate",
+   "head": "cold calling for realtors success rate",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-calling-for-realtors-techniques",
+   "head": "cold calling for realtors techniques",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-calling-for-realtors-tips",
+   "head": "cold calling for realtors tips",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-cold-calling-scripts-for-real-estate-agents",
+   "head": "cold calling scripts for real estate agents",
+   "basis": "not fetched: pass --from-serp to audit 3 top-ranking page(s)",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  },
+  {
+   "clusterId": "c-new-agents-real-estate-broker-call-center",
+   "head": "new agents real estate broker call center",
+   "basis": "no capture of this query",
+   "pages": [],
+   "entities": [],
+   "requiredTerms": [],
+   "pageType": null,
+   "format": null,
+   "wordRange": null
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "vs-virtual-assistant-vs-managed-cold-caller-for-real-estate",
+  "path": "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/",
+  "copy": "new",
+  "title": "Virtual assistant vs managed cold caller for real estate",
+  "description": "Thinking of a virtual assistant for real estate cold calling? What a VA leaves on your desk, what a managed cold caller covers, and who each suits.",
+  "noindex": false,
+  "sections": [
+    {
+      "kind": "page-hero",
+      "id": "hero",
+      "h1": true,
+      "eyebrow": "For agents and investors weighing a VA",
+      "heading": "Should a Virtual Assistant Make Your Real Estate Cold Calls?",
+      "lede": "A virtual assistant can make your real estate cold calls, and the price can look easy to fit in. The harder part is everything around the calls: the list, the dialer, the script, checking quality and tracking interested owners. If you have time to run that, a VA can work. If you don't, look at a managed cold caller.",
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "short-answer",
+      "heading": "The Short Answer Depends on Who Runs the Calling",
+      "body": [
+        "Picture the first week. You hand over a list and a script. By Wednesday you are answering questions about the dialer, fixing numbers that bounce, listening to recordings at night and wondering why the notes on the interested owners are so thin.",
+        "You can hire someone to dial numbers. But that alone does not solve staffing, targeting, script quality, data management, supervision, lead documentation, and campaign consistency.",
+        "A caller needs more than a phone and a list. Good prospecting depends on the data behind each call, the script, the timing, the supervision, and what happens after a homeowner expresses interest.",
+        "So the real question is who runs all of that. With a VA, you do. With a managed cold caller, the provider does, and you work the conversations that come back."
+      ],
+      "src": "v2 L597; v1 L348; new copy (B3)"
+    },
+    {
+      "kind": "comparison",
+      "id": "side-by-side",
+      "heading": "The Options Side by Side",
+      "columns": [
+        "What you're weighing",
+        "A virtual assistant you direct",
+        "A managed cold caller"
+      ],
+      "rows": [
+        [
+          "Who sets up the work",
+          "You decide the list, the script, the hours and how the calls are made.",
+          "You agree the campaign, and the provider runs the calling."
+        ],
+        [
+          "Who checks call quality",
+          "You do, by listening to calls and giving feedback.",
+          "The provider does, as part of what \"managed\" means."
+        ],
+        [
+          "Data and calling tools",
+          "Whatever the VA doesn't bring, you buy and set up.",
+          "Settled with the provider as part of the service you agree."
+        ],
+        [
+          "Employee or contractor",
+          "It depends on the whole relationship. The IRS looks at how much control the business has over what the worker does and how the job is done.",
+          "The provider employs its callers."
+        ],
+        [
+          "Your time each week",
+          "Training, review and fixes fall to you.",
+          "Following up on the conversations that come back."
+        ]
+      ],
+      "body": [
+        "Source for the classification row: the IRS page [Independent contractor (self-employed) or employee](https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee)."
+      ],
+      "src": "new copy (B3); fact pm-0e44b7f8#1, fact pm-0e44b7f8#2, fact pm-0e44b7f8#3"
+    },
+    {
+      "kind": "prose",
+      "id": "stronger",
+      "heading": "Where Each Option Is Stronger",
+      "items": [
+        {
+          "title": "A VA is stronger as flexible, general help",
+          "body": "Because you assign the work, a VA's day can mix calls with email, scheduling and CRM updates. If calls are a side task and you need a generalist, that flexibility is useful."
+        },
+        {
+          "title": "A VA gives you control of every detail",
+          "body": "You pick the person and shape the job. If you enjoy writing scripts and coaching, that stays in your hands."
+        },
+        {
+          "title": "A managed caller is stronger when calls are the whole job",
+          "body": "Omnikom assigns a dedicated, full-time caller to your campaign, so cold calling is not squeezed in between other tasks.",
+          "claim": "C-06"
+        },
+        {
+          "title": "A managed caller brings real estate experience",
+          "body": "Omnikom's callers are experienced in real estate calling, so the early weeks are not spent learning how to talk to property owners.",
+          "claim": "C-21"
+        },
+        {
+          "title": "A managed caller comes with the operation",
+          "body": "No separate recruiting workflow. No independent dialer setup. No juggling data providers, QA supervisors, and caller schedules. No building your own call center to get consistent prospecting capacity.",
+          "claim": "C-07"
+        },
+        {
+          "title": "Someone else watches quality",
+          "body": "Omnikom oversees the calling operation with campaign management and quality review according to the service scope.",
+          "claim": "C-23"
+        }
+      ],
+      "src": "new copy (B3); v2 L550, L999"
+    },
+    {
+      "kind": "cards",
+      "id": "who-suits",
+      "heading": "Who Each Option Suits",
+      "items": [
+        {
+          "title": "A virtual assistant suits you if",
+          "body": "you want general help and calls are only part of it, you already have a list and a dialer you trust, and you have time every week to listen to calls, adjust the script and coach."
+        },
+        {
+          "title": "A managed cold caller suits you if",
+          "body": "you want calls made every working day without becoming the person who runs them, you worry about call quality and don't have time to police it, and you would rather pay for the calling to be handled than for hours you still have to manage."
+        }
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "prose",
+      "id": "cost",
+      "heading": "What a Managed Caller Costs With Omnikom",
+      "body": [
+        "Omnikom's price is $1,299 per caller per month for a dedicated, full-time caller.",
+        "When you compare it with a VA rate, add your own hours to the VA side: buying and cleaning lists, setting up a dialer, writing and fixing scripts, reviewing calls and chasing notes. That time is part of the cost either way."
+      ],
+      "claims": [
+        "C-06",
+        "C-15"
+      ],
+      "src": "new copy (B3)"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Questions About Using a VA for Real Estate Cold Calls",
+      "items": [
+        {
+          "title": "Can a virtual assistant cold call for real estate?",
+          "body": "Yes, a VA can make the calls. Whether it works depends on the list, the script, the dialer and how much time you spend reviewing and coaching the calls."
+        },
+        {
+          "title": "Is my VA an employee or a contractor?",
+          "body": "It depends on the relationship. The IRS looks at how much control the business has over what the worker does and how the work is done, along with the financial side and the relationship itself. The IRS page on independent contractors and employees is the place to start, and a tax professional can confirm it for your case."
+        },
+        {
+          "title": "Are Omnikom callers people or AI?",
+          "body": "The dedicated cold-calling offer is human-led. We may use software to support approved research, organization, QA or reporting, but do not represent this service as autonomous AI voice outreach.",
+          "claim": "C-27"
+        },
+        {
+          "title": "What counts as a qualified conversation?",
+          "body": "A relevant conversation with a property owner or authorized party showing actual potential selling interest and meeting the qualification criteria agreed for your campaign. A database entry or unanswered call does not qualify.",
+          "claim": "C-24"
+        },
+        {
+          "title": "Do you guarantee a number of leads?",
+          "body": "No. Results depend on the market, data accuracy, reachability, seller interest, qualification standard and your team's follow-up."
+        }
+      ],
+      "src": "new copy (B3); v2 L1023, L991; v1 L848; fact pm-0e44b7f8#1"
+    },
+    {
+      "kind": "cards",
+      "id": "compare-more",
+      "heading": "Compare Other Ways to Reach Sellers",
+      "items": [
+        {
+          "title": "In-house ISA or outsourced cold caller",
+          "body": "For agents growing a team and wondering whether to hire.",
+          "href": "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/"
+        },
+        {
+          "title": "Cold calling or direct mail",
+          "body": "For choosing a first way to reach property owners.",
+          "href": "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/"
+        },
+        {
+          "title": "Wholesalers who need more seller conversations",
+          "body": "For small teams that want a steadier flow of owners to talk to.",
+          "href": "/situations/wholesalers-who-need-more-motivated-seller-conversations/"
+        },
+        {
+          "title": "Real estate cold calling services",
+          "body": "What the Omnikom cold-calling service is and how it works.",
+          "href": "/cold-calling/"
+        }
+      ],
+      "src": "new copy (B3): links between the search-plan pages"
+    },
+    {
+      "kind": "cta-band",
+      "id": "next-step",
+      "heading": "Your Next Step",
+      "body": [
+        "Tell us your market and how many callers you need. We'll take it from there."
+      ],
+      "cta": {
+        "label": "Build My Team",
+        "href": "/contact/"
+      },
+      "src": "v1 L399"
+    }
+  ]
+}

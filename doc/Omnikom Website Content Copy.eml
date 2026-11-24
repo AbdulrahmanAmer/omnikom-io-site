@@ -1,0 +1,2804 @@
+Delivered-To: amer@omnikom.io
+Received: by 2002:a05:6504:3072:b0:31c:bc18:ce74 with SMTP id o18csp3652941lth;
+        Mon, 23 Nov 2026 18:20:35 -0800 (PST)
+X-Received: by 2002:a05:690e:128d:b0:67c:1bd8:179e with SMTP id 956f58d0204a3-67df4518e56mr6408756d50.109.1795486835296;
+        Mon, 23 Nov 2026 18:20:35 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1795486835; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=L752aUvTju+AeDydPhjDwYTHZ1YqpFdfet0Bb1PgY+t8rqIhyiHfjbacHZjcIZ01eH
+         8gYLuKt7dExlWQGQiq0HOde7pPTI4jOcLJky95hjL0S0IFkDV5xn/PAVvR4qmCtGRr86
+         yZFQ0AsnKpqVS/PTvLcTbjO8Z9/BRLASrD/mQWtD0POeJlg2ibhoSmlLgS2j3RR0sOz+
+         c3jqACqAtSuTqZ8/T+sGA3MaFIVZKhLyJyOzZ5yUiJbLfRLNodv9nwv00xzIa36hTdbK
+         VwVD4LXoer5B+zdboeg0i+nUxZLQCW0fjdZHcPR3tZuYtunn+0N7DD57s5TDXT8Txt23
+         3Smg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=0iNWUaolxat4Bb/hF/OHnIxQAwwC81SV6oPKvfavVE0=;
+        fh=jKciRFEkmMRA3hsfiS1VIPXGj7jYFLWwCnQBevUhJLU=;
+        b=Trvkn+vta//KRQAwWYlwiG//e/lOSzU1mHGXalWMsXY3jGU68kTK/OpBEelAvsMg7C
+         gnaWQqfYovJYgoS4JqhjP3MMpdepDV+DC3dPithkCFrvClaqG3RSmCWo8Krkf+jnj5ei
+         4PeTh/nEZEGpT2YqBF105KvVyCnNokO35bLeFU5cTWRRmvShtBKbdywktUjs6ZYHZb5w
+         +A0iVtTCA7QOJt3wEp8/9IPf3tTbStLVaIYB7p4S8KkoT7qR7pxXxF0AX6Dw5YIEDS28
+         z+cwqMgivy7VYA4vhTWDCyfFsY7pFaThu8q5cddb193poHrG2+Xs8wEdJbaVYygd4ogh
+         VOhw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@omnikom.io header.s=google header.b=pMU8pAuF;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of dave@omnikom.io designates 209.85.220.41 as permitted sender) smtp.mailfrom=dave@omnikom.io;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=omnikom.io;
+       dara=neutral header.i=@omnikom.io
+Return-Path: <dave@omnikom.io>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 956f58d0204a3-67df34370f3sor14200436d50.10.2026.11.23.18.20.34
+        for <amer@omnikom.io>
+        (Google Transport Security);
+        Mon, 23 Nov 2026 18:20:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of dave@omnikom.io designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@omnikom.io header.s=google header.b=pMU8pAuF;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of dave@omnikom.io designates 209.85.220.41 as permitted sender) smtp.mailfrom=dave@omnikom.io;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=omnikom.io;
+       dara=neutral header.i=@omnikom.io
+ARC-Seal: i=1; a=rsa-sha256; t=1795486834; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ArW8oBmY4r6ViNf0H80KPzOfnhAyD7a6Sts2gzT/OWp0NRKaw7F5YJbGOV1dZNW9R8
+         MfLd9lVSB6XHTuNOxWgMgI78mmBpkFkf9VHiC+AGnICA0/KzbXKeY7k+VM2NaEEEucsk
+         og+GCtBHfvIX+aLFXqWkCVCQl1KNGUDcVgwfUMAo5JLE5M1eLdx8OzBBdMcTcai8fLnW
+         RSyom9OFTZEhikT4otmohXWHhz5kW4/18kM+mSH5T6rjHHniaQLceYHlgbYmEfvuRgEf
+         yRzgUfDdoljzs+Pb12tEbtwZEsOJe2aeMXfNdfQ2y2CVVojC0R9TlNWpq5LGlWpDOaPL
+         Y12A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=0iNWUaolxat4Bb/hF/OHnIxQAwwC81SV6oPKvfavVE0=;
+        fh=jKciRFEkmMRA3hsfiS1VIPXGj7jYFLWwCnQBevUhJLU=;
+        b=bKUvS0vGhA5cA48As8ZoxaJLKZWa81Vuc5Y/fZlbnR7vwQy7EENOOjvP+amU/rGxhq
+         UOjfsNcOPWinr6YbKwVCJtZflgKqOoLwJigWh2zRawudD+zxNi3JehxyLcTDLuLUPisW
+         6WdOTg8A5JOqJB0p4owOJp2Vm7g6KcWjpKx4EXUDu32QVPa2sFxlVdwcciYSZe7//mez
+         EMY4uv5/geDxJIjSTuOFg6ocgodkri5ctA9w6cBYN1YdGciBF+EPxemw1z1xIz6IOTFw
+         of+8afuljJUulWpQ+KAIlc7kw+m4vCdTTQmIDwPRKSmtgRGvTxIWG4qGtEYPHczz/llM
+         rVGg==;
+        darn=omnikom.io
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=omnikom.io; s=google; t=1795486834; x=1796091634; darn=omnikom.io;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0iNWUaolxat4Bb/hF/OHnIxQAwwC81SV6oPKvfavVE0=;
+        b=pMU8pAuF2ZClv8iQNveWNH0wYVhV1cADhcNbJ3JWS2bFUYKKHActR4aWNGu4XVq0GB
+         Cs5YS45EpL0FBJUJ33eRbQZ0JxNMLvaVlH/g3Ia4ReOP/lfaJpMVEISVG+LsgqNd4QmH
+         7v8qntGLDjNMrUmBS7pltnrO/kiWWywPeiE5eZTrKWFRl9+sP5RL3AWzsOw94/BPxZ9J
+         BXMMhxQFoR9R6GGsUQ4HhFwH4j5QdtjqaHuy+pF8bfito4gabwhXDdu6avXOvFl5iUca
+         PibtE9pOoEeLSxCCkDG34EJVNBFoDtTA0hkS+DFS8vmjju2s3jGnt/ou0oh+unsTQiiJ
+         pR3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795486834; x=1796091634;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0iNWUaolxat4Bb/hF/OHnIxQAwwC81SV6oPKvfavVE0=;
+        b=RI3sAT8BUIkSHiog505F+QhkIZH9mP6ml8ZfhesKCaj7byUmD2RdxVt613S7bA09zI
+         VrqkCcPNwuBSXA6UOl3/0XRiVicg3tJ6YVYrkUUzZvTGf7KtmgwikoXSqDES+kDNh8jM
+         SI9aMapys/bBFomwq4oF0rNEEvIcYmh8mqYnICn0mb2iv4OT8R7AOPxzULtvsiO2R55s
+         0xa7Keyg7KmjFYW/HvRTcpVbP529itix6aw+iKU98n6azOxlnZ80bLcSjYJ+n7EmtZGq
+         cIDC2THW3dm8GENDOjG7TiQmgBWxX2na3TtO+jL5CKrnHmnXNz22uAxzIdt+7xNhB/hn
+         DWmw==
+X-Gm-Message-State: APuU4Z+pw1V/wVOXM9/amouEoTOd9oUCj1Cw0KBY5pjp9UnqSeL6lF5T
+	/8mmQXg95fc6c8DK/vQgT6v5M+0azpvKTukkXL2ZvIn+rSkwtoAXL1wcQxS99G4zkCM5tlCokOf
+	8tS3fC7AVgEmk4HJ0b4z2NorqTBEiXtIqVrfN1NKCVC9WmGY2knjZp44=
+X-Gm-Gg: AZFdTZdCHchUQFhOOzjZjM1CUdDTQ9JpOREcEzRqLwztKBndS0ChRa15Saq5D2xr/VP
+	HQHpPyy8lEaotlYhzZPp1wcuk5kiD1Hr63pvYZ6bi0emRgNd7G8Z09bubvGhP1d4cRP41CKRa4w
+	iPSVRqzu7BxKTR4fKpVASte3rR2DrWZZ29VxMpKVIhm6dmaK5FboOJ57FtT+93y7kvwMB5SMBtS
+	f3RMNHlXmkPiu9YgNCl/S3LRkmddnq0rdTm20Yu88YRklmbA/zC5gH0yuLRcRc3xUUL5Voqeevf
+	J6Q5cGVzdm/82OaUXOwQWzssrGDm76YSQNN1IoseqJ7YZrPGo1hdt+V+HW4dklC9DhnRpuR8SPK
+	sQeAy6OTR/Dpo/9hfDFD/Viw//hIL8Fx1EdMOYD1hge7vauJNQmuw1BoZz1WrYN4GjMsBSpfxyE
+	j/Pp+Szg5r1VBHxZuY
+X-Received: by 2002:a05:690e:1182:b0:67b:f2b4:7ea3 with SMTP id
+ 956f58d0204a3-67df440ee98mr6529631d50.18.1795486833076; Mon, 23 Nov 2026
+ 18:20:33 -0800 (PST)
+MIME-Version: 1.0
+References: <CACwwpahM7g50nWjsGf4YvgMn0G8Vvw4mwwnrX8hW3q0cHjCK7g@mail.gmail.com>
+ <CACwwpajnBoQ8=aSSpFKxQY4FfXfNXt2Gy6PetcMO28ppkKw+yQ@mail.gmail.com>
+In-Reply-To: <CACwwpajnBoQ8=aSSpFKxQY4FfXfNXt2Gy6PetcMO28ppkKw+yQ@mail.gmail.com>
+From: Dave Hany <dave@omnikom.io>
+Date: Tue, 24 Nov 2026 04:20:21 +0200
+X-Gm-Features: Aa3M54q8ZJ8MpZkRGPtpEtsk2ztoMv7CFRfQazDsZfvby-uBAYBZ5yy1vWNsEII
+Message-ID: <CACwwpaiayoLKao7khuvuuFoeVBf9UjM2oh=B0W9wa6KX=VnVyw@mail.gmail.com>
+Subject: Re: Omnikom Website Content Copy
+To: amer@omnikom.io
+Content-Type: multipart/alternative; boundary="000000000000e27cec0660fc5a7a"
+
+--000000000000e27cec0660fc5a7a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+OMNIKOM.IO =E2=80=94 CUSTOMER-FACING WEBSITE COPY & DEVELOPER HANDOFF
+
+Version: 4.0 =E2=80=94 Managed Real Estate Production Teams
+Website: https://omnikom.io/
+Deliverable: Full, ready-to-build website messaging, page copy, conversion
+flow, and publishing checklist.
+Audience: Website designer, developer, SEO/content implementer.
+Scope: U.S. real estate companies and producing teams. This document
+intentionally excludes internal salaries, operating expenses, profit
+projections, headcount targets, staffing ratios, and company financial
+forecasts. Any prices shown below are proposed customer-facing service
+rates only, not internal economics.
+
+> **Primary brand:** OMNIKOM. Keep everything on **Omnikom.io**. Do not
+launch a separate business, a separate subbrand, a generic VA marketplace,
+or a CRM product. Omnikom is a managed real estate production partner:
+specialized people, coordinated processes, connected technology, and
+accountable service delivery.
+
+A. LOCKED WEBSITE DIRECTION
+
+Core position
+
+Your Real Estate Production Department. Fully Managed.
+
+Omnikom helps producing real estate teams, brokerages, wholesalers, and
+investment companies build consistent seller-prospecting operations and
+keep the work moving from the first property-owner conversation through
+follow-up, marketing execution, and transaction administration.
+
+Simple customer explanation:
+
+> We bring the people, systems, and management. You focus on listings,
+acquisitions, clients, and closings.
+
+Primary product: Omnikom Production Team (also referred to as Production
+Pod in product descriptions): a coordinated, ongoing service combining cold
+calling, ISA follow-up, marketing execution, and transaction support.
+Secondary entry product: Dedicated Real Estate Cold Caller: one or more
+full-time callers with prospecting infrastructure and supervision included.
+Client systems: Omnikom works with the customer=E2=80=99s existing CRM, tra=
+nsaction
+platform, calendar, and approved tools. The customer=E2=80=99s CRM remains =
+their
+system of record.
+Markets served: Eastern, Central, Mountain, and Pacific U.S. time zones,
+with schedules aligned to applicable local-business-hour and outreach
+rules. Not a promise of 24/7 calling.
+
+Core website language
+
+=E2=97=8F Primary headline: Your Real Estate Production Department. Fully M=
+anaged.
+
+=E2=97=8F Supporting promise: More seller conversations. Better follow-up. =
+Less
+operational weight on your team.
+
+=E2=97=8F Primary call to action: Build My Team
+
+=E2=97=8F Secondary call to action: See How It Works
+
+=E2=97=8F Dedicated-caller CTA: Hire a Caller
+
+=E2=97=8F Consultation CTA: Book a Production Call
+
+=E2=97=8F Short positioning line: Prospect. Follow Up. Market. Coordinate.
+
+=E2=97=8F Tagline for small surfaces: Your production team, without the hir=
+ing
+headache.
+
+Buyer profile
+
+Write primarily for real estate team leaders, brokerage owners, directors
+of operations, investor principals, wholesalers with established
+acquisitions processes, and acquisition managers. These are businesses with
+working sales/closing teams that need dependable execution capacity=E2=80=
+=94not
+beginners browsing the cheapest generic virtual assistant.
+
+Non-negotiable copy boundaries
+
+1. Do not suggest that Omnikom is a licensed brokerage, replaces a licensed
+real estate agent, negotiates offers, provides legal advice, or guarantees
+closed transactions.
+
+2. Do not describe OmniSuite, MARY, or internal technology as a customer
+CRM. Integrate with the client=E2=80=99s existing CRM.
+
+3. Do not promise a fixed number of qualified sellers, appointments,
+listing agreements, or deals.
+
+4. Do not promise exclusive rights to a county, market, or territory unless
+a specific contract says so. Dedicated staff does not mean geographic
+exclusivity.
+
+5. Do not publish client names, testimonials, deal counts, call recordings,
+case-study metrics, or historical claims until consent and source evidence
+are approved.
+
+6. Do not offer unrestricted automated telemarketing, prerecorded calling,
+SMS, or call recording. Campaigns and channels are subject to legal review
+and customer authorization.
+
+7. Do not expose internal cost structures, management staffing numbers,
+capacity ceilings, margin assumptions, client acquisition strategies, or
+financial modeling on any public page, metadata, schema, or sample data.
+
+B. WEBSITE INFORMATION ARCHITECTURE
+
+Main navigation (desktop and mobile)
+
+Home | Solutions =E2=96=BC | How It Works | Who We Help =E2=96=BC | Pricing=
+ | Results |
+About | [Build My Team]
+
+Recommended URLs
+
+|Page                    |URL                                       |Main
+conversion intent                                  |
+|------------------------|------------------------------------------|------=
+--------------------------------------------------|
+|Home                    |`/`
+|Explain the unified offer and convert qualified teams   |
+|Solutions overview      |`/solutions`
+|Explain the four coordinated service functions          |
+|Production Team         |`/solutions/production-team`              |Sell
+the flagship managed team                          |
+|Cold Calling            |`/solutions/real-estate-cold-calling`
+|Convert customers seeking dedicated prospecting capacity|
+|ISA & Follow-Up         |`/solutions/inside-sales-agents`
+|Explain nurture, qualification, appointment coordination|
+|Marketing Support
+|`/solutions/real-estate-marketing-support`|Explain managed marketing
+execution                     |
+|Transaction Coordination|`/solutions/transaction-coordination`
+|Explain post-contract administrative assistance         |
+|How It Works            |`/how-it-works`                           |Remove
+buying friction and outline ownership            |
+|Who We Help overview    |`/who-we-help`
+|Segment target customers                                |
+|Real Estate Teams       |`/who-we-help/real-estate-teams`
+|Convert producing agent teams                           |
+|Brokerages              |`/who-we-help/brokerages`
+|Convert broker-owners and multi-office groups           |
+|Investors & Acquisitions|`/who-we-help/real-estate-investors`
+|Convert investor-led acquisition teams                  |
+|Wholesalers             |`/who-we-help/wholesalers`
+|Convert wholesaling operations                          |
+|Pricing                 |`/pricing`
+|Clarify customer-facing offer and request fit assessment|
+|Results                 |`/results`                                |House
+verified case studies, examples, recordings       |
+|About                   |`/about`                                  |Build
+confidence in Omnikom                             |
+|Get Started             |`/get-started`                            |Main
+conversion form and appointment scheduling         |
+|FAQ                     |`/faq`                                    |Remove
+procurement and compliance objections            |
+|Privacy                 |`/privacy`
+|Approved legal policy                                   |
+|Terms                   |`/terms`
+|Approved legal policy                                   |
+
+MVP launch priority: Home, Solutions, Production Team, Cold Calling, How It
+Works, Who We Help, Pricing, About, Get Started, FAQ. Release the other
+service and audience pages using the complete copy supplied below. Results
+can launch only with approved evidence; if evidence is unavailable, use the
+honest placeholder supplied below.
+
+C. HOME PAGE =E2=80=94 FULL CUSTOMER-FACING COPY
+
+URL: /
+SEO title: Managed Real Estate Production Teams | Omnikom
+Meta description: Build a fully managed real estate production team with
+dedicated cold callers, ISAs, marketing support, transaction
+administration, and CRM-connected workflows.
+H1: Your Real Estate Production Department. Fully Managed.
+
+HERO
+
+Eyebrow: BUILT FOR PRODUCING REAL ESTATE BUSINESSES
+
+Your Real Estate Production Department. Fully Managed.
+
+More seller conversations. Stronger follow-up. Smoother operations.
+
+Omnikom brings experienced cold callers, inside sales agents, marketing
+specialists, and transaction support together as one managed extension of
+your real estate business.
+
+We handle the people, workflows, day-to-day coordination, and prospecting
+infrastructure=E2=80=94so your team can focus on winning business and closi=
+ng
+transactions.
+
+[Build My Team]  [Explore Our Services]
+
+For real estate teams, brokerages, wholesalers, investors, and acquisition
+companies across the United States.
+
+Hero visual direction: A credible real team/workflow composition, not
+generic robots, fake dashboards, or floating AI graphics. Show a caller,
+follow-up operator, marketing coordinator, and operations specialist tied
+to one client pipeline. If using real staff photography, obtain permission.
+
+SECTION 2 =E2=80=94 THE PROBLEM
+
+Eyebrow: THE WORK BEHIND EVERY DEAL
+
+Your Team Shouldn=E2=80=99t Have to Do Everything.
+
+Opportunities don=E2=80=99t appear just because your agents are good at clo=
+sing.
+Someone has to reach property owners, follow up with prospects, keep
+marketing moving, update the CRM, and coordinate the details after a deal
+goes under contract.
+
+When each responsibility sits with a different freelancer=E2=80=94or falls =
+back on
+your producing agents=E2=80=94momentum gets lost.
+
+That=E2=80=99s where Omnikom comes in.
+
+We help you put the right people and processes behind the work, without
+building every support function in-house.
+
+SECTION 3 =E2=80=94 FOUR CONNECTED SERVICES
+
+Eyebrow: ONE PARTNER. THE WORK THAT MOVES PRODUCTION.
+
+Everything Around the Deal, Working Together.
+
+01 =E2=80=94 Seller Prospecting
+Start more conversations with property owners.
+Dedicated, real estate-trained cold callers carry out targeted owner
+outreach, document relevant conversations, and deliver opportunities into
+your workflow.
+[Explore Cold Calling]
+
+02 =E2=80=94 ISA & Lead Follow-Up
+Keep opportunities moving after the first conversation.
+Inside sales agents help qualify inquiries, organize follow-ups, coordinate
+appointments, and keep leads from getting overlooked.
+[Explore ISA Support]
+
+03 =E2=80=94 Marketing Execution
+Make your marketing easier to execute consistently.
+Get support with property marketing assets, campaigns, digital content
+coordination, listings promotion, and approved marketing workflows.
+[Explore Marketing Support]
+
+04 =E2=80=94 Transaction Support
+Keep the paperwork and moving parts organized.
+Administrative transaction support helps track files, deadlines, documents,
+and updates so your licensed team can stay focused on the client.
+[Explore Transaction Support]
+
+Bridge sentence: Each service can support a specific need. Together, they
+become your managed production department.
+
+SECTION 4 =E2=80=94 FLAGSHIP OFFER
+
+Eyebrow: FOR TEAMS READY TO OPERATE AT THE NEXT LEVEL
+
+Meet the Omnikom Production Team.
+
+More than a collection of assistants. A connected team built around your
+real estate operation.
+
+Your Production Team can combine dedicated seller prospecting and ISA
+follow-up with managed marketing and transaction administration=E2=80=94sup=
+ported
+by campaign setup, quality oversight, reporting, and CRM coordination.
+
+What your team gets:
+
+=E2=97=8F Dedicated real estate callers prospecting in your target markets.
+
+=E2=97=8F Inside sales follow-up to qualify, nurture, and schedule the next=
+ step.
+
+=E2=97=8F Marketing assistance to keep approved campaigns and property prom=
+otion
+moving.
+
+=E2=97=8F Transaction and listing administration to keep details organized.
+
+=E2=97=8F Campaign management, quality reviews, and a clear point of contac=
+t.
+
+=E2=97=8F Lead handoff and reporting aligned to your existing CRM.
+
+You bring the markets, the strategy, and the closers. We help run the work
+around them.
+
+[Build My Production Team]  [See How It Works]
+
+Microcopy: Team composition and service scope are tailored to your business
+and agreed before launch.
+
+SECTION 5 =E2=80=94 ENTRY POINT
+
+Eyebrow: NEED TO START WITH PROSPECTING?
+
+Start With One Dedicated Caller. Grow Into a Full Team.
+
+Already have the agents, closers, and follow-up process? Begin with a
+full-time real estate cold caller backed by Omnikom=E2=80=99s prospecting
+infrastructure, management, and reporting.
+
+When you need more support, add callers or expand into a coordinated
+Production Team.
+
+Dedicated Cold Calling =E2=80=94 Starting at $1,299 per caller/month.
+
+[Hire a Caller]
+
+Final public rate and included data allowance must be approved before
+publishing; see publishing checklist.
+
+SECTION 6 =E2=80=94 DIFFERENTIATORS
+
+Eyebrow: WHY OMNIKOM
+
+Not Just People. A Managed Operation.
+
+Experienced real estate talent
+People trained for property-owner conversations, lead follow-up, and the
+workflows that support real estate production.
+
+One connected operating process
+Clear handoffs between prospecting, ISA work, marketing requests, and
+transaction administration.
+
+We stay involved
+Ongoing supervision, quality review, communication, and service
+coordination=E2=80=94not just a candidate introduction.
+
+Built around your CRM
+Keep your existing system. We organize handoffs, notes, status, and agreed
+workflows around the tools your team already uses.
+
+Coverage where your business operates
+Campaign schedules can be aligned to Eastern, Central, Mountain, and
+Pacific markets.
+
+Designed to scale with production
+Add the right capacity when your business, geography, and operational needs
+change.
+
+SECTION 7 =E2=80=94 WHO IT=E2=80=99S FOR
+
+Eyebrow: MADE FOR REAL ESTATE OPERATORS
+
+For Teams That Already Know How to Produce=E2=80=94and Want a Stronger Oper=
+ation
+Behind Them.
+
+Producing Agent Teams
+Give your agents consistent prospecting and better support between first
+contact and appointment.
+[For Real Estate Teams]
+
+Brokerages & Multi-Office Groups
+Create an organized prospecting and operational support function across
+agents, offices, or selected markets.
+[For Brokerages]
+
+Real Estate Investors & Acquisition Companies
+Support direct-to-owner prospecting and the handoff to the acquisition
+professionals who underwrite and negotiate.
+[For Investors]
+
+Wholesalers
+Keep off-market outreach, seller qualification, and acquisition follow-up
+operating with a clear process.
+[For Wholesalers]
+
+SECTION 8 =E2=80=94 HOW IT WORKS PREVIEW
+
+Eyebrow: A SIMPLE WAY TO BUILD YOUR TEAM
+
+Tell Us What You=E2=80=99re Building. We=E2=80=99ll Help Put the Team Behin=
+d It.
+
+01 =E2=80=94 Tell Us About Your Business
+Share your markets, current production, team structure, tools, and
+operational bottlenecks.
+
+02 =E2=80=94 Design Your Team
+We=E2=80=99ll recommend the roles, responsibilities, workflows, and service=
+ scope
+that fit your business.
+
+03 =E2=80=94 Connect the Operation
+We align onboarding, scripts, approved data, CRM handoffs, schedules, and
+reporting.
+
+04 =E2=80=94 Keep Production Moving
+Your team operates with ongoing supervision, quality oversight, and
+performance reviews.
+
+[See the Full Process]
+
+SECTION 9 =E2=80=94 ACCOUNTABILITY
+
+Eyebrow: CLEAR VISIBILITY, NOT JUST ACTIVITY
+
+Know What=E2=80=99s Happening Across Your Pipeline.
+
+Omnikom organizes activity around the outcomes your team needs to act on:
+completed outreach, actual seller conversations, qualified interest,
+scheduled next steps, and the status of assigned follow-up work.
+
+Your reports should help answer practical questions: Who was reached? What
+did they say? What happens next? Who owns the follow-up?
+
+Your CRM stays at the center. You retain your records, client
+relationships, and transaction decisions.
+
+SECTION 10 =E2=80=94 PROOF / TESTIMONIAL AREA
+
+Eyebrow: REAL WORK. REAL ACCOUNTABILITY.
+
+See the Work Behind the Team.
+
+Explore approved call samples, documented workflows, and customer stories
+to understand how Omnikom operates. We only publish examples we have
+permission to share.
+
+[See Our Results]
+
+Implementation rule: Do not generate fake reviews, agent photos,
+conversation transcripts, logos, client growth numbers, or performance
+statistics. If no approved proof assets exist, use this short section
+without cards and link to /how-it-works instead.
+
+FINAL CTA
+
+You Run the Real Estate Business. We=E2=80=99ll Help Run the Operation.
+
+Whether you need dedicated cold callers or a coordinated team supporting
+prospecting, lead follow-up, marketing, and transactions, we=E2=80=99ll hel=
+p you
+build around the way you work.
+
+[Build My Team]  [Book a Production Call]
+
+No generic staffing maze. Start with your business needs and the results
+you want to work toward.
+
+D. SOLUTIONS OVERVIEW =E2=80=94 FULL COPY
+
+URL: /solutions
+SEO title: Real Estate Production & Support Services | Omnikom
+Meta description: Real estate cold calling, ISA follow-up, marketing
+execution, and transaction administration=E2=80=94all coordinated through o=
+ne
+managed partner.
+
+The People and Processes Behind a Producing Real Estate Business.
+
+You don=E2=80=99t need another disconnected vendor. You need reliable execu=
+tion
+across the work that creates opportunities, keeps conversations alive, and
+supports active transactions.
+
+Omnikom brings specialized real estate support roles together in a managed
+operation tailored to your business.
+
+[Build My Team]
+
+Four Functions. One Connected Workflow.
+
+Seller Acquisition & Cold Calling
+
+Reach property owners directly with targeted, professionally managed
+outreach. Our callers document seller interest and pass relevant
+opportunities to your team or ISA workflow.
+[View Cold Calling]
+
+Inside Sales & Follow-Up
+
+Respond, qualify, nurture, and coordinate the next action so more of the
+opportunities in your pipeline receive consistent attention.
+[View ISA Support]
+
+Marketing Execution
+
+Support listing promotion, campaign materials, content coordination, email
+workflows, and routine marketing tasks under your brand direction.
+[View Marketing Support]
+
+Transaction & Listing Administration
+
+Help keep checklists, documents, milestones, and communication organized
+after the contract=E2=80=94under your brokerage=E2=80=99s oversight.
+[View Transaction Support]
+
+Build the Combination That Fits Your Business.
+
+Start with a dedicated caller, expand a working acquisition process, or
+build a coordinated production team around existing agents and closers.
+
+You set the priorities. Omnikom coordinates the people, workflows, and
+agreed operating standards.
+
+[Let=E2=80=99s Design Your Team]
+
+E. PRODUCTION TEAM =E2=80=94 FLAGSHIP PRODUCT PAGE
+
+URL: /solutions/production-team
+SEO title: Managed Real Estate Production Team | Omnikom
+Meta description: Build an outsourced real estate production department
+with dedicated cold callers, ISA follow-up, marketing support, transaction
+administration, and CRM handoffs.
+
+Eyebrow: THE OMNIKOM PRODUCTION TEAM
+
+Your Own Real Estate Production Department. Without Building It From
+Scratch.
+
+Your agents and acquisition specialists should spend their time doing what
+only they can do: meeting sellers, evaluating opportunities, negotiating,
+and closing.
+
+Omnikom supports the work that helps them get there=E2=80=94from owner outr=
+each and
+follow-up to marketing requests and administrative coordination.
+
+[Build My Production Team]
+
+One Team. Connected Responsibilities.
+
+Prospect: Dedicated cold callers work approved owner lists in defined
+markets and document seller conversations.
+
+Follow Up: ISAs organize and progress leads, coordinate appointments, and
+return clear next steps to the right closer.
+
+Market: Marketing specialists execute agreed property promotion and
+campaign tasks under your brand and approval process.
+
+Coordinate: Transaction administrators help track assigned post-contract
+and listing-support work with licensed staff retaining oversight.
+
+Manage: Omnikom oversees training, campaign coordination, QA, reporting,
+and escalation for its assigned services.
+
+What Comes With a Production Team
+
+=E2=97=8F A defined mix of dedicated and managed support roles.
+
+=E2=97=8F Approved target-market setup and prospecting workflows.
+
+=E2=97=8F Outreach tools and data services within the agreed scope.
+
+=E2=97=8F CRM-connected lead records and handoff expectations.
+
+=E2=97=8F Qualification and follow-up guidelines agreed with your team.
+
+=E2=97=8F Supervisory oversight, QA, reporting, and a primary point of cont=
+act.
+
+=E2=97=8F Agreed marketing requests and transaction administration capacity=
+.
+
+=E2=97=8F Regular reviews to adjust the operating plan as your needs evolve=
+.
+
+Built Around the Way Your Business Works.
+
+For a producing agent team: Prospecting, ISA follow-up, and listing
+coordination organized around agents who can take appointments.
+
+For a brokerage: Shared processes across participating teams, with routing
+rules that respect your existing lead ownership.
+
+For an acquisition company: Owner outreach, prospect qualification,
+consistent follow-up, and clean handoffs to acquisition managers.
+
+For a wholesaler: Outreach and CRM organization that support the
+acquisition process without replacing the professionals responsible for
+negotiations and contracts.
+
+Start With a Clear Plan.
+
+We=E2=80=99ll review your business, the markets you serve, your available c=
+losing
+capacity, and the tasks slowing your team down. Then we=E2=80=99ll propose =
+a
+managed-team configuration and a clear scope of work.
+
+[Get My Production Plan]
+
+Service scope note: Dedicated roles and specialist support are defined in
+the proposal. Transaction administration excludes work that requires a real
+estate license or legal authorization.
+
+F. COLD CALLING =E2=80=94 SERVICE PAGE
+
+URL: /solutions/real-estate-cold-calling
+SEO title: Dedicated Real Estate Cold Callers | Omnikom
+Meta description: Dedicated real estate cold callers with prospecting data,
+calling infrastructure, quality assurance, CRM lead handoff, and
+reporting=E2=80=94all managed by Omnikom.
+
+Eyebrow: DEDICATED SELLER PROSPECTING
+
+We Call Property Owners. Your Team Works the Opportunities.
+
+Building a seller pipeline takes consistent outreach. Building and managing
+an outbound team shouldn=E2=80=99t consume your agents=E2=80=99 time.
+
+Omnikom provides dedicated real estate cold callers supported by campaign
+planning, prospecting workflows, quality reviews, lead documentation, and
+reporting.
+
+[Hire a Caller]  [Build a Calling Team]
+
+Your Cold Calling Service Includes
+
+=E2=97=8F Dedicated full-time caller assigned to your approved campaigns.
+
+=E2=97=8F Real estate-specific prospecting training and call coaching.
+
+=E2=97=8F Fluent-English communication and professionally reviewed call qua=
+lity.
+
+=E2=97=8F Prospecting data and skip tracing within your agreed monthly allo=
+wance.
+
+=E2=97=8F Calling technology suitable for the approved campaign.
+
+=E2=97=8F Supervisor support, QA, and performance reporting.
+
+=E2=97=8F Seller conversation records, qualification notes, and CRM handoff=
+.
+
+=E2=97=8F Scripts and qualification criteria aligned to your business.
+
+From Owner Outreach to a Clear Next Step
+
+Target the right properties. Set geographic and owner-profile criteria.
+Start conversations. Callers engage property owners using the approved
+script and outreach process.
+Capture context. Interest, circumstances, property information, timing, and
+follow-up needs are documented when available.
+Route to your team. Relevant conversations move to your CRM, designated
+ISA, agent, or acquisition specialist.
+
+Calling Is Only the Beginning.
+
+If your team needs someone to consistently work the opportunities after
+first contact, our ISA support and Production Team offering connect seller
+prospecting to ongoing follow-up.
+
+[Explore the Production Team]
+
+Client note: No fixed lead or closing count is guaranteed. Owner outreach
+is subject to applicable telemarketing, privacy, and contact restrictions.
+
+G. ISA & FOLLOW-UP =E2=80=94 SERVICE PAGE
+
+URL: /solutions/inside-sales-agents
+SEO title: Real Estate ISA & Lead Follow-Up Services | Omnikom
+Meta description: Keep real estate leads organized and moving with managed
+inside sales agents handling qualification, follow-up, scheduling, and CRM
+updates.
+
+The Right Follow-Up Changes Everything.
+
+A seller conversation is only valuable when the next step is clear. Our
+real estate inside sales support helps your team stay responsive,
+organized, and consistent with prospects who have expressed interest or can
+otherwise be lawfully contacted.
+
+[Add ISA Support]
+
+What Our ISAs Help With
+
+=E2=97=8F Lead intake, qualification, and status updates.
+
+=E2=97=8F Follow-up on assigned and contactable seller inquiries.
+
+=E2=97=8F Appointment scheduling and calendar coordination.
+
+=E2=97=8F Re-engagement workflows where permitted and authorized.
+
+=E2=97=8F CRM hygiene, conversation notes, and task ownership.
+
+=E2=97=8F Handoff to the correct licensed agent or acquisitions professiona=
+l.
+
+=E2=97=8F Follow-up reporting and process feedback.
+
+Nobody Should Have to Guess Who Calls Next.
+
+Set your qualification criteria, escalation rules, owner assignments, and
+next-step expectations. We help keep the workflow organized so your closers
+receive useful context instead of disconnected contact records.
+
+[Build My Follow-Up Team]
+
+H. MARKETING SUPPORT =E2=80=94 SERVICE PAGE
+
+URL: /solutions/real-estate-marketing-support
+SEO title: Real Estate Marketing Support for Teams | Omnikom
+Meta description: Managed real estate marketing assistance for listing
+promotion, campaign execution, content coordination, and routine marketing
+operations.
+
+Keep Your Marketing Moving While Your Team Focuses on Clients.
+
+From listing announcements to campaign updates, real estate marketing
+requires consistent execution. Omnikom gives your team dependable support
+for the work behind your marketing calendar.
+
+[Get Marketing Support]
+
+Marketing Tasks We Can Support
+
+=E2=97=8F Listing and property marketing coordination.
+
+=E2=97=8F Approved social post production and scheduling.
+
+=E2=97=8F Email newsletters and campaign execution.
+
+=E2=97=8F Landing-page and website content updates.
+
+=E2=97=8F Property flyers, presentation assets, and marketing collateral.
+
+=E2=97=8F CRM campaign organization and lead-routing coordination.
+
+=E2=97=8F Routine reporting and task management.
+
+Your Brand. Your Approval. Our Execution.
+
+You provide the brand, messaging direction, required approvals, and access
+to the appropriate tools. We manage the agreed production tasks and
+deliverables.
+
+[Add Marketing to My Team]
+
+Scope note: Paid advertising budgets, specialist production, on-site
+photography/video, and other third-party costs are not automatically
+included. Deliverables are confirmed in the proposal.
+
+I. TRANSACTION SUPPORT =E2=80=94 SERVICE PAGE
+
+URL: /solutions/transaction-coordination
+SEO title: Real Estate Transaction Administration Support | Omnikom
+Meta description: Help keep real estate transaction files, deadlines,
+paperwork, and status updates organized with managed administrative support
+under brokerage oversight.
+
+More Organized Transactions. Less Administrative Drag.
+
+Once a property goes under contract, the details multiply. Omnikom helps
+your team keep assigned transaction and listing-administration tasks
+organized while your licensed professionals stay responsible for advice,
+approvals, and the client relationship.
+
+[Explore Transaction Support]
+
+Administrative Support Can Include
+
+=E2=97=8F Opening and organizing transaction files.
+
+=E2=97=8F Tracking contract milestones and task checklists.
+
+=E2=97=8F Collecting and organizing documents through approved systems.
+
+=E2=97=8F Coordinating administrative reminders and status updates.
+
+=E2=97=8F Scheduling permitted vendor and stakeholder appointments.
+
+=E2=97=8F Maintaining file notes and assigned workflow statuses.
+
+=E2=97=8F Escalating missing documents or deadlines to the responsible prof=
+essional.
+
+Support That Fits Your Brokerage=E2=80=99s Process.
+
+We work within the processes, systems, and approval requirements you
+establish, with service availability and exact tasks determined by location
+and transaction type.
+
+[Include Transaction Support]
+
+Important: Omnikom does not provide licensed representation, negotiate
+terms, advise on pricing, interpret contracts, or deliver legal advice.
+Those functions remain with appropriately licensed or authorized
+professionals.
+
+J. HOW IT WORKS =E2=80=94 FULL COPY
+
+URL: /how-it-works
+SEO title: How Managed Real Estate Production Works | Omnikom
+Meta description: Discover how Omnikom designs, onboards, manages, and
+reports on your dedicated real estate production team while connecting with
+your existing systems.
+
+An Easier Way to Build the Team Behind Your Real Estate Business.
+
+From the first conversation to ongoing delivery, we make it clear who does
+what, how work is tracked, and how opportunities get back to your team.
+
+01 =E2=80=94 Tell Us What Your Business Needs
+
+We start with your goals, markets, operating process, existing staff, and
+where work is slowing down. More seller conversations? Better follow-up?
+Marketing help? Transaction administration? We=E2=80=99ll identify the jobs=
+ that
+need to get done.
+
+02 =E2=80=94 Build Your Production Plan
+
+We recommend the right combination of dedicated callers, ISAs, and managed
+specialist support. You receive a clear scope covering roles, hours or
+volume allowances where relevant, responsibilities, channels, systems, and
+reporting.
+
+03 =E2=80=94 Get Connected
+
+We align your approved prospecting data, scripts, calendars, CRM fields,
+handoff rules, and communication preferences. Your team continues using its
+existing CRM as the source of truth.
+
+04 =E2=80=94 Launch With Oversight
+
+Omnikom coordinates assigned staff and workflows, monitors quality, and
+organizes activity against the agreed service standards.
+
+05 =E2=80=94 Review and Improve
+
+You receive reporting that helps you understand activity, opportunity
+quality, follow-up status, and operational execution. We adjust the process
+as real campaign information becomes available.
+
+What Your Team Owns vs. What Omnikom Owns
+
+Omnikom manages: Its assigned people, agreed outreach and support work,
+training, QA, reporting, and defined handoffs.
+
+Your business owns: Brand direction, contact permissions and approvals,
+licensed real estate decisions, offers and negotiations, customer
+relationships, and closing transactions.
+
+[Build My Team]
+
+K. WHO WE HELP =E2=80=94 OVERVIEW & FOUR LANDING PAGES
+
+Overview /who-we-help
+
+SEO title: Real Estate Teams, Brokerages & Investors | Omnikom
+
+Built for the Businesses Behind Real Estate Transactions.
+
+Whether you lead an agent team, manage a brokerage, source off-market
+acquisitions, or run a wholesaling company, your growth depends on a
+dependable operating process=E2=80=94not just occasional leads.
+
+[Let=E2=80=99s Build Your Team]
+
+Producing Real Estate Teams
+
+More prospecting consistency and organized lead follow-up without asking
+your agents to become a call center.
+[See Team Solutions]
+
+Brokerages
+
+A coordinated support operation serving selected agents, offices, or
+markets with defined lead routing and accountable workflows.
+[See Brokerage Solutions]
+
+Investors & Acquisition Teams
+
+Direct-to-owner prospecting and an organized follow-up process that
+supports your existing acquisitions team.
+[See Investor Solutions]
+
+Wholesalers
+
+A consistent outbound operation focused on qualifying owner interest and
+handing off relevant conversations to your acquisition professionals.
+[See Wholesaler Solutions]
+
+Real Estate Teams /who-we-help/real-estate-teams
+
+SEO title: Production Support for Real Estate Teams | Omnikom
+
+Give Your Agents More Room to Produce.
+
+Your agents are at their best when they=E2=80=99re consulting with sellers,
+building relationships, and closing business=E2=80=94not chasing lists, man=
+aging
+callers, or handling every administrative detail.
+
+Omnikom helps established agent teams create a dedicated prospecting and
+support operation tailored to their market and follow-up capacity.
+
+What we can manage:
+
+=E2=97=8F Seller outreach and first conversations.
+
+=E2=97=8F ISA qualification and appointment coordination.
+
+=E2=97=8F Listing marketing requests and campaign tasks.
+
+=E2=97=8F Administrative transaction coordination.
+
+=E2=97=8F CRM status, handoffs, and team reporting.
+
+Build the support around your producing agents.
+
+[Build My Team]
+
+Brokerages /who-we-help/brokerages
+
+SEO title: Managed Production Teams for Brokerages | Omnikom
+
+Brokerage-Level Support. Without Building Another Department.
+
+Whether you=E2=80=99re supporting a high-performing team, several offices, =
+or a
+regional operation, Omnikom can organize the work behind seller acquisition
+and day-to-day production.
+
+Build a coordinated calling and follow-up process, connect it to your
+existing brokerage systems, and add marketing or transaction administration
+where your team needs it.
+
+Keep control over: Agent assignments, brokerage policies, customer
+relationships, lead routing, approvals, and licensed activities.
+
+Let us help with: Outreach execution, QA, lead documentation, follow-up
+support, agreed marketing tasks, administrative coordination, and reporting=
+.
+
+[Discuss a Brokerage Team]
+
+Real Estate Investors /who-we-help/real-estate-investors
+
+SEO title: Off-Market Prospecting for Real Estate Investors | Omnikom
+
+Build an Acquisition Pipeline Around Real Conversations.
+
+Finding off-market opportunities takes consistent prospecting and
+disciplined follow-up. Omnikom helps investment businesses reach property
+owners, document relevant circumstances, and coordinate opportunities with
+their acquisition professionals.
+
+We support the outreach and operational work. Your qualified acquisition
+personnel handle underwriting, offers, negotiations, due diligence, and
+purchases.
+
+[Build My Acquisition Team]
+
+Wholesalers /who-we-help/wholesalers
+
+SEO title: Cold Calling & ISA Support for Wholesalers | Omnikom
+
+Keep Your Acquisitions Team Focused on Deals, Not Dialing.
+
+Your acquisition specialists need useful seller conversations and clean
+follow-up histories=E2=80=94not another pile of unworked records.
+
+Omnikom provides managed property-owner outreach, qualification, lead
+status tracking, and follow-up support tailored to your acquisition
+criteria and lawful outreach channels.
+
+[Build My Prospecting Team]
+
+L. PRICING =E2=80=94 CLIENT-FACING COPY ONLY
+
+URL: /pricing
+SEO title: Real Estate Cold Calling & Production Team Pricing | Omnikom
+Meta description: Start with a dedicated real estate cold caller or build a
+fully managed production team with ISA, marketing, and transaction support.
+Get a clear proposal from Omnikom.
+
+Simple Ways to Build Your Real Estate Production Team.
+
+Start with dedicated prospecting or bring several functions together under
+one managed team. We=E2=80=99ll match the service to the way your business =
+operates.
+
+Option 1 =E2=80=94 Dedicated Cold Calling
+
+From $1,299 per dedicated caller / month
+
+For teams that already have follow-up and closing capacity and want
+dedicated, professionally managed property-owner outreach.
+
+Included:
+
+=E2=97=8F Dedicated full-time real estate caller.
+
+=E2=97=8F Prospecting campaign setup and approved scripts.
+
+=E2=97=8F Prospecting data and skip tracing within the agreed allowance.
+
+=E2=97=8F Appropriate calling technology.
+
+=E2=97=8F Call QA, supervision, and reporting.
+
+=E2=97=8F Documented leads and CRM handoff.
+
+[Hire a Caller]
+
+Option 2 =E2=80=94 Managed Production Team
+
+A complete team, tailored to your operation.
+
+For producing teams, brokerages, wholesalers, and investment companies that
+need coordinated prospecting, follow-up, marketing execution, and
+transaction administration.
+
+A typical starting configuration may include:
+
+=E2=97=8F Dedicated cold callers.
+
+=E2=97=8F A dedicated ISA for assigned follow-up.
+
+=E2=97=8F An agreed monthly allocation of marketing support.
+
+=E2=97=8F An agreed allowance of transaction administration.
+
+=E2=97=8F Campaign management, CRM coordination, QA, and reporting.
+
+[Get My Production Team Proposal]
+
+What=E2=80=99s the price? Your monthly proposal reflects the dedicated role=
+s and
+defined specialist support your business needs. You=E2=80=99ll receive the =
+complete
+scope before committing.
+
+Why We Keep It Straightforward
+
+You shouldn=E2=80=99t need to piece together separate contracts for calling=
+,
+training, dialers, lead management, and basic oversight. We define the
+service clearly and show you what=E2=80=99s included.
+
+Important implementation decision: The complete Production Team is
+deliberately shown as tailored pricing until a public entry price and exact
+bundle are approved. Do not invent or publish a Production Team price. The
+$1,299 caller rate is a proposed customer-facing rate; publish only after
+final approval. These are public-offer checks, not internal financial
+disclosures.
+
+M. RESULTS / PROOF PAGE =E2=80=94 NO FABRICATED CLAIMS
+
+URL: /results
+SEO title: Real Estate Prospecting Work & Client Stories | Omnikom
+
+See How Our Work Supports Real Estate Production.
+
+Great support should be visible in the way opportunities are documented,
+responsibilities are handled, and the team stays organized.
+
+This page will feature approved examples of our work, including real
+customer stories, permitted call samples, and documented operational
+workflows.
+
+Available evidence modules once approved:
+
+Client Story: Business type, challenge, services provided, actual timeline,
+verified activity and outcomes, and client permission.
+Call Sample: Authorized, appropriately redacted audio with
+jurisdiction/consent review, a short description of what makes the
+conversation useful.
+Workflow Example: An anonymized seller lead with source, notes, status,
+next action, and CRM destination.
+Client Testimonial: Exact customer-approved wording, name/title/brand only
+with permission.
+
+Before materials are approved, display instead:
+
+Want to See How Our Team Would Work With Yours?
+
+We=E2=80=99ll walk you through a practical example of our prospecting,
+qualification, handoff, and management process during a consultation.
+
+[Book a Production Call]
+
+Developer instruction: Never fill empty cards with invented outcomes,
+stock-person testimonials, generated voice clips presented as real calls,
+or placeholder numbers. Hide unused testimonial grids until real assets
+exist.
+
+N. ABOUT =E2=80=94 FULL COPY
+
+URL: /about
+SEO title: About Omnikom | Real Estate Production & Prospecting
+Meta description: Omnikom helps producing real estate businesses build and
+manage the people and workflows behind prospecting, follow-up, marketing,
+and transaction administration.
+
+Built for the Work That Keeps Real Estate Businesses Moving.
+
+Real estate is a relationship business. But behind every relationship is
+work that has to happen consistently: researching owners, making calls,
+following up, scheduling, updating systems, preparing campaigns, and
+coordinating details.
+
+Omnikom exists to help producing real estate businesses get that work done
+with dependable people, connected processes, and ongoing management.
+
+We started with hands-on outbound operations and seller prospecting. Today,
+our service approach brings together the people and support functions teams
+need to keep their production process organized.
+
+Our Approach
+
+Specialize in real estate. We understand the difference between a contact,
+a conversation, an interested seller, and a deal ready for your licensed
+team.
+
+Stay accountable for execution. We don=E2=80=99t simply introduce candidate=
+s and
+disappear. We support the operating process behind the assigned work.
+
+Work with what you already use. Your existing CRM, brokerage workflows,
+calendars, and transaction systems remain central.
+
+Keep responsibilities clear. We manage assigned execution. Your business
+owns client relationships, licensed activities, and transactional decisions=
+.
+
+A Partner Behind Your Production Team
+
+Whether you=E2=80=99re running a growing brokerage or an established acquis=
+ition
+operation, the goal is the same: give your team dependable capacity and a
+clear way to keep work moving.
+
+[Build My Team]
+
+Optional proof strip, only after verification: =E2=80=9C4 years supporting =
+real
+estate outbound operations=E2=80=9D / =E2=80=9C100+ real estate professiona=
+ls served.=E2=80=9D
+These are user-proposed historical claims and must not be published without
+supporting records.
+
+O. GET STARTED / CONTACT =E2=80=94 COMPLETE COPY & FORM
+
+URL: /get-started
+SEO title: Build Your Real Estate Production Team | Omnikom
+Meta description: Tell Omnikom about your real estate business, target
+markets, and staffing needs. Get a tailored plan for prospecting, ISA
+follow-up, marketing, and transaction support.
+
+Let=E2=80=99s Build the Team Behind Your Next Stage of Production.
+
+Tell us where you operate, what your team does today, and what support
+would make the biggest difference. We=E2=80=99ll help you identify the righ=
+t
+starting configuration.
+
+Form heading: Tell Us About Your Business
+
+Form fields (visible):
+
+1. Full name (required)
+
+2. Work email (required)
+
+3. Phone number (required)
+
+4. Company / team name (required)
+
+5. Business type (required): Real Estate Team / Brokerage / Real Estate
+Investor / Wholesaler / Acquisition Company / Other
+
+6. Primary market(s), including state and counties (required)
+
+7. What support are you looking for? (required, multi-select): Cold Calling
+/ ISA & Follow-Up / Marketing / Transaction Administration / A Managed
+Production Team / Not Sure Yet
+
+8. How many dedicated callers are you considering? (optional): 1 / 2=E2=80=
+=933 /
+4=E2=80=935 / 6=E2=80=938 / 9+ / Not Sure
+
+9. What CRM or operating system do you use? (optional)
+
+10. Tell us your biggest production challenge (optional, free text)
+
+11. Preferred contact method (optional): Email / Phone
+
+12. Consent checkbox (required for the communications proposed in the
+consent language), with a specific, approved disclosure and link to Privacy
+Policy. Do not bundle broad marketing consent into a mandatory service
+inquiry checkbox without counsel review.
+
+Submit button: Build My Team
+
+Consent placeholder: [INSERT LEGAL-APPROVED CONTACT/PRIVACY CONSENT TEXT] =
+=E2=80=94
+no invented TCPA or SMS consent language.
+
+Success state:
+
+Thanks=E2=80=94Your Request Is In.
+
+We=E2=80=99ve received your information. Our team will review your business=
+ needs
+and contact you through your selected method to discuss the next steps.
+
+[Return to Home]
+
+Optional booking step: After successful form submission, show a calendar
+embed for a production consultation, if an approved scheduling tool is
+connected. Do not claim a guaranteed response time unless operationally
+supported.
+
+P. FAQ =E2=80=94 PUBLIC ANSWERS
+
+URL: /faq
+SEO title: Real Estate Production Team FAQs | Omnikom
+
+What exactly does Omnikom do?
+
+We provide and manage the people and workflows behind real estate
+prospecting and operations. That can include dedicated cold callers, ISA
+follow-up, marketing execution, transaction administration, campaign
+management, and CRM-connected reporting.
+
+Are your people dedicated to our business?
+
+Dedicated callers and other dedicated roles are assigned to the customer
+according to the agreed scope. Some specialist support=E2=80=94such as mark=
+eting or
+transaction administration=E2=80=94may be provided as a defined managed ser=
+vice
+rather than a full-time dedicated hire. We make that distinction clear in
+every proposal.
+
+Can we start with one caller?
+
+Yes. You can start with dedicated calling capacity and add more callers or
+operational support as your needs change.
+
+Do we have to purchase a complete Production Team?
+
+No. Some clients need prospecting only. Others need a coordinated
+combination of prospecting, follow-up, marketing, and transaction
+administration. We=E2=80=99ll recommend the right scope for your existing t=
+eam.
+
+Do you provide lead lists and a dialer?
+
+Our dedicated calling service includes prospecting infrastructure and an
+agreed data allowance. The exact data sources, record volume, calling
+configuration, and screening requirements are defined for each campaign.
+
+Can you work inside our CRM?
+
+Yes, subject to the capabilities of your software and agreed permissions.
+We can set up appropriate handoffs and workflows while your CRM remains
+your system of record. Omnikom is not a replacement CRM.
+
+Do you cover the entire United States?
+
+We support campaigns in Eastern, Central, Mountain, and Pacific markets,
+subject to service availability and the applicable state and federal
+requirements. Calling schedules are planned around the recipient=E2=80=99s =
+local
+time and the approved campaign.
+
+Do you guarantee qualified seller leads or closings?
+
+No provider can responsibly guarantee how many homeowners will want to sell
+or how many transactions will close. We commit to the agreed service,
+management, quality processes, and reporting. Actual results depend on
+market conditions, target data, outreach eligibility, qualification
+criteria, and your team=E2=80=99s follow-up and closing performance.
+
+What counts as a qualified seller opportunity?
+
+We define it with you before launch. Typically, it is an owner conversation
+containing relevant information about selling interest and fit with your
+criteria, documented with an appropriate next step. A dial attempt or
+unanswered call is not a qualified opportunity.
+
+Will your callers work only in our counties?
+
+We can assign your dedicated team to the approved markets you choose. A
+dedicated caller does not automatically grant geographic exclusivity for an
+entire county, and that distinction is addressed in the service agreement.
+
+Can you support listing marketing and transaction coordination?
+
+Yes, through agreed marketing and administrative support scopes. Your
+licensed professionals and brokerage remain responsible for regulated
+activities, transaction approvals, and legal questions.
+
+Can you provide a full acquisitions or brokerage support team?
+
+Yes. We=E2=80=99ll review the roles you need, what your current staff handl=
+es, and
+how handoffs should work before preparing a managed Production Team
+proposal.
+
+How quickly can we get started?
+
+That depends on the required team, approved market data, CRM access,
+onboarding, and compliance review. We will give you a realistic launch plan
+during the consultation rather than promise an unsupported start date.
+
+What if we need more callers or support later?
+
+We can review additional capacity and related service functions as your
+campaigns and operational needs change. Expansion is subject to staffing,
+service availability, and an agreed scope.
+
+Do you handle contracts and real estate negotiations?
+
+No. Omnikom provides operational and administrative assistance. Licensed
+brokerage services, legal advice, price recommendations, contract
+interpretation, and negotiations remain with appropriately authorized
+professionals.
+
+Is there a setup fee or minimum commitment?
+
+Your proposal will clearly state applicable pricing, scope, onboarding
+requirements, term, and cancellation provisions. Do not publish blanket =E2=
+=80=9Cno
+setup fee,=E2=80=9D =E2=80=9Ccancel anytime,=E2=80=9D or =E2=80=9Cno minimu=
+m=E2=80=9D promises until commercial
+terms are approved.
+
+What about privacy and compliance?
+
+We plan campaigns around approved data sources, contact rules, opt-outs,
+and applicable restrictions. Some channels and records require additional
+permissions or review. Customers also have responsibilities for lawful data
+use, contact authorization, and licensed activity. Exact compliance
+procedures are confirmed during onboarding.
+
+Q. SHORT-FORM AD / CTA COPY FOR WEBSITE REUSE
+
+Hero alternates (choose one primary on the live site)
+
+Option A =E2=80=94 recommended
+Your Real Estate Production Department. Fully Managed.
+Dedicated people and connected processes for prospecting, follow-up,
+marketing, and transaction administration.
+
+Option B =E2=80=94 team-first
+Your Team Closes Deals. We Help Keep the Pipeline Moving.
+Experienced callers, ISAs, and operational specialists built around the way
+your real estate business works.
+
+Option C =E2=80=94 pain-first
+Stop Managing Five Different Vendors to Run One Real Estate Business.
+Bring seller prospecting, lead follow-up, marketing execution, and
+transaction support together with Omnikom.
+
+Short banners
+
+=E2=97=8F More seller conversations. Less operational overhead.
+
+=E2=97=8F The people behind your next stage of production.
+
+=E2=97=8F One managed partner for the work around every deal.
+
+=E2=97=8F Dedicated prospecting. Connected follow-up. Organized operations.
+
+=E2=97=8F Build the support team your producers deserve.
+
+CTA inventory
+
+Primary: Build My Team
+Secondary: Book a Production Call
+Service: Hire a Caller / Add ISA Support / Get Marketing Support / Explore
+Transaction Support
+Educational: See How It Works / Explore Solutions / Who We Help
+
+Do not use =E2=80=9CGet Guaranteed Deals,=E2=80=9D =E2=80=9CInstant Sellers=
+,=E2=80=9D =E2=80=9CHire in 24 Hours,=E2=80=9D
+or other promises unsupported by actual capabilities.
+
+R. DESIGN, UX, AND TECHNICAL HANDOFF
+
+Desired style
+
+=E2=97=8F Contemporary, warm, professional, premium but accessible.
+
+=E2=97=8F People-first and operationally credible, inspired by the clarity =
+of
+modern managed-talent brands without borrowing another site=E2=80=99s propr=
+ietary
+copy, imagery, logos, layouts, or testimonials.
+
+=E2=97=8F Clean typography, generous white space, real role-based visuals,
+understated charts/flow diagrams and crisp CTAs.
+
+=E2=97=8F Preserve Omnikom=E2=80=99s existing brand identity where suitable=
+; refine the
+existing site rather than changing company name.
+
+=E2=97=8F Avoid heavy AI branding. AI and automation can be described as su=
+pport
+capabilities where helpful, not the offer the customer is purchasing.
+
+Home page section order
+
+1. Hero: positioning, offer, two CTAs.
+
+2. Real estate operational problem.
+
+3. Four connected service cards.
+
+4. Production Team flagship offer.
+
+5. Dedicated calling entry offer.
+
+6. Why Omnikom: management and integration.
+
+7. Who We Help by customer type.
+
+8. How It Works.
+
+9. Reporting/CRM ownership.
+
+10. Verified results (only when available).
+
+11. Final CTA + FAQ teaser + footer.
+
+Main conversion behavior
+
+=E2=97=8F Build My Team, Book a Production Call, and service CTAs route to
+/get-started (optionally preselect the relevant service through query
+parameters, e.g. ?service=3Dproduction-team).
+
+=E2=97=8F CTA persistence: header CTA on desktop and mobile; mobile sticky =
+CTA if
+visually appropriate.
+
+=E2=97=8F Progressive forms: keep fields easy, mark required vs. optional, =
+validate
+inputs, avoid spam, show a useful success state.
+
+=E2=97=8F Capture UTM source/medium/campaign and page source without displa=
+ying
+these fields to customers.
+
+=E2=97=8F Route notifications to the approved sales inbox/CRM after consent=
+-aware
+form submission. Do not hardcode a personal email address or API keys in
+source code.
+
+=E2=97=8F Calendar scheduling can be embedded following submission when a
+sanctioned provider is available.
+
+=E2=97=8F No chat widget that pretends to be a human team member; clearly l=
+abel any
+automated assistant if installed.
+
+CMS / editing requirements
+
+=E2=97=8F Editable page titles, section copy, service cards, FAQs, proof as=
+sets,
+CTA labels, meta titles/descriptions, slugs and redirects.
+
+=E2=97=8F Reusable service card, testimonial (approval-gated), FAQ accordio=
+n, CTA
+band, role block, and customer-type card components.
+
+=E2=97=8F A results publishing workflow requiring approval for testimonial,
+recording, client logo, client identity and case-study claims.
+
+=E2=97=8F An admin-facing setting to hide or show approved public pricing w=
+ithout
+code edits.
+
+SEO requirements
+
+=E2=97=8F Use the H1 and meta descriptions specified above; don=E2=80=99t d=
+uplicate H1 per
+page.
+
+=E2=97=8F Unique title/meta for each service and buyer landing page.
+
+=E2=97=8F Internal-link service pages to Production Team; buyer pages to re=
+levant
+solutions; all lead to Get Started.
+
+=E2=97=8F Human-readable routes and proper canonical URLs.
+
+=E2=97=8F Implement valid Organization, Service, BreadcrumbList, and releva=
+nt
+FAQPage structured data only where supported and consistent with actually
+visible content; don=E2=80=99t fabricate reviews or review ratings.
+
+=E2=97=8F Optimize page speed, mobile layout, keyboard navigation, contrast=
+,
+accessible labels, and image alt text.
+
+=E2=97=8F Redirect any replaced existing Omnikom.io URLs to the closest rel=
+evant
+new page after auditing incoming links. Do not blindly redirect every old
+route to Home.
+
+=E2=97=8F Avoid publishing old multi-industry positioning under the new
+real-estate-only navigation. Preserve content only if deliberately kept as
+an accessible legacy section.
+
+Footer copy
+
+OMNIKOM
+Your Real Estate Production Department. Fully Managed.
+
+Managed seller prospecting, ISA follow-up, marketing support, and
+administrative transaction coordination for U.S. real estate businesses.
+
+Links: Solutions =C2=B7 How It Works =C2=B7 Who We Help =C2=B7 Pricing =C2=
+=B7 About =C2=B7 Get
+Started =C2=B7 FAQ =C2=B7 Privacy =C2=B7 Terms
+Contact: [INSERT VERIFIED COMPANY EMAIL]
+Phone: [INSERT VERIFIED BUSINESS PHONE]
+Business address, if published: [INSERT VERIFIED LEGAL BUSINESS ADDRESS]
+Copyright: =C2=A9 [DYNAMIC YEAR] Omnikom. All rights reserved.
+
+Omnikom provides operational support services. Licensed real estate
+activities, legal services, and transactions remain the responsibility of
+the appropriate licensed or authorized professionals.
+
+S. PUBLISHING CHECKLIST =E2=80=94 REQUIRED BEFORE GOING LIVE
+
+These are publication/accuracy safeguards, NOT internal financial
+disclosures.
+
+[image: Attachment.png] Approve customer-facing prices: Confirm $1,299
+dedicated caller rate; decide whether to publish a Production Team entry
+price or keep tailored proposals. Do not publish an unapproved Production
+Team price.
+
+[image: Attachment.png] Approve what is included: Caller full-time schedule
+and holidays; included data allowance and refresh rules; skip-tracing
+quality standard; dialer and permissible usage; QA cadence; reporting
+frequency; CRM integration scope; special service boundaries.
+
+[image: Attachment.png] Approve Pod capacities: Dedicated vs.
+managed/shared support; marketing tasks/allowances; eligible
+transaction-administration files; precise ISA responsibilities; escalation
+and turnaround commitments. Don=E2=80=99t imply unlimited support.
+
+[image: Attachment.png] Approve historic
+
+
+On Mon, 23 Nov 2026 at 5:34=E2=80=AFAM Dave Hany <dave@omnikom.io> wrote:
+
+>
+>
+> On Mon, Nov 23, 2026 at 5:25=E2=80=AFAM Dave Hany <dave@omnikom.io> wrote=
+:
+>
+>>
+>>
+
+--000000000000e27cec0660fc5a7a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><div>
+<div>
+<p><a href=3D"http://OMNIKOM.IO">OMNIKOM.IO</a> =E2=80=94 CUSTOMER-FACING W=
+EBSITE COPY &amp; DEVELOPER HANDOFF</p>
+<p>Version: 4.0 =E2=80=94 Managed Real Estate Production Teams<br>
+Website: <a href=3D"https://omnikom.io/">https://omnikom.io/</a><br>
+Deliverable: Full, ready-to-build website messaging, page copy, conversion =
+flow, and publishing checklist.<br>
+Audience: Website designer, developer, SEO/content implementer.<br>
+Scope: U.S. real estate companies and producing teams. This document intent=
+ionally excludes internal salaries, operating expenses, profit projections,=
+ headcount targets, staffing ratios, and company financial forecasts. Any p=
+rices shown below are proposed customer-facing service rates only, not inte=
+rnal economics.</p>
+<p>&gt; **Primary brand:** OMNIKOM. Keep everything on **Omnikom.io**. Do n=
+ot launch a separate business, a separate subbrand, a generic VA marketplac=
+e, or a CRM product. Omnikom is a managed real estate production partner: s=
+pecialized people, coordinated processes, connected technology, and account=
+able service delivery.</p>
+<p></p>
+<p>A. LOCKED WEBSITE DIRECTION</p>
+<p>Core position</p>
+<p>Your Real Estate Production Department. Fully Managed.</p>
+<p>Omnikom helps producing real estate teams, brokerages, wholesalers, and =
+investment companies build consistent seller-prospecting operations and kee=
+p the work moving from the first property-owner conversation through follow=
+-up, marketing execution, and transaction administration.</p>
+<p>Simple customer explanation:</p>
+<p>&gt; We bring the people, systems, and management. You focus on listings=
+, acquisitions, clients, and closings.</p>
+<p>Primary product: Omnikom Production Team (also referred to as Production=
+ Pod in product descriptions): a coordinated, ongoing service combining col=
+d calling, ISA follow-up, marketing execution, and transaction support.<br>
+Secondary entry product: Dedicated Real Estate Cold Caller: one or more ful=
+l-time callers with prospecting infrastructure and supervision included.<br=
+>
+Client systems: Omnikom works with the customer=E2=80=99s existing CRM, tra=
+nsaction platform, calendar, and approved tools. The customer=E2=80=99s CRM=
+ remains their system of record.<br>
+Markets served: Eastern, Central, Mountain, and Pacific U.S. time zones, wi=
+th schedules aligned to applicable local-business-hour and outreach rules. =
+Not a promise of 24/7 calling.</p>
+<p>Core website language</p>
+<p>	=E2=97=8F	Primary headline: Your Real Estate Production Department. Ful=
+ly Managed.</p>
+<p>	=E2=97=8F	Supporting promise: More seller conversations. Better follow-=
+up. Less operational weight on your team.</p>
+<p>	=E2=97=8F	Primary call to action: Build My Team</p>
+<p>	=E2=97=8F	Secondary call to action: See How It Works</p>
+<p>	=E2=97=8F	Dedicated-caller CTA: Hire a Caller</p>
+<p>	=E2=97=8F	Consultation CTA: Book a Production Call</p>
+<p>	=E2=97=8F	Short positioning line: Prospect. Follow Up. Market. Coordina=
+te.</p>
+<p>	=E2=97=8F	Tagline for small surfaces: Your production team, without the=
+ hiring headache.</p>
+<p>Buyer profile</p>
+<p>Write primarily for real estate team leaders, brokerage owners, director=
+s of operations, investor principals, wholesalers with established acquisit=
+ions processes, and acquisition managers. These are businesses with working=
+ sales/closing teams that need dependable execution capacity=E2=80=94not be=
+ginners browsing the cheapest generic virtual assistant.</p>
+<p>Non-negotiable copy boundaries</p>
+<p>	1.	Do not suggest that Omnikom is a licensed brokerage, replaces a lice=
+nsed real estate agent, negotiates offers, provides legal advice, or guaran=
+tees closed transactions.</p>
+<p>	2.	Do not describe OmniSuite, MARY, or internal technology as a custome=
+r CRM. Integrate with the client=E2=80=99s existing CRM.</p>
+<p>	3.	Do not promise a fixed number of qualified sellers, appointments, li=
+sting agreements, or deals.</p>
+<p>	4.	Do not promise exclusive rights to a county, market, or territory un=
+less a specific contract says so. Dedicated staff does not mean geographic =
+exclusivity.</p>
+<p>	5.	Do not publish client names, testimonials, deal counts, call recordi=
+ngs, case-study metrics, or historical claims until consent and source evid=
+ence are approved.</p>
+<p>	6.	Do not offer unrestricted automated telemarketing, prerecorded calli=
+ng, SMS, or call recording. Campaigns and channels are subject to legal rev=
+iew and customer authorization.</p>
+<p>	7.	Do not expose internal cost structures, management staffing numbers,=
+ capacity ceilings, margin assumptions, client acquisition strategies, or f=
+inancial modeling on any public page, metadata, schema, or sample data.</p>
+<p></p>
+<p>B. WEBSITE INFORMATION ARCHITECTURE</p>
+<p>Main navigation (desktop and mobile)</p>
+<p>Home | Solutions =E2=96=BC | How It Works | Who We Help =E2=96=BC | Pric=
+ing | Results | About | [Build My Team]</p>
+<p>Recommended URLs</p>
+<p>|Page=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 |URL =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Main co=
+nversion intent=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|------------------------|------------------------------------------|------=
+--------------------------------------------------|<br>
+|Home=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+|`/` =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Explain the=
+ unified offer and convert qualified teams =C2=A0 |<br>
+|Solutions overview=C2=A0 =C2=A0 =C2=A0 |`/solutions`=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 |Explain the four coordinated service functions=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 |<br>
+|Production Team =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/solutions/production-team`=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Sell the flagship managed=
+ team=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 |<br>
+|Cold Calling=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/solutions/real-es=
+tate-cold-calling` =C2=A0 =C2=A0 |Convert customers seeking dedicated prosp=
+ecting capacity|<br>
+|ISA &amp; Follow-Up =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/solutions/inside-sales-=
+agents`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Explain nurture, qualification, =
+appointment coordination|<br>
+|Marketing Support =C2=A0 =C2=A0 =C2=A0 |`/solutions/real-estate-marketing-=
+support`|Explain managed marketing execution =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Transaction Coordination|`/solutions/transaction-coordination` =C2=A0 =C2=
+=A0 |Explain post-contract administrative assistance =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 |<br>
+|How It Works=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/how-it-works` =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 |Remove buying friction and outline ownership=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Who We Help overview=C2=A0 =C2=A0 |`/who-we-help`=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
+Segment target customers=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Real Estate Teams =C2=A0 =C2=A0 =C2=A0 |`/who-we-help/real-estate-teams`=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Convert producing agent teams =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 |<br>
+|Brokerages=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/who-we-help/=
+brokerages` =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Conver=
+t broker-owners and multi-office groups =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+|<br>
+|Investors &amp; Acquisitions|`/who-we-help/real-estate-investors`=C2=A0 =
+=C2=A0 =C2=A0 |Convert investor-led acquisition teams=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Wholesalers =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/who-we-help/whole=
+salers`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Convert who=
+lesaling operations=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Pricing =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/pricing=
+`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Clarify customer-facing offer and r=
+equest fit assessment|<br>
+|Results =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/results=
+`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |House verified case studies, exampl=
+es, recordings =C2=A0 =C2=A0 =C2=A0 |<br>
+|About =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/ab=
+out`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Build confidence in Omnik=
+om =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Get Started =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/get-started`=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 |Main conversion form and appointment scheduling =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|FAQ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+|`/faq`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Remove procure=
+ment and compliance objections=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<b=
+r>
+|Privacy =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/privacy=
+`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Approved legal policy =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |<br>
+|Terms =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |`/te=
+rms`=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |Approved legal policy =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |</p>
+<p>MVP launch priority: Home, Solutions, Production Team, Cold Calling, How=
+ It Works, Who We Help, Pricing, About, Get Started, FAQ. Release the other=
+ service and audience pages using the complete copy supplied below. Results=
+ can launch only with approved evidence; if evidence is unavailable, use th=
+e honest placeholder supplied below.</p>
+<p></p>
+<p>C. HOME PAGE =E2=80=94 FULL CUSTOMER-FACING COPY</p>
+<p>URL: /<br>
+SEO title: Managed Real Estate Production Teams | Omnikom<br>
+Meta description: Build a fully managed real estate production team with de=
+dicated cold callers, ISAs, marketing support, transaction administration, =
+and CRM-connected workflows.<br>
+H1: Your Real Estate Production Department. Fully Managed.</p>
+<p>HERO</p>
+<p>Eyebrow: BUILT FOR PRODUCING REAL ESTATE BUSINESSES</p>
+<p>Your Real Estate Production Department. Fully Managed.</p>
+<p>More seller conversations. Stronger follow-up. Smoother operations.</p>
+<p>Omnikom brings experienced cold callers, inside sales agents, marketing =
+specialists, and transaction support together as one managed extension of y=
+our real estate business.</p>
+<p>We handle the people, workflows, day-to-day coordination, and prospectin=
+g infrastructure=E2=80=94so your team can focus on winning business and clo=
+sing transactions.</p>
+<p>[Build My Team]=C2=A0 [Explore Our Services]</p>
+<p>For real estate teams, brokerages, wholesalers, investors, and acquisiti=
+on companies across the United States.</p>
+<p>Hero visual direction: A credible real team/workflow composition, not ge=
+neric robots, fake dashboards, or floating AI graphics. Show a caller, foll=
+ow-up operator, marketing coordinator, and operations specialist tied to on=
+e client pipeline. If using real staff photography, obtain permission.</p>
+<p>SECTION 2 =E2=80=94 THE PROBLEM</p>
+<p>Eyebrow: THE WORK BEHIND EVERY DEAL</p>
+<p>Your Team Shouldn=E2=80=99t Have to Do Everything.</p>
+<p>Opportunities don=E2=80=99t appear just because your agents are good at =
+closing. Someone has to reach property owners, follow up with prospects, ke=
+ep marketing moving, update the CRM, and coordinate the details after a dea=
+l goes under contract.</p>
+<p>When each responsibility sits with a different freelancer=E2=80=94or fal=
+ls back on your producing agents=E2=80=94momentum gets lost.</p>
+<p>That=E2=80=99s where Omnikom comes in.</p>
+<p>We help you put the right people and processes behind the work, without =
+building every support function in-house.</p>
+<p>SECTION 3 =E2=80=94 FOUR CONNECTED SERVICES</p>
+<p>Eyebrow: ONE PARTNER. THE WORK THAT MOVES PRODUCTION.</p>
+<p>Everything Around the Deal, Working Together.</p>
+<p>01 =E2=80=94 Seller Prospecting<br>
+Start more conversations with property owners.<br>
+Dedicated, real estate-trained cold callers carry out targeted owner outrea=
+ch, document relevant conversations, and deliver opportunities into your wo=
+rkflow.<br>
+[Explore Cold Calling]</p>
+<p>02 =E2=80=94 ISA &amp; Lead Follow-Up<br>
+Keep opportunities moving after the first conversation.<br>
+Inside sales agents help qualify inquiries, organize follow-ups, coordinate=
+ appointments, and keep leads from getting overlooked.<br>
+[Explore ISA Support]</p>
+<p>03 =E2=80=94 Marketing Execution<br>
+Make your marketing easier to execute consistently.<br>
+Get support with property marketing assets, campaigns, digital content coor=
+dination, listings promotion, and approved marketing workflows.<br>
+[Explore Marketing Support]</p>
+<p>04 =E2=80=94 Transaction Support<br>
+Keep the paperwork and moving parts organized.<br>
+Administrative transaction support helps track files, deadlines, documents,=
+ and updates so your licensed team can stay focused on the client.<br>
+[Explore Transaction Support]</p>
+<p>Bridge sentence: Each service can support a specific need. Together, the=
+y become your managed production department.</p>
+<p>SECTION 4 =E2=80=94 FLAGSHIP OFFER</p>
+<p>Eyebrow: FOR TEAMS READY TO OPERATE AT THE NEXT LEVEL</p>
+<p>Meet the Omnikom Production Team.</p>
+<p>More than a collection of assistants. A connected team built around your=
+ real estate operation.</p>
+<p>Your Production Team can combine dedicated seller prospecting and ISA fo=
+llow-up with managed marketing and transaction administration=E2=80=94suppo=
+rted by campaign setup, quality oversight, reporting, and CRM coordination.=
+</p>
+<p>What your team gets:</p>
+<p>	=E2=97=8F	Dedicated real estate callers prospecting in your target mark=
+ets.</p>
+<p>	=E2=97=8F	Inside sales follow-up to qualify, nurture, and schedule the =
+next step.</p>
+<p>	=E2=97=8F	Marketing assistance to keep approved campaigns and property =
+promotion moving.</p>
+<p>	=E2=97=8F	Transaction and listing administration to keep details organi=
+zed.</p>
+<p>	=E2=97=8F	Campaign management, quality reviews, and a clear point of co=
+ntact.</p>
+<p>	=E2=97=8F	Lead handoff and reporting aligned to your existing CRM.</p>
+<p>You bring the markets, the strategy, and the closers. We help run the wo=
+rk around them.</p>
+<p>[Build My Production Team]=C2=A0 [See How It Works]</p>
+<p>Microcopy: Team composition and service scope are tailored to your busin=
+ess and agreed before launch.</p>
+<p>SECTION 5 =E2=80=94 ENTRY POINT</p>
+<p>Eyebrow: NEED TO START WITH PROSPECTING?</p>
+<p>Start With One Dedicated Caller. Grow Into a Full Team.</p>
+<p>Already have the agents, closers, and follow-up process? Begin with a fu=
+ll-time real estate cold caller backed by Omnikom=E2=80=99s prospecting inf=
+rastructure, management, and reporting.</p>
+<p>When you need more support, add callers or expand into a coordinated Pro=
+duction Team.</p>
+<p>Dedicated Cold Calling =E2=80=94 Starting at $1,299 per caller/month.</p=
+>
+<p>[Hire a Caller]</p>
+<p>Final public rate and included data allowance must be approved before pu=
+blishing; see publishing checklist.</p>
+<p>SECTION 6 =E2=80=94 DIFFERENTIATORS</p>
+<p>Eyebrow: WHY OMNIKOM</p>
+<p>Not Just People. A Managed Operation.</p>
+<p>Experienced real estate talent<br>
+People trained for property-owner conversations, lead follow-up, and the wo=
+rkflows that support real estate production.</p>
+<p>One connected operating process<br>
+Clear handoffs between prospecting, ISA work, marketing requests, and trans=
+action administration.</p>
+<p>We stay involved<br>
+Ongoing supervision, quality review, communication, and service coordinatio=
+n=E2=80=94not just a candidate introduction.</p>
+<p>Built around your CRM<br>
+Keep your existing system. We organize handoffs, notes, status, and agreed =
+workflows around the tools your team already uses.</p>
+<p>Coverage where your business operates<br>
+Campaign schedules can be aligned to Eastern, Central, Mountain, and Pacifi=
+c markets.</p>
+<p>Designed to scale with production<br>
+Add the right capacity when your business, geography, and operational needs=
+ change.</p>
+<p>SECTION 7 =E2=80=94 WHO IT=E2=80=99S FOR</p>
+<p>Eyebrow: MADE FOR REAL ESTATE OPERATORS</p>
+<p>For Teams That Already Know How to Produce=E2=80=94and Want a Stronger O=
+peration Behind Them.</p>
+<p>Producing Agent Teams<br>
+Give your agents consistent prospecting and better support between first co=
+ntact and appointment.<br>
+[For Real Estate Teams]</p>
+<p>Brokerages &amp; Multi-Office Groups<br>
+Create an organized prospecting and operational support function across age=
+nts, offices, or selected markets.<br>
+[For Brokerages]</p>
+<p>Real Estate Investors &amp; Acquisition Companies<br>
+Support direct-to-owner prospecting and the handoff to the acquisition prof=
+essionals who underwrite and negotiate.<br>
+[For Investors]</p>
+<p>Wholesalers<br>
+Keep off-market outreach, seller qualification, and acquisition follow-up o=
+perating with a clear process.<br>
+[For Wholesalers]</p>
+<p>SECTION 8 =E2=80=94 HOW IT WORKS PREVIEW</p>
+<p>Eyebrow: A SIMPLE WAY TO BUILD YOUR TEAM</p>
+<p>Tell Us What You=E2=80=99re Building. We=E2=80=99ll Help Put the Team Be=
+hind It.</p>
+<p>01 =E2=80=94 Tell Us About Your Business<br>
+Share your markets, current production, team structure, tools, and operatio=
+nal bottlenecks.</p>
+<p>02 =E2=80=94 Design Your Team<br>
+We=E2=80=99ll recommend the roles, responsibilities, workflows, and service=
+ scope that fit your business.</p>
+<p>03 =E2=80=94 Connect the Operation<br>
+We align onboarding, scripts, approved data, CRM handoffs, schedules, and r=
+eporting.</p>
+<p>04 =E2=80=94 Keep Production Moving<br>
+Your team operates with ongoing supervision, quality oversight, and perform=
+ance reviews.</p>
+<p>[See the Full Process]</p>
+<p>SECTION 9 =E2=80=94 ACCOUNTABILITY</p>
+<p>Eyebrow: CLEAR VISIBILITY, NOT JUST ACTIVITY</p>
+<p>Know What=E2=80=99s Happening Across Your Pipeline.</p>
+<p>Omnikom organizes activity around the outcomes your team needs to act on=
+: completed outreach, actual seller conversations, qualified interest, sche=
+duled next steps, and the status of assigned follow-up work.</p>
+<p>Your reports should help answer practical questions: Who was reached? Wh=
+at did they say? What happens next? Who owns the follow-up?</p>
+<p>Your CRM stays at the center. You retain your records, client relationsh=
+ips, and transaction decisions.</p>
+<p>SECTION 10 =E2=80=94 PROOF / TESTIMONIAL AREA</p>
+<p>Eyebrow: REAL WORK. REAL ACCOUNTABILITY.</p>
+<p>See the Work Behind the Team.</p>
+<p>Explore approved call samples, documented workflows, and customer storie=
+s to understand how Omnikom operates. We only publish examples we have perm=
+ission to share.</p>
+<p>[See Our Results]</p>
+<p>Implementation rule: Do not generate fake reviews, agent photos, convers=
+ation transcripts, logos, client growth numbers, or performance statistics.=
+ If no approved proof assets exist, use this short section without cards an=
+d link to /how-it-works instead.</p>
+<p>FINAL CTA</p>
+<p>You Run the Real Estate Business. We=E2=80=99ll Help Run the Operation.<=
+/p>
+<p>Whether you need dedicated cold callers or a coordinated team supporting=
+ prospecting, lead follow-up, marketing, and transactions, we=E2=80=99ll he=
+lp you build around the way you work.</p>
+<p>[Build My Team]=C2=A0 [Book a Production Call]</p>
+<p>No generic staffing maze. Start with your business needs and the results=
+ you want to work toward.</p>
+<p></p>
+<p>D. SOLUTIONS OVERVIEW =E2=80=94 FULL COPY</p>
+<p>URL: /solutions<br>
+SEO title: Real Estate Production &amp; Support Services | Omnikom<br>
+Meta description: Real estate cold calling, ISA follow-up, marketing execut=
+ion, and transaction administration=E2=80=94all coordinated through one man=
+aged partner.</p>
+<p>The People and Processes Behind a Producing Real Estate Business.</p>
+<p>You don=E2=80=99t need another disconnected vendor. You need reliable ex=
+ecution across the work that creates opportunities, keeps conversations ali=
+ve, and supports active transactions.</p>
+<p>Omnikom brings specialized real estate support roles together in a manag=
+ed operation tailored to your business.</p>
+<p>[Build My Team]</p>
+<p>Four Functions. One Connected Workflow.</p>
+<p>Seller Acquisition &amp; Cold Calling</p>
+<p>Reach property owners directly with targeted, professionally managed out=
+reach. Our callers document seller interest and pass relevant opportunities=
+ to your team or ISA workflow.<br>
+[View Cold Calling]</p>
+<p>Inside Sales &amp; Follow-Up</p>
+<p>Respond, qualify, nurture, and coordinate the next action so more of the=
+ opportunities in your pipeline receive consistent attention.<br>
+[View ISA Support]</p>
+<p>Marketing Execution</p>
+<p>Support listing promotion, campaign materials, content coordination, ema=
+il workflows, and routine marketing tasks under your brand direction.<br>
+[View Marketing Support]</p>
+<p>Transaction &amp; Listing Administration</p>
+<p>Help keep checklists, documents, milestones, and communication organized=
+ after the contract=E2=80=94under your brokerage=E2=80=99s oversight.<br>
+[View Transaction Support]</p>
+<p>Build the Combination That Fits Your Business.</p>
+<p>Start with a dedicated caller, expand a working acquisition process, or =
+build a coordinated production team around existing agents and closers.</p>
+<p>You set the priorities. Omnikom coordinates the people, workflows, and a=
+greed operating standards.</p>
+<p>[Let=E2=80=99s Design Your Team]</p>
+<p></p>
+<p>E. PRODUCTION TEAM =E2=80=94 FLAGSHIP PRODUCT PAGE</p>
+<p>URL: /solutions/production-team<br>
+SEO title: Managed Real Estate Production Team | Omnikom<br>
+Meta description: Build an outsourced real estate production department wit=
+h dedicated cold callers, ISA follow-up, marketing support, transaction adm=
+inistration, and CRM handoffs.</p>
+<p>Eyebrow: THE OMNIKOM PRODUCTION TEAM</p>
+<p>Your Own Real Estate Production Department. Without Building It From Scr=
+atch.</p>
+<p>Your agents and acquisition specialists should spend their time doing wh=
+at only they can do: meeting sellers, evaluating opportunities, negotiating=
+, and closing.</p>
+<p>Omnikom supports the work that helps them get there=E2=80=94from owner o=
+utreach and follow-up to marketing requests and administrative coordination=
+.</p>
+<p>[Build My Production Team]</p>
+<p>One Team. Connected Responsibilities.</p>
+<p>Prospect: Dedicated cold callers work approved owner lists in defined ma=
+rkets and document seller conversations.</p>
+<p>Follow Up: ISAs organize and progress leads, coordinate appointments, an=
+d return clear next steps to the right closer.</p>
+<p>Market: Marketing specialists execute agreed property promotion and camp=
+aign tasks under your brand and approval process.</p>
+<p>Coordinate: Transaction administrators help track assigned post-contract=
+ and listing-support work with licensed staff retaining oversight.</p>
+<p>Manage: Omnikom oversees training, campaign coordination, QA, reporting,=
+ and escalation for its assigned services.</p>
+<p>What Comes With a Production Team</p>
+<p>	=E2=97=8F	A defined mix of dedicated and managed support roles.</p>
+<p>	=E2=97=8F	Approved target-market setup and prospecting workflows.</p>
+<p>	=E2=97=8F	Outreach tools and data services within the agreed scope.</p>
+<p>	=E2=97=8F	CRM-connected lead records and handoff expectations.</p>
+<p>	=E2=97=8F	Qualification and follow-up guidelines agreed with your team.=
+</p>
+<p>	=E2=97=8F	Supervisory oversight, QA, reporting, and a primary point of =
+contact.</p>
+<p>	=E2=97=8F	Agreed marketing requests and transaction administration capa=
+city.</p>
+<p>	=E2=97=8F	Regular reviews to adjust the operating plan as your needs ev=
+olve.</p>
+<p>Built Around the Way Your Business Works.</p>
+<p>For a producing agent team: Prospecting, ISA follow-up, and listing coor=
+dination organized around agents who can take appointments.</p>
+<p>For a brokerage: Shared processes across participating teams, with routi=
+ng rules that respect your existing lead ownership.</p>
+<p>For an acquisition company: Owner outreach, prospect qualification, cons=
+istent follow-up, and clean handoffs to acquisition managers.</p>
+<p>For a wholesaler: Outreach and CRM organization that support the acquisi=
+tion process without replacing the professionals responsible for negotiatio=
+ns and contracts.</p>
+<p>Start With a Clear Plan.</p>
+<p>We=E2=80=99ll review your business, the markets you serve, your availabl=
+e closing capacity, and the tasks slowing your team down. Then we=E2=80=99l=
+l propose a managed-team configuration and a clear scope of work.</p>
+<p>[Get My Production Plan]</p>
+<p>Service scope note: Dedicated roles and specialist support are defined i=
+n the proposal. Transaction administration excludes work that requires a re=
+al estate license or legal authorization.</p>
+<p></p>
+<p>F. COLD CALLING =E2=80=94 SERVICE PAGE</p>
+<p>URL: /solutions/real-estate-cold-calling<br>
+SEO title: Dedicated Real Estate Cold Callers | Omnikom<br>
+Meta description: Dedicated real estate cold callers with prospecting data,=
+ calling infrastructure, quality assurance, CRM lead handoff, and reporting=
+=E2=80=94all managed by Omnikom.</p>
+<p>Eyebrow: DEDICATED SELLER PROSPECTING</p>
+<p>We Call Property Owners. Your Team Works the Opportunities.</p>
+<p>Building a seller pipeline takes consistent outreach. Building and manag=
+ing an outbound team shouldn=E2=80=99t consume your agents=E2=80=99 time.</=
+p>
+<p>Omnikom provides dedicated real estate cold callers supported by campaig=
+n planning, prospecting workflows, quality reviews, lead documentation, and=
+ reporting.</p>
+<p>[Hire a Caller]=C2=A0 [Build a Calling Team]</p>
+<p>Your Cold Calling Service Includes</p>
+<p>	=E2=97=8F	Dedicated full-time caller assigned to your approved campaign=
+s.</p>
+<p>	=E2=97=8F	Real estate-specific prospecting training and call coaching.<=
+/p>
+<p>	=E2=97=8F	Fluent-English communication and professionally reviewed call=
+ quality.</p>
+<p>	=E2=97=8F	Prospecting data and skip tracing within your agreed monthly =
+allowance.</p>
+<p>	=E2=97=8F	Calling technology suitable for the approved campaign.</p>
+<p>	=E2=97=8F	Supervisor support, QA, and performance reporting.</p>
+<p>	=E2=97=8F	Seller conversation records, qualification notes, and CRM han=
+doff.</p>
+<p>	=E2=97=8F	Scripts and qualification criteria aligned to your business.<=
+/p>
+<p>From Owner Outreach to a Clear Next Step</p>
+<p>Target the right properties. Set geographic and owner-profile criteria.<=
+br>
+Start conversations. Callers engage property owners using the approved scri=
+pt and outreach process.<br>
+Capture context. Interest, circumstances, property information, timing, and=
+ follow-up needs are documented when available.<br>
+Route to your team. Relevant conversations move to your CRM, designated ISA=
+, agent, or acquisition specialist.</p>
+<p>Calling Is Only the Beginning.</p>
+<p>If your team needs someone to consistently work the opportunities after =
+first contact, our ISA support and Production Team offering connect seller =
+prospecting to ongoing follow-up.</p>
+<p>[Explore the Production Team]</p>
+<p>Client note: No fixed lead or closing count is guaranteed. Owner outreac=
+h is subject to applicable telemarketing, privacy, and contact restrictions=
+.</p>
+<p></p>
+<p>G. ISA &amp; FOLLOW-UP =E2=80=94 SERVICE PAGE</p>
+<p>URL: /solutions/inside-sales-agents<br>
+SEO title: Real Estate ISA &amp; Lead Follow-Up Services | Omnikom<br>
+Meta description: Keep real estate leads organized and moving with managed =
+inside sales agents handling qualification, follow-up, scheduling, and CRM =
+updates.</p>
+<p>The Right Follow-Up Changes Everything.</p>
+<p>A seller conversation is only valuable when the next step is clear. Our =
+real estate inside sales support helps your team stay responsive, organized=
+, and consistent with prospects who have expressed interest or can otherwis=
+e be lawfully contacted.</p>
+<p>[Add ISA Support]</p>
+<p>What Our ISAs Help With</p>
+<p>	=E2=97=8F	Lead intake, qualification, and status updates.</p>
+<p>	=E2=97=8F	Follow-up on assigned and contactable seller inquiries.</p>
+<p>	=E2=97=8F	Appointment scheduling and calendar coordination.</p>
+<p>	=E2=97=8F	Re-engagement workflows where permitted and authorized.</p>
+<p>	=E2=97=8F	CRM hygiene, conversation notes, and task ownership.</p>
+<p>	=E2=97=8F	Handoff to the correct licensed agent or acquisitions profess=
+ional.</p>
+<p>	=E2=97=8F	Follow-up reporting and process feedback.</p>
+<p>Nobody Should Have to Guess Who Calls Next.</p>
+<p>Set your qualification criteria, escalation rules, owner assignments, an=
+d next-step expectations. We help keep the workflow organized so your close=
+rs receive useful context instead of disconnected contact records.</p>
+<p>[Build My Follow-Up Team]</p>
+<p></p>
+<p>H. MARKETING SUPPORT =E2=80=94 SERVICE PAGE</p>
+<p>URL: /solutions/real-estate-marketing-support<br>
+SEO title: Real Estate Marketing Support for Teams | Omnikom<br>
+Meta description: Managed real estate marketing assistance for listing prom=
+otion, campaign execution, content coordination, and routine marketing oper=
+ations.</p>
+<p>Keep Your Marketing Moving While Your Team Focuses on Clients.</p>
+<p>From listing announcements to campaign updates, real estate marketing re=
+quires consistent execution. Omnikom gives your team dependable support for=
+ the work behind your marketing calendar.</p>
+<p>[Get Marketing Support]</p>
+<p>Marketing Tasks We Can Support</p>
+<p>	=E2=97=8F	Listing and property marketing coordination.</p>
+<p>	=E2=97=8F	Approved social post production and scheduling.</p>
+<p>	=E2=97=8F	Email newsletters and campaign execution.</p>
+<p>	=E2=97=8F	Landing-page and website content updates.</p>
+<p>	=E2=97=8F	Property flyers, presentation assets, and marketing collatera=
+l.</p>
+<p>	=E2=97=8F	CRM campaign organization and lead-routing coordination.</p>
+<p>	=E2=97=8F	Routine reporting and task management.</p>
+<p>Your Brand. Your Approval. Our Execution.</p>
+<p>You provide the brand, messaging direction, required approvals, and acce=
+ss to the appropriate tools. We manage the agreed production tasks and deli=
+verables.</p>
+<p>[Add Marketing to My Team]</p>
+<p>Scope note: Paid advertising budgets, specialist production, on-site pho=
+tography/video, and other third-party costs are not automatically included.=
+ Deliverables are confirmed in the proposal.</p>
+<p></p>
+<p>I. TRANSACTION SUPPORT =E2=80=94 SERVICE PAGE</p>
+<p>URL: /solutions/transaction-coordination<br>
+SEO title: Real Estate Transaction Administration Support | Omnikom<br>
+Meta description: Help keep real estate transaction files, deadlines, paper=
+work, and status updates organized with managed administrative support unde=
+r brokerage oversight.</p>
+<p>More Organized Transactions. Less Administrative Drag.</p>
+<p>Once a property goes under contract, the details multiply. Omnikom helps=
+ your team keep assigned transaction and listing-administration tasks organ=
+ized while your licensed professionals stay responsible for advice, approva=
+ls, and the client relationship.</p>
+<p>[Explore Transaction Support]</p>
+<p>Administrative Support Can Include</p>
+<p>	=E2=97=8F	Opening and organizing transaction files.</p>
+<p>	=E2=97=8F	Tracking contract milestones and task checklists.</p>
+<p>	=E2=97=8F	Collecting and organizing documents through approved systems.=
+</p>
+<p>	=E2=97=8F	Coordinating administrative reminders and status updates.</p>
+<p>	=E2=97=8F	Scheduling permitted vendor and stakeholder appointments.</p>
+<p>	=E2=97=8F	Maintaining file notes and assigned workflow statuses.</p>
+<p>	=E2=97=8F	Escalating missing documents or deadlines to the responsible =
+professional.</p>
+<p>Support That Fits Your Brokerage=E2=80=99s Process.</p>
+<p>We work within the processes, systems, and approval requirements you est=
+ablish, with service availability and exact tasks determined by location an=
+d transaction type.</p>
+<p>[Include Transaction Support]</p>
+<p>Important: Omnikom does not provide licensed representation, negotiate t=
+erms, advise on pricing, interpret contracts, or deliver legal advice. Thos=
+e functions remain with appropriately licensed or authorized professionals.=
+</p>
+<p></p>
+<p>J. HOW IT WORKS =E2=80=94 FULL COPY</p>
+<p>URL: /how-it-works<br>
+SEO title: How Managed Real Estate Production Works | Omnikom<br>
+Meta description: Discover how Omnikom designs, onboards, manages, and repo=
+rts on your dedicated real estate production team while connecting with you=
+r existing systems.</p>
+<p>An Easier Way to Build the Team Behind Your Real Estate Business.</p>
+<p>From the first conversation to ongoing delivery, we make it clear who do=
+es what, how work is tracked, and how opportunities get back to your team.<=
+/p>
+<p>01 =E2=80=94 Tell Us What Your Business Needs</p>
+<p>We start with your goals, markets, operating process, existing staff, an=
+d where work is slowing down. More seller conversations? Better follow-up? =
+Marketing help? Transaction administration? We=E2=80=99ll identify the jobs=
+ that need to get done.</p>
+<p>02 =E2=80=94 Build Your Production Plan</p>
+<p>We recommend the right combination of dedicated callers, ISAs, and manag=
+ed specialist support. You receive a clear scope covering roles, hours or v=
+olume allowances where relevant, responsibilities, channels, systems, and r=
+eporting.</p>
+<p>03 =E2=80=94 Get Connected</p>
+<p>We align your approved prospecting data, scripts, calendars, CRM fields,=
+ handoff rules, and communication preferences. Your team continues using it=
+s existing CRM as the source of truth.</p>
+<p>04 =E2=80=94 Launch With Oversight</p>
+<p>Omnikom coordinates assigned staff and workflows, monitors quality, and =
+organizes activity against the agreed service standards.</p>
+<p>05 =E2=80=94 Review and Improve</p>
+<p>You receive reporting that helps you understand activity, opportunity qu=
+ality, follow-up status, and operational execution. We adjust the process a=
+s real campaign information becomes available.</p>
+<p>What Your Team Owns vs. What Omnikom Owns</p>
+<p>Omnikom manages: Its assigned people, agreed outreach and support work, =
+training, QA, reporting, and defined handoffs.</p>
+<p>Your business owns: Brand direction, contact permissions and approvals, =
+licensed real estate decisions, offers and negotiations, customer relations=
+hips, and closing transactions.</p>
+<p>[Build My Team]</p>
+<p></p>
+<p>K. WHO WE HELP =E2=80=94 OVERVIEW &amp; FOUR LANDING PAGES</p>
+<p>Overview /who-we-help</p>
+<p>SEO title: Real Estate Teams, Brokerages &amp; Investors | Omnikom</p>
+<p>Built for the Businesses Behind Real Estate Transactions.</p>
+<p>Whether you lead an agent team, manage a brokerage, source off-market ac=
+quisitions, or run a wholesaling company, your growth depends on a dependab=
+le operating process=E2=80=94not just occasional leads.</p>
+<p>[Let=E2=80=99s Build Your Team]</p>
+<p>Producing Real Estate Teams</p>
+<p>More prospecting consistency and organized lead follow-up without asking=
+ your agents to become a call center.<br>
+[See Team Solutions]</p>
+<p>Brokerages</p>
+<p>A coordinated support operation serving selected agents, offices, or mar=
+kets with defined lead routing and accountable workflows.<br>
+[See Brokerage Solutions]</p>
+<p>Investors &amp; Acquisition Teams</p>
+<p>Direct-to-owner prospecting and an organized follow-up process that supp=
+orts your existing acquisitions team.<br>
+[See Investor Solutions]</p>
+<p>Wholesalers</p>
+<p>A consistent outbound operation focused on qualifying owner interest and=
+ handing off relevant conversations to your acquisition professionals.<br>
+[See Wholesaler Solutions]</p>
+<p>Real Estate Teams /who-we-help/real-estate-teams</p>
+<p>SEO title: Production Support for Real Estate Teams | Omnikom</p>
+<p>Give Your Agents More Room to Produce.</p>
+<p>Your agents are at their best when they=E2=80=99re consulting with selle=
+rs, building relationships, and closing business=E2=80=94not chasing lists,=
+ managing callers, or handling every administrative detail.</p>
+<p>Omnikom helps established agent teams create a dedicated prospecting and=
+ support operation tailored to their market and follow-up capacity.</p>
+<p>What we can manage:</p>
+<p>	=E2=97=8F	Seller outreach and first conversations.</p>
+<p>	=E2=97=8F	ISA qualification and appointment coordination.</p>
+<p>	=E2=97=8F	Listing marketing requests and campaign tasks.</p>
+<p>	=E2=97=8F	Administrative transaction coordination.</p>
+<p>	=E2=97=8F	CRM status, handoffs, and team reporting.</p>
+<p>Build the support around your producing agents.</p>
+<p>[Build My Team]</p>
+<p>Brokerages /who-we-help/brokerages</p>
+<p>SEO title: Managed Production Teams for Brokerages | Omnikom</p>
+<p>Brokerage-Level Support. Without Building Another Department.</p>
+<p>Whether you=E2=80=99re supporting a high-performing team, several office=
+s, or a regional operation, Omnikom can organize the work behind seller acq=
+uisition and day-to-day production.</p>
+<p>Build a coordinated calling and follow-up process, connect it to your ex=
+isting brokerage systems, and add marketing or transaction administration w=
+here your team needs it.</p>
+<p>Keep control over: Agent assignments, brokerage policies, customer relat=
+ionships, lead routing, approvals, and licensed activities.</p>
+<p>Let us help with: Outreach execution, QA, lead documentation, follow-up =
+support, agreed marketing tasks, administrative coordination, and reporting=
+.</p>
+<p>[Discuss a Brokerage Team]</p>
+<p>Real Estate Investors /who-we-help/real-estate-investors</p>
+<p>SEO title: Off-Market Prospecting for Real Estate Investors | Omnikom</p=
+>
+<p>Build an Acquisition Pipeline Around Real Conversations.</p>
+<p>Finding off-market opportunities takes consistent prospecting and discip=
+lined follow-up. Omnikom helps investment businesses reach property owners,=
+ document relevant circumstances, and coordinate opportunities with their a=
+cquisition professionals.</p>
+<p>We support the outreach and operational work. Your qualified acquisition=
+ personnel handle underwriting, offers, negotiations, due diligence, and pu=
+rchases.</p>
+<p>[Build My Acquisition Team]</p>
+<p>Wholesalers /who-we-help/wholesalers</p>
+<p>SEO title: Cold Calling &amp; ISA Support for Wholesalers | Omnikom</p>
+<p>Keep Your Acquisitions Team Focused on Deals, Not Dialing.</p>
+<p>Your acquisition specialists need useful seller conversations and clean =
+follow-up histories=E2=80=94not another pile of unworked records.</p>
+<p>Omnikom provides managed property-owner outreach, qualification, lead st=
+atus tracking, and follow-up support tailored to your acquisition criteria =
+and lawful outreach channels.</p>
+<p>[Build My Prospecting Team]</p>
+<p></p>
+<p>L. PRICING =E2=80=94 CLIENT-FACING COPY ONLY</p>
+<p>URL: /pricing<br>
+SEO title: Real Estate Cold Calling &amp; Production Team Pricing | Omnikom=
+<br>
+Meta description: Start with a dedicated real estate cold caller or build a=
+ fully managed production team with ISA, marketing, and transaction support=
+. Get a clear proposal from Omnikom.</p>
+<p>Simple Ways to Build Your Real Estate Production Team.</p>
+<p>Start with dedicated prospecting or bring several functions together und=
+er one managed team. We=E2=80=99ll match the service to the way your busine=
+ss operates.</p>
+<p>Option 1 =E2=80=94 Dedicated Cold Calling</p>
+<p>From $1,299 per dedicated caller / month</p>
+<p>For teams that already have follow-up and closing capacity and want dedi=
+cated, professionally managed property-owner outreach.</p>
+<p>Included:</p>
+<p>	=E2=97=8F	Dedicated full-time real estate caller.</p>
+<p>	=E2=97=8F	Prospecting campaign setup and approved scripts.</p>
+<p>	=E2=97=8F	Prospecting data and skip tracing within the agreed allowance=
+.</p>
+<p>	=E2=97=8F	Appropriate calling technology.</p>
+<p>	=E2=97=8F	Call QA, supervision, and reporting.</p>
+<p>	=E2=97=8F	Documented leads and CRM handoff.</p>
+<p>[Hire a Caller]</p>
+<p>Option 2 =E2=80=94 Managed Production Team</p>
+<p>A complete team, tailored to your operation.</p>
+<p>For producing teams, brokerages, wholesalers, and investment companies t=
+hat need coordinated prospecting, follow-up, marketing execution, and trans=
+action administration.</p>
+<p>A typical starting configuration may include:</p>
+<p>	=E2=97=8F	Dedicated cold callers.</p>
+<p>	=E2=97=8F	A dedicated ISA for assigned follow-up.</p>
+<p>	=E2=97=8F	An agreed monthly allocation of marketing support.</p>
+<p>	=E2=97=8F	An agreed allowance of transaction administration.</p>
+<p>	=E2=97=8F	Campaign management, CRM coordination, QA, and reporting.</p>
+<p>[Get My Production Team Proposal]</p>
+<p>What=E2=80=99s the price? Your monthly proposal reflects the dedicated r=
+oles and defined specialist support your business needs. You=E2=80=99ll rec=
+eive the complete scope before committing.</p>
+<p>Why We Keep It Straightforward</p>
+<p>You shouldn=E2=80=99t need to piece together separate contracts for call=
+ing, training, dialers, lead management, and basic oversight. We define the=
+ service clearly and show you what=E2=80=99s included.</p>
+<p>Important implementation decision: The complete Production Team is delib=
+erately shown as tailored pricing until a public entry price and exact bund=
+le are approved. Do not invent or publish a Production Team price. The $1,2=
+99 caller rate is a proposed customer-facing rate; publish only after final=
+ approval. These are public-offer checks, not internal financial disclosure=
+s.</p>
+<p></p>
+<p>M. RESULTS / PROOF PAGE =E2=80=94 NO FABRICATED CLAIMS</p>
+<p>URL: /results<br>
+SEO title: Real Estate Prospecting Work &amp; Client Stories | Omnikom</p>
+<p>See How Our Work Supports Real Estate Production.</p>
+<p>Great support should be visible in the way opportunities are documented,=
+ responsibilities are handled, and the team stays organized.</p>
+<p>This page will feature approved examples of our work, including real cus=
+tomer stories, permitted call samples, and documented operational workflows=
+.</p>
+<p>Available evidence modules once approved:</p>
+<p>Client Story: Business type, challenge, services provided, actual timeli=
+ne, verified activity and outcomes, and client permission.<br>
+Call Sample: Authorized, appropriately redacted audio with jurisdiction/con=
+sent review, a short description of what makes the conversation useful.<br>
+Workflow Example: An anonymized seller lead with source, notes, status, nex=
+t action, and CRM destination.<br>
+Client Testimonial: Exact customer-approved wording, name/title/brand only =
+with permission.</p>
+<p>Before materials are approved, display instead:</p>
+<p>Want to See How Our Team Would Work With Yours?</p>
+<p>We=E2=80=99ll walk you through a practical example of our prospecting, q=
+ualification, handoff, and management process during a consultation.</p>
+<p>[Book a Production Call]</p>
+<p>Developer instruction: Never fill empty cards with invented outcomes, st=
+ock-person testimonials, generated voice clips presented as real calls, or =
+placeholder numbers. Hide unused testimonial grids until real assets exist.=
+</p>
+<p></p>
+<p>N. ABOUT =E2=80=94 FULL COPY</p>
+<p>URL: /about<br>
+SEO title: About Omnikom | Real Estate Production &amp; Prospecting<br>
+Meta description: Omnikom helps producing real estate businesses build and =
+manage the people and workflows behind prospecting, follow-up, marketing, a=
+nd transaction administration.</p>
+<p>Built for the Work That Keeps Real Estate Businesses Moving.</p>
+<p>Real estate is a relationship business. But behind every relationship is=
+ work that has to happen consistently: researching owners, making calls, fo=
+llowing up, scheduling, updating systems, preparing campaigns, and coordina=
+ting details.</p>
+<p>Omnikom exists to help producing real estate businesses get that work do=
+ne with dependable people, connected processes, and ongoing management.</p>
+<p>We started with hands-on outbound operations and seller prospecting. Tod=
+ay, our service approach brings together the people and support functions t=
+eams need to keep their production process organized.</p>
+<p>Our Approach</p>
+<p>Specialize in real estate. We understand the difference between a contac=
+t, a conversation, an interested seller, and a deal ready for your licensed=
+ team.</p>
+<p>Stay accountable for execution. We don=E2=80=99t simply introduce candid=
+ates and disappear. We support the operating process behind the assigned wo=
+rk.</p>
+<p>Work with what you already use. Your existing CRM, brokerage workflows, =
+calendars, and transaction systems remain central.</p>
+<p>Keep responsibilities clear. We manage assigned execution. Your business=
+ owns client relationships, licensed activities, and transactional decision=
+s.</p>
+<p>A Partner Behind Your Production Team</p>
+<p>Whether you=E2=80=99re running a growing brokerage or an established acq=
+uisition operation, the goal is the same: give your team dependable capacit=
+y and a clear way to keep work moving.</p>
+<p>[Build My Team]</p>
+<p>Optional proof strip, only after verification: =E2=80=9C4 years supporti=
+ng real estate outbound operations=E2=80=9D / =E2=80=9C100+ real estate pro=
+fessionals served.=E2=80=9D These are user-proposed historical claims and m=
+ust not be published without supporting records.</p>
+<p></p>
+<p>O. GET STARTED / CONTACT =E2=80=94 COMPLETE COPY &amp; FORM</p>
+<p>URL: /get-started<br>
+SEO title: Build Your Real Estate Production Team | Omnikom<br>
+Meta description: Tell Omnikom about your real estate business, target mark=
+ets, and staffing needs. Get a tailored plan for prospecting, ISA follow-up=
+, marketing, and transaction support.</p>
+<p>Let=E2=80=99s Build the Team Behind Your Next Stage of Production.</p>
+<p>Tell us where you operate, what your team does today, and what support w=
+ould make the biggest difference. We=E2=80=99ll help you identify the right=
+ starting configuration.</p>
+<p>Form heading: Tell Us About Your Business</p>
+<p>Form fields (visible):</p>
+<p>	1.	Full name (required)</p>
+<p>	2.	Work email (required)</p>
+<p>	3.	Phone number (required)</p>
+<p>	4.	Company / team name (required)</p>
+<p>	5.	Business type (required): Real Estate Team / Brokerage / Real Estate=
+ Investor / Wholesaler / Acquisition Company / Other</p>
+<p>	6.	Primary market(s), including state and counties (required)</p>
+<p>	7.	What support are you looking for? (required, multi-select): Cold Cal=
+ling / ISA &amp; Follow-Up / Marketing / Transaction Administration / A Man=
+aged Production Team / Not Sure Yet</p>
+<p>	8.	How many dedicated callers are you considering? (optional): 1 / 2=E2=
+=80=933 / 4=E2=80=935 / 6=E2=80=938 / 9+ / Not Sure</p>
+<p>	9.	What CRM or operating system do you use? (optional)</p>
+<p>	10.	Tell us your biggest production challenge (optional, free text)</p>
+<p>	11.	Preferred contact method (optional): Email / Phone</p>
+<p>	12.	Consent checkbox (required for the communications proposed in the c=
+onsent language), with a specific, approved disclosure and link to Privacy =
+Policy. Do not bundle broad marketing consent into a mandatory service inqu=
+iry checkbox without counsel review.</p>
+<p>Submit button: Build My Team</p>
+<p>Consent placeholder: [INSERT LEGAL-APPROVED CONTACT/PRIVACY CONSENT TEXT=
+] =E2=80=94 no invented TCPA or SMS consent language.</p>
+<p>Success state:</p>
+<p>Thanks=E2=80=94Your Request Is In.</p>
+<p>We=E2=80=99ve received your information. Our team will review your busin=
+ess needs and contact you through your selected method to discuss the next =
+steps.</p>
+<p>[Return to Home]</p>
+<p>Optional booking step: After successful form submission, show a calendar=
+ embed for a production consultation, if an approved scheduling tool is con=
+nected. Do not claim a guaranteed response time unless operationally suppor=
+ted.</p>
+<p></p>
+<p>P. FAQ =E2=80=94 PUBLIC ANSWERS</p>
+<p>URL: /faq<br>
+SEO title: Real Estate Production Team FAQs | Omnikom</p>
+<p>What exactly does Omnikom do?</p>
+<p>We provide and manage the people and workflows behind real estate prospe=
+cting and operations. That can include dedicated cold callers, ISA follow-u=
+p, marketing execution, transaction administration, campaign management, an=
+d CRM-connected reporting.</p>
+<p>Are your people dedicated to our business?</p>
+<p>Dedicated callers and other dedicated roles are assigned to the customer=
+ according to the agreed scope. Some specialist support=E2=80=94such as mar=
+keting or transaction administration=E2=80=94may be provided as a defined m=
+anaged service rather than a full-time dedicated hire. We make that distinc=
+tion clear in every proposal.</p>
+<p>Can we start with one caller?</p>
+<p>Yes. You can start with dedicated calling capacity and add more callers =
+or operational support as your needs change.</p>
+<p>Do we have to purchase a complete Production Team?</p>
+<p>No. Some clients need prospecting only. Others need a coordinated combin=
+ation of prospecting, follow-up, marketing, and transaction administration.=
+ We=E2=80=99ll recommend the right scope for your existing team.</p>
+<p>Do you provide lead lists and a dialer?</p>
+<p>Our dedicated calling service includes prospecting infrastructure and an=
+ agreed data allowance. The exact data sources, record volume, calling conf=
+iguration, and screening requirements are defined for each campaign.</p>
+<p>Can you work inside our CRM?</p>
+<p>Yes, subject to the capabilities of your software and agreed permissions=
+. We can set up appropriate handoffs and workflows while your CRM remains y=
+our system of record. Omnikom is not a replacement CRM.</p>
+<p>Do you cover the entire United States?</p>
+<p>We support campaigns in Eastern, Central, Mountain, and Pacific markets,=
+ subject to service availability and the applicable state and federal requi=
+rements. Calling schedules are planned around the recipient=E2=80=99s local=
+ time and the approved campaign.</p>
+<p>Do you guarantee qualified seller leads or closings?</p>
+<p>No provider can responsibly guarantee how many homeowners will want to s=
+ell or how many transactions will close. We commit to the agreed service, m=
+anagement, quality processes, and reporting. Actual results depend on marke=
+t conditions, target data, outreach eligibility, qualification criteria, an=
+d your team=E2=80=99s follow-up and closing performance.</p>
+<p>What counts as a qualified seller opportunity?</p>
+<p>We define it with you before launch. Typically, it is an owner conversat=
+ion containing relevant information about selling interest and fit with you=
+r criteria, documented with an appropriate next step. A dial attempt or una=
+nswered call is not a qualified opportunity.</p>
+<p>Will your callers work only in our counties?</p>
+<p>We can assign your dedicated team to the approved markets you choose. A =
+dedicated caller does not automatically grant geographic exclusivity for an=
+ entire county, and that distinction is addressed in the service agreement.=
+</p>
+<p>Can you support listing marketing and transaction coordination?</p>
+<p>Yes, through agreed marketing and administrative support scopes. Your li=
+censed professionals and brokerage remain responsible for regulated activit=
+ies, transaction approvals, and legal questions.</p>
+<p>Can you provide a full acquisitions or brokerage support team?</p>
+<p>Yes. We=E2=80=99ll review the roles you need, what your current staff ha=
+ndles, and how handoffs should work before preparing a managed Production T=
+eam proposal.</p>
+<p>How quickly can we get started?</p>
+<p>That depends on the required team, approved market data, CRM access, onb=
+oarding, and compliance review. We will give you a realistic launch plan du=
+ring the consultation rather than promise an unsupported start date.</p>
+<p>What if we need more callers or support later?</p>
+<p>We can review additional capacity and related service functions as your =
+campaigns and operational needs change. Expansion is subject to staffing, s=
+ervice availability, and an agreed scope.</p>
+<p>Do you handle contracts and real estate negotiations?</p>
+<p>No. Omnikom provides operational and administrative assistance. Licensed=
+ brokerage services, legal advice, price recommendations, contract interpre=
+tation, and negotiations remain with appropriately authorized professionals=
+.</p>
+<p>Is there a setup fee or minimum commitment?</p>
+<p>Your proposal will clearly state applicable pricing, scope, onboarding r=
+equirements, term, and cancellation provisions. Do not publish blanket =E2=
+=80=9Cno setup fee,=E2=80=9D =E2=80=9Ccancel anytime,=E2=80=9D or =E2=80=9C=
+no minimum=E2=80=9D promises until commercial terms are approved.</p>
+<p>What about privacy and compliance?</p>
+<p>We plan campaigns around approved data sources, contact rules, opt-outs,=
+ and applicable restrictions. Some channels and records require additional =
+permissions or review. Customers also have responsibilities for lawful data=
+ use, contact authorization, and licensed activity. Exact compliance proced=
+ures are confirmed during onboarding.</p>
+<p></p>
+<p>Q. SHORT-FORM AD / CTA COPY FOR WEBSITE REUSE</p>
+<p>Hero alternates (choose one primary on the live site)</p>
+<p>Option A =E2=80=94 recommended<br>
+Your Real Estate Production Department. Fully Managed.<br>
+Dedicated people and connected processes for prospecting, follow-up, market=
+ing, and transaction administration.</p>
+<p>Option B =E2=80=94 team-first<br>
+Your Team Closes Deals. We Help Keep the Pipeline Moving.<br>
+Experienced callers, ISAs, and operational specialists built around the way=
+ your real estate business works.</p>
+<p>Option C =E2=80=94 pain-first<br>
+Stop Managing Five Different Vendors to Run One Real Estate Business.<br>
+Bring seller prospecting, lead follow-up, marketing execution, and transact=
+ion support together with Omnikom.</p>
+<p>Short banners</p>
+<p>	=E2=97=8F	More seller conversations. Less operational overhead.</p>
+<p>	=E2=97=8F	The people behind your next stage of production.</p>
+<p>	=E2=97=8F	One managed partner for the work around every deal.</p>
+<p>	=E2=97=8F	Dedicated prospecting. Connected follow-up. Organized operati=
+ons.</p>
+<p>	=E2=97=8F	Build the support team your producers deserve.</p>
+<p>CTA inventory</p>
+<p>Primary: Build My Team<br>
+Secondary: Book a Production Call<br>
+Service: Hire a Caller / Add ISA Support / Get Marketing Support / Explore =
+Transaction Support<br>
+Educational: See How It Works / Explore Solutions / Who We Help</p>
+<p>Do not use =E2=80=9CGet Guaranteed Deals,=E2=80=9D =E2=80=9CInstant Sell=
+ers,=E2=80=9D =E2=80=9CHire in 24 Hours,=E2=80=9D or other promises unsuppo=
+rted by actual capabilities.</p>
+<p></p>
+<p>R. DESIGN, UX, AND TECHNICAL HANDOFF</p>
+<p>Desired style</p>
+<p>	=E2=97=8F	Contemporary, warm, professional, premium but accessible.</p>
+<p>	=E2=97=8F	People-first and operationally credible, inspired by the clar=
+ity of modern managed-talent brands without borrowing another site=E2=80=99=
+s proprietary copy, imagery, logos, layouts, or testimonials.</p>
+<p>	=E2=97=8F	Clean typography, generous white space, real role-based visua=
+ls, understated charts/flow diagrams and crisp CTAs.</p>
+<p>	=E2=97=8F	Preserve Omnikom=E2=80=99s existing brand identity where suit=
+able; refine the existing site rather than changing company name.</p>
+<p>	=E2=97=8F	Avoid heavy AI branding. AI and automation can be described a=
+s support capabilities where helpful, not the offer the customer is purchas=
+ing.</p>
+<p>Home page section order</p>
+<p>	1.	Hero: positioning, offer, two CTAs.</p>
+<p>	2.	Real estate operational problem.</p>
+<p>	3.	Four connected service cards.</p>
+<p>	4.	Production Team flagship offer.</p>
+<p>	5.	Dedicated calling entry offer.</p>
+<p>	6.	Why Omnikom: management and integration.</p>
+<p>	7.	Who We Help by customer type.</p>
+<p>	8.	How It Works.</p>
+<p>	9.	Reporting/CRM ownership.</p>
+<p>	10.	Verified results (only when available).</p>
+<p>	11.	Final CTA + FAQ teaser + footer.</p>
+<p>Main conversion behavior</p>
+<p>	=E2=97=8F	Build My Team, Book a Production Call, and service CTAs route=
+ to /get-started (optionally preselect the relevant service through query p=
+arameters, e.g. ?service=3Dproduction-team).</p>
+<p>	=E2=97=8F	CTA persistence: header CTA on desktop and mobile; mobile sti=
+cky CTA if visually appropriate.</p>
+<p>	=E2=97=8F	Progressive forms: keep fields easy, mark required vs. option=
+al, validate inputs, avoid spam, show a useful success state.</p>
+<p>	=E2=97=8F	Capture UTM source/medium/campaign and page source without di=
+splaying these fields to customers.</p>
+<p>	=E2=97=8F	Route notifications to the approved sales inbox/CRM after con=
+sent-aware form submission. Do not hardcode a personal email address or API=
+ keys in source code.</p>
+<p>	=E2=97=8F	Calendar scheduling can be embedded following submission when=
+ a sanctioned provider is available.</p>
+<p>	=E2=97=8F	No chat widget that pretends to be a human team member; clear=
+ly label any automated assistant if installed.</p>
+<p>CMS / editing requirements</p>
+<p>	=E2=97=8F	Editable page titles, section copy, service cards, FAQs, proo=
+f assets, CTA labels, meta titles/descriptions, slugs and redirects.</p>
+<p>	=E2=97=8F	Reusable service card, testimonial (approval-gated), FAQ acco=
+rdion, CTA band, role block, and customer-type card components.</p>
+<p>	=E2=97=8F	A results publishing workflow requiring approval for testimon=
+ial, recording, client logo, client identity and case-study claims.</p>
+<p>	=E2=97=8F	An admin-facing setting to hide or show approved public prici=
+ng without code edits.</p>
+<p>SEO requirements</p>
+<p>	=E2=97=8F	Use the H1 and meta descriptions specified above; don=E2=80=
+=99t duplicate H1 per page.</p>
+<p>	=E2=97=8F	Unique title/meta for each service and buyer landing page.</p=
+>
+<p>	=E2=97=8F	Internal-link service pages to Production Team; buyer pages t=
+o relevant solutions; all lead to Get Started.</p>
+<p>	=E2=97=8F	Human-readable routes and proper canonical URLs.</p>
+<p>	=E2=97=8F	Implement valid Organization, Service, BreadcrumbList, and re=
+levant FAQPage structured data only where supported and consistent with act=
+ually visible content; don=E2=80=99t fabricate reviews or review ratings.</=
+p>
+<p>	=E2=97=8F	Optimize page speed, mobile layout, keyboard navigation, cont=
+rast, accessible labels, and image alt text.</p>
+<p>	=E2=97=8F	Redirect any replaced existing Omnikom.io URLs to the closest=
+ relevant new page after auditing incoming links. Do not blindly redirect e=
+very old route to Home.</p>
+<p>	=E2=97=8F	Avoid publishing old multi-industry positioning under the new=
+ real-estate-only navigation. Preserve content only if deliberately kept as=
+ an accessible legacy section.</p>
+<p>Footer copy</p>
+<p>OMNIKOM<br>
+Your Real Estate Production Department. Fully Managed.</p>
+<p>Managed seller prospecting, ISA follow-up, marketing support, and admini=
+strative transaction coordination for U.S. real estate businesses.</p>
+<p>Links: Solutions =C2=B7 How It Works =C2=B7 Who We Help =C2=B7 Pricing =
+=C2=B7 About =C2=B7 Get Started =C2=B7 FAQ =C2=B7 Privacy =C2=B7 Terms<br>
+Contact: [INSERT VERIFIED COMPANY EMAIL]<br>
+Phone: [INSERT VERIFIED BUSINESS PHONE]<br>
+Business address, if published: [INSERT VERIFIED LEGAL BUSINESS ADDRESS]<br=
+>
+Copyright: =C2=A9 [DYNAMIC YEAR] Omnikom. All rights reserved.</p>
+<p>Omnikom provides operational support services. Licensed real estate acti=
+vities, legal services, and transactions remain the responsibility of the a=
+ppropriate licensed or authorized professionals.</p>
+<p></p>
+<p>S. PUBLISHING CHECKLIST =E2=80=94 REQUIRED BEFORE GOING LIVE</p>
+<p>These are publication/accuracy safeguards, NOT internal financial disclo=
+sures.</p>
+<p>	<img alt=3D"Attachment.png">	Approve customer-facing prices: Confirm $1=
+,299 dedicated caller rate; decide whether to publish a Production Team ent=
+ry price or keep tailored proposals. Do not publish an unapproved Productio=
+n Team price.</p>
+<p>	<img alt=3D"Attachment.png">	Approve what is included: Caller full-time=
+ schedule and holidays; included data allowance and refresh rules; skip-tra=
+cing quality standard; dialer and permissible usage; QA cadence; reporting =
+frequency; CRM integration scope; special service boundaries.</p>
+<p>	<img alt=3D"Attachment.png">	Approve Pod capacities: Dedicated vs. mana=
+ged/shared support; marketing tasks/allowances; eligible transaction-admini=
+stration files; precise ISA responsibilities; escalation and turnaround com=
+mitments. Don=E2=80=99t imply unlimited support.</p>
+<p>	<img alt=3D"Attachment.png">	Approve historic</p>
+</div>
+</div><br></div><div><br><div class=3D"gmail_quote gmail_quote_container"><=
+div dir=3D"ltr" class=3D"gmail_attr">On Mon, 23 Nov 2026 at 5:34=E2=80=AFAM=
+ Dave Hany &lt;<a href=3D"mailto:dave@omnikom.io">dave@omnikom.io</a>&gt; w=
+rote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0p=
+x 0.8ex;border-left-width:1px;border-left-style:solid;padding-left:1ex;bord=
+er-left-color:rgb(204,204,204)"><div dir=3D"ltr"><br></div><br><div class=
+=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 23, 2026=
+ at 5:25=E2=80=AFAM Dave Hany &lt;<a href=3D"mailto:dave@omnikom.io" target=
+=3D"_blank">dave@omnikom.io</a>&gt; wrote:<br></div><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-l=
+eft-style:solid;padding-left:1ex;border-left-color:rgb(204,204,204)"><div d=
+ir=3D"ltr"><br></div>
+</blockquote></div>
+</blockquote></div></div>
+
+--000000000000e27cec0660fc5a7a--

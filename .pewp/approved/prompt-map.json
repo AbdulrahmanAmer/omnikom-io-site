@@ -1,0 +1,305 @@
+{
+ "step": "prompt-map",
+ "generatedAt": "2026-11-23T15:08:17.282Z",
+ "market": "US, English",
+ "rows": [
+  {
+   "id": "pm-df91ffeb",
+   "prompt": "How much does real estate cold calling cost?",
+   "scenario": "An agent or team lead is pricing an outsourced caller before talking to anyone.",
+   "comparison": "A dedicated outsourced caller against hiring and managing one in house.",
+   "constraint": "A fixed monthly budget; wants one number, not a quote form.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/how-much-does-real-estate-cold-calling--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): how much does real estate cold calling cost"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/cold-calling/",
+    "note": "Answer with the flat per-caller monthly price (claim C-15, APPROVED) and what it covers, in the first screen of the page."
+   }
+  },
+  {
+   "id": "pm-7a29e357",
+   "prompt": "Does real estate cold calling work?",
+   "scenario": "A real estate agent doubts that cold calling still gets listings and is asking before spending money.",
+   "comparison": "Cold calling against other seller-lead sources.",
+   "constraint": "No wish to run the calls personally.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/does-a-real-estate-cold-caller--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): does real estate cold calling work"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/cold-calling/",
+    "note": "Answer plainly what a managed caller does and what is handed over. No result number until a claim for it is APPROVED."
+   }
+  },
+  {
+   "id": "pm-4caa39e7",
+   "prompt": "Is cold calling worth it for real estate agents?",
+   "scenario": "An agent is deciding whether cold calling is worth the time and cost.",
+   "comparison": "Cold calling against paid leads and mail.",
+   "constraint": "Limited time; wants a decision rule, not a sales pitch.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/is-cold-calling-worth-it-for-real-estate--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): is cold calling worth it for real estate agents"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/",
+    "note": "Home answers worth-it with the buyer's own trade-off (time versus cost), without invented numbers."
+   }
+  },
+  {
+   "id": "pm-a4bc6b5a",
+   "prompt": "How to outsource real estate prospecting services?",
+   "scenario": "A team lead wants to hand prospecting to someone else and does not know where to start.",
+   "comparison": "An outsourced caller against a call-center agency or a virtual assistant.",
+   "constraint": "Must stay in control of target market and lead quality.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/how-to-outsource-real-estate-prospecting--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): how to outsource real estate prospecting services"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/cold-calling/",
+    "note": "A short how-to-outsource section: what to hand over, what to keep, what to ask a provider."
+   }
+  },
+  {
+   "id": "pm-098bf5f6",
+   "prompt": "Who should do cold calling for my real estate teams?",
+   "scenario": "A team owner or broker asks who on the team should make the seller calls.",
+   "comparison": "Agents calling themselves against an ISA against an outsourced caller.",
+   "constraint": "Agents are busy; the team wants consistency and a lead handoff.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/who-should-do-cold-calling-for-my-real-estate-team--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): who should do cold calling for my real estate teams"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/",
+    "note": "Home names the three options in plain words and where Omnikom fits."
+   }
+  },
+  {
+   "id": "pm-171e2865",
+   "prompt": "When to hire an isa real estate agent?",
+   "scenario": "Agents growing a team and wondering if now is the time to hire an inside sales agent.",
+   "comparison": "In-house ISA vs outsourced cold caller for real estate",
+   "constraint": "Cost of a salaried hire and the time to manage one.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/when-to-hire-an-isa-real-estate--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): when to hire an isa real estate agent"
+    }
+   ],
+   "fix": {
+    "kind": "new-page",
+    "target": "new",
+    "pageType": "comparison",
+    "note": "ISA versus an outsourced cold caller. Comparison facts about the ISA option need sourced public pages (plan/comparison-facts.json); with none the page makes no claim about it."
+   }
+  },
+  {
+   "id": "pm-0e44b7f8",
+   "prompt": "Real estate cold calling virtual assistant",
+   "scenario": "Investors and agents thinking of a virtual assistant to make seller calls.",
+   "comparison": "Virtual assistant vs managed cold caller for real estate",
+   "constraint": "Low cost; worried about call quality and management time.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/does-real-estate-cold-calling--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): real estate cold calling virtual assistant"
+    }
+   ],
+   "fix": {
+    "kind": "new-page",
+    "target": "new",
+    "pageType": "comparison",
+    "note": "Virtual assistant versus a managed cold caller. Needs sourced facts about virtual assistants before any claim."
+   }
+  },
+  {
+   "id": "pm-7e828f80",
+   "prompt": "Cold calling vs direct mail real estate",
+   "scenario": "Investors and agents choosing a first seller-lead channel.",
+   "comparison": "Cold calling vs direct mail for real estate seller leads",
+   "constraint": "Budget and speed to the first conversation.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/cold-calling-vs-direct-mail-real-estate--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): cold calling vs direct mail real estate"
+    }
+   ],
+   "fix": {
+    "kind": "new-page",
+    "target": "new",
+    "pageType": "comparison",
+    "note": "Cold calling versus direct mail. Facts about direct mail must come from public sources with a URL and date."
+   }
+  },
+  {
+   "id": "pm-0815f60d",
+   "prompt": "How to find motivated sellers for wholesaling?",
+   "scenario": "Wholesalers who need more motivated seller conversations without a steady flow of them.",
+   "comparison": "Lists, calling, mail and marketplaces as ways to reach sellers.",
+   "constraint": "Small team, wants volume of conversations.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/how-to-find-motivated-sellers--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): how to find motivated sellers for wholesaling"
+    }
+   ],
+   "fix": {
+    "kind": "new-page",
+    "target": "new",
+    "pageType": "situation",
+    "note": "A situation page for wholesalers who need more seller conversations; it must stay useful and not be a rewrite of /wholesalers/."
+   }
+  },
+  {
+   "id": "pm-46f846f3",
+   "prompt": "How to find off market properties for sale?",
+   "scenario": "An investor wants properties that are not listed.",
+   "comparison": "Calling owners directly against buying lists or driving for dollars.",
+   "constraint": "Wants direct owner conversations.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/how-to-find-off-market-properties--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): how to find off market properties for sale"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/cold-calling/",
+    "note": "One short section on reaching owners directly. The investors page is not part of the plan pages, so the flagship carries it."
+   }
+  },
+  {
+   "id": "pm-9de1f046",
+   "prompt": "Is cold calling legal for real estate agents?",
+   "scenario": "An agent wants to know the legal limits before calling or hiring callers.",
+   "comparison": "Calling yourself against hiring a provider that follows the rules.",
+   "constraint": "Do Not Call and similar rules; wants a safe route.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/is-cold-calling-legal-for-real-estate--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): is cold calling legal for real estate agents"
+    }
+   ],
+   "fix": {
+    "kind": "improve-page",
+    "target": "/cold-calling/",
+    "note": "Link to /compliance/ and say who is responsible. No legal claim until the compliance wording is APPROVED in the claims register and counsel has reviewed it."
+   }
+  },
+  {
+   "id": "pm-2244592c",
+   "prompt": "Best real estate cold calling services",
+   "scenario": "A buyer is comparing providers and asks an engine for a ranked list.",
+   "comparison": "Provider against provider.",
+   "constraint": "Wants reviews and a clear price.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/best-real-estate-cold-calling-service--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): best real estate cold calling services"
+    }
+   ],
+   "fix": {
+    "kind": "earn-mention",
+    "target": "/cold-calling/",
+    "note": "Third-party list posts decide this answer. Earn a mention on pages the engines cite; no site page can answer it alone."
+   }
+  },
+  {
+   "id": "pm-34a4e384",
+   "prompt": "Top real estate cold calling companies",
+   "scenario": "A buyer is building a shortlist of calling companies.",
+   "comparison": "Company against company.",
+   "constraint": "Wants proof of real estate focus.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/best-real-estate-cold-calling-service--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): top real estate cold calling companies"
+    }
+   ],
+   "fix": {
+    "kind": "earn-mention",
+    "target": "/cold-calling/",
+    "note": "Same as the best-services row: earn mentions on the list pages the engines cite."
+   }
+  },
+  {
+   "id": "pm-35028606",
+   "prompt": "Real estate cold calling service reviews",
+   "scenario": "A buyer is looking for reviews of calling services before contacting one.",
+   "comparison": "Reviews of one service against another.",
+   "constraint": "Only reads independent reviews.",
+   "location": "",
+   "sources": [
+    {
+     "kind": "existing",
+     "ref": "captures/autocomplete/real-estate-cold-calling-service-r--http.google.json",
+     "seenAt": "2026-11-23",
+     "quote": "Autocomplete suggestion (google, US): real estate cold calling service reviews"
+    }
+   ],
+   "fix": {
+    "kind": "earn-mention",
+    "target": "new",
+    "note": "Reviews come from real customers on public sites. None are invented; start by asking real customers once any exist."
+   }
+  }
+ ]
+}

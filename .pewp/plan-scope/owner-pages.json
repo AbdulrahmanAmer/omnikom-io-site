@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "note": "Owner scope for the omnikom.io relaunch: the 17-page working list from doc/build/content-contract.md (owner rulings 2026-11-23). Read by apply-owner-scope.mjs. Written by wave A3 on 2026-11-23. Titles and descriptions are the CEO wording (doc-conflicts.md row 7 picks); null means the CEO docs give none (a gap the owner or the content agent fills; nothing is invented here).",
+ "clusterPins": [
+  {
+   "id": "c-cold-callers-for-real-estate",
+   "targetPage": "/cold-calling/",
+   "intent": "commercial",
+   "reason": "The only research cluster backed by demand evidence for a buyer of the managed service: Bing autocomplete T1, and the SERP for 'hire real estate cold caller' is five service pages (doc-conflicts row 3). The machine labelled it informational and would have put it at /guides/cold-callers-for-real-estate/; the owner list puts the flagship service page at /cold-calling/. Pinning a path and the commercial intent is the PEWP-native way to say so (targets.json targetPage). Re-sign targets."
+  }
+ ],
+ "cluster_scope_dropped": "The other 11 research clusters (scripts, tips, techniques, strategies, success rate, job-seeker, virtual assistant, skip tracing, AI) are outside the launch scope: doc-conflicts row 8 and the 17-page list. They stay in plan-scope/targets.machine.json for a later phase.",
+ "overlay": {
+  "/": {
+   "title": "Dedicated Real Estate Cold Callers & Managed Prospecting | Omnikom",
+   "metaDescription": "Build your real estate seller pipeline with dedicated cold callers. Omnikom manages calling, data, dialer, coaching, QA, and qualified lead handoff. From $1,299/month.",
+   "h1": "Your Real Estate Growth Team. Built and Managed for You.",
+   "src": "v2 section 05 (title, meta); owner ruling 2026-11-23 15:44 (H1)",
+   "outline": [
+    "The Best Opportunities Usually Start With a Conversation.",
+    "Find the Right Seller Conversations. Leave the Calling to Us.",
+    "Your Team Starts With Three Simple Steps.",
+    "We Handle Prospecting. You Handle the Deals.",
+    "Common Questions",
+    "Make Seller Prospecting One Less Thing You Have to Manage."
+   ],
+   "outlineExcluded": {
+    "One Dedicated Caller. An Entire Operation Behind Them.": "inclusions list rests on C-03/C-05/C-06/C-07 (PROPOSED), hidden in production",
+    "See the People. Hear the Work.": "call samples C-12 (PROPOSED, no assets)",
+    "Simple Pricing. Full-Time Prospecting. Everything Included.": "price C-15 (PROPOSED)",
+    "A Caller Makes the Calls. Omnikom Makes the Operation Work.": "inclusions claims, same reason as the second heading"
+   },
+   "wordRange": {
+    "min": 830,
+    "max": 1570,
+    "source": "owner scope: the CEO home copy measured 1045 words (v2 lines 190-367); min is 80% of that, max 150%. A guess, not SERP depth data"
+   }
+  },
+  "/cold-calling/": {
+   "title": "Real Estate Cold Calling Services | Dedicated Callers | Omnikom",
+   "metaDescription": "Hire full-time dedicated real estate cold callers with prospect data, multiline dialer, QA, management, and lead handoff included. $1,299 per caller/month.",
+   "h1": "More Seller Conversations. Without Building a Call Center.",
+   "src": "v2 section 06",
+   "outline": [
+    "Cold Calling Built for Real Estate, Not General Telemarketing.",
+    "Your Campaign. Your Criteria.",
+    "Built for Different Real Estate Models.",
+    "The Next Step Is Yours."
+   ],
+   "outlineExcluded": {
+    "Every Caller Comes With the Operation.": "inclusions list rests on PROPOSED claims, hidden in production",
+    "Start With One Caller. Add Capacity as You Grow.": "price C-15 (PROPOSED)"
+   },
+   "wordRange": {
+    "min": 370,
+    "max": 700,
+    "source": "owner scope: the CEO flagship copy measured 467 words (v2 lines 369-445); min is 80% of that. UNPROVEN: no SERP depth data, and 467 words may be thin against the pages that rank"
+   }
+  }
+ },
+ "pages": [
+  {
+   "path": "/",
+   "id": "home",
+   "cluster": null,
+   "title": "Dedicated Real Estate Cold Callers & Managed Prospecting | Omnikom",
+   "noindex": false,
+   "src": "v2 05",
+   "why": null
+  },
+  {
+   "path": "/cold-calling/",
+   "id": "cold-calling",
+   "cluster": "c-cold-callers-for-real-estate",
+   "title": "Real Estate Cold Calling Services | Dedicated Callers | Omnikom",
+   "noindex": false,
+   "src": "v2 06",
+   "why": null
+  },
+  {
+   "path": "/real-estate-agents/",
+   "title": "Real Estate Cold Calling for Agents | Omnikom",
+   "metaDescription": "Dedicated cold callers for real estate agents who want to reach property owners, identify potential sellers and spend more time listing and closing.",
+   "noindex": false,
+   "src": "v2 11A",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3: v2's four audience pages). Not tied to a search cluster: no autocomplete suggestion or SERP exists for this phrasing (NOT MEASURED), so it rests on the CEO docs."
+  },
+  {
+   "path": "/brokerages-teams/",
+   "title": "Brokerage & Real Estate Team Cold Calling | Omnikom",
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 11B",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3). Not tied to a search cluster: NOT MEASURED, rests on the CEO docs. The CEO docs give no meta description: a gap."
+  },
+  {
+   "path": "/wholesalers/",
+   "title": "Dedicated Cold Callers for Real Estate Wholesalers | Omnikom",
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 11C",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3). Not tied to a search cluster: NOT MEASURED, rests on the CEO docs. No meta description in the CEO docs: a gap."
+  },
+  {
+   "path": "/real-estate-investors/",
+   "title": "Cold Calling for Real Estate Investors | Omnikom",
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 11D",
+   "why": "Audience page from the owner's 17-page list (doc-conflicts row 3). Not tied to a search cluster: NOT MEASURED, rests on the CEO docs. No meta description in the CEO docs: a gap."
+  },
+  {
+   "path": "/pricing/",
+   "title": "Real Estate Cold Calling Pricing | $1,299 Per Caller | Omnikom",
+   "metaDescription": "One clear monthly price for dedicated, fully managed real estate cold callers. Explore what's included with each $1,299-per-month Omnikom calling seat.",
+   "noindex": false,
+   "src": "v1 8 (doc-conflicts row 7). Price in title and meta only once C-15 is APPROVED",
+   "why": "Pricing page from the owner's 17-page list. Commercial page for the product itself; no separate search cluster. Price wording waits for claims-register C-15."
+  },
+  {
+   "path": "/how-it-works/",
+   "title": "How Omnikom Real Estate Cold Calling Works | Dedicated Caller & Lead Handoff",
+   "metaDescription": "See how Omnikom builds and manages your real estate cold calling operation, from target data and experienced callers to quality checks and qualified seller lead delivery.",
+   "noindex": false,
+   "src": "v1 7 (doc-conflicts row 7)",
+   "why": "Process page from the owner's 17-page list; the live site has /how-it-works. No separate search cluster."
+  },
+  {
+   "path": "/case-studies/",
+   "title": "Real Estate Cold Calling Results & Call Samples | Omnikom",
+   "metaDescription": "Explore real examples of how Omnikom documents seller conversations, manages cold calling quality, and supports real estate teams. Verified results published with context.",
+   "noindex": true,
+   "src": "v1 9 (doc-conflicts rows 1, 7)",
+   "why": "NOINDEX until real proof exists (claims C-12, C-13 have no assets). Do not put this URL in sitemap.xml while noindex. Nav label: Results."
+  },
+  {
+   "path": "/contact/",
+   "title": "Hire a Dedicated Real Estate Cold Caller | Omnikom",
+   "metaDescription": "Tell Omnikom your real estate market and how many dedicated cold callers you need. Get started with a fully managed outbound calling operation.",
+   "noindex": false,
+   "src": "v1 11 (doc-conflicts rows 2, 7)",
+   "why": "The one lead-form URL (doc-conflicts row 2). Conversion page; the live site has /contact."
+  },
+  {
+   "path": "/thank-you/",
+   "title": null,
+   "metaDescription": null,
+   "noindex": true,
+   "src": "v2 13 (doc-conflicts row 2)",
+   "why": "NOINDEX conversion confirmation. Must stay out of sitemap.xml."
+  },
+  {
+   "path": "/about/",
+   "title": "About Omnikom | Managed Real Estate Prospecting Teams",
+   "metaDescription": "Learn why Omnikom makes real estate cold calling simpler: dedicated callers, prospecting data, quality assurance, and structured seller lead handoff under one managed service.",
+   "noindex": false,
+   "src": "title v2 12 (row 7); meta v1 10 (v2 has none)",
+   "why": "Company page from the owner's 17-page list; the live site has /about. No separate search cluster."
+  },
+  {
+   "path": "/faq/",
+   "title": null,
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 14 (doc-conflicts row 9)",
+   "why": "Answer library from the owner's 17-page list. People Also Ask and AI-answer captures were not done, so the search value is UNPROVEN. No title or meta in the CEO docs: a gap."
+  },
+  {
+   "path": "/privacy/",
+   "title": null,
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 04 (row 10)",
+   "why": "Legal page from the owner's 17-page list; the live site has /privacy. Indexing as counsel instructs."
+  },
+  {
+   "path": "/terms/",
+   "title": null,
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 04 (row 10)",
+   "why": "Legal page from the owner's 17-page list; the live site has /terms. Indexing as counsel instructs."
+  },
+  {
+   "path": "/cookies/",
+   "title": null,
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v2 04 (row 10)",
+   "why": "Legal page from the owner's 17-page list; the live site has /cookies. Indexing as counsel instructs."
+  },
+  {
+   "path": "/compliance/",
+   "title": null,
+   "metaDescription": null,
+   "noindex": false,
+   "src": "v1 5 (row 10)",
+   "why": "Compliance and data practices page from the owner's 17-page list; the live site has /compliance. Text reviewed by counsel before it ships."
+  }
+ ]
+}

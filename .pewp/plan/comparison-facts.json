@@ -1,0 +1,66 @@
+{
+ "note": "Facts about the OTHER option of each comparison page. A fact counts only with the fact text, a public source URL and a date (YYYY-MM-DD); no fact, no claim. Never overwritten by plan-site.mjs.",
+ "facts": {
+  "pm-171e2865": [
+   {
+    "fact": "An in-house ISA hired as an employee is paid through payroll: employers generally must withhold federal income tax and Social Security and Medicare taxes from employees' wages and pay the employer share of Social Security and Medicare taxes (IRS, Understanding employment taxes, page last reviewed 2026-05-01).",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "Employers pay federal unemployment (FUTA) tax only from their own funds; employees do not pay it or have it withheld (IRS, Understanding employment taxes).",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "Hiring an employee comes with employer steps the SBA lists: an Employer Identification Number, a completed W-4 from each new hire, Form I-9 kept on file, reporting new hires to the state directory, payroll tax reporting, workers' compensation coverage, and state unemployment insurance registration where required (SBA, Hire and manage employees).",
+    "url": "https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "REALTOR Magazine (National Association of REALTORS, archived article of 2017-01-03 that NAR marks as possibly not current) describes inside sales agents as licensed, trained salespeople who are the first point of contact for inbound inquiries, prospect by cold calling and follow up with past clients, and suggests treating inside sales as a training ground for future outside agents.",
+    "url": "https://www.nar.realtor/magazine/real-estate-news/commentary/the-rise-of-the-inside-sales-agent",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "For an employee, the business has the right to direct and control what the worker does and how the worker does the job; on payments to independent contractors it generally does not have to withhold or pay any taxes (IRS, Independent contractor or employee, page last reviewed 2026-05-19).",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+    "date": "2026-11-23"
+   }
+  ],
+  "pm-0e44b7f8": [
+   {
+    "fact": "Whether a worker is an employee or an independent contractor depends on the entire relationship and the extent of the right to direct and control the worker; the IRS groups the evidence as behavioral control, financial control and the relationship of the parties (IRS, Independent contractor or employee, page last reviewed 2026-05-19).",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "Behavioral control asks whether the business controls or has the right to control what the worker does and how the worker does the job (IRS, Independent contractor or employee).",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "Generally, a business does not have to withhold or pay any taxes on payments to independent contractors, while for employees it must withhold and deposit income, Social Security and Medicare taxes and pay the employer share and unemployment tax (IRS, Independent contractor or employee).",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+    "date": "2026-11-23"
+   }
+  ],
+  "pm-7e828f80": [
+   {
+    "fact": "With USPS Every Door Direct Mail, mailpieces are addressed to \"Postal Customer\" and delivered to every address on the routes the mailer selects, so no names or mailing list are needed (USPS, Every Door Direct Mail page).",
+    "url": "https://www.usps.com/business/every-door-direct-mail.htm",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "USPS says EDDM flyers, postcards and other flats are USPS Marketing Mail products, and its EDDM Online Tool lets a mailer choose neighborhoods and target routes by age, household size and income (USPS, Every Door Direct Mail page).",
+    "url": "https://www.usps.com/business/every-door-direct-mail.htm",
+    "date": "2026-11-23"
+   },
+   {
+    "fact": "USPS describes Marketing Mail as often the best choice for beginning commercial mailers because postage prices are very low; items are typically delivered in 3 to 10 business days depending on where the mail is entered and its destination, and each mailing must meet a minimum of 200 pieces or 50 pounds (USPS Postal Customer Guide, May 2024, page 19).",
+    "url": "https://pe.usps.com/resources/Misc/2024_USPS%20Postal%20Customer%20Guide_052924.pdf",
+    "date": "2026-11-23"
+   }
+  ]
+ }
+}

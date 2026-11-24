@@ -1,0 +1,98 @@
+{
+  "name": {
+    "value": "Omnikom",
+    "answeredBy": "brief"
+  },
+  "domain": {
+    "value": "omnikom.io",
+    "answeredBy": "brief"
+  },
+  "kind": {
+    "value": "professional-service",
+    "answeredBy": "main-session"
+  },
+  "offer": {
+    "value": "Fully managed, dedicated, human-led real estate cold calling that identifies potential off-market seller opportunities for agents, teams, brokerages, wholesalers, investors, and acquisition teams. $1,299 per dedicated full-time caller per month.",
+    "answeredBy": "brief"
+  },
+  "audience": {
+    "value": "US real estate agents and teams, brokerages, wholesalers, and investors / acquisition teams (businesses, B2B)",
+    "answeredBy": "brief"
+  },
+  "market.country": {
+    "value": "US",
+    "answeredBy": "owner"
+  },
+  "market.language": {
+    "value": "en",
+    "answeredBy": "owner"
+  },
+  "locations": {
+    "value": [
+      {
+        "name": "United States",
+        "address": null,
+        "serviceArea": []
+      }
+    ],
+    "answeredBy": "brief"
+  },
+  "goals": {
+    "value": [
+      "leads"
+    ],
+    "answeredBy": "brief"
+  },
+  "competitors": {
+    "value": [
+      "akcallers.com",
+      "assistantly.com"
+    ],
+    "answeredBy": "brief"
+  },
+  "brand.constraints": {
+    "value": [
+      "No guaranteed leads, seller motivation, closed contracts or profitability (brief 16)",
+      "Never state '100% TCPA compliant' or 'we can cold call any homeowner' (brief 16)",
+      "Do not name a competitor in public copy without a legally reviewed, dated comparison (brief 17)",
+      "Real humans make the calls: never position as AI robocalling or as a licensed brokerage (brief 1)",
+      "Do not invent testimonials, logos, numbers, call samples or customer names; unapproved claims render nothing (brief 18, v2 20)",
+      "Not a CRM replacement, lead list or VA staffing; roadmap roles (ISA, CRM ops) are not for sale yet (v2 01, 04)"
+    ],
+    "answeredBy": "brief"
+  },
+  "existing.searchConsole": {
+    "value": false,
+    "answeredBy": "default"
+  },
+  "existing.site": {
+    "value": "https://omnikom.io",
+    "answeredBy": "brief"
+  },
+  "existing.businessProfile": null,
+  "launchState": {
+    "value": "planned",
+    "answeredBy": "main-session"
+  },
+  "vocabulary": {
+    "value": [
+      "dedicated caller",
+      "real estate prospecting",
+      "property owners",
+      "off-market",
+      "seller conversations",
+      "qualified opportunity",
+      "managed calling team",
+      "campaign manager",
+      "QA",
+      "prepared prospect data",
+      "handoff",
+      "pipeline visibility"
+    ],
+    "answeredBy": "brief"
+  },
+  "notOffer": {
+    "value": "Not a do-it-yourself platform, CRM, recruitment-only placement, lead list or brokerage; not AI robocalling; no guaranteed leads or closed deals",
+    "answeredBy": "brief"
+  }
+}

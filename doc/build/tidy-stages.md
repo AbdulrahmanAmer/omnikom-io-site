@@ -1,0 +1,90 @@
+# Tidy upgrade: staged build
+
+Owner, 2026-11-24 08:37: "the tidy work we need to implement would need careful staging for how to implement in code for a higher success
+rate for the output so make sure that you follow a proper organized way". The section grammar lives in `doc/decisions/assistantly-layout-study.md`.
+This file is HOW it gets built.
+
+**Why stages:** one CSS line in `site.css` reaches all 21 pages. A change made one layer at a time, each layer with a measured gate,
+catches a breakage where it happens and not five changes later.
+
+The first home pass (08:20 to 08:37) was done ad hoc. It changed:
+- global: heading size and paper tone in `site.css`;
+- kind files: checklist, cards, prose, hero-flow, cta-band and audience-grid CSS;
+- components: `AudienceGrid.astro` and `Cards.astro`;
+- content: the tones in `home.json`.
+
+Those edits are carried into the stages below and re-checked there; they are not trusted as done. The save point before them is
+`<scratchpad>/savepoints/2026-11-24-0837/` (src after the pass, the original home.json, and the original kind CSS).
+
+## Rules for every stage
+1. One stage = one layer. The next stage starts only after this one's gate passes, re-run by the main session.
+2. Layout only: no wording changes, no new claims. Production keeps hiding whatever the claims register hides.
+3. Every stage ends with:
+   - both builds (preview and production);
+   - `tools/tidy-gate.mjs`;
+   - the standard gates (astro check, verbatim, form e2e, csp, small-text, render);
+   - desktop 1440 and phone 390 screenshots beside the matching Assistantly section;
+   - one block in `.claude/POSITION.md`.
+4. Before each stage, make a local git save point (owner 2026-11-24 08:41). Push only at a checkpoint worth it, to a new private GitHub repo.
+5. A stage that fails its gate twice is recorded BLOCKED with the reason and is not forced.
+
+## Stage 0: baseline and measuring tool
+- Take the "before" screenshots of all 21 pages (review build, desktop and phone).
+- Build `tools/tidy-gate.mjs`. Per section it measures:
+  - heading line count;
+  - content width;
+  - tone against the section before it;
+  - text under 14px;
+  - dark cards per row.
+
+  It prints one table per page and exits 1 on a breach. Watched-fail: break one rule on purpose and see it go red.
+- Save the numbers to `doc/build/tidy-baseline.json`.
+
+## Stage 1: shared grammar (global CSS and tokens only)
+- One content width for section blocks (Assistantly about 1010px; ours is 1200 today). Narrow rows and the FAQ at about 860px. Document
+  pages at 720px.
+- One section heading size that fits two lines, and a lede of one or two lines.
+- Vertical spacing, and paper as a visible second tone.
+- Gate: tidy-gate widths and heading lines are green on all 21 pages, and nothing else moved (before/after screenshots).
+
+## Stage 2: section kinds, one at a time (its kind CSS and its component)
+Most-used first. Counts are sections on pages from `src/content/pages`, 2026-11-24:
+
+| Order | Kind | Sections | Pages | Note |
+|---|---|---|---|---|
+| 1 | prose | 83 | 20 | text-only blocks; legal and guide pages get a left contents list |
+| 2 | cards (bento) | 32 | 18 | |
+| 3 | page-hero | 20 | 20 | |
+| 4 | cta-band | 16 | 16 | |
+| 5 | faq | 11 | 11 | |
+| 6 | price | 9 | 8 | the price card always sits in a pricing split |
+| 7 | checklist (glance) | 7 | 7 | |
+| 8 | comparison | 5 | 5 | |
+| 9 | steps | 2 | 2 | |
+| 10 | audience-grid | 2 | 2 | |
+| 11 | hero-flow, form, seat-selector | 1 each | 1 each | |
+
+Gate per kind: every page that uses the kind is screenshotted beside its Assistantly match, and that kind's tidy-gate rows are green.
+
+## Stage 3: page assembly (content JSON: tone, order, alignment only; no wording)
+Run in this order:
+1. Home, the sample. **The owner reviews it before the rest.**
+2. The four audience pages, which share one order.
+3. cold-calling, how-it-works, pricing, case-studies, about.
+4. The guide and vs pages.
+5. Legal, contact and thank-you.
+
+Gate per page: tidy-gate green for that page, plus side-by-side screenshots.
+
+## Stage 4: release check
+- Full gates on both builds.
+- Deploy to the `omnikom-relaunch` review branch only, then send the owner the link. Never project `omnikom`.
+
+## Status
+| Stage | State |
+|---|---|
+| 0 | NOT STARTED (next) |
+| 1 | PARTIAL from the ad hoc pass: heading size and paper tone are in; the single content width is not |
+| 2 | PARTIAL for home's kinds: glance split, bento tiles, audience cards, collage row, cta heading. NOT re-gated |
+| 3 | PARTIAL for home: tones only |
+| 4 | NOT STARTED. The live review link still shows the old layout |

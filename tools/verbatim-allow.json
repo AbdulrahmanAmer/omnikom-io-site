@@ -1,0 +1,154 @@
+[
+  {
+    "text": "Sending…",
+    "reason": "B1 lead form (contact.json form section _messages.sending): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "This field is required.",
+    "reason": "B1 lead form (contact.json form section _messages.required): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Enter a valid email address.",
+    "reason": "B1 lead form (contact.json form section _messages.email): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Enter a valid phone number.",
+    "reason": "B1 lead form (contact.json form section _messages.phone): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Please check this field.",
+    "reason": "B1 lead form (contact.json form section _messages.check): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Your request was not sent.",
+    "reason": "B1 lead form (contact.json form section _messages.notSent): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Please try again.",
+    "reason": "B1 lead form (contact.json form section _messages.retry): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Verification failed.",
+    "reason": "B1 lead form (contact.json form section _messages.verification): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Your details",
+    "reason": "B1 lead form (contact.json form section _messages.details): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "Back to the form",
+    "reason": "B1 lead form (contact.json form section _messages.back): copy gap I-09, neither CEO doc has form error or \"sending\" words; shortest neutral functional wording, interim until the owner supplies CEO copy."
+  },
+  {
+    "text": "How may we contact you?",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Email",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Omnikom may email me about my request and send my meeting details.",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Phone calls",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Omnikom may call me at the number above about my request.",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Text messages",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Omnikom may text me at the number above about my request, including meeting confirmations and reminders. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "AI assistant",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Omnikom may use automated technology, including an AI-generated voice, to call or text me at the number above to confirm my needs and book a meeting. Calls may be recorded.",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Consent is not a condition of purchase. You can withdraw it at any time.",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Privacy Policy",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Terms",
+    "reason": "owner 2026-11-24 05:10: generate the consent boxes; brief v1 L731; counsel reviews before launch"
+  },
+  {
+    "text": "Omnikom at a glance",
+    "reason": "owner 2026-11-24 05:21 full draft; design-farm design page label (Assistantly.tsx proof row / ChecklistPanel title)"
+  },
+  {
+    "text": "Included with every caller",
+    "reason": "owner 2026-11-24 05:21 full draft; design-farm design page label (Assistantly.tsx proof row / ChecklistPanel title)"
+  },
+  {
+    "text": "Give your agents seller prospecting support without building a call center. Dedicated outbound callers for brokerages and teams, $1,299 per caller/month.",
+    "reason": "Meta description for /brokerages-teams/: neither CEO doc has one (claims register I-08). Built from the page's own words (v2 L716, L720; v1 L780) and the approved price C-15; no inclusion list, so no unapproved claim sits in a tag that cannot be hidden."
+  },
+  {
+    "text": "Dedicated cold callers who reach property owners, document seller interest and hand your acquisitions team organized opportunities. $1,299 per caller/month.",
+    "reason": "Meta description for /wholesalers/: neither CEO doc has one (claims register I-08). Built from v2 L750 and v1 L791-793 plus the approved price C-15; no inclusion list."
+  },
+  {
+    "text": "Dedicated outbound callers who reach property owners in your target markets and record potential seller interest. $1,299 per caller/month.",
+    "reason": "Meta description for /real-estate-investors/: neither CEO doc has one (claims register I-08). Built from v1 L802 and the approved price C-15; no inclusion list."
+  },
+  {
+    "text": "Privacy Policy | Omnikom",
+    "reason": "Title for /privacy/: no CEO-doc source (claims register I-08); plain page name plus brand."
+  },
+  {
+    "text": "How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have.",
+    "reason": "Meta description for /privacy/: legal page, no CEO-doc source; describes the page only, no claims."
+  },
+  {
+    "text": "Terms of Use | Omnikom",
+    "reason": "Title for /terms/: no CEO-doc source (claims register I-08); plain page name plus brand."
+  },
+  {
+    "text": "The terms for using the Omnikom website: acceptable use, what the site does and does not promise, and how the service itself is governed.",
+    "reason": "Meta description for /terms/: legal page, no CEO-doc source; describes the page only, no claims."
+  },
+  {
+    "text": "Cookie Notice | Omnikom",
+    "reason": "Title for /cookies/: no CEO-doc source (claims register I-08); plain page name plus brand."
+  },
+  {
+    "text": "What cookies and similar browser storage the Omnikom website uses, and how to control them.",
+    "reason": "Meta description for /cookies/: legal page, no CEO-doc source; describes the page only, no claims."
+  },
+  {
+    "text": "Compliance and Data Practices | Omnikom",
+    "reason": "Title for /compliance/: no CEO-doc source (claims register I-08); plain page name plus brand."
+  },
+  {
+    "text": "How Omnikom approaches responsible outreach: who is responsible for what, human-led calling, AI-assisted contact, call recording and opt-outs.",
+    "reason": "Meta description for /compliance/: legal page, no CEO-doc source; describes the page only, no claims."
+  },
+  {
+    "text": "Your Request Is In | Omnikom",
+    "reason": "Title for /thank-you/: v2 L879 heading 'Your Request Is In.' plus brand; page is noindex."
+  },
+  {
+    "text": "Real Estate Cold Calling FAQ | Omnikom",
+    "reason": "Title for /faq/: neither CEO doc gives one (claims register I-08); topic plus brand."
+  },
+  {
+    "text": "Answers about Omnikom's dedicated real estate cold callers: price, what to expect, lead handoff, CRM, reporting, guarantees and getting started.",
+    "reason": "Meta description for /faq/: neither doc gives one; names topics only, no claims, no numbers."
+  }
+]

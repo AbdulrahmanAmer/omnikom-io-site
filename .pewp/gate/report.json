@@ -1,0 +1,137 @@
+{
+ "pewp": "E:\\omnikom.io new website\\.pewp",
+ "site": "E:\\omnikom.io new website\\site\\dist",
+ "ranAt": "2026-11-23T16:55:23.329Z",
+ "strict": false,
+ "inputs": {
+  "approvedTargets": true,
+  "approvedPlan": true,
+  "lockOk": true,
+  "approvedBy": "AbdulrahmanAmer (delegated to Claude in chat 2026-11-23 16:12: \"put my signature on the plan if its sound\")",
+  "approvedAt": "2026-11-23T15:20:56.483Z"
+ },
+ "status": "FAIL",
+ "checks": [
+  {
+   "id": "GT-001",
+   "name": "targets-and-plan",
+   "status": "PASS",
+   "summary": "1 clusters, 6 pages, 10 planned links consistent (approved copy, lock ok)",
+   "details": [
+    "WARN /: planned meta description is 162 characters (over 160)",
+    "WARN /cold-calling/: planned title is 63 characters (over 60)"
+   ]
+  },
+  {
+   "id": "GT-002",
+   "name": "clusters-have-pages",
+   "status": "PASS",
+   "summary": "all 6 planned pages exist",
+   "details": []
+  },
+  {
+   "id": "GT-003",
+   "name": "no-cannibalisation",
+   "status": "FAIL",
+   "summary": "1 cannibalisation problem(s)",
+   "details": [
+    "\"cold callers for real estate\" (c-cold-callers-for-real-estate, commercial) is planned for /cold-calling/ but 6 other page(s) have its head term [cold caller real estat] in the title or H1 with a fitting page type: /contact/ (page), / (page), /pricing/ (page), /vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/ (article), /vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/ (article), /wholesalers/ (page)"
+   ]
+  },
+  {
+   "id": "GT-004",
+   "name": "query-in-title-h1-first-paragraph",
+   "status": "FAIL",
+   "summary": "2 problem(s) on 1 page(s)",
+   "details": [
+    "/cold-calling/: meta description does not contain the head term of \"cold callers for real estate\" or any of the cluster's queries: \"Every real estate business needs opportunities. Not every real estate profession\"",
+    "/cold-calling/: first paragraph does not contain the head term of \"cold callers for real estate\" or any of the cluster's queries: \"More Seller Conversations. Without Building a Call Center.\"",
+    "WARN /cold-calling/: title is 63 characters (over 60)"
+   ]
+  },
+  {
+   "id": "GT-005",
+   "name": "brief-covered",
+   "status": "FAIL",
+   "summary": "2 brief item(s) missing on 6 page(s)",
+   "details": [
+    "/: 519 words, the brief needs at least 830",
+    "/cold-calling/: 306 words, the brief needs at least 370"
+   ]
+  },
+  {
+   "id": "GT-006",
+   "name": "internal-links",
+   "status": "FAIL",
+   "summary": "1 link problem(s), 10 planned link(s) checked",
+   "details": [
+    "/ -> /cold-calling/: anchor \"Explore What's Included\" shares no content word with \"cold callers for real estate\""
+   ]
+  },
+  {
+   "id": "GT-007",
+   "name": "no-orphans",
+   "status": "PASS",
+   "summary": "22 pages, all linked and reachable from /",
+   "details": []
+  },
+  {
+   "id": "GT-008",
+   "name": "schema-present",
+   "status": "FAIL",
+   "summary": "5 schema problem(s) on 6 page(s)",
+   "details": [
+    "/: schema type LocalBusiness is missing (page has: Organization, WebSite, Service)",
+    "/vs/in-house-isa-vs-outsourced-cold-caller-for-real-estate/: Article has no datePublished",
+    "/vs/virtual-assistant-vs-managed-cold-caller-for-real-estate/: Article has no datePublished",
+    "/vs/cold-calling-vs-direct-mail-for-real-estate-seller-leads/: Article has no datePublished",
+    "/situations/wholesalers-who-need-more-motivated-seller-conversations/: Article has no datePublished"
+   ]
+  },
+  {
+   "id": "GT-009",
+   "name": "programmatic-quality",
+   "status": "PASS",
+   "summary": "no programmatic pages planned",
+   "details": []
+  },
+  {
+   "id": "GT-010",
+   "name": "industry-rules",
+   "status": "PASS",
+   "summary": "no industry rules selected in business.json",
+   "details": []
+  },
+  {
+   "id": "GT-011",
+   "name": "priority-demand-covered",
+   "status": "PASS",
+   "summary": "the top 1 priority cluster(s) all have a built page",
+   "details": []
+  },
+  {
+   "id": "GT-012",
+   "name": "intent-fit",
+   "status": "PASS",
+   "summary": "1 page(s) fit their cluster's intent",
+   "details": []
+  },
+  {
+   "id": "GT-013",
+   "name": "rebuild-stable",
+   "status": "PASS",
+   "summary": "two builds give the same dates",
+   "details": [
+    "NOTE 2 sitemap file(s) with 38 URL(s); 8 date field(s) compared",
+    "NOTE the folder had uncommitted changes: built twice in place and NOT restored (a build only rewrites its own output)"
+   ]
+  },
+  {
+   "id": "GT-014",
+   "name": "prompt-rows-covered",
+   "status": "PASS",
+   "summary": "14 prompt row(s) covered: 11 by a built page, 3 with a written reason",
+   "details": []
+  }
+ ]
+}

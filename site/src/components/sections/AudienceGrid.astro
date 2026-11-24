@@ -1,0 +1,41 @@
+---
+/** audience-grid: one card per audience, all visible at once; the first card is dark as the featured one (Assistantly layout study,
+    doc/decisions/assistantly-layout-study.md). The whole card links to its audience page. Replaced the chip picker 2026-11-24. */
+import { inline } from "../../lib/text";
+import { visibleItems } from "../../lib/items";
+import Icon from "../Icon.astro";
+import ItemTag from "../ItemTag.astro";
+import type { Section } from "../../lib/schema";
+import type { Gate } from "../../lib/claims";
+import SectionShell from "../SectionShell.astro";
+import SectionHead from "../SectionHead.astro";
+import Actions from "../Actions.astro";
+import Body from "../Body.astro";
+interface Props {
+  s: Section;
+  gate: Gate;
+}
+const { s, gate } = Astro.props;
+const cards = visibleItems(s.items);
+---
+<SectionShell s={s} gate={gate} class="audiences">
+  <SectionHead s={s} />
+  <ul class="aud-cards ds-reveal" style={`--n:${Math.min(cards.length, 4)}`}>
+    {
+      cards.map(({ item, gate: g }, i) => (
+        <li class:list={["aud-card", i === 0 && "aud-card--featured", g.marked && "is-proposed"]}>
+          <ItemTag gate={g} float={false} />
+          <h3 class="aud-card__title">{item.href ? <a class="aud-card__link" href={item.href} set:html={inline(item.title)} /> : <span set:html={inline(item.title)} />}</h3>
+          {item.body && <p class="aud-card__text" set:html={inline(item.body)} />}
+          {item.href && (
+            <span class="aud-card__go" aria-hidden="true">
+              <Icon name="arrowRight" size={20} />
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <Body body={s.body} />
+  <Actions cta={s.cta} secondary={s.secondaryCta} />
+</SectionShell>
