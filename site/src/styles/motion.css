@@ -196,3 +196,20 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-reveal-root.is-armed .ds-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ==== Site cards (owner 2026-11-24 09:55: the design's card hover motion was not used) ==========================================
+   Bento tiles, step cards, audience cards, stat tiles and price cards move like the lift grid above, without its cell markup:
+   scripts/motion.ts puts .is-lifted on the card under the pointer and .is-nudged (+ --ds-card-x) on the cards beside it in its row.
+   Transform and filter only; each card keeps its own resting shadow, and the lifted shadow is a drop-shadow that fades in.
+   .ds-reveal-root raises specificity over per-card transitions (the audience card's box-shadow). */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .ds-reveal-root :is(.ds-bento__tile, .ds-flow__card, .aud-card, .ds-stats__tile, .ds-price) {
+    transition: transform var(--ds-spring-pop-ms) var(--ds-spring-pop), filter var(--ds-duration-base) var(--ds-ease-out), box-shadow var(--ds-duration-base) var(--ds-ease-out);
+  }
+  .ds-reveal-root :is(.ds-bento__tile, .ds-flow__card, .aud-card, .ds-stats__tile, .ds-price).is-lifted {
+    z-index: 2;
+    transform: perspective(var(--ds-perspective)) translate3d(0, var(--ds-lift), 0) rotateX(var(--ds-card-rx, 0deg)) rotateY(var(--ds-card-ry, 0deg));
+    filter: drop-shadow(0 16px 26px rgb(16 16 24 / 0.14));
+  }
+  .ds-reveal-root :is(.ds-bento__tile, .ds-flow__card, .aud-card, .ds-stats__tile, .ds-price).is-nudged { transform: translate3d(var(--ds-card-x, 0px), 0, 0); }
+}
