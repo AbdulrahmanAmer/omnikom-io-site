@@ -17,32 +17,34 @@ const columns = [
   ...(who.length ? [{ title: "Who we help", links: who }] : []),
   { title: "Company", links: company },
 ];
-/** Design-farm SiteFooter tagline, from the v2 CEO doc (L363, PUBLIC COPY: HOME). */
+/** Tagline from the v2 CEO doc (L363, PUBLIC COPY: HOME). */
 const TAGLINE = "Dedicated people. Managed operations. Real estate opportunities.";
 ---
-<footer class:list={["ds-sitefooter", "site-footer"]}>
-  <div class:list={["ds-sitefooter__inner", guides.length > 0 && "ds-sitefooter__inner--guides"]}>
-    <div class="ds-sitefooter__brand">
-      <a class="ds-sitefooter__logo" href="/"><Logo id="ftr" size={34} tone="inverse" /><span class="sr-only">Omnikom</span></a>
+<footer class="ftr">
+  <div class="ftr__inner w w--wide">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="/"><Logo tone="inverse" /><span class="sr-only">Omnikom</span></a>
       <p>{TAGLINE}</p>
     </div>
-    {
-      columns.map((c) => (
-        <nav class="ds-sitefooter__col" aria-label={c.title}>
-          <h2>{c.title}</h2>
-          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-        </nav>
-      ))
-    }
-    {
-      guides.length > 0 && (
-        <nav class="ds-sitefooter__col ds-sitefooter__col--wide" aria-label="Guides">
-          <h2>Guides</h2>
-          <ul>{guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
-        </nav>
-      )
-    }
-    <nav class="ds-sitefooter__legal" aria-label="Legal">
+    <div class="ftr__cols">
+      {
+        columns.map((c) => (
+          <nav class="ftr__col" aria-label={c.title}>
+            <h2>{c.title}</h2>
+            <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </nav>
+        ))
+      }
+      {
+        guides.length > 0 && (
+          <nav class="ftr__col ftr__col--wide" aria-label="Guides">
+            <h2>Guides</h2>
+            <ul>{guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
+          </nav>
+        )
+      }
+    </div>
+    <nav class="ftr__legal" aria-label="Legal">
       <span>OMNIKOM</span>
       {legal.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>

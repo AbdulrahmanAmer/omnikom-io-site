@@ -1,29 +1,22 @@
-/* seat-selector: radios dressed as PriceCards; the chosen one flips to the inverse "starting point" card. */
-.seats__set { margin: 0; padding: 0; border: 0; min-width: 0; }
-.seats__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: 0 auto; }
-.seats__option {
-  position: relative; display: flex; flex-direction: column; gap: var(--ds-space-3); min-width: 0; padding: var(--ds-space-8) var(--ds-space-6);
-  border-radius: var(--ds-radius-xl); background: var(--ds-bg-surface); color: var(--ds-text-primary); box-shadow: var(--ds-shadow-2); cursor: pointer;
-}
-.seats__option input { position: absolute; opacity: 0; pointer-events: none; }
-.seats__option:has(input:checked) {
-  --ds-text-secondary: color-mix(in srgb, var(--ds-text-inverse) 78%, transparent);
-  background: var(--ds-bg-band); color: var(--ds-text-inverse);
-}
-.seats__option:has(input:focus-visible) { outline: 2px solid var(--ds-border-focus); outline-offset: 3px; }
-.seats__title { font-family: var(--ds-font-display); font-size: var(--ds-text-xl); font-weight: var(--ds-weight-display); letter-spacing: calc(var(--ds-tracking-display) * 0.4); }
-.seats__body { font-family: var(--ds-font-display); font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: var(--ds-weight-display); line-height: 1; letter-spacing: var(--ds-tracking-display); font-variant-numeric: tabular-nums; }
-.seats__unit { font-size: var(--ds-text-md); color: var(--ds-text-secondary); }
-.seats__actions { justify-content: center; margin-top: var(--ds-space-10); }
-.seats__cta[data-n]:not([data-n="0"]) { display: none; }
-@supports selector(:has(a)) {
-  .seats__cta[data-n="0"] { display: none; }
-  .sec--seat-selector:has(input[data-n="1"]:checked) .seats__cta[data-n="1"],
-  .sec--seat-selector:has(input[data-n="2"]:checked) .seats__cta[data-n="2"],
-  .sec--seat-selector:has(input[data-n="3"]:checked) .seats__cta[data-n="3"],
-  .sec--seat-selector:has(input[data-n="4"]:checked) .seats__cta[data-n="4"],
-  .sec--seat-selector:has(input[data-n="5"]:checked) .seats__cta[data-n="5"],
-  .sec--seat-selector:has(input[data-n="6"]:checked) .seats__cta[data-n="6"] { display: inline-flex; }
-}
-@media (max-width: 640px) { .seats__options { grid-template-columns: minmax(0, 1fr); max-width: 30rem; } .seats__option { padding: var(--ds-space-6); } }
-@media (min-width: 641px) and (max-width: 1100px) { .seats__options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* seat-selector: radios as option cards; the chosen one turns dark and its CTA (?callers=N) shows */
+.seats__set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.seats__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; max-width: var(--w); margin-inline: auto; }
+.seats__option { position: relative; display: grid; align-content: start; gap: 10px; padding: 26px 24px; border: 1px solid var(--mist); border-radius: var(--r); background: var(--white); box-shadow: var(--sh-sm); cursor: pointer; }
+.seats__option:hover { border-color: var(--pine); }
+.seats__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seats__title { font-size: 20px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+.seats__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.seats__price { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
+.seats__unit { font-size: 15px; font-weight: 400; color: var(--muted); }
+.seats__option:has(input:checked) { background: var(--grad-dark); border-color: var(--pine-deep); box-shadow: var(--sh-big); }
+.seats__option:has(input:checked) .seats__title, .seats__option:has(input:checked) .seats__price { color: #fff; }
+.seats__option:has(input:checked) .seats__unit { color: rgba(255, 255, 255, 0.72); }
+.seats__option:has(input:focus-visible) { box-shadow: var(--focus), 0 0 0 5px var(--pine); }
+.seats__cta { display: none; }
+.seats:has(input[data-n="1"]:checked) .seats__cta[data-n="1"],
+.seats:has(input[data-n="2"]:checked) .seats__cta[data-n="2"],
+.seats:has(input[data-n="3"]:checked) .seats__cta[data-n="3"],
+.seats:has(input[data-n="4"]:checked) .seats__cta[data-n="4"],
+.seats:has(input[data-n="5"]:checked) .seats__cta[data-n="5"],
+.seats:has(input[data-n="6"]:checked) .seats__cta[data-n="6"] { display: inline-flex; }
+@supports not selector(:has(*)) { .seats__cta[data-n="0"] { display: inline-flex; } }

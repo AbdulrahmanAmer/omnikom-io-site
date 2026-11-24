@@ -1,38 +1,49 @@
 ---
-/** ProfilesSection: prose variant "profiles" = the design page's "See the People" row. Items are the proof-slot descriptions
- *  (title = slot name, body = what goes here, status = badge). The slots render in preview builds only; production shows heading, lede, CTA and body. */
+/** ProfilesSection: prose variant "profiles" = the "See the People" row. Items are the proof-slot descriptions (title = slot name, body = what goes here, status = badge).
+ *  The slots render in preview builds only; production shows heading, lede, CTA and body. */
 import { inline } from "../../../lib/text";
 import { ALLOW_PLACEHOLDERS } from "../../../lib/env";
 import { visibleItems } from "../../../lib/items";
 import type { Section } from "../../../lib/schema";
 import type { Gate } from "../../../lib/claims";
+import type { Ctx } from "../../../lib/rhythm";
 import SectionShell from "../../SectionShell.astro";
 import SectionHead from "../../SectionHead.astro";
+import Body from "../../Body.astro";
 import Actions from "../../Actions.astro";
 import ItemTag from "../../ItemTag.astro";
-import ProfileCard from "../../df/ProfileCard.astro";
-import ProofBox from "../../df/ProofBox.astro";
-interface Props { s: Section; gate: Gate; animateMark?: boolean }
-const { s, gate } = Astro.props;
+interface Props { s: Section; gate: Gate; ctx?: Ctx }
+const { s, gate, ctx = {} } = Astro.props;
 const slots = ALLOW_PLACEHOLDERS ? visibleItems(s.items) : [];
+const USER = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
 ---
-<SectionShell s={s} gate={gate} class="prose profiles">
+<SectionShell s={s} gate={gate} class="prose profiles" ctx={ctx}>
   <SectionHead s={s} />
-  {/* the intro reads under the heading, before the cards (stage 5; it used to trail the cards as small print) */}
-  {(s.body ?? []).length > 0 && <div class="sec__body sec__body--short pf-intro ds-reveal">{(s.body ?? []).map((p) => <p set:html={inline(p)} />)}</div>}
+  <Body body={s.body} />
   {
     slots.length > 0 && (
-      <div class="pf-cols ds-reveal" style={`--cols:${slots.length === 4 ? 2 : Math.min(slots.length, 3)}`}>
+      <div class="pf" style={"--cols:" + (slots.length === 4 ? 2 : Math.min(slots.length, 3))}>
         {slots.map(({ item, gate: g }) => (
-          <ProfileCard placeholder name={item.title ?? ""} role="Proof slot" badge={(item as any).status ?? "Pending"} class={g.marked ? "is-proposed" : undefined}>
+          <article class:list={["pf__card", g.marked && "is-proposed"]}>
             <ItemTag gate={g} float={false} />
-            <ProofBox label="What goes here"><Fragment set:html={inline(item.body ?? "")} /></ProofBox>
-            <Fragment slot="footer">Example slot. Nothing is published until it is approved.</Fragment>
-          </ProfileCard>
+            <header class="pf__head">
+              <span class="pf__avatar" aria-hidden="true"><Fragment set:html={USER} /></span>
+              <div class="pf__who">
+                <h3 class="pf__name">{item.title ?? ""}</h3>
+                <p class="pf__role">Proof slot</p>
+              </div>
+              <span class="pf__badge">{(item as any).status ?? "Pending"}</span>
+            </header>
+            <div class="pf__box">
+              <p class="pf__box-label">What goes here</p>
+              <div class="pf__box-text"><Fragment set:html={inline(item.body ?? "")} /></div>
+            </div>
+            <p class="pf__foot">Example slot. Nothing is published until it is approved.</p>
+          </article>
         ))}
       </div>
     )
   }
-  <Actions cta={s.cta} secondary={s.secondaryCta} class="pf-after" />
-  {s.microcopy && <p class="sec__micro pf-fine" set:html={inline(s.microcopy)} />}
+  <Actions cta={s.cta} secondary={s.secondaryCta} />
+  {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>

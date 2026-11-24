@@ -1,26 +1,27 @@
 ---
-/** gap: copy the docs do not have yet. Production renders nothing; the preview build shows a designed proof slot naming what is pending and who supplies it. */
+/** gap: copy the docs do not have yet. Production renders nothing; the preview build shows a labelled proof slot naming what is pending and who supplies it. */
 import type { Section } from "../../lib/schema";
+import type { Ctx } from "../../lib/rhythm";
 import { ALLOW_PLACEHOLDERS } from "../../lib/env";
-import ProofSlot from "../df/ProofSlot.astro";
 interface Props {
   s: Section;
+  ctx?: Ctx;
 }
-const { s } = Astro.props;
+const { s, ctx = {} } = Astro.props;
 const note = (s.gap ?? "").trim();
 const who = note.match(/Who supplies (?:it|them|this)\b[^:]*:\s*([\s\S]*)$/i);
 const before = who ? note.slice(0, who.index).trim() : note;
 const first = before.split(/(?<=[.!?])\s+(?=[A-Z"(])/)[0] ?? before;
+const look = ctx.look ?? "plain";
 ---
 {
   ALLOW_PLACEHOLDERS && (
-    <section id={s.id} class="sec sec--gap" data-src={s.src}>
-      <div class="wrap">
+    <section id={s.id} class={"sec sec--gap sec--" + look} data-src={s.src}>
+      <div class="w">
         <div class="gap-note">
-          <ProofSlot block tag="Proof slot · pending">
-            <p class="gap-note__text">{first}</p>
-            {who && <p class="gap-note__who"><strong>Who supplies it</strong>{who[1].replace(/\.$/, "")}</p>}
-          </ProofSlot>
+          <span class="gap-note__tag">Proof slot · pending</span>
+          <p class="gap-note__text">{first}</p>
+          {who && <p class="gap-note__who"><strong>Who supplies it</strong>{who[1].replace(/\.$/, "")}</p>}
         </div>
       </div>
     </section>

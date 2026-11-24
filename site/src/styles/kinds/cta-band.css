@@ -1,30 +1,10 @@
-.sec--cta-band { padding-block: clamp(72px, 9vw, 128px); }
-.band__panel { display: grid; justify-items: center; gap: var(--ds-space-8); max-width: var(--content-w, 1040px); margin-inline: auto; text-align: center; }
-.band__copy { gap: var(--ds-space-5); }
-.band .ds-heading__title.band__title { font-size: clamp(2rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1.06; max-width: 26ch; }
-.band__lede { max-width: 46ch; }
-.band__body { max-width: 60ch; margin: 0; justify-items: center; text-align: center; }
-.band__body p { text-wrap: balance; }
-.band__body p { color: var(--ds-text-secondary); font-size: var(--ds-text-lg); }
-.band__actions { margin-top: 0; }
-.band__actions .ds-btn { font-size: var(--ds-text-lg); }
-.band__micro { margin: 0; }
-@media (max-width: 760px) { .band__actions { width: 100%; } }
-/* A light-tone CTA is one raised panel inside the container (tidy stage 2b: a bare heading and button floated in an empty section).
-   tone "band" keeps the full dark band. */
-.sec--cta-band:not(.ds-site-section--band) { padding-block: clamp(56px, 7vw, 104px); }
-.sec--cta-band:not(.ds-site-section--band) .band__panel { padding: clamp(40px, 5.5vw, 76px) clamp(24px, 5vw, 72px); border-radius: var(--ds-radius-2xl, 28px); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-2); }
-@media (max-width: 640px) {
-  .sec--cta-band:not(.ds-site-section--band) .band__panel { padding: 36px 16px; border-radius: var(--ds-radius-xl, 20px); }
-  .sec--cta-band:not(.ds-site-section--band) .band .ds-heading__title.band__title, .sec--cta-band:not(.ds-site-section--band) .ds-heading__title.band__title { font-size: 1.75rem; }
-}
-/* Motion sheet ringing (2026-11-24 13:00): the final call to action's mark rings just left of Build My Team; the buttons stay
-   centred under the heading (the mark takes the left track, an equal empty track balances it). Phones: the mark centred above. */
-.band__cta { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-space-6); width: 100%; }
-.band__cta > .band__mark { justify-self: end; }
-.band__cta > .band__actions { grid-column: 2; }
-@media (max-width: 760px) {
-  .band__cta { grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-5); justify-items: center; }
-  .band__cta > .band__actions { grid-column: 1; }
-  .band__cta > .band__mark { justify-self: center; }
-}
+/* cta-band: the closing panel, dark pine with a soft lime glow */
+.band__panel { position: relative; display: grid; justify-items: center; padding: clamp(48px, 7vw, 96px) clamp(22px, 5vw, 72px); border-radius: 32px; background: radial-gradient(60% 90% at 50% 0%, rgba(198, 231, 158, 0.2), transparent 72%), var(--grad-dark); text-align: center; color: rgba(255, 255, 255, 0.82); }
+.band__copy { display: grid; justify-items: center; max-width: 820px; }
+.on-dark .shead__title, .on-dark h2, .on-dark h3 { color: #fff; }
+.band__title { font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.75rem); line-height: 1.07; letter-spacing: -0.025em; text-wrap: balance; }
+.band__lede { max-width: 640px; margin-top: 22px; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.55; color: rgba(255, 255, 255, 0.84); text-wrap: pretty; }
+.band .body, .band__body { margin-top: 18px; color: rgba(255, 255, 255, 0.78); }
+.band .label { color: var(--lime); }
+.band__actions { margin-top: 36px; }
+.band__micro { margin-top: 24px; color: rgba(255, 255, 255, 0.7); }

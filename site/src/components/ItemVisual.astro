@@ -1,0 +1,45 @@
+---
+/** The small visual an item carries (card, step): groups, checklist, tags or timeline, from the item's fields. */
+import type { Item } from "../lib/schema";
+import { inline } from "../lib/text";
+import Icon from "./Icon.astro";
+interface Props { item: Item }
+const { item } = Astro.props;
+const it = item as Item & { visual?: string; groups?: Array<{ title?: string; list: string[] }>; list?: string[]; tags?: string[]; label?: string; meta?: string };
+const kind = it.groups?.length ? "groups" : it.visual ?? (it.list?.length ? "checklist" : it.tags?.length ? "tags" : "");
+const list = it.list ?? [];
+const panels = kind === "groups" ? it.groups!.map((g) => ({ title: g.title, items: g.list, meta: undefined as string | undefined })) : kind === "checklist" && list.length > 0 ? [{ title: it.label, items: list, meta: it.meta }] : [];
+---
+{
+  panels.length > 0 && (
+    <div class:list={["vis", panels.length > 1 && "vis--groups"]}>
+      {panels.map((p) => (
+        <div class="vis-panel">
+          {(p.title || p.meta) && (
+            <div class="vis-panel__head">
+              <span set:html={inline(p.title)} />
+              {p.meta && <span class="vis-panel__meta" set:html={inline(p.meta)} />}
+            </div>
+          )}
+          <ul class:list={["chk", p.items.length === 4 && panels.length === 1 && "chk--2"]}>
+            {p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={2.25} /><span set:html={inline(x)} /></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+{
+  kind === "tags" && (it.tags?.length ?? 0) > 0 && (
+    <ul class="vis-tags" aria-label={it.label}>
+      {it.tags!.map((t) => <li><span aria-hidden="true">#</span><span set:html={inline(t)} /></li>)}
+    </ul>
+  )
+}
+{
+  kind === "timeline" && list.length > 0 && (
+    <ol class="vis-time" aria-label={it.label ?? "Progress"}>
+      {list.map((x) => <li><span class="vis-time__dot" aria-hidden="true" /><span set:html={inline(x)} /></li>)}
+    </ol>
+  )
+}

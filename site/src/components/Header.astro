@@ -1,45 +1,76 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import { NAV } from "../lib/site";
+import { NAV, isGuide, labelFor } from "../lib/site";
+import { loadPages } from "../lib/pages";
+import { visibleItems } from "../lib/items";
+import { inline } from "../lib/text";
 interface Props {
   path: string;
-  /** Home only: the mark plays its intro once. */
-  intro?: boolean;
 }
-const { path, intro = false } = Astro.props;
+const { path } = Astro.props;
+const pages = await loadPages();
+/** The "Who we help" panel lists the home page's audience cards (title, sentence, link), so no new wording is made; guides are the nav-less comparison pages. */
+const home = pages.find((p) => p.page.path === "/");
+const aud = visibleItems(home?.page.sections.find((s) => s.kind === "audience-grid")?.items).filter(({ item }) => item.href);
+const guides = pages.filter((p) => !p.page.noindex && isGuide(p.page.path)).map((p) => ({ href: p.page.path, label: labelFor(p.page.path, p.page.title, p.page.id) }));
+const ICONS = ["target", "headset", "chat", "check"] as const;
+const at = Math.max(0, NAV.findIndex((n) => n.label === "Pricing")) + 1;
+const before = NAV.slice(0, at);
+const after = NAV.slice(at);
+const link = (n: { label: string; href: string }) => n;
 ---
-<div class="site-header__sentinel" aria-hidden="true"></div>
-<header class="site-header">
-  <div class="site-header__bar">
-    <a class="site-logo" href="/" aria-current={path === "/" ? "page" : undefined}>
-      <Logo id="hdr" size={36} intro={intro} />
+<header class="hdr">
+  <div class="hdr__bar w w--wide">
+    <a class="hdr__logo" href="/" aria-current={path === "/" ? "page" : undefined}>
+      <Logo />
       <span class="sr-only">Omnikom</span>
     </a>
-    {
-      intro && (
-        <script is:inline>
-          (function () {
-            var m = document.querySelector(".site-logo .ds-mark--intro");
-            if (m && window.matchMedia && matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) m.classList.add("is-armed");
-          })();
-        </script>
-      )
-    }
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul class="site-nav__list">
-        {NAV.map((n) => (
-          <li>
-            <a class="site-nav__link" href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+    <nav id="site-nav" class="hdr__nav" aria-label="Main">
+      <ul class="hdr__list">
+        {before.map((n) => (
+          <li><a class="hdr__link" href={link(n).href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a></li>
+        ))}
+        {aud.length > 0 && (
+          <li class="mega">
+            <button class="hdr__link mega__btn" type="button" aria-expanded="false" aria-controls="mega-panel">
+              <span>Who we help</span>
+              <Icon name="chevronDown" size={16} />
+            </button>
+            <div class="mega__panel" id="mega-panel">
+              <ul class="mega__grid">
+                {aud.map(({ item }, i) => (
+                  <li>
+                    <a class="mega__item" href={item.href}>
+                      <span class="mega__tile" aria-hidden="true"><Icon name={ICONS[i % ICONS.length]} size={22} /></span>
+                      <span>
+                        <span class="mega__title" set:html={inline(item.title)} />
+                        {item.body && <span class="mega__text" set:html={inline(item.body)} />}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {guides.length > 0 && (
+                <ul class="mega__foot">
+                  <li class="mega__foot-label">Guides</li>
+                  {guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+                </ul>
+              )}
+            </div>
           </li>
+        )}
+        {after.map((n) => (
+          <li><a class="hdr__link" href={link(n).href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a></li>
         ))}
       </ul>
     </nav>
-    <div class="site-header__end">
-      <a class="ds-btn ds-btn--primary ds-btn--md ds-press site-header__cta" href="/contact/">Build My Team</a>
-      <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-        <Icon name="menu" size={22} class="site-menu-btn__open" />
-        <Icon name="x" size={22} class="site-menu-btn__close" />
+    <div class="hdr__end">
+      <a class="hdr__link hdr__alt" href="/faq/" aria-current={path === "/faq/" ? "page" : undefined}>FAQ</a>
+      <a class="btn btn--primary btn--sm hdr__cta" href="/contact/">Build My Team</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <Icon name="menu" size={22} class="menu-btn__open" />
+        <Icon name="x" size={22} class="menu-btn__close" />
         <span class="sr-only">Menu</span>
       </button>
     </div>

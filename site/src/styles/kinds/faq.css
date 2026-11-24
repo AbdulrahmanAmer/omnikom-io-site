@@ -1,5 +1,16 @@
-/* faq: the design-farm Accordion (styles/df/proof.css) in a reading-width column. */
-.faq__list { max-width: var(--content-narrow, 860px); margin: var(--ds-space-12) auto 0; }
-.faq .sec__actions { justify-content: center; margin-top: var(--ds-space-10); }
-.faq .sec__body { margin-inline: auto; text-align: center; }
-@media (max-width: 640px) { .faq__list { margin-top: var(--ds-space-8); } }
+/* faq: hairline rows with a green plus, native details */
+.acc { max-width: 860px; margin-inline: auto; border-top: 1px solid var(--mist); }
+.acc__item { border-bottom: 1px solid var(--mist); }
+.acc__q { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; cursor: pointer; list-style: none; }
+.acc__q::-webkit-details-marker { display: none; }
+.acc__title { font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); }
+.acc__q:hover .acc__title { color: var(--pine); }
+.acc__q:focus-visible { outline: 0; box-shadow: var(--focus), 0 0 0 5px var(--pine); border-radius: 12px; }
+.acc__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--lime-soft); color: var(--pine); }
+.acc__minus { display: none; }
+.acc__item[open] .acc__plus { display: none; }
+.acc__item[open] .acc__minus { display: block; }
+.acc__item[open] .acc__icon { background: var(--lime); }
+.acc__a { padding: 0 64px 30px 0; }
+.acc__a p { font-size: 18px; line-height: 1.7; color: var(--body); }
+@media (max-width: 720px) { .acc__q { padding: 20px 0; gap: 16px; } .acc__a { padding-right: 0; } }

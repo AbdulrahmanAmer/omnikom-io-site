@@ -1,2 +1,23 @@
-.sec--steps .ds-flow { margin-top: var(--ds-space-12); }
-.sec--steps .sec__actions { justify-content: center; }
+/* steps: vertical numbered list (long text) or a row of step cards (with a visual) */
+.stl { display: grid; gap: 20px; max-width: 880px; margin: 0 auto; padding: 0; list-style: none; }
+.stl__step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; align-items: start; }
+.stl__num { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--pine); color: var(--lime); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stl__step:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 60px; bottom: -24px; border-left: 1.5px dashed var(--sage); }
+.stl__card { position: relative; display: grid; gap: 14px; padding: 32px 36px; border: 1px solid var(--mist); border-radius: var(--r2); background: var(--white); box-shadow: var(--sh-sm); }
+.stl__card h3 { font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem); line-height: 1.2; letter-spacing: -0.02em; }
+.stl__text { font-size: 18px; line-height: 1.65; }
+.stl__callout { display: grid; gap: 4px; padding: 14px 18px; border-radius: 14px; background: var(--lime-wash); font-size: 17px; line-height: 1.55; color: var(--ink); }
+.stl__callout-label { font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pine); }
+.sec--dark .stl__card { background: rgba(255, 255, 255, 0.05); border-color: var(--hair-dark); box-shadow: none; }
+.sec--dark .stl__text { color: rgba(255, 255, 255, 0.8); }
+.sec--dark .stl__callout { background: rgba(198, 231, 158, 0.12); color: #fff; }
+.sec--dark .stl__callout-label { color: var(--lime); }
+.sec--dark .stl__num { background: var(--lime); color: var(--pine); }
+@media (max-width: 720px) { .stl__step { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; } .stl__num { width: 40px; height: 40px; font-size: 15px; } .stl__step:not(:last-child)::before { left: 19px; top: 44px; } .stl__card { padding: 24px 22px; } }
+.stg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.stg__step { position: relative; display: grid; align-content: start; justify-items: start; gap: 20px; padding: 32px 28px; border: 1px solid var(--mist); border-radius: var(--r2); background: var(--white); box-shadow: var(--sh-sm); }
+.stg__step h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; }
+.stg__step p { font-size: 17px; line-height: 1.6; }
+.stg__vis { width: 100%; }
+@media (min-width: 900px) { .stg { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stg[data-count="2"], .stg[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stg[data-count="1"] { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .stg__step { padding: 26px 22px; } }

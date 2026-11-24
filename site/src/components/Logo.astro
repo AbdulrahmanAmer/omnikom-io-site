@@ -1,38 +1,13 @@
 ---
-/**
- * Logo = the mark + the "omnikom" wordmark. The wordmark is a monoline, round-capped lowercase drawing measured from
- * migration/old-site/.../brand/omnikom_logo_reference.jpeg (1280 px): stroke 16, x-height 618-678 on the centre line,
- * ring centre of the mark on y 648, gap mark-to-word 26 px. Coordinates below are that image's pixels. The letterforms
- * are redrawn by eye from those measurements (UNPROVEN as an exact match: no vector source exists). The registered-
- * trademark sign of the reference is left out until registration is confirmed.
- */
-import Mark from "./Mark.astro";
+/** The original omnikom logo (migration/old-site logo, registered sign removed): ink word on light, white word on dark. 720x172 intrinsic. */
 interface Props {
-  id: string;
-  /** Height of the mark in px; the word scales with it. */
-  size?: number;
-  intro?: boolean;
   tone?: "ink" | "inverse";
+  class?: string;
 }
-const { id, size = 36, intro = false, tone = "ink" } = Astro.props;
+const { tone = "ink", class: cls } = Astro.props;
+const base = tone === "inverse" ? "/brand/omnikom-logo-white" : "/brand/omnikom-logo-ink";
 ---
-<span class:list={["logo", `logo--${tone}`]} style={`--logo-h:${size}px`}>
-  <Mark id={id} size={size} state={intro ? "intro" : "still"} shadow={tone === "ink"} />
-  <svg class="logo__word" viewBox="400 582 618 132" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M410 648a30 30 0 1 0 60 0a30 30 0 1 0-60 0" />
-      <path d="M500.5 678V618M500.5 642a24 24 0 0 1 48 0V678M548.5 642a24.5 24.5 0 0 1 49 0V678" />
-      <path d="M629.5 678V618M629.5 642a24.5 24.5 0 0 1 49 0V678" />
-      <path d="M712.5 618V678" />
-      <path d="M747.5 590V678M789 618L755 650M769 637L791.5 678" />
-      <path d="M820.5 648a30 30 0 1 0 60 0a30 30 0 1 0-60 0" />
-      <path d="M911.5 678V618M911.5 642a24 24 0 0 1 48 0V678M959.5 642a24.25 24.25 0 0 1 48.5 0V678" />
-    </g>
-    <circle cx="712.5" cy="591" r="8" fill="currentColor" />
-  </svg>
-</span>
-<style>
-  .logo { display: inline-flex; align-items: center; color: var(--ds-text-primary); }
-  .logo--inverse { color: var(--ds-text-inverse); }
-  .logo__word { display: block; height: calc(var(--logo-h) * 0.66); width: auto; margin-left: calc(var(--logo-h) * 0.07); }
-</style>
+<picture>
+  <source srcset={base + ".webp"} type="image/webp" />
+  <img class:list={["logo", cls]} src={base + ".png"} width="720" height="172" alt="omnikom" decoding="async" />
+</picture>

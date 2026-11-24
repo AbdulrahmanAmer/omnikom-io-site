@@ -1,51 +1,95 @@
 ---
-/** cards: the design-farm bento. Spans come from the items when they fill every row, otherwise from the visible count, so hidden claims never leave a hole. */
-import { inline } from "../../lib/text";
+/** cards: Assistantly card grid (white card, hairline border, number badge, one dark featured card). Spans come from the items when they fill every row,
+    otherwise from the visible count, so hidden claims never leave a hole. A heading-less row that follows a dark hero continues the hero (translucent cards).
+    On an audience page the "what the caller does" cards become vertical role tabs (a list of rows and a detail panel). */
+import { inline, plain } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
-import BentoGrid from "../df/BentoGrid.astro";
-import BentoTile from "../df/BentoTile.astro";
-import ItemVisual from "../df/ItemVisual.astro";
-import { autoSpans, hasVisual } from "../df/spans";
+import Icon from "../Icon.astro";
+import ItemTag from "../ItemTag.astro";
+import ItemVisual from "../ItemVisual.astro";
+import { autoSpans, hasVisual } from "../spans";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const cards = visibleItems(s.items);
+const attached = !!ctx.attached;
+const roleTabs = !!ctx.audience && !attached && !!s.heading && cards.length >= 4 && !cards.some(({ item }) => hasVisual(item as never));
 const wide = (i: any) => i.tone === "inverse" || i.span === 6 || i.visual === "timeline";
 const spans = autoSpans(cards.map(({ item }: any) => ({ span: item.span, wide: wide(item) })));
+const num = (n: number) => String(n + 1).padStart(2, "0");
+const paras = (t?: string) => (t ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+const onDark = ctx.look === "dark";
 ---
-<SectionShell s={s} gate={gate} class="cards">
-  <SectionHead s={s} />
-  <Body body={s.body} />
-  <BentoGrid count={cards.length}>
-    {
-      cards.map(({ item, gate: g }: any, i) => {
-        const vis = hasVisual(item);
-        const isWide = spans[i] === 6;
-        return (
-          <BentoTile
-            title={item.title}
-            text={item.body}
-            href={item.href}
-            gate={g}
-            span={spans[i]}
-            tone={item.tone === "inverse" ? "inverse" : item.visual === "timeline" ? "surface" : "sunken"}
-            layout={(isWide || spans[i] === 4) && vis ? "split" : "stack"}
-            hasVisual={vis}
-          >
-            <ItemVisual item={item} />
-          </BentoTile>
-        );
-      })
-    }
-  </BentoGrid>
+<SectionShell s={s} gate={gate} class="cards" ctx={ctx}>
+  {!attached && <SectionHead s={s} />}
+  {!attached && <Body body={s.body} />}
+  {
+    attached ? (
+      <ul class="hcards" data-count={cards.length}>
+        {cards.map(({ item, gate: g }, i) => (
+          <li class:list={["hcard", i === cards.length - 1 && cards.length > 1 && "hcard--hi", g.marked && "is-proposed"]}>
+            <ItemTag gate={g} float={false} />
+            <h3 set:html={inline(item.title)} />
+            {paras(item.body).map((t) => <p set:html={inline(t)} />)}
+          </li>
+        ))}
+      </ul>
+    ) : roleTabs ? (
+      <div class="rt" data-tabs>
+        <div class="rt__list" role="tablist" aria-orientation="vertical" aria-label={plain(s.heading)}>
+          {cards.map(({ item, gate: g }, i) => (
+            <button type="button" role="tab" class="rt__tab" id={s.id + "-tab-" + i} aria-selected={i === 0 ? "true" : "false"} aria-controls={s.id + "-panel-" + i} tabindex={i === 0 ? 0 : -1}>
+              <ItemTag gate={g} float={false} />
+              <span class="badge" aria-hidden="true">{num(i)}</span>
+              <span set:html={inline(item.title)} />
+              <Icon name="chevronRight" size={18} />
+            </button>
+          ))}
+        </div>
+        <div class="rt__panels">
+          {cards.map(({ item, gate: g }, i) => (
+            <div role="tabpanel" class:list={["rt__panel", g.marked && "is-proposed"]} id={s.id + "-panel-" + i} aria-labelledby={s.id + "-tab-" + i} hidden={i !== 0} tabindex="0">
+              <ItemTag gate={g} float={false} />
+              <h3 set:html={inline(item.title)} />
+              {paras(item.body).map((t) => <p set:html={inline(t)} />)}
+            </div>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="cgrid" data-count={cards.length}>
+        {cards.map(({ item, gate: g }: any, i) => {
+          const vis = hasVisual(item);
+          const span = spans[i];
+          const dark = item.tone === "inverse";
+          const split = (span === 6 || span === 4) && vis;
+          return (
+            <article class:list={["card", dark && (onDark ? "card--hi" : "card--dark"), split && "card--split", !vis && "card--plain", item.href && "card--link", g.marked && "is-proposed"]} style={"--span:" + span} data-wide={span === 6 ? "" : undefined}>
+              <ItemTag gate={g} />
+              <div class="card__text">
+                <span class="badge" aria-hidden="true">{num(i)}</span>
+                <h3>{item.href ? <a class="card__link" href={item.href} set:html={inline(item.title)} /> : <span set:html={inline(item.title)} />}</h3>
+                {paras(item.body).map((t) => <p set:html={inline(t)} />)}
+                {item.href && <span class="card__go" aria-hidden="true"><Icon name="arrowRight" size={20} /></span>}
+              </div>
+              {vis && <div class="card__vis"><ItemVisual item={item} /></div>}
+            </article>
+          );
+        })}
+      </div>
+    )
+  }
   <Actions cta={s.cta} secondary={s.secondaryCta} />
-  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>
+{roleTabs && <script>import "../../scripts/tabs.ts";</script>}

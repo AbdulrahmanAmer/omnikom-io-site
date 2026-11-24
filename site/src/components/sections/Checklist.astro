@@ -1,29 +1,30 @@
 ---
-/** checklist. variants: "at-a-glance" (the home proof row: figure tiles + one ChecklistPanel + preview-only logo slots), a single
-    ChecklistPanel when no line has a body, otherwise one ChecklistPanel-style card per line. A heading-less strip = check chips. */
+/** checklist. variants: "at-a-glance" (the home proof row: figure tiles + one check panel + preview-only logo slots), a single check card when no line has a body
+    (with its lead-in beside it when the section has body text), otherwise one card per line. A heading-less strip = check chips. */
 import { inline } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import { ALLOW_PLACEHOLDERS } from "../../lib/env";
 import ItemTag from "../ItemTag.astro";
+import Icon from "../Icon.astro";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
-import LogoStrip from "../df/LogoStrip.astro";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const rows = visibleItems(s.items);
 const glance = s.variant === "at-a-glance";
 const strip = !glance && !s.heading && !s.eyebrow && !s.lede && !(s.body ?? []).length;
 const plainList = !glance && !strip && rows.length > 0 && rows.every(({ item }) => !item.body);
-/** tidy stage 2c: a plain list with its own lead-in paragraphs sits as one split block (text left, card right) under the centred heading */
+/** a plain list with its own lead-in paragraphs sits as one split block (text left, card right) */
 const splitBlock = (s.body ?? []).length > 0;
-const tick = '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>';
 const FIG = /^(\$?\d[\d,.]*\+?)\s+(.+)$/;
 const stats = glance ? rows.map((r) => ({ ...r, m: FIG.exec(r.item.title ?? "") })).filter((r) => r.m) : [];
 const facts = glance ? rows.filter((r) => !FIG.test(r.item.title ?? "")) : [];
@@ -31,81 +32,84 @@ const splitTitle = (t: string) => {
   const i = t.indexOf(": ");
   return i > 0 && i < 40 ? { label: t.slice(0, i), text: t.slice(i + 2) } : { label: "", text: t };
 };
-const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${tick}</svg>`;
+const SLOTS = ["Client logo 01", "Client logo 02", "Client logo 03", "Client logo 04", "Client logo 05", "Client logo 06"];
 ---
-<SectionShell s={s} gate={gate} class:list={["checklist", glance && "checklist--glance"]}>
+<SectionShell s={s} gate={gate} class:list={["checklist", glance && "checklist--glance", strip && "checklist--strip"]} ctx={ctx}>
   {!strip && <SectionHead s={s} />}
   {!strip && !glance && !(plainList && splitBlock) && <Body body={s.body} />}
   {
     glance ? (
       <div class="glance">
+        {stats.length > 0 && (
+          <ul class="stats" aria-label={s.eyebrow ?? "At a glance"} style={"--stat-cols:" + Math.min(stats.length, 5)}>
+            {stats.map(({ gate: g, m }) => (
+              <li class:list={["stats__tile", g.marked && "is-proposed"]}>
+                <ItemTag gate={g} float={false} />
+                <span class="stats__figure">{m![1]}</span>
+                <span class="stats__label" set:html={inline(m![2])} />
+              </li>
+            ))}
+          </ul>
+        )}
         {facts.length > 0 && (
-          <div class="ds-checklist glance__panel ds-reveal">
-            {s.label && <div class="ds-checklist__head"><span set:html={inline(s.label)} /></div>}
-            <ul class="ds-checklist__list">
+          <div class="panel glance__panel">
+            {s.label && <p class="panel__head" set:html={inline(s.label)} />}
+            <ul class="chk glance__list">
               {facts.map(({ item, gate: g }) => (
                 <li class:list={[g.marked && "is-proposed"]}>
                   <ItemTag gate={g} float={false} />
-                  <Fragment set:html={chk(18)} />
+                  <Icon name="check" size={18} strokeWidth={2.25} />
                   <span set:html={inline(item.title)} />
                 </li>
               ))}
             </ul>
           </div>
         )}
-        {stats.length > 0 && (
-          <ul class="ds-stats glance__stats ds-reveal" aria-label={s.eyebrow ?? "At a glance"} style={`--stat-cols:${Math.min(stats.length, 5)}`}>
-            {stats.map(({ gate: g, m }) => (
-              <li class:list={["ds-stats__tile", g.marked && "is-proposed"]}>
-                <ItemTag gate={g} float={false} />
-                <span class="ds-stats__figure">{m![1]}</span>
-                <span class="ds-stats__label" set:html={inline(m![2])} />
-              </li>
-            ))}
-          </ul>
-        )}
         {ALLOW_PLACEHOLDERS && (
-          <LogoStrip title="Proof slot: client logos pending approval" slots={["Client logo 01", "Client logo 02", "Client logo 03", "Client logo 04", "Client logo 05", "Client logo 06"]} />
+          <div class="slots">
+            <p class="slots__title">Proof slot: client logos pending approval</p>
+            <ul class="slots__row">{SLOTS.map((t) => <li class="slots__slot">{t}</li>)}</ul>
+          </div>
         )}
       </div>
     ) : strip ? (
-      <ul class="ds-tags ds-tags--strip ds-reveal">
+      <ul class="chips">
         {rows.map(({ item, gate: g }) => (
           <li class:list={[g.marked && "is-proposed"]}>
             <ItemTag gate={g} />
-            <Fragment set:html={chk(18)} />
+            <Icon name="check" size={18} strokeWidth={2.25} />
             <span set:html={inline(item.title)} />
           </li>
         ))}
       </ul>
     ) : plainList ? (
-      <div class:list={[splitBlock && "checklist__split"]}>
-      {splitBlock && <Body body={s.body} class="checklist__lead" />}
-      <div class="ds-checklist checklist__single ds-reveal">
-        <ul class:list={["ds-checklist__list", rows.length > 3 && "ds-checklist__list--2"]}>
-          {rows.map(({ item, gate: g }) => (
-            <li class:list={[g.marked && "is-proposed"]}>
-              <ItemTag gate={g} float={false} />
-              <Fragment set:html={chk(18)} />
-              <span set:html={inline(item.title)} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <div class:list={["cl-split", splitBlock && "cl-split--lead"]}>
+        {splitBlock && <Body body={s.body} class="cl-split__lead" />}
+        <div class="panel">
+          <ul class:list={["chk", rows.length > 3 && "chk--2"]}>
+            {rows.map(({ item, gate: g }) => (
+              <li class:list={[g.marked && "is-proposed"]}>
+                <ItemTag gate={g} float={false} />
+                <Icon name="check" size={18} strokeWidth={2.25} />
+                <span set:html={inline(item.title)} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     ) : (
-      <ul class="checklist__grid ds-reveal" data-count={rows.length}>
+      <ul class="clg" data-count={rows.length}>
         {rows.map(({ item, gate: g }) => {
           const { label, text } = splitTitle(item.title ?? "");
           return (
-            <li class:list={["ds-checklist checklist__panel", g.marked && "is-proposed"]}>
+            <li class:list={["panel clg__panel", g.marked && "is-proposed"]}>
               <ItemTag gate={g} />
-              <div class="ds-checklist__head">
-                <span class="checklist__label" set:html={inline(label || "")} />
-                <span class="checklist__tick" set:html={chk(20)} />
+              <div class="clg__head">
+                <span class="clg__label" set:html={inline(label || "")} />
+                <Icon name="check" size={20} strokeWidth={2.25} class="tick" />
               </div>
-              <h3 class="checklist__title">{item.href ? <a href={item.href} set:html={inline(text)} /> : <span set:html={inline(text)} />}</h3>
-              {item.body && <p class="checklist__body" set:html={inline(item.body)} />}
+              <h3 class="clg__title">{item.href ? <a href={item.href} set:html={inline(text)} /> : <span set:html={inline(text)} />}</h3>
+              {item.body && <p class="clg__body" set:html={inline(item.body)} />}
             </li>
           );
         })}
@@ -113,5 +117,5 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
     )
   }
   {!strip && !glance && <Actions cta={s.cta} secondary={s.secondaryCta} />}
-  {!strip && !glance && s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  {!strip && !glance && s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>

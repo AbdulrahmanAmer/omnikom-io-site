@@ -1,29 +1,43 @@
 ---
-/** QuoteCollageSection: prose variant "quote-collage" = the design page's testimonial collage. body[0] is the lede under the heading,
- *  the other paragraphs sit under the cards with the CTA. The five quote cards are labelled proof slots, preview builds only:
- *  no quote, name or company is ever invented. */
+/** QuoteCollageSection: prose variant "quote-collage" = the testimonial row. body[0] is the lede under the heading, the other paragraphs sit under the cards with the CTA.
+ *  The five quote cards are labelled proof slots, preview builds only: no quote, name or company is ever invented. */
 import { inline } from "../../../lib/text";
 import { ALLOW_PLACEHOLDERS } from "../../../lib/env";
 import type { Section } from "../../../lib/schema";
 import type { Gate } from "../../../lib/claims";
+import type { Ctx } from "../../../lib/rhythm";
 import SectionShell from "../../SectionShell.astro";
 import SectionHead from "../../SectionHead.astro";
 import Actions from "../../Actions.astro";
-import QuoteCollage from "../../df/QuoteCollage.astro";
-interface Props { s: Section; gate: Gate; animateMark?: boolean }
-const { s, gate } = Astro.props;
+interface Props { s: Section; gate: Gate; ctx?: Ctx }
+const { s, gate, ctx = {} } = Astro.props;
 const body = s.body ?? [];
 const head = { ...s, lede: s.lede ?? body[0] };
 const rest = s.lede ? body : body.slice(1);
 const quotes = ALLOW_PLACEHOLDERS
-  ? Array.from({ length: 5 }, () => ({ quote: "Proof slot: verified testimonial pending approval", name: "Client name pending", role: "Company pending", placeholder: true }))
+  ? Array.from({ length: 5 }, () => ({ quote: "Proof slot: verified testimonial pending approval", name: "Client name pending", role: "Company pending" }))
   : [];
 ---
-<SectionShell s={s} gate={gate} class="prose sec--collage">
-  <QuoteCollage quotes={quotes}>
-    <SectionHead s={head} slot="heading" />
-    {rest.map((p) => <p class="ds-reveal" set:html={inline(p)} />)}
-    <Actions cta={s.cta} secondary={s.secondaryCta} />
-    {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
-  </QuoteCollage>
+<SectionShell s={s} gate={gate} class="prose collage" ctx={ctx}>
+  <SectionHead s={head} />
+  {
+    quotes.length > 0 && (
+      <ul class="qc">
+        {quotes.map((q) => (
+          <li class="qc__card">
+            <blockquote>
+              <p class="qc__quote">{q.quote}</p>
+              <footer>
+                <span class="qc__name">{q.name}</span>
+                <span class="qc__role">{q.role}</span>
+              </footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {rest.length > 0 && <div class="body body--short">{rest.map((p) => <p set:html={inline(p)} />)}</div>}
+  <Actions cta={s.cta} secondary={s.secondaryCta} />
+  {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>

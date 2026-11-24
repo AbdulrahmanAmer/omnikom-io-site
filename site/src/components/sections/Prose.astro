@@ -1,12 +1,12 @@
 ---
-/** prose: the design page's section heading (centred display + mono eyebrow), a reading-width body, optional list, buttons.
-    Legal pages run their prose as one document beside a contents list (page "layout": "document", [...slug].astro).
-    align "split": the heading sits left and the text right (Assistantly alternates centred and split sections). */
+/** prose: a centred heading and reading-width body, optional list, buttons. align "split": the heading sits left and the text right
+    (Assistantly alternates centred and split sections). Legal pages run their prose as one document beside a contents list (page "layout": "document", [...slug].astro). */
 import { inline } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import ItemTag from "../ItemTag.astro";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
@@ -14,27 +14,31 @@ import Body from "../Body.astro";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const list = visibleItems(s.items);
+const split = s.align === "split";
 ---
-<SectionShell s={s} gate={gate} class="prose">
-  <div class:list={["prose__col", s.align === "split" && "prose__col--split"]}>
+<SectionShell s={s} gate={gate} class="prose" ctx={ctx}>
+  <div class:list={["prose__col", split && "prose__col--split"]}>
     <SectionHead s={s} />
-    <Body body={s.body} />
-    {
-      list.length > 0 && (
-        <ul class="prose__list ds-reveal">
-          {list.map(({ item, gate: g }) => (
-            <li class:list={[g.marked && "is-proposed"]}>
-              <ItemTag gate={g} float={false} />
-              {item.title && <strong set:html={inline(item.title)} />} {item.body && <span set:html={inline(item.body)} />}
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <Actions cta={s.cta} secondary={s.secondaryCta} />
-    {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+    <div class="prose__main">
+      <Body body={s.body} />
+      {
+        list.length > 0 && (
+          <ul class="prose__list">
+            {list.map(({ item, gate: g }) => (
+              <li class:list={[g.marked && "is-proposed"]}>
+                <ItemTag gate={g} float={false} />
+                {item.title && <strong set:html={inline(item.title)} />} {item.body && <span set:html={inline(item.body)} />}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <Actions cta={s.cta} secondary={s.secondaryCta} start={split} />
+      {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
+    </div>
   </div>
 </SectionShell>

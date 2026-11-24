@@ -1,22 +1,44 @@
 ---
-/** ProblemRowsSection: prose variant "problem-rows" = the design page's "Why Omnikom" band. Items are the rows: title = problem, body = its sentence, label = the answer. */
+/** ProblemRowsSection: prose variant "problem-rows" = the dark band of ruled rows. Items are the rows: title = problem, body = its sentence, label = the answer (with a check circle). */
 import { visibleItems } from "../../../lib/items";
 import type { Section } from "../../../lib/schema";
 import type { Gate } from "../../../lib/claims";
+import type { Ctx } from "../../../lib/rhythm";
 import SectionShell from "../../SectionShell.astro";
 import SectionHead from "../../SectionHead.astro";
 import Actions from "../../Actions.astro";
 import Body from "../../Body.astro";
-import ProblemRows from "../../df/ProblemRows.astro";
+import ItemTag from "../../ItemTag.astro";
 import { inline } from "../../../lib/text";
-interface Props { s: Section; gate: Gate; animateMark?: boolean }
-const { s, gate } = Astro.props;
+interface Props { s: Section; gate: Gate; ctx?: Ctx }
+const { s, gate, ctx = {} } = Astro.props;
+const CHECK = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
 const rows = visibleItems(s.items).map(({ item, gate: g }) => ({ title: item.title ?? "", text: item.body, answer: (item as any).label, gate: g }));
 ---
-<SectionShell s={s} gate={gate} class="prose problem-rows">
+<SectionShell s={s} gate={gate} class="prose problem-rows" ctx={ctx}>
   <SectionHead s={s} />
-  {rows.length > 0 && <ProblemRows rows={rows} />}
+  {
+    rows.length > 0 && (
+      <ul class="prob">
+        {rows.map((r) => (
+          <li class:list={["prob__row", r.gate.marked && "is-proposed"]}>
+            <ItemTag gate={r.gate} />
+            <div class="prob__problem">
+              <h3 set:html={inline(r.title)} />
+              {r.text && <p set:html={inline(r.text)} />}
+            </div>
+            {r.answer && (
+              <p class="prob__answer">
+                <Fragment set:html={CHECK} />
+                <span set:html={inline(r.answer)} />
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
   <Body body={s.body} />
   <Actions cta={s.cta} secondary={s.secondaryCta} />
-  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>

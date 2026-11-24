@@ -1,12 +1,15 @@
 ---
-/** The one page template: every page is its JSON's sections, in order, through Section. Nested paths (/vs/<slug>/, /situations/<slug>/) come from the page's own "path". */
+/** The one page template: every page is its JSON's sections, in order, through Section. Nested paths (/vs/<slug>/, /situations/<slug>/) come from the page's own "path".
+    Version A (Assistantly carbon copy): this template also decides the page rhythm (white / paper alternate, dark pine bands between). */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import { loadPages, type LoadedPage } from "../lib/pages";
 import { IS_PREVIEW } from "../lib/env";
 import { sectionRenders } from "../lib/items";
 import { inline } from "../lib/text";
+import { isGuide } from "../lib/site";
 import type { Section as S } from "../lib/schema";
+import type { Ctx, Look } from "../lib/rhythm";
 import { cssForKinds } from "../lib/kindcss";
 import { pageCrumbs, pageDescription, pageGraph, pageTitle } from "../lib/seo";
 
@@ -26,20 +29,9 @@ const crumbs = pageCrumbs(page);
 const graph = pageGraph(page, Astro.site!);
 /** Only the section kinds this build renders on this page contribute CSS (gap sections draw in preview only). */
 const kindCss = cssForKinds(page.sections.filter((s) => (s.kind === "gap" ? IS_PREVIEW : sectionRenders(s))).map((s) => s.kind));
-/** The approved motion sheet (design-farm #motion, owner 2026-11-23 15:36; put to use 2026-11-24 13:00): the mark moves only to do a
-    job. Besides the header intro and the lead form's working/done, a page gets at most two: the first price card it shows greets
-    (peek: the mark rises from behind the card's top edge once, then stays) and its final call to action to /contact/ invites (the mark
-    rings beside Build My Team, at most every 6 s, only while on screen). A section this build hides spends nothing. */
-const shows = page.sections.map((s) => s.kind !== "gap" && sectionRenders(s));
-const firstPrice = page.sections.findIndex((s, i) => s.kind === "price" && shows[i]);
-let lastBand = -1;
-page.sections.forEach((s, i) => {
-  if (s.kind === "cta-band" && shows[i] && s.cta?.href.startsWith("/contact/")) lastBand = i;
-});
-const animate = page.sections.map((_, i) => i === firstPrice || i === lastBand);
 /** Document pages ("layout": "document"): consecutive plain prose sections that render in this build become one run with a contents
     list (Assistantly terms page). A section this build hides gets no entry, so the list never names what the page does not show. */
-/** Form pages ("layout": "form", the contact page, owner 2026-11-24 11:46): the price, form and prose sections share one split block,
+/** Form pages ("layout": "form", the contact page): the price, form and prose sections share one split block,
     the price card and "What happens next" on the left and the form on the right; phones keep the page order. */
 type Run = { s: S; i: number }[];
 type Part = { kind: "one"; s: S; i: number } | { kind: "run"; items: Run } | { kind: "split"; items: Run };
@@ -51,34 +43,72 @@ page.sections.forEach((s, i) => {
   if (group && last && last.kind === group) last.items.push({ s, i });
   else parts.push(group ? { kind: group, items: [{ s, i }] } : { kind: "one", s, i });
 });
+
+/* ---- rhythm: the look of each part ---- */
+const AUDIENCE = ["/real-estate-agents/", "/brokerages-teams/", "/wholesalers/", "/real-estate-investors/"];
+const audience = AUDIENCE.includes(page.path);
+const darkHero = audience || isGuide(page.path) || page.layout === "document" || page.path === "/how-it-works/";
+const heroAlign: "center" | "start" = audience || isGuide(page.path) ? "start" : "center";
+const headless = (s: S) => !s.eyebrow && !s.heading && !s.h1Text && !s.lede && !(s.body ?? []).length;
+let lastLight: Look = "plain";
+let prev: Look | undefined;
+let crumbsDone = false;
+const ctxs: Ctx[] = parts.map((p) => {
+  const s = p.kind === "one" ? p.s : p.items[0].s;
+  let look: Look;
+  const ctx: Ctx = { audience };
+  if (p.kind === "one" && (s.kind === "page-hero" || s.kind === "hero-flow")) {
+    look = s.kind === "hero-flow" || darkHero ? "dark" : "plain";
+    if (look === "dark") {
+      ctx.hero = heroAlign;
+      ctx.crumbs = crumbs;
+      crumbsDone = true;
+    }
+    lastLight = look === "dark" ? "paper" : "plain";
+  } else if (p.kind === "one" && s.kind === "gap") {
+    look = prev ?? "plain";
+  } else if (p.kind === "one" && s.kind === "cards" && headless(s) && prev === "dark") {
+    look = "dark";
+    ctx.attached = true;
+  } else if (p.kind === "one" && s.tone === "band" && s.kind !== "cta-band") {
+    look = "dark";
+  } else {
+    look = lastLight === "plain" ? "paper" : "plain";
+    lastLight = look;
+  }
+  ctx.look = look;
+  prev = look;
+  return ctx;
+});
+const inGroup: Ctx = { look: "none", audience };
 ---
-<BaseLayout title={title} description={description} path={page.path} noindex={page.noindex} fixture={fixture} graph={graph} crumbs={crumbs} copyNew={page.copy === "new"} kindCss={kindCss}>
+<BaseLayout title={title} description={description} path={page.path} noindex={page.noindex} fixture={fixture} graph={graph} crumbs={crumbsDone ? [] : crumbs} copyNew={page.copy === "new"} kindCss={kindCss}>
   {
-    parts.map((p) =>
+    parts.map((p, n) =>
       p.kind === "run" ? (
-        <div class="doc-run ds-site-section ds-site-section--plain">
-          <div class="ds-site-section__inner ds-site-section__inner--wide doc-run__grid">
+        <div class={"doc-run sec sec--" + ctxs[n].look}>
+          <div class="doc-run__grid w">
             <nav class="doc-toc" aria-label="On this page">
               <p class="doc-toc__label">On this page</p>
-              <ol>{p.items.map(({ s }) => <li><a href={`#${s.id}`} set:html={inline(s.heading ?? "")} /></li>)}</ol>
+              <ol>{p.items.map(({ s }) => <li><a href={"#" + s.id} set:html={inline(s.heading ?? "")} /></li>)}</ol>
             </nav>
             <div class="doc-run__body">
               <details class="doc-toc-m">
                 <summary>On this page</summary>
-                <ol>{p.items.map(({ s }) => <li><a href={`#${s.id}`} set:html={inline(s.heading ?? "")} /></li>)}</ol>
+                <ol>{p.items.map(({ s }) => <li><a href={"#" + s.id} set:html={inline(s.heading ?? "")} /></li>)}</ol>
               </details>
-              {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
+              {p.items.map(({ s }) => <Section s={s} ctx={inGroup} />)}
             </div>
           </div>
         </div>
       ) : p.kind === "split" ? (
-        <div class="form-split ds-site-section ds-site-section--plain">
-          <div class="ds-site-section__inner ds-site-section__inner--wide form-split__grid">
-            {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
+        <div class={"form-split sec sec--" + ctxs[n].look}>
+          <div class="form-split__grid w">
+            {p.items.map(({ s }) => <Section s={s} ctx={inGroup} />)}
           </div>
         </div>
       ) : (
-        <Section s={p.s} animateMark={animate[p.i]} />
+        <Section s={p.s} ctx={ctxs[n]} />
       ),
     )
   }

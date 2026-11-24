@@ -4,16 +4,16 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Page not found | Omnikom" description="" path="/404.html" noindex={true}>
-  <section class="sec nf">
-    <div class="wrap nf__inner">
+  <section class="sec sec--paper nf">
+    <div class="w nf__inner">
       <h1 class="nf__title">Page not found</h1>
-      <a class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta" href="/"><span class="ds-btn__label">Back to Omnikom</span></a>
+      <a class="btn btn--primary" href="/">Back to Omnikom</a>
     </div>
   </section>
 </BaseLayout>
 <style>
   .nf { display: grid; align-items: center; min-height: 50vh; }
-  .nf__inner { display: grid; justify-items: start; gap: var(--ds-space-8); }
-  .nf__title { font-size: var(--ds-text-headline); font-weight: var(--ds-weight-display); letter-spacing: var(--ds-tracking-display); line-height: 1.05; }
+  .nf__inner { display: grid; justify-items: start; gap: 32px; }
+  .nf__title { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); line-height: 1.05; letter-spacing: -0.025em; }
   @media (max-width: 760px) { .nf__inner { justify-items: center; text-align: center; } }
 </style>

@@ -2,14 +2,14 @@
  * Lead form enhancement (Form.astro). Without this script the form still posts as plain HTML (the Function answers
  * 303 -> /thank-you/ or an error page with the visitor's details). With it:
  * - our own messages, each tied to its field (aria-describedby + aria-invalid), first invalid field focused;
- * - fetch to /api/lead with Accept: application/json; the button is disabled and the mark "working" while sending;
+ * - fetch to /api/lead with Accept: application/json; the button is disabled while sending;
  * - success ONLY when the Function answers 2xx with {ok:true} (it says so only after the sheet confirmed the row):
- *   the mark plays "done", then /thank-you/. Anything else (network error, 4xx, 5xx, a non-JSON answer) keeps the
+ *   then /thank-you/. Anything else (network error, 4xx, 5xx, a non-JSON answer) keeps the
  *   visitor here with their input as typed and a visible, announced error, ready to retry;
  * - ?callers=N from the seat selector preselects the caller count (clamped 1..10) and is posted as "seats";
  * - Turnstile loads on the first interaction with the form, so visitors who never touch it load no third-party code.
  *   Submit waits up to 12 s for its token; without one the Function refuses and the visitor sees the error.
- * Reduced motion: the mark never animates (its CSS is all under no-preference, and nothing here starts an animation).
+ * No motion: nothing here animates; the states change at once.
  */
 import { isEmail, isPhone, seatsPrefill } from "./FormFields.mjs";
 
@@ -22,11 +22,6 @@ declare global {
 
 const TS_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__omkLeadTs";
 const TOKEN_WAIT_MS = 12_000;
-const DONE_MAX_MS = 900;
-const NOTCH_HOME_TOP = 95.77; // design-farm OmnikomMark.tsx
-const NOTCH_HOME_BOTTOM = 22.63;
-const NOTCH_CLOSE_MS = 300;
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach(enhance);
@@ -38,7 +33,6 @@ function enhance(form: HTMLFormElement) {
   const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
   const alertEl = form.querySelector<HTMLElement>("[data-lead-alert]")!;
   const statusEl = form.querySelector<HTMLElement>("[data-lead-status]")!;
-  const mark = form.querySelector<SVGSVGElement>(".lead__mark");
   const slot = form.querySelector<HTMLElement>("[data-turnstile]");
   const boxes = Array.from(form.querySelectorAll<HTMLElement>("[data-field]"));
   const hidden = (name: string, value: string) => {
@@ -140,29 +134,6 @@ function enhance(form: HTMLFormElement) {
     if (box?.classList.contains("is-invalid") && !check(box)) setError(box, undefined);
   });
 
-  // ---- the mark ----
-  function markWorking() {
-    if (mark && !reduce) mark.classList.add("is-working");
-  }
-  function markIdle() {
-    mark?.classList.remove("is-working", "is-closing", "ds-mark--done", "is-playing");
-  }
-  function markDone(): Promise<void> {
-    if (!mark || reduce) return Promise.resolve();
-    const ring = mark.querySelector(".ds-mark__body .ds-mark__ring");
-    const from = ring ? parseFloat(getComputedStyle(ring).strokeDashoffset) : NaN;
-    mark.classList.remove("is-working");
-    if (Number.isFinite(from)) {
-      const to = Math.abs(from - NOTCH_HOME_TOP) <= Math.abs(from - NOTCH_HOME_BOTTOM) ? NOTCH_HOME_TOP : NOTCH_HOME_BOTTOM;
-      mark.classList.add("is-closing");
-      mark.querySelectorAll(".ds-mark__ring").forEach((r) =>
-        r.animate({ strokeDashoffset: [from, to] }, { duration: NOTCH_CLOSE_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }),
-      );
-    }
-    mark.classList.add("ds-mark--done", "is-playing");
-    return sleep(DONE_MAX_MS);
-  }
-
   // ---- submit ----
   let sending = false;
   function idle() {
@@ -171,7 +142,6 @@ function enhance(form: HTMLFormElement) {
     form.classList.remove("is-sending");
     form.removeAttribute("aria-busy");
     statusEl.textContent = "";
-    markIdle();
   }
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) idle(); // back from /thank-you/ out of the bfcache: never stuck in "sending"
@@ -192,7 +162,6 @@ function enhance(form: HTMLFormElement) {
     form.classList.add("is-sending");
     form.setAttribute("aria-busy", "true");
     statusEl.textContent = M.sending;
-    markWorking();
 
     let ok = false;
     let data: { ok?: boolean; error?: string; fields?: Record<string, string> } | null = null;
@@ -211,7 +180,6 @@ function enhance(form: HTMLFormElement) {
       ok = false;
     }
     if (ok) {
-      await markDone();
       location.assign(success);
       return; // leaving: stays disabled (pageshow resets it if the visitor comes back)
     }

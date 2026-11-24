@@ -1,38 +1,41 @@
 ---
-/** page-hero: the H1 block of an inner page, composed like the design page's opening: centred mono eyebrow, display H1, lede,
-    price chip (only when the section carries claim C-15 and the register shows it), buttons, trust strip. */
+/** page-hero: the H1 block of an inner page. Dark pine hero (centred or text-left) with the breadcrumbs inside it, or, on pages the template leaves light,
+    a white hero with a lime wash. Price chip only when the section carries claim C-15 and the register shows it. */
 import Headline from "../Headline.astro";
 import Icon from "../Icon.astro";
+import Breadcrumbs from "../Breadcrumbs.astro";
 import { inline, splitStrip } from "../../lib/text";
 import { gate as claimGate } from "../../lib/claims";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const strip = s.microcopy && s.microcopy.includes(" · ") ? splitStrip(s.microcopy) : [];
-/** v2 L303 (PUBLIC COPY: HOME) "$1,299 / Caller / Month", the same lock-up as the home hero. Claim C-15 decides whether it renders. */
+/** v2 L303 (PUBLIC COPY: HOME) "$1,299 / Caller / Month". Claim C-15 decides whether it renders. */
 const priceGate = (s.claims ?? []).includes("C-15") ? claimGate(["C-15"], ["$1,299"]) : undefined;
+const start = ctx.hero === "start";
 ---
-<SectionShell s={s} gate={gate} class="page-hero">
-  <div class="ds-hero page-hero__inner">
-    <div class="ds-heading ds-heading--center ds-heading--hero page-hero__head">
-      <Headline s={s} eyebrowClass="ds-heading__eyebrow" titleClass="ds-heading__title page-hero__title" />
-    </div>
-    {s.lede && <p class="ds-heading__lede ds-hero__lede page-hero__lede" set:html={inline(s.lede)} />}
-    <Body body={s.body} class="page-hero__body" />
-    {priceGate?.show && <p class="page-hero__price"><strong>$1,299</strong> / Caller / Month</p>}
-    <Actions cta={s.cta} secondary={s.secondaryCta} class="page-hero__actions" />
+<SectionShell s={s} gate={gate} class:list={["hero", "hero--page", start && "hero--start"]} ctx={ctx}>
+  {ctx.crumbs && ctx.crumbs.length > 0 && <Breadcrumbs crumbs={ctx.crumbs} tone="dark" />}
+  <div class="hero__copy">
+    <Headline s={s} eyebrowClass="label" titleClass="shead__title" />
+    {s.lede && <p class="hero__lede" set:html={inline(s.lede)} />}
+    <Body body={s.body} class="hero__body-wrap" />
+    {priceGate?.show && <p class="hero__price"><span class="hero__price-fig">$1,299</span> <span class="hero__price-unit">/ Caller / Month</span></p>}
+    <Actions cta={s.cta} secondary={s.secondaryCta} class="hero__actions" start={start} />
     {
       strip.length > 0 ? (
-        <ul class="page-hero__trust">{strip.map((t) => <li><Icon name="check" size={16} strokeWidth={2.25} /><span set:html={inline(t)} /></li>)}</ul>
+        <ul class="hero__trust">{strip.map((t) => <li><Icon name="check" size={16} strokeWidth={2.25} /><span set:html={inline(t)} /></li>)}</ul>
       ) : (
-        s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />
+        s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />
       )
     }
   </div>

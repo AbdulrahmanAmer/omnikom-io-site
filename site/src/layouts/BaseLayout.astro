@@ -1,7 +1,6 @@
 ---
 import fontUrl from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
 import globalCss from "../styles/global.css?inline";
-import dfCss from "../styles/df/index.css?inline";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
@@ -38,8 +37,9 @@ const fontFace = `@font-face{font-family:"Inter Tight";font-style:normal;font-di
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     {(noindex || IS_PREVIEW) && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#e5e6eb" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#183a33" />
+    <link rel="icon" href="/brand/favicon-og-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/favicon-og-180.png" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
     <style is:inline set:html={fontFace}></style>
@@ -52,7 +52,6 @@ const fontFace = `@font-face{font-family:"Inter Tight";font-style:normal;font-di
     <!-- Order matters: the global sheet first, then the section kinds this page renders (same specificity, later wins), then anything a page adds in the head slot.
          Both are printed here, not bundled by Astro, because Astro injects its own bundled sheets last, which would put the section CSS under the global CSS. -->
     <style set:html={globalCss} />
-    <style set:html={dfCss} />
     {kindCss && <style set:html={kindCss} />}
     <slot name="head" />
     <script is:inline>
@@ -74,15 +73,12 @@ const fontFace = `@font-face{font-family:"Inter Tight";font-style:normal;font-di
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header path={path} intro={path === "/"} />
-    <main id="main" class="ds-reveal-root" tabindex="-1" style="position:relative">
+    <Header path={path} />
+    <main id="main" tabindex="-1" style="position:relative">
       <Breadcrumbs crumbs={crumbs} />
-      {IS_PREVIEW && copyNew && <p class="rv-tab rv-tab--page" data-review><span class="rv-tab__line rv-tab__line--copy">New copy</span><span class="rv-tab__line">Page</span></p>}
+      {IS_PREVIEW && copyNew && <p class="rv-tab rv-tab--page" data-review><span class="rv-tab__line">New copy</span><span class="rv-tab__line">Page</span></p>}
       <slot />
     </main>
     <Footer />
-    <script>
-      import "../scripts/motion.ts";
-    </script>
   </body>
 </html>

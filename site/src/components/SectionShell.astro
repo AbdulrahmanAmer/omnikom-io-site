@@ -1,7 +1,8 @@
 ---
-/** The <section> every renderer sits in: the design-farm SiteSection (tone plain | paper | band), id, kind class, labelled by its
-    heading, and the preview-only review tab (proposed claim ids, new copy) on its left edge. Production renders no tab. */
+/** The <section> every renderer sits in: id, kind class, look (plain | paper | dark | none), labelled by its heading, and the
+    preview-only review tab (proposed claim ids, new copy) on its left edge. Production renders no tab. */
 import type { Section } from "../lib/schema";
+import type { Ctx } from "../lib/rhythm";
 import { gate as claimGate, type Gate } from "../lib/claims";
 import { IS_PREVIEW } from "../lib/env";
 interface Props {
@@ -10,25 +11,25 @@ interface Props {
   class?: string;
   /** false when the renderer draws its own container (the hero). */
   wrap?: boolean;
+  ctx?: Ctx;
   /** items rendered from another source (price "includes"): their proposed ids join the side tab */
   extraItems?: Section["items"];
 }
-const { s, gate, class: cls, wrap = true, extraItems } = Astro.props;
-const labelled = s.heading || s.h1Text ? `${s.id}-title` : undefined;
-const tone = s.tone === "band" ? "band" : s.tone === "paper" ? "paper" : "plain";
-/* the side tab also lists the ids of proposed items: an item itself only carries a lime dot (ItemTag; owner 2026-11-24) */
+const { s, gate, class: cls, wrap = true, ctx = {}, extraItems } = Astro.props;
+const labelled = s.heading || s.h1Text ? s.id + "-title" : undefined;
+const look = ctx.look ?? "plain";
+/* the side tab also lists the ids of proposed items: an item itself only carries a lime dot (ItemTag) */
 const itemIds = [...(s.items ?? []), ...(extraItems ?? [])].flatMap((it) => { const g = claimGate([it.claim], [it.title, it.body]); return g.marked ? g.ids : []; });
 const ids = [...new Set([...(gate.marked ? gate.ids : []), ...itemIds])];
 const proposed = gate.marked || itemIds.length > 0;
-const tab = IS_PREVIEW ? [...(proposed ? ["Proposed", ...ids.slice(0, 4), ...(ids.length > 4 ? [`+${ids.length - 4}`] : [])] : []), ...(s.copy === "new" ? ["New copy"] : [])] : [];
+const tab = IS_PREVIEW ? [...(proposed ? ["Proposed", ...ids.slice(0, 4), ...(ids.length > 4 ? ["+" + (ids.length - 4)] : [])] : []), ...(s.copy === "new" ? ["New copy"] : [])] : [];
 ---
 <section
   id={s.id}
-  class:list={["sec", `sec--${s.kind}`, "ds-site-section", `ds-site-section--${tone}`, cls, gate.marked && "is-proposed", tab.length > 0 && "has-tab"]}
-  style={tab.length > 0 ? `--rv-n:${tab.length}` : undefined}
+  class:list={["sec", "sec--" + s.kind, "sec--" + look, ctx.attached && "sec--attached", cls, gate.marked && "is-proposed", tab.length > 0 && "has-tab"]}
   aria-labelledby={labelled}
   data-src={IS_PREVIEW ? s.src : undefined}
 >
-  {tab.length > 0 && <p class="rv-tab" data-review>{tab.map((t, i) => <span class:list={["rv-tab__line", t === "New copy" && "rv-tab__line--copy"]}>{t}</span>)}</p>}
-  {wrap ? <div class="ds-site-section__inner ds-site-section__inner--wide"><slot /></div> : <slot />}
+  {tab.length > 0 && <p class="rv-tab" data-review>{tab.map((t) => <span class="rv-tab__line">{t}</span>)}</p>}
+  {wrap ? <div class="w"><slot /></div> : <slot />}
 </section>

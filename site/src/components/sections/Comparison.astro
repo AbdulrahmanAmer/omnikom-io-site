@@ -1,8 +1,10 @@
 ---
-/** comparison: columns x rows as a real table in the design-farm language; the first cell of a row is its row header; on the phone each row stacks with its column name above each cell. */
+/** comparison: columns x rows as a real table in a rounded frame; the first cell of a row is its row header; the first data column carries the lime wash (ours);
+    on the phone each row stacks with its column name above each cell. */
 import { inline } from "../../lib/text";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
@@ -10,14 +12,15 @@ import Body from "../Body.astro";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const cols = s.columns ?? [];
 const rows = s.rows ?? [];
 ---
-<SectionShell s={s} gate={gate} class="compare">
+<SectionShell s={s} gate={gate} class="compare" ctx={ctx}>
   <SectionHead s={s} />
-  <div class="compare__frame ds-reveal">
+  <div class="compare__frame">
     <table class="compare__table">
       {cols.length > 0 && (
         <thead>
@@ -37,5 +40,5 @@ const rows = s.rows ?? [];
   </div>
   <Body body={s.body} class="compare__after" />
   <Actions cta={s.cta} secondary={s.secondaryCta} />
-  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>

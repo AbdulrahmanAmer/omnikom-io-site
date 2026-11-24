@@ -1,25 +1,70 @@
 ---
-/** steps: the design-farm StepFlow (pill, small visual card, title, sentence, dashed connectors). */
-import { inline } from "../../lib/text";
+/** steps: numbered steps. Steps with no visual (long text) are a vertical list: number, card with the title, paragraphs and "Label: text" callouts.
+    Steps with a visual become a row of cards: number badge, the visual, title, sentence. */
+import { inline, splitNumbered } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
-import StepFlow from "../df/StepFlow.astro";
+import ItemTag from "../ItemTag.astro";
+import ItemVisual from "../ItemVisual.astro";
+import { hasVisual } from "../spans";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const steps = visibleItems(s.items);
+const plainSteps = !steps.some((x) => hasVisual(x.item as never));
+const parts = (body?: string) =>
+  (body ?? "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => {
+    const m = /^\*\*([^*]+?):\*\*\s*(.+)$/s.exec(p);
+    return m ? { label: m[1], text: m[2] } : { label: "", text: p };
+  });
+const num = (i: number) => String(i + 1).padStart(2, "0");
 ---
-<SectionShell s={s} gate={gate} class="steps">
+<SectionShell s={s} gate={gate} class="steps" ctx={ctx}>
   <SectionHead s={s} />
   <Body body={s.body} />
-  <StepFlow steps={steps} />
+  {
+    plainSteps ? (
+      <ol class="stl">
+        {steps.map(({ item, gate: g, index }, i) => (
+          <li class:list={["stl__step", g.marked && "is-proposed"]}>
+            <span class="stl__num" aria-hidden="true">{num(i)}</span>
+            <div class="stl__card">
+              <ItemTag gate={g} />
+              <h3><span class="sr-only">Step {i + 1}: </span><span set:html={inline(splitNumbered(item.title, index).text)} /></h3>
+              {parts(item.body).map((p) =>
+                p.label ? (
+                  <p class="stl__callout"><span class="stl__callout-label">{p.label}</span><span set:html={inline(p.text)} /></p>
+                ) : (
+                  <p class="stl__text" set:html={inline(p.text)} />
+                )
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <ol class="stg" data-count={steps.length}>
+        {steps.map(({ item, gate: g, index }, i) => (
+          <li class:list={["stg__step", g.marked && "is-proposed"]}>
+            <ItemTag gate={g} />
+            <span class="badge" aria-hidden="true">{num(i)}</span>
+            {hasVisual(item as never) && <div class="stg__vis"><ItemVisual item={item} /></div>}
+            <h3><span class="sr-only">Step {i + 1}: </span><span set:html={inline(splitNumbered(item.title, index).text)} /></h3>
+            {item.body && <p set:html={inline(item.body)} />}
+          </li>
+        ))}
+      </ol>
+    )
+  }
   <Actions cta={s.cta} secondary={s.secondaryCta} />
-  {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
+  {s.microcopy && <p class="micro" set:html={inline(s.microcopy)} />}
 </SectionShell>

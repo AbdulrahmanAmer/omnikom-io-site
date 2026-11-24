@@ -1,12 +1,13 @@
 ---
-/** audience-grid: one card per audience, all visible at once; the first card is dark as the featured one (Assistantly layout study,
-    doc/decisions/assistantly-layout-study.md). The whole card links to its audience page. Replaced the chip picker 2026-11-24. */
-import { inline } from "../../lib/text";
+/** audience-grid: the four audiences as segmented pill tabs (real tabs: tablist / tab / tabpanel, arrow keys). Each panel is a card with the audience's
+    title (a link to its page), its sentence and a large arrow. With JavaScript off every panel shows. The first tab is the featured (dark) one. */
+import { inline, plain } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import Icon from "../Icon.astro";
 import ItemTag from "../ItemTag.astro";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
@@ -14,28 +15,37 @@ import Body from "../Body.astro";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const cards = visibleItems(s.items);
+const ICONS = ["target", "headset", "chat", "check"] as const;
 ---
-<SectionShell s={s} gate={gate} class="audiences">
+<SectionShell s={s} gate={gate} class="audiences" ctx={ctx}>
   <SectionHead s={s} />
-  <ul class="aud-cards ds-reveal" style={`--n:${Math.min(cards.length, 4)}`}>
-    {
-      cards.map(({ item, gate: g }, i) => (
-        <li class:list={["aud-card", i === 0 && "aud-card--featured", g.marked && "is-proposed"]}>
+  <div class="aud" data-tabs>
+    <div class="seg" role="tablist" aria-label={plain(s.heading) || "Who we help"}>
+      {cards.map(({ item }, i) => (
+        <button type="button" role="tab" class="seg__tab" id={s.id + "-tab-" + i} aria-selected={i === 0 ? "true" : "false"} aria-controls={s.id + "-panel-" + i} tabindex={i === 0 ? 0 : -1} set:html={inline(item.title)} />
+      ))}
+    </div>
+    <div class="aud__panels">
+      {cards.map(({ item, gate: g }, i) => (
+        <div role="tabpanel" class:list={["aud__panel", g.marked && "is-proposed"]} id={s.id + "-panel-" + i} aria-labelledby={s.id + "-tab-" + i} hidden={i !== 0} tabindex="0">
           <ItemTag gate={g} float={false} />
-          <h3 class="aud-card__title">{item.href ? <a class="aud-card__link" href={item.href} set:html={inline(item.title)} /> : <span set:html={inline(item.title)} />}</h3>
-          {item.body && <p class="aud-card__text" set:html={inline(item.body)} />}
-          {item.href && (
-            <span class="aud-card__go" aria-hidden="true">
-              <Icon name="arrowRight" size={20} />
-            </span>
-          )}
-        </li>
-      ))
-    }
-  </ul>
+          <div class="aud__text">
+            <h3 class="aud__title">{item.href ? <a class="aud__link" href={item.href} set:html={inline(item.title)} /> : <span set:html={inline(item.title)} />}</h3>
+            {item.body && <p class="aud__body" set:html={inline(item.body)} />}
+            {item.href && <span class="aud__go" aria-hidden="true"><Icon name="arrowRight" size={22} /></span>}
+          </div>
+          <div class="aud__tile" aria-hidden="true"><Icon name={ICONS[i % ICONS.length]} size={72} strokeWidth={1.25} /></div>
+        </div>
+      ))}
+    </div>
+  </div>
   <Body body={s.body} />
   <Actions cta={s.cta} secondary={s.secondaryCta} />
 </SectionShell>
+<script>
+  import "../../scripts/tabs.ts";
+</script>

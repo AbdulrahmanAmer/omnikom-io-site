@@ -1,9 +1,0 @@
----
-/** Inset box with a mono label over text (design-farm ProofBox). */
-interface Props { label: string }
-const { label } = Astro.props;
----
-<div class="ds-proofbox">
-  <p class="ds-proofbox__label">{label}</p>
-  <div class="ds-proofbox__text"><slot /></div>
-</div>

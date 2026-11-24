@@ -1,6 +1,0 @@
----
-/** design-farm Site.tsx Actions: a wrapping row of buttons (the slot). */
-interface Props { align?: "center" | "start"; class?: string }
-const { align = "center", class: cls } = Astro.props;
----
-<div class:list={["ds-actions", `ds-actions--${align}`, cls]}><slot /></div>

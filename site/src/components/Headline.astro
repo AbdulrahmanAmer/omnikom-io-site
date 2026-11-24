@@ -15,7 +15,7 @@ interface Props {
   eyebrowClass?: string;
   titleClass?: string;
 }
-const { s, level = "h2", eyebrowClass = "sec__eyebrow", titleClass = "sec__title" } = Astro.props;
+const { s, level = "h2", eyebrowClass = "label", titleClass = "shead__title" } = Astro.props;
 const titleId = `${s.id}-title`;
 const H = s.h1 ? "h1" : level;
 /** keep hyphenated words whole in the display line ("Full-Time" broke as "Full-" / "Time"; the design page keeps it together). Text runs only, never inside tags. */

@@ -1,23 +1,41 @@
 ---
-/** faq: the design-farm Accordion (native details/summary, works without JS); each question is an h3 for the outline; the first is open. */
+/** faq: hairline rows with a green plus (native details/summary, works without JS); each question is an h3 for the outline; the first is open. */
+import { inline } from "../../lib/text";
 import { visibleItems } from "../../lib/items";
 import type { Section } from "../../lib/schema";
 import type { Gate } from "../../lib/claims";
+import type { Ctx } from "../../lib/rhythm";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
-import Accordion from "../df/Accordion.astro";
+import ItemTag from "../ItemTag.astro";
+import Icon from "../Icon.astro";
 interface Props {
   s: Section;
   gate: Gate;
+  ctx?: Ctx;
 }
-const { s, gate } = Astro.props;
+const { s, gate, ctx = {} } = Astro.props;
 const qs = visibleItems(s.items).map(({ item, gate: g }, i) => ({ question: item.title ?? "", answer: item.body ?? "", gate: g, open: i === 0 }));
+const PLUS = '<svg class="acc__plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg><svg class="acc__minus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>';
 ---
-<SectionShell s={s} gate={gate} class="faq">
+<SectionShell s={s} gate={gate} class="faq" ctx={ctx}>
   <SectionHead s={s} />
   <Body body={s.body} />
-  <div class="faq__list ds-reveal"><Accordion items={qs} /></div>
+  <div class="acc">
+    {
+      qs.map((it) => (
+        <details class:list={["acc__item", it.gate.marked && "is-proposed"]} open={it.open}>
+          <summary class="acc__q">
+            <h3 class="acc__title" set:html={inline(it.question)} />
+            <span class="acc__icon" aria-hidden="true"><Fragment set:html={PLUS} /></span>
+          </summary>
+          <ItemTag gate={it.gate} float={false} />
+          <div class="acc__a"><p set:html={inline(it.answer)} /></div>
+        </details>
+      ))
+    }
+  </div>
   <Actions cta={s.cta} secondary={s.secondaryCta} />
 </SectionShell>

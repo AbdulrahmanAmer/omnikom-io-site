@@ -3,7 +3,7 @@
  * form: the lead form (v2 §13), owner B1. Plain HTML first: it POSTs to /api/lead (functions/api/lead.js) and works
  * with JavaScript off; the Function answers 303 -> /thank-you/, or an error page that shows every detail typed.
  * Form.ts enhances it: our own messages tied to each field (aria-describedby), fetch with Accept: application/json,
- * the button disabled and the mark "working" while sending, "done" then /thank-you/ ONLY when the Function says the
+ * the button disabled while sending, then /thank-you/ ONLY when the Function says the
  * sheet stored the row. Any failure keeps the visitor here, input intact, with a visible error.
  * Labels, options, the submit label and every message come from contact.json through FormFields.mjs, the model the
  * Function validates with, so the two can never disagree.
@@ -20,7 +20,6 @@ import type { Gate } from "../../lib/claims";
 import SectionShell from "../SectionShell.astro";
 import SectionHead from "../SectionHead.astro";
 import Body from "../Body.astro";
-import Mark from "../Mark.astro";
 import Icon from "../Icon.astro";
 import { IS_PREVIEW } from "../../lib/env";
 import { inline } from "../../lib/text";
@@ -143,14 +142,13 @@ const titleId = s.heading ? `${s.id}-title` : undefined;
     <div class="lead__ts" data-turnstile=""></div>
     <p class="lead__alert" role="alert" tabindex="-1" data-lead-alert=""></p>
     <div class="lead__submit">
-      <button type="submit" class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta">
+      <button type="submit" class="btn btn--primary">
         <span>{model.submitLabel}</span>
-        <span class="ds-cta__arrow"><Icon name="chevronRight" size={17} /></span>
+        <Icon name="chevronRight" size={17} />
       </button>
-      <Mark id={fid("mark")} size={36} class="lead__mark" />
       <p class="lead__status" role="status" data-lead-status=""></p>
     </div>
-    {micro && <p class="sec__micro lead__micro" set:html={micro} />}
+    {micro && <p class="micro lead__micro" set:html={micro} />}
   </form>
 </SectionShell>
 <script>

@@ -71,7 +71,7 @@ type Json = Record<string, unknown>;
 export function siteGraph(site: URL): Json[] {
   const home = new URL("/", site).href;
   return [
-    { "@type": "Organization", "@id": `${home}#organization`, name: SITE_NAME, url: home, logo: new URL("/favicon.svg", site).href },
+    { "@type": "Organization", "@id": `${home}#organization`, name: SITE_NAME, url: home, logo: new URL("/brand/omnikom-logo-ink.png", site).href },
     { "@type": "WebSite", "@id": `${home}#website`, url: home, name: SITE_NAME, publisher: { "@id": `${home}#organization` }, inLanguage: "en-US" },
   ];
 }

@@ -1,15 +1,16 @@
 ---
-/** Visible breadcrumb trail (Home > this page). The BreadcrumbList JSON-LD in the layout describes exactly this. */
+/** Visible breadcrumb trail (Home > this page). The BreadcrumbList JSON-LD in the layout describes exactly this. On a dark hero it is drawn inside the hero (tone="dark"). */
 import type { Crumb } from "../lib/seo";
 interface Props {
   crumbs: Crumb[];
+  tone?: "light" | "dark";
 }
-const { crumbs } = Astro.props;
+const { crumbs, tone = "light" } = Astro.props;
 ---
 {
   crumbs.length > 0 && (
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol class="wrap crumbs__list">
+    <nav class:list={["crumbs", tone === "dark" && "crumbs--dark"]} aria-label="Breadcrumb">
+      <ol class:list={["crumbs__list", tone === "light" && "w"]}>
         {crumbs.map((c, i) => (
           <li class="crumbs__item">
             {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
@@ -19,13 +20,3 @@ const { crumbs } = Astro.props;
     </nav>
   )
 }
-<style>
-  .crumbs { padding-top: var(--ds-space-2); }
-  /* one container: the trail starts where the page content starts (stage 5) */
-  .crumbs__list.wrap { width: min(100% - 2 * var(--gutter), var(--content-w, 1040px)); }
-  .crumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-2); margin-block: 0; padding: 0; list-style: none; font-size: var(--ds-text-md); line-height: 1.3; color: var(--ds-text-muted); }
-  .crumbs__item + .crumbs__item::before { content: "/"; margin-right: var(--ds-space-2); color: var(--ds-text-muted); }
-  .crumbs__item a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ds-text-secondary); text-decoration: underline; text-decoration-color: var(--ds-border-default); text-underline-offset: 3px; }
-  .crumbs__item a:hover { color: var(--ds-text-primary); text-decoration-color: currentColor; }
-  .crumbs__item [aria-current] { color: var(--ds-text-secondary); }
-</style>

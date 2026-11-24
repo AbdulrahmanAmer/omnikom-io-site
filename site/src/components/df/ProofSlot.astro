@@ -1,9 +1,0 @@
----
-/** A labelled empty slot: reserved space for proof that has not been approved yet (design-farm Proof.tsx ProofSlot). Preview builds only. */
-interface Props { class?: string; tag?: string; block?: boolean }
-const { class: cls, tag = "Proof slot", block = false } = Astro.props;
----
-<span class:list={["ds-proofslot", block && "ds-proofslot--block", cls]}>
-  <span class="ds-proofslot__tag">{tag}</span>
-  <slot />
-</span>

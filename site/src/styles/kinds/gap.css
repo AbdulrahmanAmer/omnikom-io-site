@@ -1,8 +1,9 @@
-/* gap: preview-only designed proof slot (components/df/ProofSlot, block). */
-.sec--gap { padding-block: var(--ds-space-8); }
-.gap-note { max-width: 60rem; margin-inline: auto; }
-.gap-note .ds-proofslot--block { align-items: flex-start; }
-.gap-note__text { margin: 0; }
-.gap-note__who { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-text-secondary); }
-.gap-note__who strong { font-family: var(--ds-font-mono); font-size: var(--ds-text-2xs); font-weight: var(--ds-weight-regular); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-text-muted); margin-right: var(--ds-space-2); }
-.gap-note__src { margin: 0; font-size: var(--ds-text-xs); color: var(--ds-text-muted); }
+/* gap: preview-only proof slot */
+.gap-note { position: relative; max-width: var(--w); margin-inline: auto; padding: 28px 32px; border: 2px dashed var(--lime-deep); border-radius: var(--r); background: var(--lime-wash); }
+.gap-note__tag { margin-bottom: 12px; }
+.gap-note__text { font-size: 18px; line-height: 1.55; color: var(--ink); }
+.gap-note__who { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.gap-note__who strong { margin-right: 8px; }
+.sec--dark .gap-note { background: rgba(255, 255, 255, 0.06); border-color: rgba(198, 231, 158, 0.4); }
+.sec--dark .gap-note__text, .sec--dark .gap-note__who strong { color: #fff; }
+.sec--dark .gap-note__who { color: rgba(255, 255, 255, 0.72); }
