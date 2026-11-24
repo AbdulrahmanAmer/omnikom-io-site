@@ -8,7 +8,6 @@ const { eyebrow, title, price, unit, tone = "surface", class: cls } = Astro.prop
 const foot = Astro.slots.has("footer") ? (await Astro.slots.render("footer")).trim() : "";
 ---
 <article class:list={["ds-price", `ds-price--${tone}`, cls]}>
-  {Astro.slots.has("peek") && <slot name="peek" />}
   {eyebrow && <p class="ds-price__eyebrow" set:html={inline(eyebrow)} />}
   {title && <h3 class="ds-price__title" set:html={inline(title)} />}
   <p class="ds-price__amount">

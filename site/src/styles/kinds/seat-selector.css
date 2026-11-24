@@ -1,20 +1,15 @@
-/* seat-selector: radios dressed as PriceCards; the chosen one flips to the inverse "starting point" card. */
+/* seat-selector: radios dressed as option cards; the chosen one gets a lime top border and a tinted fill. */
 .seats__set { margin: 0; padding: 0; border: 0; min-width: 0; }
-.seats__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: 0 auto; }
-.seats__option {
-  position: relative; display: flex; flex-direction: column; gap: var(--ds-space-3); min-width: 0; padding: var(--ds-space-8) var(--ds-space-6);
-  border-radius: var(--ds-radius-xl); background: var(--ds-bg-surface); color: var(--ds-text-primary); box-shadow: var(--ds-shadow-2); cursor: pointer;
-}
+.seats__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 16px; }
+.seats__option { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px 20px; background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--border); border-radius: var(--radius); cursor: pointer; }
 .seats__option input { position: absolute; opacity: 0; pointer-events: none; }
-.seats__option:has(input:checked) {
-  --ds-text-secondary: color-mix(in srgb, var(--ds-text-inverse) 78%, transparent);
-  background: var(--ds-bg-band); color: var(--ds-text-inverse);
-}
-.seats__option:has(input:focus-visible) { outline: 2px solid var(--ds-border-focus); outline-offset: 3px; }
-.seats__title { font-family: var(--ds-font-display); font-size: var(--ds-text-xl); font-weight: var(--ds-weight-display); letter-spacing: calc(var(--ds-tracking-display) * 0.4); }
-.seats__body { font-family: var(--ds-font-display); font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: var(--ds-weight-display); line-height: 1; letter-spacing: var(--ds-tracking-display); font-variant-numeric: tabular-nums; }
-.seats__unit { font-size: var(--ds-text-md); color: var(--ds-text-secondary); }
-.seats__actions { justify-content: center; margin-top: var(--ds-space-10); }
+.seats__option:hover { border-color: var(--ring); border-top-color: var(--ring); }
+.seats__option:has(input:checked) { background: var(--card); border-color: var(--ring); border-top-color: var(--primary); box-shadow: inset 0 0 0 1px var(--ring); }
+.seats__option:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
+.seats__title { font-size: 1.1rem; font-weight: 700; }
+.seats__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-family: var(--font-serif); font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.4rem); font-weight: 700; line-height: 1; color: var(--brand-ink); font-variant-numeric: tabular-nums; }
+.seats__unit { font-family: var(--font-sans); font-size: 15px; font-weight: 400; color: var(--muted-foreground); }
+.seats__actions { margin-top: 32px; }
 .seats__cta[data-n]:not([data-n="0"]) { display: none; }
 @supports selector(:has(a)) {
   .seats__cta[data-n="0"] { display: none; }
@@ -25,5 +20,4 @@
   .sec--seat-selector:has(input[data-n="5"]:checked) .seats__cta[data-n="5"],
   .sec--seat-selector:has(input[data-n="6"]:checked) .seats__cta[data-n="6"] { display: inline-flex; }
 }
-@media (max-width: 640px) { .seats__options { grid-template-columns: minmax(0, 1fr); max-width: 30rem; } .seats__option { padding: var(--ds-space-6); } }
-@media (min-width: 641px) and (max-width: 1100px) { .seats__options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .seats__options { grid-template-columns: minmax(0, 1fr); } }

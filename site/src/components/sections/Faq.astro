@@ -18,6 +18,6 @@ const qs = visibleItems(s.items).map(({ item, gate: g }, i) => ({ question: item
 <SectionShell s={s} gate={gate} class="faq">
   <SectionHead s={s} />
   <Body body={s.body} />
-  <div class="faq__list ds-reveal"><Accordion items={qs} /></div>
+  <div class="faq__list"><Accordion items={qs} /></div>
   <Actions cta={s.cta} secondary={s.secondaryCta} />
 </SectionShell>

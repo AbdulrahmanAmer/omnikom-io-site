@@ -16,15 +16,12 @@ import Actions from "../Actions.astro";
 import Body from "../Body.astro";
 import PriceCard from "../df/PriceCard.astro";
 import PriceIncludes from "../PriceIncludes.astro";
-import MarkPeek from "../MarkPeek.astro";
 import { includedList } from "../../lib/included";
 interface Props {
   s: Section;
   gate: Gate;
-  /** the page's first price card: the mark peeks over its top edge (motion sheet "peek") */
-  animateMark?: boolean;
 }
-const { s, gate, animateMark = false } = Astro.props;
+const { s, gate } = Astro.props;
 const rows = visibleItems(s.items);
 /** "includes": true (owner 2026-11-24 11:46): the card also lists what every caller includes, from the pricing page list */
 const inc = s.includes ? await includedList() : undefined;
@@ -42,16 +39,11 @@ const after = isTiers ? (s.body ?? []).slice(1) : [];
 const m = !isTiers ? s.lede?.match(/^([\s\S]*?)(\$\d[\d,]*(?:\.\d+)?)([\s\S]*)$/) : null;
 const hasHead = !!(s.eyebrow || s.heading || s.h1Text);
 const ctaPrimary = (href: string) => href.startsWith("/contact/");
-/** Peek: over the featured (dark) tier, else the first tier, on the text edge. One price: with an action, centred (over the button on a
- *  bar, over the card on the wide card); without one, on the text edge above the figure. */
-const peekTier = isTiers ? Math.max(0, tiers.findIndex((t) => t.item.tone === "inverse")) : -1;
-const PEEK = 72;
-const peekAlign = isTiers || !s.cta ? "start" : "center";
 ---
 <SectionShell s={s} gate={gate} class={hasHead ? "price" : "price price--bar"} extraItems={inc?.items}>
   {
     hasHead && (
-      <div class="sec__head ds-reveal price__head">
+      <div class="sec__head price__head">
         <Headline s={s} />
         {lede && <p class="sec__lede" set:html={inline(lede)} />}
       </div>
@@ -59,7 +51,7 @@ const peekAlign = isTiers || !s.cta ? "start" : "center";
   }
   {
     isTiers ? (
-      <div class:list={["price__row ds-reveal", inc && tiers.some((t) => t.item.tone === "inverse") && "price__row--feature", animateMark && "price__row--peek"]} style={`--tiers:${Math.min(tiers.length, 4)}${animateMark ? `;--ds-mark-peek-size:${PEEK}px` : ""}`}>
+      <div class:list={["price__row", inc && tiers.some((t) => t.item.tone === "inverse") && "price__row--feature"]} style={`--tiers:${Math.min(tiers.length, 4)}`}>
         {tiers.map(({ item, gate: g, p }, i) => (
           <PriceCard
             class={g.marked ? "is-proposed" : undefined}
@@ -69,14 +61,13 @@ const peekAlign = isTiers || !s.cta ? "start" : "center";
             price={p!.price}
             unit={p!.unit}
           >
-            {animateMark && i === peekTier && <MarkPeek slot="peek" id={`${s.id}-peek`} size={PEEK} align={peekAlign} onCard />}
             <ItemTag gate={g} float={false} />
             {item.meta && <Fragment set:html={inline(item.meta)} />}
             {inc && item.tone === "inverse" && <PriceIncludes rows={incRows} label={inc.label} />}
             {s.cta && (
               <a
                 slot="footer"
-                class:list={["ds-btn ds-btn--xl ds-press", item.tone === "inverse" || (!tiers.some((t) => t.item.tone === "inverse") && i === 0) ? "ds-btn--primary" : "ds-btn--outline"]}
+                class:list={["ds-btn ds-btn--xl", item.tone === "inverse" || (!tiers.some((t) => t.item.tone === "inverse") && i === 0) ? "ds-btn--primary" : "ds-btn--outline"]}
                 href={s.cta.href}
               >
                 {s.cta.label}
@@ -86,21 +77,20 @@ const peekAlign = isTiers || !s.cta ? "start" : "center";
         ))}
       </div>
     ) : m ? (
-      <div class:list={["price__row price__row--solo ds-reveal", animateMark && "price__row--peek"]} style={animateMark ? `--ds-mark-peek-size:${PEEK}px` : undefined}>
+      <div class="price__row price__row--solo">
         <PriceCard
           tone="inverse"
           eyebrow={m[1].trim() || undefined}
           price={m[2]}
           unit={m[3].trim().replace(/^\/\s*/, "/ ")}
         >
-          {animateMark && <MarkPeek slot="peek" id={`${s.id}-peek`} size={PEEK} align={peekAlign} onCard />}
           {s.body?.[0] && <p class="price__lead" set:html={inline(s.body[0])} />}
           <PriceIncludes rows={rows} />
           {inc && <PriceIncludes rows={incRows} label={inc.label} />}
           {s.cta && (
             <a
               slot="footer"
-              class:list={["ds-btn ds-btn--xl ds-press", ctaPrimary(s.cta.href) ? "ds-btn--primary" : "ds-btn--outline"]}
+              class:list={["ds-btn ds-btn--xl", ctaPrimary(s.cta.href) ? "ds-btn--primary" : "ds-btn--outline"]}
               href={s.cta.href}
             >
               {s.cta.label}
@@ -115,5 +105,5 @@ const peekAlign = isTiers || !s.cta ? "start" : "center";
   {isTiers && after.length > 0 && <Body body={after} class="price__after" />}
   {isTiers ? <Actions secondary={s.secondaryCta} cta={undefined} class="pf-after" /> : !m && <Actions cta={s.cta} secondary={s.secondaryCta} />}
   {!isTiers && m && s.secondaryCta && <Actions secondary={s.secondaryCta} cta={undefined} class="pf-after" />}
-  {s.microcopy && <p class="sec__micro pf-fine ds-reveal" set:html={inline(s.microcopy)} />}
+  {s.microcopy && <p class="sec__micro pf-fine" set:html={inline(s.microcopy)} />}
 </SectionShell>

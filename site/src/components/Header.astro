@@ -4,28 +4,15 @@ import Icon from "./Icon.astro";
 import { NAV } from "../lib/site";
 interface Props {
   path: string;
-  /** Home only: the mark plays its intro once. */
-  intro?: boolean;
 }
-const { path, intro = false } = Astro.props;
+const { path } = Astro.props;
 ---
-<div class="site-header__sentinel" aria-hidden="true"></div>
 <header class="site-header">
   <div class="site-header__bar">
     <a class="site-logo" href="/" aria-current={path === "/" ? "page" : undefined}>
-      <Logo id="hdr" size={36} intro={intro} />
+      <Logo />
       <span class="sr-only">Omnikom</span>
     </a>
-    {
-      intro && (
-        <script is:inline>
-          (function () {
-            var m = document.querySelector(".site-logo .ds-mark--intro");
-            if (m && window.matchMedia && matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) m.classList.add("is-armed");
-          })();
-        </script>
-      )
-    }
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul class="site-nav__list">
         {NAV.map((n) => (
@@ -33,14 +20,14 @@ const { path, intro = false } = Astro.props;
             <a class="site-nav__link" href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           </li>
         ))}
+        <li class="site-nav__cta"><a class="ds-btn ds-btn--primary ds-btn--xl" href="/contact/">Build My Team</a></li>
       </ul>
     </nav>
     <div class="site-header__end">
-      <a class="ds-btn ds-btn--primary ds-btn--md ds-press site-header__cta" href="/contact/">Build My Team</a>
+      <a class="ds-btn ds-btn--primary ds-btn--md site-header__cta" href="/contact/">Build My Team</a>
       <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-        <Icon name="menu" size={22} class="site-menu-btn__open" />
-        <Icon name="x" size={22} class="site-menu-btn__close" />
-        <span class="sr-only">Menu</span>
+        <span>Menu</span>
+        <Icon name="chevronDown" size={16} />
       </button>
     </div>
   </div>

@@ -9,7 +9,7 @@ const { rows } = Astro.props;
 ---
 <ul class="ds-problems">
   {rows.map((r) => (
-    <li class:list={["ds-problems__row ds-reveal", r.gate?.marked && "is-proposed"]}>
+    <li class:list={["ds-problems__row", r.gate?.marked && "is-proposed"]}>
       {r.gate && <ItemTag gate={r.gate} />}
       <div class="ds-problems__problem">
         <h3 set:html={inline(r.title)} />

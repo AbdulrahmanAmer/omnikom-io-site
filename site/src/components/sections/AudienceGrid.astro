@@ -20,7 +20,7 @@ const cards = visibleItems(s.items);
 ---
 <SectionShell s={s} gate={gate} class="audiences">
   <SectionHead s={s} />
-  <ul class="aud-cards ds-reveal" style={`--n:${Math.min(cards.length, 4)}`}>
+  <ul class="aud-cards" style={`--n:${Math.min(cards.length, 4)}`}>
     {
       cards.map(({ item, gate: g }, i) => (
         <li class:list={["aud-card", i === 0 && "aud-card--featured", g.marked && "is-proposed"]}>

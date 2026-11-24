@@ -315,6 +315,9 @@ async function mockPassSecret() {
     const h = mock.hits.length, n = server.leads.length;
     const b = await openForm();
     await watch(b.page);
+    // Versions A/B (owner 2026-11-24 20:07: original logo, no motion we made) have no .lead__mark: there the check is
+    // "disabled + Sending… + nothing animating"; with the mark (tidy-upgrade) the original check applies unchanged.
+    const noMark = await b.page.evaluate(() => !document.querySelector("form[data-lead-form] .lead__mark"));
     const initial = await b.page.evaluate((names) => names.map((n) => ({ checked: document.querySelector(`input[name="${n}"]`).checked, required: document.querySelector(`input[name="${n}"]`).required })), CONSENT_NAMES);
     check("consent: four boxes, all unchecked and optional on load", initial.length === 4 && initial.every((x) => !x.checked && !x.required), JSON.stringify(initial));
     await fill(b.page, { tick: ["consent_email", "consent_sms"] });
@@ -332,7 +335,8 @@ async function mockPassSecret() {
       /^Source: omnikom-relaunch \| Consent 2026-11-24-v1 \[email,sms\] at \S+ ip \S+ txt [0-9a-f]{16} \|/.test(hit.get("needs")) && hit.get("needs") === hit.get("issue"), hit ? hit.get("needs").slice(0, 170) : "");
     check("consent: log line names the ticked boxes only", l?.consent === "email,sms", String(l?.consent));
     check("mock-js: lands on /thank-you/ after the sheet said ok", landed && mock.hits.length === h + 1);
-    check("mock-js: button disabled, \"Sending…\", mark working then done, motion running", ["disabled", "status:Sending…", "working", "done", "animating"].every((k) => b.seen.has(k)), [...b.seen].join(","));
+    if (noMark) check("mock-js: button disabled, \"Sending…\" shown, nothing animating (no mark)", ["disabled", "status:Sending…"].every((k) => b.seen.has(k)) && !b.seen.has("animating"), [...b.seen].join(","));
+    else check("mock-js: button disabled, \"Sending…\", mark working then done, motion running", ["disabled", "status:Sending…", "working", "done", "animating"].every((k) => b.seen.has(k)), [...b.seen].join(","));
     const want = ["name", "company", "email", "phone", "needs", "issue", "page", "browser", "role", "market", "callers", "seats", "details",
       "source", "timestamp", "verified", "utm_source", "utm_campaign"];
     const missing = hit ? want.filter((k) => k !== "company" && !hit.keys.includes(k)) : want;
@@ -417,7 +421,7 @@ async function mockPassSecret() {
     check("watched-fail: sheet answers 500 (JS) -> stays on /contact/ with a visible error", !onThankYou(b.page) && a.includes(MSG.notSent) &&
       (await b.page.isVisible("[data-lead-alert]")), `url=${new URL(b.page.url()).pathname} alert="${a}"`);
     check("watched-fail: input intact, button usable again, mark not done", (await stillIntact(b.page)) &&
-      !(await b.page.evaluate(() => document.querySelector(".lead__mark")?.classList.contains("ds-mark--done") ?? true)));
+      !(await b.page.evaluate(() => document.querySelector(".lead__mark")?.classList.contains("ds-mark--done") ?? false)));
     check("watched-fail: the Function logged upstream 500 and answered 502", !!l && l.upstream_status === 500 && l.status === 502 && mock.hits.length === h + 1);
     await b.ctx.close();
   }

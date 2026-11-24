@@ -1,24 +1,20 @@
-.checklist__title { font-size: var(--ds-text-lg); font-weight: var(--ds-weight-semibold); line-height: 1.35; color: var(--ds-text-on-surface); }
-.checklist__title a { color: inherit; }
-.checklist__body { margin-top: var(--ds-space-1); font-size: var(--ds-text-md); line-height: 1.6; color: var(--ds-text-on-surface-muted, var(--ds-text-secondary)); }
-.sec--checklist:not(:has(.sec__head, .sec__body)) { padding-block: var(--ds-space-6) 0; }
-/* at-a-glance as a split (Assistantly layout study): the checklist card left, the figures two by two right, the logo slots under both.
-   With only one of the two (production hides unapproved figures) it stays one centred column. */
-@media (min-width: 900px) {
-  .glance:has(> .glance__panel):has(> .glance__stats) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ds-space-6); align-items: stretch; max-width: var(--content-w, 1040px); margin-inline: auto; }
-  .glance:has(> .glance__panel):has(> .glance__stats) > .glance__panel { max-width: none; display: flex; flex-direction: column; justify-content: center; }
-  .glance:has(> .glance__panel):has(> .glance__stats) > .glance__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin: 0; }
-  .glance > .ds-logostrip { grid-column: 1 / -1; margin-top: var(--ds-space-10); }
-}
-.glance .ds-stats__tile { box-shadow: var(--ds-shadow-1); }
-/* split block (tidy stage 2c): the lead-in text left, the checklist card right, inside the one container; one column on phones */
-@media (min-width: 900px) {
-  .checklist__split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: var(--content-w, 1040px); margin: var(--ds-space-10) auto 0; }
-  .checklist__split > .checklist__lead { max-width: none; margin: 0; justify-items: start; text-align: left; }
-  .checklist__split > .checklist__single { max-width: none; margin: 0; }
-}
-/* in the split the card is ~420px: one column, or the lines wrap into 3-4 line stubs */
-@media (min-width: 900px) { .checklist__split .ds-checklist__list--2 { grid-template-columns: minmax(0, 1fr); } }
-/* cards with a line each (how-it-works rhythm): the list had no rule, so the cards stacked with no gap (stage 5) */
-.checklist__grid { display: grid; gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: 0 auto; padding: 0; list-style: none; }
-@media (min-width: 900px) { .checklist__grid { grid-template-columns: repeat(var(--ck-cols, 3), minmax(0, 1fr)); } .checklist__grid[data-count="2"], .checklist__grid[data-count="4"] { --ck-cols: 2; } }
+/* checklist: at-a-glance split (list panel + figure tiles), a single list panel, one panel per line, or a one-line trust strip. */
+.glance { display: grid; gap: 16px; }
+@media (min-width: 900px) { .glance { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; } .glance > .ds-logostrip { grid-column: 1 / -1; } }
+.glance__panel { padding: 28px; }
+.glance__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checklist__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.checklist__grid[data-count="4"] { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.checklist__panel { position: relative; gap: 12px; padding: 20px; }
+.checklist__panel .ds-checklist__head { align-items: center; }
+.checklist__tick { display: inline-flex; color: var(--brand-ink); }
+.checklist__title { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.checklist__title a { text-decoration: none; }
+.checklist__title a::after { content: ""; position: absolute; inset: 0; }
+.checklist__body { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--body-ink); }
+.checklist__split { display: grid; gap: 24px; }
+.checklist__single { padding: 28px; }
+@media (min-width: 900px) { .checklist__split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; } .checklist__split > .checklist__lead { margin-top: 0; } }
+.ds-tags--strip { justify-content: flex-start; gap: 10px 12px; }
+.ds-tags--strip li { position: relative; gap: 8px; padding: 8px 16px; background: var(--card); border: 1px solid var(--border); font-size: 15px; font-weight: 600; }
+.ds-tags--strip li svg { color: var(--brand-ink); }

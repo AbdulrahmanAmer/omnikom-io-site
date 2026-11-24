@@ -16,11 +16,11 @@ const links = [cta, secondary].filter((l): l is Link => !!l);
 ---
 {
   links.length > 0 && (
-    <div class:list={["ds-actions ds-actions--center sec__actions ds-reveal", cls]}>
+    <div class:list={["ds-actions ds-actions--center sec__actions", cls]}>
       {links.map((l) => (
         <a
           class:list={[
-            "ds-btn ds-btn--xl ds-press ds-cta",
+            "ds-btn ds-btn--xl ds-cta",
             klass[kind(l)],
           ]}
           href={l.href}

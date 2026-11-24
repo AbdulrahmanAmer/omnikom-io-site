@@ -12,17 +12,17 @@ import Actions from "../../Actions.astro";
 import ItemTag from "../../ItemTag.astro";
 import ProfileCard from "../../df/ProfileCard.astro";
 import ProofBox from "../../df/ProofBox.astro";
-interface Props { s: Section; gate: Gate; animateMark?: boolean }
+interface Props { s: Section; gate: Gate }
 const { s, gate } = Astro.props;
 const slots = ALLOW_PLACEHOLDERS ? visibleItems(s.items) : [];
 ---
 <SectionShell s={s} gate={gate} class="prose profiles">
   <SectionHead s={s} />
   {/* the intro reads under the heading, before the cards (stage 5; it used to trail the cards as small print) */}
-  {(s.body ?? []).length > 0 && <div class="sec__body sec__body--short pf-intro ds-reveal">{(s.body ?? []).map((p) => <p set:html={inline(p)} />)}</div>}
+  {(s.body ?? []).length > 0 && <div class="sec__body sec__body--short pf-intro">{(s.body ?? []).map((p) => <p set:html={inline(p)} />)}</div>}
   {
     slots.length > 0 && (
-      <div class="pf-cols ds-reveal" style={`--cols:${slots.length === 4 ? 2 : Math.min(slots.length, 3)}`}>
+      <div class="pf-cols" style={`--cols:${slots.length === 4 ? 2 : Math.min(slots.length, 3)}`}>
         {slots.map(({ item, gate: g }) => (
           <ProfileCard placeholder name={item.title ?? ""} role="Proof slot" badge={(item as any).status ?? "Pending"} class={g.marked ? "is-proposed" : undefined}>
             <ItemTag gate={g} float={false} />

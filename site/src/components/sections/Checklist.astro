@@ -40,7 +40,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
     glance ? (
       <div class="glance">
         {facts.length > 0 && (
-          <div class="ds-checklist glance__panel ds-reveal">
+          <div class="ds-checklist glance__panel">
             {s.label && <div class="ds-checklist__head"><span set:html={inline(s.label)} /></div>}
             <ul class="ds-checklist__list">
               {facts.map(({ item, gate: g }) => (
@@ -54,7 +54,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
           </div>
         )}
         {stats.length > 0 && (
-          <ul class="ds-stats glance__stats ds-reveal" aria-label={s.eyebrow ?? "At a glance"} style={`--stat-cols:${Math.min(stats.length, 5)}`}>
+          <ul class="ds-stats glance__stats" aria-label={s.eyebrow ?? "At a glance"} style={`--stat-cols:${Math.min(stats.length, 5)}`}>
             {stats.map(({ gate: g, m }) => (
               <li class:list={["ds-stats__tile", g.marked && "is-proposed"]}>
                 <ItemTag gate={g} float={false} />
@@ -69,7 +69,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
         )}
       </div>
     ) : strip ? (
-      <ul class="ds-tags ds-tags--strip ds-reveal">
+      <ul class="ds-tags ds-tags--strip">
         {rows.map(({ item, gate: g }) => (
           <li class:list={[g.marked && "is-proposed"]}>
             <ItemTag gate={g} />
@@ -81,7 +81,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
     ) : plainList ? (
       <div class:list={[splitBlock && "checklist__split"]}>
       {splitBlock && <Body body={s.body} class="checklist__lead" />}
-      <div class="ds-checklist checklist__single ds-reveal">
+      <div class="ds-checklist checklist__single">
         <ul class:list={["ds-checklist__list", rows.length > 3 && "ds-checklist__list--2"]}>
           {rows.map(({ item, gate: g }) => (
             <li class:list={[g.marked && "is-proposed"]}>
@@ -94,7 +94,7 @@ const chk = (n: number) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" 
       </div>
       </div>
     ) : (
-      <ul class="checklist__grid ds-reveal" data-count={rows.length}>
+      <ul class="checklist__grid" data-count={rows.length}>
         {rows.map(({ item, gate: g }) => {
           const { label, text } = splitTitle(item.title ?? "");
           return (

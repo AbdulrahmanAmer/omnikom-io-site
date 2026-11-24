@@ -1,61 +1,15 @@
-/* price: a row of PriceCards (components/df/PriceCard, styles/df/proof.css). */
-.price__head { max-width: 52rem; margin-inline: auto; }
-.price__row { display: grid; grid-template-columns: repeat(var(--tiers, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: var(--ds-space-12) auto 0; align-items: stretch; }
-.price__row--solo { --tiers: 1; max-width: 34rem; margin-top: 0; }
-.price__row .ds-price { --price-pad-x: var(--ds-space-6); padding: var(--ds-space-8) var(--price-pad-x); }
-.price__row .ds-price__body { font-size: var(--ds-text-md); }
-.price__lead { margin: 0 0 var(--ds-space-2); color: var(--ds-text-secondary); font-size: var(--ds-text-md); }
-.price .ds-price__list li { position: relative; }
-.price__after { margin-top: var(--ds-space-8); text-align: center; font-size: var(--ds-text-md); color: var(--ds-text-secondary); }
-.price__after p { margin: 0 0 var(--ds-space-2); }
-.price__micro { margin-top: var(--ds-space-6); }
-@media (max-width: 900px) { .price__row { grid-template-columns: minmax(0, 1fr); max-width: 30rem; } }
-
-/* one price with an included list (pricing page), main session 2026-11-24: a single 34rem card sat alone in a wide empty band.
-   At desktop it becomes one wide card: figure and action on the left, the list on the right. */
+/* price: tiers = a row of cards under the heading; one price = heading left, white price card right (the Lovable calling split). */
+.price__row { display: grid; grid-template-columns: repeat(var(--tiers, 2), minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.price__row--solo { display: block; }
+.price__lead { margin: 0; font-size: 16px; line-height: 1.65; color: var(--body-ink); }
+.price__after { margin-top: 28px; }
+.price--bar { padding-block: 32px; }
+.price__row + .ds-actions { margin-top: 28px; }
 @media (min-width: 900px) {
-  .price__row--solo:has(.ds-price__list) { max-width: var(--content-w, 1040px); }
-  .price__row--solo .ds-price:has(.ds-price__list) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--ds-space-12); row-gap: 0; align-items: start; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__eyebrow { grid-row: 2; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__amount { grid-row: 3; }
-  .price__row--solo .ds-price:has(.ds-price__list) > :not(.ds-price__body) { grid-column: 1; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__body { grid-column: 2; grid-row: 1 / -1; margin: 0; }
-  .price__row--solo .ds-price:has(.ds-price__list) > .ds-price__foot { grid-row: 4; align-self: start; margin: var(--ds-space-8) 0 0; }
+  .price:not(.price--bar) .ds-site-section__inner:has(> .price__row--solo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: start; }
+  .price:not(.price--bar) .ds-site-section__inner:has(> .price__row--solo) > .price__head { grid-column: 1; grid-row: 1 / span 6; margin: 0; display: grid; position: sticky; top: calc(var(--bar-h) + 24px); }
+  .price:not(.price--bar) .ds-site-section__inner:has(> .price__row--solo) > .price__head:has(> .sec__lede) { grid-template-columns: minmax(0, 1fr); }
+  .price:not(.price--bar) .ds-site-section__inner:has(> .price__row--solo) > .price__head > .sec__lede { grid-column: 1; grid-row: auto; }
+  .price:not(.price--bar) .ds-site-section__inner:has(> .price__row--solo) > :not(.price__head):not(.rv-tab) { grid-column: 2; }
 }
-/* one price without a list (the audience and contact "price line"): a lone 34rem card floated in an empty band. At desktop it is one
-   bar across the container, figure left and action right (tidy stage 2c). A heading-less price section is a short strip. */
-.sec--price:not(:has(.sec__head)) { padding-block: clamp(32px, 4vw, 56px); }
-@media (min-width: 900px) {
-  .price__row--solo:not(:has(.ds-price__list)) { max-width: var(--content-w, 1040px); }
-  .price__row--solo .ds-price:not(:has(.ds-price__list)) { --price-pad-x: var(--ds-space-10); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-space-10); align-items: center; padding: var(--ds-space-8) var(--price-pad-x); }
-  .price__row--solo .ds-price:not(:has(.ds-price__list)) > :not(.ds-price__foot) { grid-column: 1; }
-  .price__row--solo .ds-price:not(:has(.ds-price__list)) > .ds-price__foot { grid-column: 2; grid-row: 1 / span 4; margin: 0; min-width: 260px; }
-}
-/* Stage 5a (owner 2026-11-24 11:46, "the price cards should show what they are getting"): the included list in a card. */
-.price__inc-label { margin: var(--ds-space-5) 0 var(--ds-space-3); font-size: var(--ds-text-md); font-weight: var(--ds-weight-semibold); color: var(--ds-text-primary); }
-.price__lead + .price__inc-label { margin-top: var(--ds-space-4); }
-.price__row .ds-price__unit { font-size: var(--ds-text-lg); }
-/* tiers with the list: the starting-point card carries it and stands two rows tall; the other cards sit beside it */
-@media (min-width: 900px) {
-  .price__row--feature { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .price__row--feature > .ds-price--inverse { grid-row: 1 / span 2; }
-}
-/* the audience pages: the price bar right under the "Everything You Need" cards answers them, so the two sit together */
-/* (.price--bar = a price section with no heading; nested :has() is invalid CSS, so the class marks it) */
-.ds-site-section--plain.sec--cards:has(+ .ds-site-section--plain.price--bar),
-.ds-site-section--paper.sec--cards:has(+ .ds-site-section--paper.price--bar) { padding-bottom: var(--ds-space-6); }
-.ds-site-section--plain.sec--cards + .ds-site-section--plain.price--bar,
-.ds-site-section--paper.sec--cards + .ds-site-section--paper.price--bar { padding-top: 0; }
-
-/* Motion sheet peek (2026-11-24 13:00): the page's first price card carries the mark on its top edge; the row leaves the room. */
-.price .ds-price { position: relative; }
-.price__row.price__row--peek { padding-top: var(--ds-mark-peek-size, 72px); }
-/* grid-column auto: on the grid cards (bar, wide card) the peek's box is the card's padding box, as on the plain cards */
-.price .price__row .ds-price > .ds-mark-peek.ds-mark-peek--on-card { grid-column: auto; grid-row: auto; margin: 0; }
-/* start: the mark's visible left edge (the ring's outer stroke, 8% inside its box) sits on the card's text edge (--price-pad-x) */
-.price .price__row .ds-price > .ds-mark-peek--on-card.ds-mark-peek--start .ds-mark-peek__window { left: calc(var(--price-pad-x, var(--ds-space-6)) - var(--ds-mark-peek-size, 72px) * 0.08); }
-/* the price bar (figure left, button right): the mark stands centred over the button. An absolute child of a grid takes its
-   grid area as its box, so column 2 = the button's column. Below 900px the button is full width and the card centre is its centre. */
-@media (min-width: 900px) {
-  .price .price__row--solo .ds-price:not(:has(.ds-price__list)):has(> .ds-price__foot) > .ds-mark-peek.ds-mark-peek--on-card { grid-column: 2 / 3; }
-}
+@media (max-width: 760px) { .price__row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .ds-price { padding: 24px 20px; } }

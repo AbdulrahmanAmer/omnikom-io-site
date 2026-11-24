@@ -1,30 +1,21 @@
-.sec--cta-band { padding-block: clamp(72px, 9vw, 128px); }
-.band__panel { display: grid; justify-items: center; gap: var(--ds-space-8); max-width: var(--content-w, 1040px); margin-inline: auto; text-align: center; }
-.band__copy { gap: var(--ds-space-5); }
-.band .ds-heading__title.band__title { font-size: clamp(2rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1.06; max-width: 26ch; }
-.band__lede { max-width: 46ch; }
-.band__body { max-width: 60ch; margin: 0; justify-items: center; text-align: center; }
-.band__body p { text-wrap: balance; }
-.band__body p { color: var(--ds-text-secondary); font-size: var(--ds-text-lg); }
+/* cta-band: the Lovable final CTA: a full-width lime band, heading and text left, a black button right. */
+.sec--cta-band { padding-block: 48px; background: var(--primary); }
+.band__panel { display: grid; gap: 24px; align-items: center; }
+.band__copy { display: grid; gap: 12px; }
+.band .sec__eyebrow, .band .ds-heading__eyebrow { color: var(--foreground); }
+.band .ds-heading__title.band__title { max-width: 22ch; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.55rem); line-height: 1.12; color: var(--foreground); }
+.band__lede, .band .ds-heading__lede { max-width: 56ch; font-size: 1.08rem; color: oklch(22% 0.02 118); }
+.band__body { max-width: 56ch; color: oklch(22% 0.02 118); }
+.band__body strong { color: var(--foreground); }
 .band__actions { margin-top: 0; }
-.band__actions .ds-btn { font-size: var(--ds-text-lg); }
-.band__micro { margin: 0; }
-@media (max-width: 760px) { .band__actions { width: 100%; } }
-/* A light-tone CTA is one raised panel inside the container (tidy stage 2b: a bare heading and button floated in an empty section).
-   tone "band" keeps the full dark band. */
-.sec--cta-band:not(.ds-site-section--band) { padding-block: clamp(56px, 7vw, 104px); }
-.sec--cta-band:not(.ds-site-section--band) .band__panel { padding: clamp(40px, 5.5vw, 76px) clamp(24px, 5vw, 72px); border-radius: var(--ds-radius-2xl, 28px); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-2); }
-@media (max-width: 640px) {
-  .sec--cta-band:not(.ds-site-section--band) .band__panel { padding: 36px 16px; border-radius: var(--ds-radius-xl, 20px); }
-  .sec--cta-band:not(.ds-site-section--band) .band .ds-heading__title.band__title, .sec--cta-band:not(.ds-site-section--band) .ds-heading__title.band__title { font-size: 1.75rem; }
-}
-/* Motion sheet ringing (2026-11-24 13:00): the final call to action's mark rings just left of Build My Team; the buttons stay
-   centred under the heading (the mark takes the left track, an equal empty track balances it). Phones: the mark centred above. */
-.band__cta { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-space-6); width: 100%; }
-.band__cta > .band__mark { justify-self: end; }
-.band__cta > .band__actions { grid-column: 2; }
-@media (max-width: 760px) {
-  .band__cta { grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-5); justify-items: center; }
-  .band__cta > .band__actions { grid-column: 1; }
-  .band__cta > .band__mark { justify-self: center; }
+.band .ds-btn--primary { background: var(--dark); color: #fff; box-shadow: none; }
+.band .ds-btn--primary:hover { background: oklch(28% 0 0); }
+.band .ds-btn--outline, .band .ds-btn--inverse-outline { background: transparent; color: var(--foreground); box-shadow: inset 0 0 0 1px oklch(17% 0 0 / 0.55); }
+.band .ds-btn--outline:hover, .band .ds-btn--inverse-outline:hover { background: oklch(17% 0 0 / 0.08); }
+.band__micro { margin: 0; color: oklch(22% 0.02 118); }
+@media (min-width: 900px) {
+  .sec--cta-band { padding-block: 67px; }
+  .band__panel { grid-template-columns: minmax(0, 1fr) auto; column-gap: 64px; }
+  .band__panel > .band__micro { grid-column: 1 / -1; }
+  .band__actions { justify-content: flex-end; }
 }

@@ -20,7 +20,7 @@ const parts = (body?: string) =>
   plain ? (
     <ol class="ds-flow ds-flow--plain">
       {steps.map(({ item, gate: g, index }, i) => (
-        <li class:list={["ds-flow__step ds-reveal", g.marked && "is-proposed"]}>
+        <li class:list={["ds-flow__step", g.marked && "is-proposed"]}>
           <span class="ds-flow__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
           <div class="ds-flow__card">
             <ItemTag gate={g} />
@@ -39,7 +39,7 @@ const parts = (body?: string) =>
   ) : (
     <ol class="ds-flow">
       {steps.map(({ item, gate: g, index }, i) => (
-        <li class:list={["ds-flow__step ds-reveal", g.marked && "is-proposed"]}>
+        <li class:list={["ds-flow__step", g.marked && "is-proposed"]}>
           <ItemTag gate={g} />
           <span class="ds-flow__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
           {hasVisual(item as never) && <div class="ds-flow__visual"><ItemVisual item={item} /></div>}

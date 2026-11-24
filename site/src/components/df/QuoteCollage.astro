@@ -15,7 +15,6 @@ const mid = Math.floor(quotes.length / 2);
         return (
           <li
             class:list={["ds-collage__card", off === 0 && "is-featured", off < 0 && "is-left", off > 0 && "is-right", q.placeholder && "is-placeholder", Math.abs(off) === 2 && "is-outer"]}
-            style={`--ds-tilt:${off === 0 ? 0 : off * 3.2}deg;--ds-lift:${Math.abs(off) * 14}px`}
           >
             <blockquote>
               <p class="ds-collage__quote">{q.quote}</p>

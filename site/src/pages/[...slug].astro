@@ -26,17 +26,6 @@ const crumbs = pageCrumbs(page);
 const graph = pageGraph(page, Astro.site!);
 /** Only the section kinds this build renders on this page contribute CSS (gap sections draw in preview only). */
 const kindCss = cssForKinds(page.sections.filter((s) => (s.kind === "gap" ? IS_PREVIEW : sectionRenders(s))).map((s) => s.kind));
-/** The approved motion sheet (design-farm #motion, owner 2026-11-23 15:36; put to use 2026-11-24 13:00): the mark moves only to do a
-    job. Besides the header intro and the lead form's working/done, a page gets at most two: the first price card it shows greets
-    (peek: the mark rises from behind the card's top edge once, then stays) and its final call to action to /contact/ invites (the mark
-    rings beside Build My Team, at most every 6 s, only while on screen). A section this build hides spends nothing. */
-const shows = page.sections.map((s) => s.kind !== "gap" && sectionRenders(s));
-const firstPrice = page.sections.findIndex((s, i) => s.kind === "price" && shows[i]);
-let lastBand = -1;
-page.sections.forEach((s, i) => {
-  if (s.kind === "cta-band" && shows[i] && s.cta?.href.startsWith("/contact/")) lastBand = i;
-});
-const animate = page.sections.map((_, i) => i === firstPrice || i === lastBand);
 /** Document pages ("layout": "document"): consecutive plain prose sections that render in this build become one run with a contents
     list (Assistantly terms page). A section this build hides gets no entry, so the list never names what the page does not show. */
 /** Form pages ("layout": "form", the contact page, owner 2026-11-24 11:46): the price, form and prose sections share one split block,
@@ -56,7 +45,7 @@ page.sections.forEach((s, i) => {
   {
     parts.map((p) =>
       p.kind === "run" ? (
-        <div class="doc-run ds-site-section ds-site-section--plain">
+        <div class="doc-run ds-site-section ds-site-section--plain lv-bg-plain">
           <div class="ds-site-section__inner ds-site-section__inner--wide doc-run__grid">
             <nav class="doc-toc" aria-label="On this page">
               <p class="doc-toc__label">On this page</p>
@@ -67,18 +56,18 @@ page.sections.forEach((s, i) => {
                 <summary>On this page</summary>
                 <ol>{p.items.map(({ s }) => <li><a href={`#${s.id}`} set:html={inline(s.heading ?? "")} /></li>)}</ol>
               </details>
-              {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
+              {p.items.map(({ s, i }) => <Section s={s} />)}
             </div>
           </div>
         </div>
       ) : p.kind === "split" ? (
-        <div class="form-split ds-site-section ds-site-section--plain">
+        <div class="form-split ds-site-section ds-site-section--plain lv-bg-plain">
           <div class="ds-site-section__inner ds-site-section__inner--wide form-split__grid">
-            {p.items.map(({ s, i }) => <Section s={s} animateMark={animate[i]} />)}
+            {p.items.map(({ s, i }) => <Section s={s} />)}
           </div>
         </div>
       ) : (
-        <Section s={p.s} animateMark={animate[p.i]} />
+        <Section s={p.s} />
       ),
     )
   }

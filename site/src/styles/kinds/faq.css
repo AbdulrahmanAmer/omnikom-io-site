@@ -1,5 +1,11 @@
-/* faq: the design-farm Accordion (styles/df/proof.css) in a reading-width column. */
-.faq__list { max-width: var(--content-narrow, 860px); margin: var(--ds-space-12) auto 0; }
-.faq .sec__actions { justify-content: center; margin-top: var(--ds-space-10); }
-.faq .sec__body { margin-inline: auto; text-align: center; }
-@media (max-width: 640px) { .faq__list { margin-top: var(--ds-space-8); } }
+/* faq: the Lovable split: heading left, ruled accordion right. */
+.faq__list { margin-top: 8px; }
+@media (min-width: 900px) {
+  .sec--faq > .ds-site-section__inner:has(> .sec__head) { display: grid; grid-template-columns: minmax(0, 461fr) minmax(0, 691fr); column-gap: 64px; align-items: start; }
+  .sec--faq .sec__head { grid-column: 1; grid-row: 1 / span 4; margin: 0; display: grid; position: sticky; top: calc(var(--bar-h) + 24px); }
+  .sec--faq .sec__head:has(> .sec__lede) { grid-template-columns: minmax(0, 1fr); }
+  .sec--faq .sec__head > .sec__lede { grid-column: 1; grid-row: auto; }
+  .sec--faq > .ds-site-section__inner:has(> .sec__head) > :not(.sec__head):not(.rv-tab) { grid-column: 2; }
+  .faq__list { margin-top: 0; }
+}
+.sec--faq .sec__body { margin-bottom: 24px; }

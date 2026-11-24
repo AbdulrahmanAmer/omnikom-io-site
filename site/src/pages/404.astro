@@ -7,13 +7,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section class="sec nf">
     <div class="wrap nf__inner">
       <h1 class="nf__title">Page not found</h1>
-      <a class="ds-btn ds-btn--primary ds-btn--xl ds-press ds-cta" href="/"><span class="ds-btn__label">Back to Omnikom</span></a>
+      <a class="ds-btn ds-btn--primary ds-btn--xl" href="/"><span class="ds-btn__label">Back to Omnikom</span></a>
     </div>
   </section>
 </BaseLayout>
 <style>
   .nf { display: grid; align-items: center; min-height: 50vh; }
-  .nf__inner { display: grid; justify-items: start; gap: var(--ds-space-8); }
-  .nf__title { font-size: var(--ds-text-headline); font-weight: var(--ds-weight-display); letter-spacing: var(--ds-tracking-display); line-height: 1.05; }
+  .nf__inner { display: grid; justify-items: start; gap: 24px; }
+  .nf__title { font-family: var(--font-serif); font-size: var(--fs-h1); font-weight: 700; line-height: 1.08; }
   @media (max-width: 760px) { .nf__inner { justify-items: center; text-align: center; } }
 </style>

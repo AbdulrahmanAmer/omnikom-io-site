@@ -1,2 +1,3 @@
-.sec--steps .ds-flow { margin-top: var(--ds-space-12); }
-.sec--steps .sec__actions { justify-content: center; }
+/* steps: the process row lives in df/index.css. */
+.sec--steps .sec__body { margin-bottom: 32px; }
+.sec--steps .sec__head { margin-bottom: 40px; }

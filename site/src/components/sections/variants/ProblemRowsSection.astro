@@ -9,7 +9,7 @@ import Actions from "../../Actions.astro";
 import Body from "../../Body.astro";
 import ProblemRows from "../../df/ProblemRows.astro";
 import { inline } from "../../../lib/text";
-interface Props { s: Section; gate: Gate; animateMark?: boolean }
+interface Props { s: Section; gate: Gate }
 const { s, gate } = Astro.props;
 const rows = visibleItems(s.items).map(({ item, gate: g }) => ({ title: item.title ?? "", text: item.body, answer: (item as any).label, gate: g }));
 ---

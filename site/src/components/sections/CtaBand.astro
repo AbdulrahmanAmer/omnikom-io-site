@@ -1,5 +1,5 @@
 ---
-/** cta-band: the design page's final CTA: a centred section heading (display), lede, and big buttons. tone "band" makes it dark. */
+/** cta-band: the design page's final CTA: heading and text left, the buttons right, on a solid lime band. */
 import Headline from "../Headline.astro";
 import { inline } from "../../lib/text";
 import type { Section } from "../../lib/schema";
@@ -7,33 +7,21 @@ import type { Gate } from "../../lib/claims";
 import SectionShell from "../SectionShell.astro";
 import Actions from "../Actions.astro";
 import Body from "../Body.astro";
-import Mark from "../Mark.astro";
 interface Props {
   s: Section;
   gate: Gate;
-  /** The page's final call to action to /contact/: the mark rings beside Build My Team (motion sheet "ringing"). */
-  animateMark?: boolean;
 }
-const { s, gate, animateMark = false } = Astro.props;
+const { s, gate } = Astro.props;
 const actions = { cta: s.cta, secondary: s.secondaryCta, tone: s.tone === "band" ? ("dark" as const) : ("light" as const) };
 ---
 <SectionShell s={s} gate={gate} class="band">
-  <div class="band__panel ds-reveal">
+  <div class="band__panel">
     <div class="band__copy ds-heading ds-heading--center ds-heading--headline">
       <Headline s={s} eyebrowClass="ds-heading__eyebrow" titleClass="ds-heading__title band__title" />
       {s.lede && <p class="ds-heading__lede band__lede" set:html={inline(s.lede)} />}
       <Body body={s.body} class="band__body" />
     </div>
-    {
-      animateMark ? (
-        <div class="band__cta">
-          <Mark id={`${s.id}-ring`} state="ringing" size={56} shadow={s.tone !== "band"} class="band__mark" />
-          <Actions {...actions} class="band__actions" />
-        </div>
-      ) : (
-        <Actions {...actions} class="band__actions" />
-      )
-    }
+    <Actions {...actions} class="band__actions" />
     {s.microcopy && <p class="sec__micro band__micro" set:html={inline(s.microcopy)} />}
   </div>
 </SectionShell>

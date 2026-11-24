@@ -24,7 +24,7 @@ const list = visibleItems(s.items);
     <Body body={s.body} />
     {
       list.length > 0 && (
-        <ul class="prose__list ds-reveal">
+        <ul class="prose__list">
           {list.map(({ item, gate: g }) => (
             <li class:list={[g.marked && "is-proposed"]}>
               <ItemTag gate={g} float={false} />

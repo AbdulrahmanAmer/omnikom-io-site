@@ -22,9 +22,8 @@ import QuoteCollageSection from "./sections/variants/QuoteCollageSection.astro";
 import ProfilesSection from "./sections/variants/ProfilesSection.astro";
 interface Props {
   s: S;
-  animateMark?: boolean;
 }
-const { s, animateMark = false } = Astro.props;
+const { s } = Astro.props;
 const g = s.kind === "gap" ? undefined : claimGate(s.claims, sectionTexts(s));
 const R = {
   "hero-flow": HeroFlow,
@@ -45,4 +44,4 @@ const R = {
 const V = { "problem-rows": ProblemRowsSection, "quote-collage": QuoteCollageSection, profiles: ProfilesSection } as const;
 const Kind = s.kind === "gap" ? undefined : s.kind === "prose" && s.variant && s.variant in V ? V[s.variant as keyof typeof V] : R[s.kind];
 ---
-{s.kind === "gap" ? <Gap s={s} /> : g && Kind && sectionRenders(s) && <Kind s={s} gate={g} animateMark={animateMark} />}
+{s.kind === "gap" ? <Gap s={s} /> : g && Kind && sectionRenders(s) && <Kind s={s} gate={g} />}

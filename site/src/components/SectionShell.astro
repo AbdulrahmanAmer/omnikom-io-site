@@ -16,6 +16,8 @@ interface Props {
 const { s, gate, class: cls, wrap = true, extraItems } = Astro.props;
 const labelled = s.heading || s.h1Text ? `${s.id}-title` : undefined;
 const tone = s.tone === "band" ? "band" : s.tone === "paper" ? "paper" : "plain";
+/* Version B background rhythm (Lovable): white, pale lime (secondary), lime tint (accent); a page hero sits on the pale-lime band, the final call to action is solid lime. */
+const bg = s.kind === "page-hero" ? "hero" : s.kind === "hero-flow" ? "top" : s.kind === "cta-band" ? "lime" : s.variant === "problem-rows" ? "plain" : tone === "band" ? "accent" : tone === "paper" ? "paper" : "plain";
 /* the side tab also lists the ids of proposed items: an item itself only carries a lime dot (ItemTag; owner 2026-11-24) */
 const itemIds = [...(s.items ?? []), ...(extraItems ?? [])].flatMap((it) => { const g = claimGate([it.claim], [it.title, it.body]); return g.marked ? g.ids : []; });
 const ids = [...new Set([...(gate.marked ? gate.ids : []), ...itemIds])];
@@ -24,7 +26,7 @@ const tab = IS_PREVIEW ? [...(proposed ? ["Proposed", ...ids.slice(0, 4), ...(id
 ---
 <section
   id={s.id}
-  class:list={["sec", `sec--${s.kind}`, "ds-site-section", `ds-site-section--${tone}`, cls, gate.marked && "is-proposed", tab.length > 0 && "has-tab"]}
+  class:list={["sec", `sec--${s.kind}`, "ds-site-section", `ds-site-section--${tone}`, `lv-bg-${bg}`, cls, gate.marked && "is-proposed", tab.length > 0 && "has-tab"]}
   style={tab.length > 0 ? `--rv-n:${tab.length}` : undefined}
   aria-labelledby={labelled}
   data-src={IS_PREVIEW ? s.src : undefined}

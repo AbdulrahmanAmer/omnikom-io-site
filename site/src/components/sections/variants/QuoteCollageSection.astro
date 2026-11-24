@@ -10,7 +10,7 @@ import SectionShell from "../../SectionShell.astro";
 import SectionHead from "../../SectionHead.astro";
 import Actions from "../../Actions.astro";
 import QuoteCollage from "../../df/QuoteCollage.astro";
-interface Props { s: Section; gate: Gate; animateMark?: boolean }
+interface Props { s: Section; gate: Gate }
 const { s, gate } = Astro.props;
 const body = s.body ?? [];
 const head = { ...s, lede: s.lede ?? body[0] };
@@ -22,7 +22,7 @@ const quotes = ALLOW_PLACEHOLDERS
 <SectionShell s={s} gate={gate} class="prose sec--collage">
   <QuoteCollage quotes={quotes}>
     <SectionHead s={head} slot="heading" />
-    {rest.map((p) => <p class="ds-reveal" set:html={inline(p)} />)}
+    {rest.map((p) => <p set:html={inline(p)} />)}
     <Actions cta={s.cta} secondary={s.secondaryCta} />
     {s.microcopy && <p class="sec__micro" set:html={inline(s.microcopy)} />}
   </QuoteCollage>
