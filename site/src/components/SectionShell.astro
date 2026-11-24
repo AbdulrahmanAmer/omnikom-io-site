@@ -2,7 +2,7 @@
 /** The <section> every renderer sits in: the design-farm SiteSection (tone plain | paper | band), id, kind class, labelled by its
     heading, and the preview-only review tab (proposed claim ids, new copy) on its left edge. Production renders no tab. */
 import type { Section } from "../lib/schema";
-import type { Gate } from "../lib/claims";
+import { gate as claimGate, type Gate } from "../lib/claims";
 import { IS_PREVIEW } from "../lib/env";
 interface Props {
   s: Section;
@@ -14,8 +14,11 @@ interface Props {
 const { s, gate, class: cls, wrap = true } = Astro.props;
 const labelled = s.heading || s.h1Text ? `${s.id}-title` : undefined;
 const tone = s.tone === "band" ? "band" : s.tone === "paper" ? "paper" : "plain";
-const ids = gate.ids.length > 0 ? gate.ids : [];
-const tab = IS_PREVIEW ? [...(gate.marked ? ["Proposed", ...ids.slice(0, 4), ...(ids.length > 4 ? [`+${ids.length - 4}`] : [])] : []), ...(s.copy === "new" ? ["New copy"] : [])] : [];
+/* the side tab also lists the ids of proposed items: an item itself only carries a lime dot (ItemTag; owner 2026-11-24) */
+const itemIds = (s.items ?? []).flatMap((it) => { const g = claimGate([it.claim], [it.title, it.body]); return g.marked ? g.ids : []; });
+const ids = [...new Set([...(gate.marked ? gate.ids : []), ...itemIds])];
+const proposed = gate.marked || itemIds.length > 0;
+const tab = IS_PREVIEW ? [...(proposed ? ["Proposed", ...ids.slice(0, 4), ...(ids.length > 4 ? [`+${ids.length - 4}`] : [])] : []), ...(s.copy === "new" ? ["New copy"] : [])] : [];
 ---
 <section
   id={s.id}

@@ -182,12 +182,26 @@ html { scroll-padding-top: 96px; }
 .ds-price--inverse .proposed-tag--inline, .ds-bento__tile--inverse .proposed-tag--inline, .ds-site-section--band .proposed-tag--inline { background: transparent; color: color-mix(in srgb, var(--ds-text-inverse) 68%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ds-text-inverse) 30%, transparent); }
 @media (max-width: 1320px) {
   /* The gutter is too narrow for a side tab: it sits in a strip reserved at the top of the section instead. */
-  .sec.sec.has-tab { --rv-top: calc(var(--rv-n, 2) * 16px + 40px); padding-top: var(--rv-top); }
-  .rv-tab:not(.rv-tab--item) { top: 0; }
-  .rv-tab:not(.rv-tab--item)::before { display: none; }
+  /* The gutter is too narrow for a side tab: a one-line pill inside the section's own top padding, over nothing (owner 2026-11-24:
+     a review mark never changes a section's shape; the old reserved strip did) */
+  .rv-tab:not(.rv-tab--item) { top: 6px; left: 6px; flex-direction: row; flex-wrap: nowrap; gap: 6px; max-width: calc(100% - 12px); padding: 3px 10px; border-radius: 999px; overflow: hidden; }
+  .rv-tab:not(.rv-tab--item)::before, .rv-tab:not(.rv-tab--item)::after { display: none; }
+  /* the page tab sits top right: the breadcrumb is on the left */
+  .rv-tab.rv-tab--page { left: auto; right: 6px; }
+}
+@media (max-width: 640px) {
+  /* phones: sections can start 25px above their heading, so the pill is 18px tall */
+  .rv-tab:not(.rv-tab--item) { top: 2px; padding: 2px 8px; line-height: 1.2; }
 }
 .is-proposed { outline: none; }
 .sec.is-proposed { outline: none; }
+/* Item mark (preview only, owner 2026-11-24): a lime dot in the item's top corner, absolutely placed so nothing moves. Rows (list items,
+   FAQ items) carry it on their top edge at the right; cards carry it inside their top-right corner, in the padding. */
+:where(:has(> .rv-mark)) { position: relative; }
+.rv-mark { position: absolute; z-index: 3; top: -11px; right: 0; width: 12px; height: 12px; border-radius: 50%; background: #b8f03a; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(20 20 24 / 0.22); cursor: help; }
+:is(.ds-bento__tile, .ds-flow__card, .ds-stats__tile, .aud-card, .ds-price, .ds-flow3-hero__step, .ds-flow3-hero__price, .ds-problems__row) > .rv-mark { top: 10px; right: 10px; }
+/* price list lines: the text span shrinks to its words, so the dot sits just after them, in the card's padding */
+.ds-price__list .rv-mark { top: 0.35em; right: -18px; }
 .proposed-tag--inline { display: inline-flex; margin: 0 6px 0 0; padding: 0 7px; border-radius: var(--ds-radius-pill); background: transparent; color: color-mix(in srgb, currentColor 62%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); font: 500 12px/1.6 var(--ds-font-sans); vertical-align: 2px; white-space: nowrap; }
 
 /* audience picker chips: 35px tall measured (DESIGN.md); tap targets need 44px (main session 2026-11-24) */
