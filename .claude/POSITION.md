@@ -574,3 +574,9 @@ At about 06:00 the four owner questions (D-01, D-02, Phase 1 go, D-05 below) wer
 - Open: one content width (bento, steps and audience at 1200px vs Assistantly about 1010px); stage 0 not started; not deployed (the live review link still shows the old layout).
 - Owner 08:41: yes to local save-point commits and to tidying the local repo. Push only at a checkpoint worth it, to a NEW private GitHub repo (saves CI minutes). The rule is in CLAUDE.md.
 - Stage 0: `tools/tidy-gate.mjs` built. Watched-fail went red on H, S, D and O. The width measure was fixed to count painted content, not wrapper boxes. It found text under 14px on the review build (stat labels 13px, profile role 13px, collage quote 12px), which the old small-text check missed because it ran on production only.
+
+- 08:47 Stage 0 DONE.
+  - Save point `aa49e58` on `main` (first commit; gitleaks: no leaks found); work continues on branch `tidy-upgrade`.
+  - Baseline: `doc/build/tidy-baseline.json`, 12 breaches: S 10 on home and case-studies (proof slots and stat labels under 14px); H 2 (cold-calling, investors).
+  - Before shots: `<scratchpad>/before-stage1/` (42).
+  - NEXT: stage 1, one shared content width (1040 / narrow 860).

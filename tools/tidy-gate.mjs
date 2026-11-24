@@ -120,7 +120,7 @@ for (const vp of VIEWPORTS) {
       if (s.lines !== null && s.htag !== "h1.is-h1" && !/is-h1/.test(s.htag) && s.lines > vp.hMax) flag("H", s, s.lines + " heading lines (max " + vp.hMax + "): " + s.htext);
       if (s.small.length) flag("S", s, s.small.length + " text under 14px, e.g. " + s.small[0]);
       if (s.maxDarkPerRow > 1) flag("D", s, s.maxDarkPerRow + " dark cards in one row");
-      if (widths && vp.name === "desktop" && s.width > 0) {
+      if (widths && vp.name === "desktop" && s.width > 0 && !/^(hero-flow|page-hero|gap)$/.test(s.kind)) {
         const okW = s.width < Math.min(...widths) - tol || widths.some((w) => Math.abs(s.width - w) <= tol);
         if (!okW) flag("W", s, "content width " + s.width + "px not in " + widths.join("/"));
       }

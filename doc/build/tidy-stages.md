@@ -83,7 +83,7 @@ Gate per page: tidy-gate green for that page, plus side-by-side screenshots.
 ## Status
 | Stage | State |
 |---|---|
-| 0 | NOT STARTED (next) |
+| 0 | DONE 08:47. Before shots: 42 of 42 in `<scratchpad>/before-stage1/`. Baseline: `doc/build/tidy-baseline.json`, 12 breaches (S 10: stat labels 13px, profile role 13px, collage quote 12px; H 2: cold-calling #built-for-real-estate, investors #final-cta). 26 distinct desktop widths from 220 to 1200 |
 | 1 | PARTIAL from the ad hoc pass: heading size and paper tone are in; the single content width is not |
 | 2 | PARTIAL for home's kinds: glance split, bento tiles, audience cards, collage row, cta heading. NOT re-gated |
 | 3 | PARTIAL for home: tones only |
