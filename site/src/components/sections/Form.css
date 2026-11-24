@@ -140,13 +140,15 @@
 .form-split__grid .sec__body { margin-inline: 0; justify-items: start; text-align: left; }
 .form-split__grid .lead__form { max-width: none; margin: 0; }
 .form-split__grid .price__row--solo { max-width: none; margin: 0; }
-.form-split .price__row--solo .ds-price.ds-price { display: flex; flex-direction: column; padding: var(--ds-space-8); }
+.form-split .price__row--solo .ds-price.ds-price { --price-pad-x: var(--ds-space-8); display: flex; flex-direction: column; padding: var(--ds-space-8); }
 @media (min-width: 960px) {
   .form-split__grid { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 72px); row-gap: var(--ds-space-10); align-items: start; }
   .form-split__grid > .sec--price { grid-column: 1; grid-row: 1; }
   .form-split__grid > .sec--form { grid-column: 2; grid-row: 1 / span 3; }
   .form-split__grid > .sec--prose { grid-column: 1; grid-row: 2; }
   .form-split__grid > .sec--gap { grid-column: 2; }
+  /* the price card carries the mark peek (72px above it): the form heading takes the same 72px so both cards start level */
+  .form-split__grid:has(.ds-mark-peek--on-card) > .sec--form .sec__head { min-height: calc(var(--ds-mark-peek-size, 72px) - var(--ds-space-6)); align-content: start; }
 }
 /* review tab: a one-line pill above its block (as on document pages), never on the words */
 .form-split__grid > .sec > .rv-tab:not(.rv-tab--item) { top: auto; bottom: calc(100% + 6px); left: 0; flex-direction: row; gap: 6px; padding: 3px 10px; border-radius: 999px; }

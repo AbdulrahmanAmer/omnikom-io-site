@@ -18,3 +18,13 @@
   .sec--cta-band:not(.ds-site-section--band) .band__panel { padding: 36px 16px; border-radius: var(--ds-radius-xl, 20px); }
   .sec--cta-band:not(.ds-site-section--band) .band .ds-heading__title.band__title, .sec--cta-band:not(.ds-site-section--band) .ds-heading__title.band__title { font-size: 1.75rem; }
 }
+/* Motion sheet ringing (2026-11-24 13:00): the final call to action's mark rings just left of Build My Team; the buttons stay
+   centred under the heading (the mark takes the left track, an equal empty track balances it). Phones: the mark centred above. */
+.band__cta { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--ds-space-6); width: 100%; }
+.band__cta > .band__mark { justify-self: end; }
+.band__cta > .band__actions { grid-column: 2; }
+@media (max-width: 760px) {
+  .band__cta { grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-5); justify-items: center; }
+  .band__cta > .band__actions { grid-column: 1; }
+  .band__cta > .band__mark { justify-self: center; }
+}

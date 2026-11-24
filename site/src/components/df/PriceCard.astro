@@ -4,8 +4,11 @@
 import { inline } from "../../lib/text";
 interface Props { eyebrow?: string; title?: string; price: string; unit?: string; tone?: "surface" | "inverse"; class?: string }
 const { eyebrow, title, price, unit, tone = "surface", class: cls } = Astro.props;
+/* a conditional action ({cta && <a slot="footer">}) still counts as a footer slot: render the foot only when it has content */
+const foot = Astro.slots.has("footer") ? (await Astro.slots.render("footer")).trim() : "";
 ---
 <article class:list={["ds-price", `ds-price--${tone}`, cls]}>
+  {Astro.slots.has("peek") && <slot name="peek" />}
   {eyebrow && <p class="ds-price__eyebrow" set:html={inline(eyebrow)} />}
   {title && <h3 class="ds-price__title" set:html={inline(title)} />}
   <p class="ds-price__amount">
@@ -13,5 +16,5 @@ const { eyebrow, title, price, unit, tone = "surface", class: cls } = Astro.prop
     {unit && <span class="ds-price__unit">{unit}</span>}
   </p>
   {Astro.slots.has("default") && <div class="ds-price__body"><slot /></div>}
-  {Astro.slots.has("footer") && <div class="ds-price__foot"><slot name="footer" /></div>}
+  {foot && <div class="ds-price__foot" set:html={foot} />}
 </article>

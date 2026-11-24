@@ -4,14 +4,16 @@ import Mark from "./Mark.astro";
 interface Props {
   id: string;
   size?: number;
-  align?: "center" | "end";
+  align?: "start" | "center" | "end";
   class?: string;
   /** false: the mark simply sits above the edge (the page's two-animation budget is spent). */
   animate?: boolean;
+  /** Placed inside a card (absolute, its bottom on the card's top edge) instead of wrapping one. The card's row leaves the room. */
+  onCard?: boolean;
 }
-const { id, size = 64, align = "center", class: cls, animate = true } = Astro.props;
+const { id, size = 64, align = "center", class: cls, animate = true, onCard = false } = Astro.props;
 ---
-<div class:list={["ds-mark-peek", `ds-mark-peek--${align}`, !animate && "ds-mark-peek--still", cls]} style={`--ds-mark-peek-size:${size}px`}>
+<div class:list={["ds-mark-peek", `ds-mark-peek--${align}`, onCard && "ds-mark-peek--on-card", !animate && "ds-mark-peek--still", cls]} style={`--ds-mark-peek-size:${size}px`} aria-hidden="true">
   <div class="ds-mark-peek__window">
     <Mark id={id} class="ds-mark-peek__mark" size="100%" />
   </div>

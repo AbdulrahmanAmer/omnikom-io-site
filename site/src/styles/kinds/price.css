@@ -2,7 +2,7 @@
 .price__head { max-width: 52rem; margin-inline: auto; }
 .price__row { display: grid; grid-template-columns: repeat(var(--tiers, 3), minmax(0, 1fr)); gap: var(--ds-space-5); max-width: var(--content-w, 1040px); margin: var(--ds-space-12) auto 0; align-items: stretch; }
 .price__row--solo { --tiers: 1; max-width: 34rem; margin-top: 0; }
-.price__row .ds-price { padding: var(--ds-space-8) var(--ds-space-6); }
+.price__row .ds-price { --price-pad-x: var(--ds-space-6); padding: var(--ds-space-8) var(--price-pad-x); }
 .price__row .ds-price__body { font-size: var(--ds-text-md); }
 .price__lead { margin: 0 0 var(--ds-space-2); color: var(--ds-text-secondary); font-size: var(--ds-text-md); }
 .price .ds-price__list li { position: relative; }
@@ -27,7 +27,7 @@
 .sec--price:not(:has(.sec__head)) { padding-block: clamp(32px, 4vw, 56px); }
 @media (min-width: 900px) {
   .price__row--solo:not(:has(.ds-price__list)) { max-width: var(--content-w, 1040px); }
-  .price__row--solo .ds-price:not(:has(.ds-price__list)) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-space-10); align-items: center; padding: var(--ds-space-8) var(--ds-space-10); }
+  .price__row--solo .ds-price:not(:has(.ds-price__list)) { --price-pad-x: var(--ds-space-10); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-space-10); align-items: center; padding: var(--ds-space-8) var(--price-pad-x); }
   .price__row--solo .ds-price:not(:has(.ds-price__list)) > :not(.ds-price__foot) { grid-column: 1; }
   .price__row--solo .ds-price:not(:has(.ds-price__list)) > .ds-price__foot { grid-column: 2; grid-row: 1 / span 4; margin: 0; min-width: 260px; }
 }
@@ -46,3 +46,16 @@
 .ds-site-section--paper.sec--cards:has(+ .ds-site-section--paper.price--bar) { padding-bottom: var(--ds-space-6); }
 .ds-site-section--plain.sec--cards + .ds-site-section--plain.price--bar,
 .ds-site-section--paper.sec--cards + .ds-site-section--paper.price--bar { padding-top: 0; }
+
+/* Motion sheet peek (2026-11-24 13:00): the page's first price card carries the mark on its top edge; the row leaves the room. */
+.price .ds-price { position: relative; }
+.price__row.price__row--peek { padding-top: var(--ds-mark-peek-size, 72px); }
+/* grid-column auto: on the grid cards (bar, wide card) the peek's box is the card's padding box, as on the plain cards */
+.price .price__row .ds-price > .ds-mark-peek.ds-mark-peek--on-card { grid-column: auto; grid-row: auto; margin: 0; }
+/* start: the mark's visible left edge (the ring's outer stroke, 8% inside its box) sits on the card's text edge (--price-pad-x) */
+.price .price__row .ds-price > .ds-mark-peek--on-card.ds-mark-peek--start .ds-mark-peek__window { left: calc(var(--price-pad-x, var(--ds-space-6)) - var(--ds-mark-peek-size, 72px) * 0.08); }
+/* the price bar (figure left, button right): the mark stands centred over the button. An absolute child of a grid takes its
+   grid area as its box, so column 2 = the button's column. Below 900px the button is full width and the card centre is its centre. */
+@media (min-width: 900px) {
+  .price .price__row--solo .ds-price:not(:has(.ds-price__list)):has(> .ds-price__foot) > .ds-mark-peek.ds-mark-peek--on-card { grid-column: 2 / 3; }
+}

@@ -220,3 +220,13 @@
 }
 .ds-mark-peek--center .ds-mark-peek__window { left: calc(50% - var(--ds-mark-peek-size, 72px) / 2); }
 .ds-mark-peek--end .ds-mark-peek__window { right: var(--ds-space-10); }
+
+/* ---- Site placements (2026-11-24 13:00, owner: put the approved motion sheet to use) ---- */
+.ds-mark-peek--start .ds-mark-peek__window { left: var(--ds-space-10); }
+/* Peek inside a card: an absolute strip whose bottom is the card's top edge; the window clips at that edge, so the mark rises
+   from behind the card. The card's row leaves the room (price.css .price__row--peek). */
+.ds-mark-peek--on-card { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ds-mark-peek-size, 72px); padding: 0; pointer-events: none; }
+/* The peek sits on the page, above the card, but lives in the card's DOM: a dark card swaps the accent (to its button colour) and
+   the ink (to white), which turned the mark white. The peek takes the page's own lime and ink back. */
+:root, .ds-site-section { --ds-mark-page-accent: var(--ds-bg-accent); --ds-mark-page-ink: var(--ds-text-primary); }
+.ds-mark-peek--on-card { --ds-bg-accent: var(--ds-mark-page-accent); --ds-text-primary: var(--ds-mark-page-ink); }
