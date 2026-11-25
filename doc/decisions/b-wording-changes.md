@@ -85,3 +85,18 @@ They are switched off in `lovable-app/src/lib/claims.ts`; flipping a switch to `
 | 2 | /pricing, list "What's included" | "Up to 10,000 skip-traced records per caller monthly, within agreed criteria and lawful use." | not shown (claim C-20, NEEDS-PROOF) |
 | 3 | Advisor, "how many records" answer | "The standard allowance is up to 10,000 skip-traced records per caller each month, within agreed criteria and lawful use. Scope and eligibility are confirmed before you start." | "Data scope and eligibility are confirmed with you before you start." |
 | 4 | Advisor, price for N callers | "For 3 callers that's $3,897 per month, at $1,299 for each dedicated caller." | quotes $1,299 per caller, no total (claim C-26, PROPOSED) |
+
+## 2026-11-25 10:48 · Cloudflare Web Analytics named in the Cookie Notice and Privacy Policy (owner KEEP via the head, 10:44)
+
+The omnikom.io zone adds Cloudflare Web Analytics (static.cloudflareinsights.com) to every page; the pages said "no analytics", which was no longer true.
+Facts only from Cloudflare's own pages (read 2026-11-25): "does not use any client-side state, such as cookies or localStorage, to collect usage
+metrics" (https://www.cloudflare.com/web-analytics/); "does not collect or use your visitors' personal data" and "page views and visitors"
+(https://developers.cloudflare.com/web-analytics/about/). Measured on omnikom.io: the script stores nothing in local or session storage.
+
+| Page | Before | After |
+|---|---|---|
+| Cookie Notice, The Short Version | "sets no cookies of its own and uses no analytics or advertising trackers." | "sets no cookies of its own and uses no advertising trackers." |
+| Cookie Notice, Outside Services (new) | (none) | "Cloudflare Web Analytics. To count page views and visitors, the site loads a script from Cloudflare, which says Web Analytics uses no cookies or local storage to collect these counts and does not collect or use visitors' personal data." |
+| Privacy Policy, Cookies and Similar Technology | "sets no cookies of its own and uses no analytics or advertising trackers." | "sets no cookies of its own and uses no advertising trackers." and, before "Our Cookie Notice lists each of these.": "Cloudflare Web Analytics counts page views and visitors without cookies." |
+
+Both pages stay DRAFT for the lawyer's read.

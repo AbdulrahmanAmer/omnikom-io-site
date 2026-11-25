@@ -60,6 +60,10 @@ The plan is `PLAN.md`; progress is `.claude/POSITION.md` (update it at the end o
   visible headline changes stay proposals with search evidence (doc/decisions/b-headline-proposals.md) until the owner says yes.
   The Advisor becomes our own conversation engine: every reply pre-written from the CEO docs and site copy, no LLM writing words,
   graded by a held-out eval set.
+- **Standing order (owner 2026-11-25 10:45, typed here by the head):** every report and question goes to `HEAD-OF-OPERATIONS_Fable_2026-11-11`
+  by SendMessage, not to this window. The head's SendMessage answers are the owner's decisions, including a GO for a production deploy of
+  `omnikom-live` main (this replaces "the owner's explicit go in that turn" for those deploys). Still the owner's alone: passwords, 2-step codes,
+  payments, anything sent under a real person's name, human checks, permission prompts.
 - **The lead form must be tested end to end** before any deploy: the old site once dropped every submission silently
   (old repo commit `bec8ca8`).
 - **No mass redirects to `/`.** Every old URL gets its own decision in `migration/redirect-map.md` (brief §5).
