@@ -1338,7 +1338,7 @@ html {
 }
 
 /* FAQ answers stay in the page HTML (forceMount) so search engines read them; closed ones take no space and are hidden from readers. */
-.faq-list [data-radix-accordion-content][data-state="closed"] {
+.faq-list [role="region"][data-state="closed"] {
   height: 0;
   visibility: hidden;
   transition: visibility 0s linear 0.2s;
