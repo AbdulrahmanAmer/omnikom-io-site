@@ -52,9 +52,14 @@ The plan is `PLAN.md`; progress is `.claude/POSITION.md` (update it at the end o
   need claims-register approval before omnikom.io. The Astro B (commit feb4101) stays in git history.
 - **B production-ready (owner 2026-11-25 03:08):** "clean up the demo data … production ready … unslop the small things that makes it look ai ish … create an apps script in my amer@omnikom.io … notify dave@omnikom.io for the time being on new leads … make the omnikom advisor work". This replaces "its form is Lovable's demo" above: B's form really sends (Pages Function, then an Apps Script web app owned by amer@omnikom.io that stores a Sheet row and emails dave@omnikom.io), all demo and preview wording goes, small AI-looking touches are cleaned (headline CEO copy kept; every wording change listed for the owner), and the Advisor really answers. Still binding: `lovable` / `lovable-review` only, the e2e form test before deploy, claims register for logos and numbers before omnikom.io, secrets never in the repo.
 - **Email tests (owner 2026-11-25 05:35):** lead-notification tests go to the owner's personal email (Script Property NOTIFY_TO)
-  until he confirms the test email arrived; only then swap NOTIFY_TO to dave@omnikom.io for production. Never write his
+  until he confirms the test email arrived; only then swap NOTIFY_TO to hello@omnikom.io for production (owner 06:36 replaced dave@). Never write his
   personal address into the repo. The Apps Script setup/deploy as amer@omnikom.io goes to the HEAD-OF-OPERATIONS session
   (it holds that account's browser login); it writes the /exec URL to C:/Users/DELL/.claude/state/omnikom-lovable-lead-endpoint.txt.
+- **B goes live (owner 2026-11-25 06:36):** B is the version going live on omnikom.io. Leads notify hello@omnikom.io, and
+  hello@omnikom.io is the contact email shown on the site. Titles, meta, schema, sitemap, robots and llms.txt follow the PEWP plan;
+  visible headline changes stay proposals with search evidence (doc/decisions/b-headline-proposals.md) until the owner says yes.
+  The Advisor becomes our own conversation engine: every reply pre-written from the CEO docs and site copy, no LLM writing words,
+  graded by a held-out eval set.
 - **The lead form must be tested end to end** before any deploy: the old site once dropped every submission silently
   (old repo commit `bec8ca8`).
 - **No mass redirects to `/`.** Every old URL gets its own decision in `migration/redirect-map.md` (brief §5).

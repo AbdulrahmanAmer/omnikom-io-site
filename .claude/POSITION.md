@@ -693,3 +693,10 @@ NEXT when the URL lands: send-test-lead -> owner confirms inbox -> preview secre
 - Render gate on the live lovable alias: pass, 10 routes, 0 console errors, 0 uncaught. Live shots 20 pages, 0 page errors.
 - Wording list for the owner: doc/decisions/b-wording-changes.md.
 UNPROVEN: a human submit through the real spam check (automation gets "Verify you are human"); owner asked to try it. Then swap NOTIFY_TO to dave@omnikom.io (head does it in the editor). Advisor AI waits for the key file.
+
+## 2026-11-25 06:52 · Owner 06:36: hello@ for leads + site contact; B goes live; enterprise SEO; Advisor engine
+- Owner: lead emails -> hello@omnikom.io (not dave@); hello@ shown on the site; B is the version going live on omnikom.io; titles/headlines/sitemap/llms/robots "enterprise"; the Advisor "not smart at all", wants a strong chat without AI ("should we build our own tech?").
+- Done: Code.gs NOTIFY_TO_DEFAULT = hello@omnikom.io (repo + GAS state copy identical, cmp 0); test-code.mjs 12 passed; watched-fail red (AssertionError) with the old default, restored. Worktree commit 53c2d78. CLAUDE.md rules updated (hello@, B goes live, headline proposals, Advisor engine).
+- Head asked (06:51): real browser submit of the live form in owner's Edge -> email to personal Gmail; then clasp push --force + update-deployment (same /exec URL) + NOTIFY_TO = hello@omnikom.io.
+- Two Sonnet builders running in the worktree (single-writer split): SEO agent owns src/routes head(), site-shell, legal-page, public/, deploy/assemble.mjs header text, deploy/_redirects.golive, doc/decisions/b-headline-proposals.md. Advisor agent owns src/lib/advisor-*, src/lib/advisor-engine/**, assistant-card.tsx, advisor tests, held-out eval set (>=400) with gate >=90% correct, <=2% confidently wrong.
+NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemble + e2e + render gate), then deploy lovable/lovable-review and report. Advisor recommendation sent to owner: own engine, optional free Cloudflare meaning-matcher (asked).
