@@ -88,7 +88,7 @@ try {
   if (!now.includes("X-Content-Type-Options"))
     appendFileSync(
       headers,
-      "\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/__variants/*\n  X-Robots-Tag: noindex\nhttps://omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://omnikom-live.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-live.pages.dev/*\n  X-Robots-Tag: noindex\n",
+      "\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Strict-Transport-Security: max-age=31536000\n/__variants/*\n  X-Robots-Tag: noindex\nhttps://omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://omnikom-live.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-live.pages.dev/*\n  X-Robots-Tag: noindex\n",
     );
   copyFileSync(join(APP, "deploy", "_redirects"), join(out, "public", "_redirects"));
   code = 0;

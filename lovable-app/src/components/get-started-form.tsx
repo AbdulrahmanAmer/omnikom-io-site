@@ -97,6 +97,17 @@ export function GetStartedForm({ interest }: { interest?: string }) {
   const slotRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<string | undefined>(undefined);
   const tokenRef = useRef("");
+  const sentRef = useRef<HTMLDivElement>(null);
+
+  // The thank-you panel is much shorter than the form, so on a laptop it can land above the screen after sending.
+  // Bring it into view (no smooth scroll: no motion we add) and move focus to it for screen readers and keyboards.
+  useEffect(() => {
+    if (status !== "sent") return;
+    const panel = sentRef.current;
+    if (!panel) return;
+    panel.scrollIntoView({ block: "center" });
+    panel.focus({ preventScroll: true });
+  }, [status]);
 
   // Answers given to Omnikom Advisor fill in the form (only fields still empty).
   useEffect(() => {
@@ -259,7 +270,7 @@ export function GetStartedForm({ interest }: { interest?: string }) {
 
   if (status === "sent") {
     return (
-      <div className="inquiry-form form-sent" role="status">
+      <div ref={sentRef} tabIndex={-1} className="inquiry-form form-sent" role="status">
         <h3>Thank you. Your request is in.</h3>
         <p>
           We'll review your market, goals and desired calling capacity, then contact you to discuss

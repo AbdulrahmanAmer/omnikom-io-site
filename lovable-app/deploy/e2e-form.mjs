@@ -291,6 +291,9 @@ try {
       JSON.stringify(shownConsent),
     );
     await fillForm(page);
+    // a laptop screen (browser bars take height): the visitor scrolls until the button shows at the bottom, then presses it
+    await page.setViewportSize({ width: 1440, height: 600 });
+    await submitBtn(page).evaluate((el) => el.scrollIntoView({ block: "end" }));
     await submitBtn(page).click();
     const shown = await page
       .getByText(MSG.sent)
@@ -308,6 +311,13 @@ try {
             .locator(".form-result, [role=alert]")
             .allInnerTexts()
             .then((t) => t.join(" | ")),
+    );
+    // the thank-you panel is shorter than the form: on a desktop it must be on screen, not above it
+    const panel = await page.locator(".form-sent").boundingBox();
+    check(
+      "A1 the thank-you panel is on screen after sending",
+      !!panel && panel.y >= 0 && panel.y + panel.height <= 600,
+      JSON.stringify(panel),
     );
     const hit = mock.hits[before];
     check(
@@ -674,6 +684,9 @@ try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
     await fillForm(page);
+    // a laptop screen (browser bars take height): the visitor scrolls until the button shows at the bottom, then presses it
+    await page.setViewportSize({ width: 1440, height: 600 });
+    await submitBtn(page).evaluate((el) => el.scrollIntoView({ block: "end" }));
     await submitBtn(page).click();
     const shown = await page
       .getByText(MSG.verification)
