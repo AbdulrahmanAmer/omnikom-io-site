@@ -27,6 +27,28 @@ describe("general rules added for head CP4 H1", () => {
   });
 });
 
+describe("head CP4 H11: competitors by name, and 'we tried this before'", () => {
+  it.each(["how is omnikom different from ylopo","smith.ai or you?","would you beat vulcan 7"])("%s -> cmp.competitor, with what the service includes", (text) => {
+    const reply = ask(text);
+    expect(reply.intents).toEqual(["cmp.competitor"]);
+    expect(reply.text).toContain("$1,299 a month");
+  });
+  it.each(["why use you when I could hire someone myself with batchdialer"])("%s stays the in-house question", (text) => {
+    expect(ask(text).intents).toEqual(["cmp.inhouse"]);
+  });
+  it.each(["can it connect to mojo"])("%s is a tools question, not a comparison", (text) => {
+    expect(ask(text).intents).not.toContain("cmp.competitor");
+  });
+  it.each(["we got burned by an outsourced ISA last year","we used a VA in the past and it failed","our old calling service was a total waste"])("%s -> obj.tried_before", (text) => {
+    const reply = ask(text);
+    expect(reply.intents).toEqual(["obj.tried_before"]);
+    expect(reply.text).toContain("We don't guarantee leads, appointments or deals.");
+  });
+  it.each(["we tried calling sellers ourselves before"])("%s (no bad outcome) is not obj.tried_before", (text) => {
+    expect(ask(text).intents).not.toContain("obj.tried_before");
+  });
+});
+
 describe("pay questions in other words (head CP4)", () => {
   it.each([
     "what kind of compensation do your callers receive",

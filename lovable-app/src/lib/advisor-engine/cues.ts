@@ -1360,6 +1360,15 @@ export const CUES: Cue[] = [
   // outside the US"; the subject must be the callers, so "we're in Mexico" stays who.international
   [/\b(?:(?:your |the )?(?:callers?|reps?|calling team)|they|your (?:team|staff|people))\b[^.?!]*\b(?:in|from|based in|located in|out of)\s+(?:the\s+)?(?:philippines|india|pakistan|mexico|colombia|latin america|south africa|offshore|overseas|abroad|another country)\b|\b(?:offshore|overseas)\s+(?:callers?|team|staff|reps?)\b|\b(?:callers?|reps?|calling team|your (?:team|staff))\b[^.?!]*\b(?:offshore|overseas|abroad)\b/, "svc.cold_location", 0.6],
   [/\b(?:(?:your |the )?(?:callers?|reps?|calling team)|they|your (?:team|staff|people))\b[^.?!]*\b(?:in|from|based in|located in|out of)\s+(?:the\s+)?(?:philippines|india|pakistan|mexico|colombia|latin america|south africa|offshore|overseas|abroad|another country)\b|\b(?:offshore|overseas)\s+(?:callers?|team|staff|reps?)\b|\b(?:callers?|reps?|calling team|your (?:team|staff))\b[^.?!]*\b(?:offshore|overseas|abroad)\b/, "who.international", -0.4],
+  // head CP4 H11: a named competitor (or "a cold caller company/service") is the compare question
+  [/\b(?:smith\.?ai|vulcan ?7|mojo|ylopo|batch ?dialer|redx|landvoice|callbright|myoutdesk|cold ?callers? (?:company|service)|cold ?calling (?:companies|agencies|firms|vendors))\b/, "cmp.competitor", 0.6],
+  // head CP4 H11 guards: hiring someone yourself stays the in-house question even when a tool is named; asking whether
+  // a tool connects is a tools question, not a comparison
+  [/\bhire (?:my own|our own|in[- ]house)\b|\bhire\b[^.?!]*\b(?:myself|ourselves|in[- ]house)\b/, "cmp.inhouse", 0.7],
+  [/\bhire (?:my own|our own|in[- ]house)\b|\bhire\b[^.?!]*\b(?:myself|ourselves|in[- ]house)\b/, "cmp.competitor", -0.6],
+  [/\b(?:integrat\w*|connect\w*|sync\w*|plug into|work inside|works? with)\b/, "cmp.competitor", -0.6],
+  // head CP4 H11: a past attempt with callers, a calling company, an ISA or a VA that went badly
+  [/\b(?:tried|used|hired|had|worked with)\b[^.?!]*\b(?:before|in the past|last year|previously)\b[^.?!]*\b(?:suck\w*|waste\w*|useless|didn'?t work|did not work|fail\w*|flop\w*|bad|terrible|burn\w*)|\b(?:burn(?:ed|t)|bad experience)\b[^.?!]*\b(?:calling|callers?|isas?|vas?|vendors?|compan(?:y|ies)|services?|outsourc\w*)\b|\b(?:old|last|previous|former|past)\s+(?:cold\s+)?(?:calling\s+|isa\s+|va\s+)?(?:service|company|vendor|agency|callers?|isa|va)\b[^.?!]*\b(?:suck\w*|waste\w*|useless|didn'?t work|did not work|fail\w*|flop\w*|bad|terrible)/, "obj.tried_before", 0.7],
   // head CP4: pay questions in other words (PAY above)
   [PAY, "info.unpublished", 0.6],
   [PAY, "price.base", -0.3],

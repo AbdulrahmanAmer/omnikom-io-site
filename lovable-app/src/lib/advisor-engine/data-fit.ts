@@ -744,10 +744,22 @@ export const DATA_FIT = String.raw`
 - why should i choose you
 - what's the reason to choose omnikom
 - why you
+## obj.tried_before
++ label: Tried this before
++ next: price.included | res.guarantee
+> Fair concern. We don't guarantee leads, appointments or deals. What you get is a dedicated full-time caller with supervision and quality reviews, documented seller conversations, CRM handoff, and reporting.
+- we hired a cold calling service before and got nothing
+- our last calling vendor was useless
+- we've been burned by a calling company
+- had a bad experience with callers in the past
+- we used an ISA service before and it flopped
+- a VA didn't work out for us
+- we already tried outsourcing our calls and it failed
+- we paid a calling agency last year and saw no results
 ## cmp.competitor
 + label: Compared with another provider
 + next: cmp.why | price.included
-> I can't compare named providers. I can tell you what Omnikom includes and how it's set up, so you can compare it yourself.
+> I can't compare us with other companies here. Our service is a dedicated full-time real estate caller from $1,299 a month, with calling technology, supervision and quality reviews, documented seller conversations, CRM handoff, and reporting.
 - are you better than the other guys
 - how do you compare to other cold calling companies
 - compare you to another service
