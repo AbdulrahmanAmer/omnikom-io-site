@@ -347,6 +347,9 @@ try {
         hit.received_at,
       );
     }
+    // the function's log line can reach stdout after the panel is on screen (seen under full CPU load, 2026-11-25):
+    // wait for it, up to 10 s. The check below still needs outcome "ok".
+    for (let i = 0; i < 40 && site.leads.length === 0; i++) await new Promise((r) => setTimeout(r, 250));
     check(
       "A1 the function logged outcome ok",
       site.leads.at(-1)?.outcome === "ok",
