@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, MessageCircle, RotateCcw, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, type UIMessage } from "ai";
+import type { UIMessage } from "ai";
 import { Button } from "@/components/ui/button";
 import {
   Conversation,
@@ -28,7 +27,7 @@ import {
   type AdvisorHandoff,
   type AssistantProgress,
 } from "@/lib/advisor-script";
-import { enquiryChoices, isSiteQuestion, shouldUseEnquiryScript } from "@/lib/helper-routing";
+import { enquiryChoices, routeToScript } from "@/lib/helper-routing";
 import type { AdvisorState, Engine } from "@/lib/advisor-engine";
 import logo from "@/assets/omnikom-logo-light.png.asset.json";
 
@@ -42,23 +41,7 @@ const opening: UIMessage = {
     },
   ],
 };
-const unavailable =
-  "Omnikom Advisor is unavailable right now. You can still use the Get Started form.";
-const transport = new DefaultChatTransport({
-  api: "/api/public/site-helper",
-  fetch: async (input, init) => {
-    const response = await fetch(input, init);
-    if (!response.ok) {
-      const body = (await response.json().catch(() => ({}))) as { message?: string };
-      throw new Error(body.message ?? unavailable);
-    }
-    return response;
-  },
-});
 const defaultHandoff: AdvisorHandoff = { interest: "production-team" };
-
-/** Typed questions are answered in the browser by the Advisor engine. Flip to true to let questions the engine cannot answer go to the old server helper. */
-const SERVER_FALLBACK = false;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 /** A short, length-based pause so the reply reads like someone typing it. */
@@ -79,24 +62,21 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   const [isDesktop, setIsDesktop] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [draft, setDraft] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [failed, setFailed] = useState(false);
+  const [messages, setMessages] = useState<UIMessage[]>([opening]);
   const [quickReplies, setQuickReplies] = useState(faqChoices);
   const [progress, setProgress] = useState<AssistantProgress>({ flow: "idle", step: 0 });
   const [enquiryMode, setEnquiryMode] = useState(false);
   const [handoff, setHandoff] = useState<AdvisorHandoff | undefined>();
   const [typing, setTyping] = useState(false);
+  /** True when the chips on screen came from the scripted planning, so a click on one goes back to the script. */
+  const [chipsFromScript, setChipsFromScript] = useState(false);
+  /** Each engine answer has a number; Stop moves the number on, so the answer still being typed is dropped. */
+  const turnRef = useRef(0);
+  const chipsBeforeRef = useRef<string[]>(faqChoices);
   const engineState = useRef<AdvisorState | undefined>(undefined);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const lastDraft = useRef("");
-  const { messages, setMessages, sendMessage, status, stop, clearError } = useChat({
-    transport,
-    messages: [opening],
-    onError: (error) => {
-      setErrorMessage(error.message || unavailable);
-      setDraft(lastDraft.current);
-    },
-  });
-  const busy = typing || status === "submitted" || status === "streaming";
+  const busy = typing;
   const panelOpen = isHero || isDesktop || isExpanded;
   const hasConversation = messages.length > 1;
 
@@ -127,52 +107,58 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     });
     setProgress(reply.progress);
     setQuickReplies(reply.quickReplies);
+    setChipsFromScript(true);
     setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
   }
 
   async function answerWithEngine(text: string) {
+    const turn = ++turnRef.current;
+    chipsBeforeRef.current = quickReplies;
     setTyping(true);
     setQuickReplies([]);
     setHandoff(undefined);
     try {
       const { engine, initialState } = await loadEngine();
       const { state, reply } = engine.respond(engineState.current ?? initialState(), text);
-      if (SERVER_FALLBACK && reply.band === "fallback") {
-        setTyping(false);
-        await sendMessage({ text });
-        return;
-      }
-      engineState.current = state;
+      if (turn !== turnRef.current) return;
       setMessages((current) => [
         ...current,
         { id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text }] },
       ]);
       await wait(typingDelay(reply.text));
+      // Stop was pressed while the answer was being typed: show no answer
+      if (turn !== turnRef.current) return;
+      engineState.current = state;
       setMessages((current) => [
         ...current,
         { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: reply.text }] },
       ]);
       setQuickReplies(reply.choices);
+      setChipsFromScript(false);
+      // an engine answer ends any team planning, so later lines are not stored as planning answers (head H6.2)
+      setProgress({ flow: "idle", step: 0 });
       setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
     } catch {
-      setErrorMessage(unavailable);
+      if (turn !== turnRef.current) return;
+      setFailed(true);
       setDraft(text);
     } finally {
-      setTyping(false);
+      if (turn === turnRef.current) setTyping(false);
     }
+  }
+
+  function stopAnswer() {
+    turnRef.current += 1;
+    setTyping(false);
+    setQuickReplies(chipsBeforeRef.current);
   }
 
   async function submit(value: string) {
     const text = value.trim();
     if (!text || busy) return;
-    clearError();
-    setErrorMessage("");
-    lastDraft.current = text;
+    setFailed(false);
     setDraft("");
-    if (
-      shouldUseEnquiryScript(text, progress) ||
-      (enquiryMode && quickReplies.includes(text) && !isSiteQuestion(text))
-    ) {
+    if (routeToScript(text, progress, quickReplies, chipsFromScript)) {
       appendScript(text);
     } else {
       await answerWithEngine(text);
@@ -186,6 +172,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     setProgress({ flow: "idle", step: 0 });
     setHandoff(undefined);
     setQuickReplies(enquiryChoices);
+    setChipsFromScript(true);
     setMessages((current) => [
       ...current,
       {
@@ -198,11 +185,13 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   }
 
   function startOver() {
+    turnRef.current += 1;
+    setTyping(false);
     engineState.current = undefined;
     setMessages([opening]);
-    clearError();
-    setErrorMessage("");
+    setFailed(false);
     setQuickReplies(faqChoices);
+    setChipsFromScript(false);
     setProgress({ flow: "idle", step: 0 });
     setEnquiryMode(false);
     setHandoff(undefined);
@@ -279,7 +268,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                       </MessageContent>
                     </Message>
                   ))}
-                {(typing || status === "submitted") && <Shimmer>One moment…</Shimmer>}
+                {typing && <Shimmer>One moment…</Shimmer>}
                 {handoff && (
                   <Button asChild variant="outline" size="sm">
                     <Link
@@ -295,9 +284,13 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
               <ConversationScrollButton aria-label="Scroll to latest message" />
             </Conversation>
           )}
-          {errorMessage && (
+          {failed && (
             <p role="alert" className="assistant-error">
-              {errorMessage}
+              Omnikom Advisor is unavailable right now. You can still use the{" "}
+              <Link to="/get-started" search={{ interest: "production-team" }}>
+                Get Started form
+              </Link>
+              .
             </p>
           )}
           {(!isHero || hasConversation) && (
@@ -333,8 +326,8 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                 {enquiryMode ? "Team planning" : "Pricing & services"}
               </span>
               <PromptInputSubmit
-                status={status}
-                onStop={() => void stop()}
+                status={typing ? "streaming" : "ready"}
+                onStop={stopAnswer}
                 disabled={!busy && !draft.trim()}
                 aria-label={busy ? "Stop answer" : "Send message"}
               />

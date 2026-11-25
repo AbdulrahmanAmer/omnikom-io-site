@@ -522,7 +522,8 @@ export class Engine {
       };
       return {
         state: next,
-        reply: { text, choices: labels, showContactLink: false, band: "clarify", intents: [] },
+        // a menu that offers a Get Started answer also shows the link, so a buyer is never one click from it (head H8)
+        reply: { text, choices: labels, showContactLink: list.some((i) => i.form), band: "clarify", intents: [] },
       };
     }
 

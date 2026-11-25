@@ -261,6 +261,7 @@ export const DATA_HOW = String.raw`
 ## how.after_form
 + label: What happens after I submit?
 + next: how.timeline | trust.contact
++ form
 > We'll review your market, goals, and desired capacity, then contact you to discuss the campaign scope, onboarding, and commercial terms before activation.
 - what happens after i submit the form
 - what happens next
@@ -304,7 +305,7 @@ export const DATA_HOW = String.raw`
 ## how.contact_team
 + label: Who will I work with?
 + next: svc.cold_supervise | human.talk
-> You'll have an Omnikom contact for concerns and reviews, and the operation is overseen with campaign management and quality review. I don't have named people to share here.
+> After the form, our team contacts you to discuss scope, onboarding, and terms. You can also email hello@omnikom.io.
 - who will i work with
 - who do i talk to day to day
 - do i get a dedicated manager
@@ -451,13 +452,19 @@ export const DATA_HOW = String.raw`
 + label: How do I get started?
 + next: how.after_form | how.overview | price.base
 + form
-> The quickest way to start is the Get Started form. Tell us about your market and team, and our team will contact you to discuss scope and next steps.
+> Great. Share a few details on the Get Started form and our team will contact you to scope your campaign. Anything you've told me here is already filled in.
 - i want to get started
 - how can i start
 - let's get started
 - how do i become a client
 - where do i go to start
 - sign me up
+- where do i pay
+- how do i register
+- i want to sign up
+- can i sign up today
+- i want to start next month
+- we'd like to start on the first
 - get me started
 - i'd like to begin
 - i want to hire omnikom
@@ -535,13 +542,16 @@ export const DATA_HOW = String.raw`
 + label: I need this fast
 + next: how.timeline | human.talk
 + form
-> Activation depends on market readiness, campaign approval, data availability, staffing, and setup, so I can't promise a fast start. The Get Started form puts your timing in front of the team.
+> Activation depends on market readiness, campaign approval, data availability, staffing, and setup, so I can't promise a fast start. Share a few details on the Get Started form and our team will contact you to scope your campaign. Anything you've told me here is already filled in.
 - i need a caller right away
 - urgent request
 - we need callers this week
 - i need to start immediately
 - time sensitive
 - can we start tomorrow
+- can we begin this week
+- we need callers by friday
+- i want callers starting tomorrow
 - we are in a hurry
 - rush setup
 - i need leads now

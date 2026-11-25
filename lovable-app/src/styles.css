@@ -797,6 +797,12 @@ html {
   color: var(--color-destructive);
   font-size: 0.8rem;
 }
+.assistant-error a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .assistant-mode {
   color: var(--color-muted-foreground);
   font-size: 0.7rem;

@@ -624,7 +624,7 @@ export const DATA_PRICE = String.raw`
 + label: Get a quote
 + next: how.after_form | price.base
 + form
-> The Get Started form is the way to ask for a quote or plan. The team reviews your market, goals, and desired capacity, then contacts you to discuss scope, onboarding, and commercial terms.
+> Great. Share a few details on the Get Started form and our team will contact you to scope your campaign. Anything you've told me here is already filled in.
 - send me a quote
 - i want a proposal
 - give me a custom quote
