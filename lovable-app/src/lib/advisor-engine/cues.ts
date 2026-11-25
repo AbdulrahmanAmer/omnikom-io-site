@@ -38,6 +38,17 @@ export function payLike(text: string): boolean {
   return PAY.test(t) || (PAY_PEOPLE.test(t) && PAY_WORD.test(t) && !CLIENT_COST.test(t));
 }
 
+/** head CP5 (c): a provider the visitor used before ("our last agency", "the ISA firm we hired", "we paid a VA company")
+ * and a let-down word in the same sentence, either order, is "we tried this before". */
+const PAST_VENDOR = [
+  "\\b(?:old|last|previous|former|past) (?:cold )?(?:calling |call |isa |va |outsourc\\w* )?(?:service|company|vendor|agency|callers?|isas?|vas?|firm|outfit|provider)s?\\b",
+  "\\b(?:service|company|vendor|agency|callers?|isas?|vas?|firm|outfit|provider)s? (?:we|i)(?:'ve| have)? (?:used|hired|had|tried|paid|worked with|signed with)\\b",
+  "\\b(?:we|i)(?:'ve| have)? (?:tried|used|hired|paid|signed with|worked with)\\b[^.?!]*\\b(?:service|company|vendor|agency|callers?|isas?|vas?|firm|outfit|provider|outsourc\\w*)\\b",
+].join("|");
+const LET_DOWN =
+  "\\b(?:disappoint\\w*|let (?:us|me) down|letdown|(?:not|never|wasn't|weren't) (?:happy|satisfied|impressed)|unhappy|dissatisfied|frustrat\\w*|regret\\w*|ripped (?:us |me )?off|scam\\w*|under-?deliver\\w*|didn'?t deliver|over-?promis\\w*|no (?:results|leads|appointments)|got nothing|went nowhere|didn'?t pan out|fell (?:flat|through|short)|poor (?:results|quality|service)|mediocre|lousy|awful|horrible|garbage|junk|ghosted|not worth|waste\\w*|useless|terrible|bad|fail\\w*|flop\\w*|burn\\w*|suck\\w*|didn'?t work|did not work)\\b";
+const TRIED_BEFORE = new RegExp("(?:" + PAST_VENDOR + ")[^.?!]*" + LET_DOWN + "|" + LET_DOWN + "[^.?!]*(?:" + PAST_VENDOR + ")");
+
 export const CUES: Cue[] = [
   [
     new RegExp(
@@ -1384,6 +1395,8 @@ export const CUES: Cue[] = [
   [/\b(?:integrat\w*|connect\w*|sync\w*|plug into|work inside|works? with)\b/, "cmp.competitor", -0.6],
   // head CP4 H11: a past attempt with callers, a calling company, an ISA or a VA that went badly
   [/\b(?:tried|used|hired|had|worked with)\b[^.?!]*\b(?:before|in the past|last year|previously)\b[^.?!]*\b(?:suck\w*|waste\w*|useless|didn'?t work|did not work|fail\w*|flop\w*|bad|terrible|burn\w*)|\b(?:burn(?:ed|t)|bad experience)\b[^.?!]*\b(?:calling|callers?|isas?|vas?|vendors?|compan(?:y|ies)|services?|outsourc\w*)\b|\b(?:old|last|previous|former|past)\s+(?:cold\s+)?(?:calling\s+|isa\s+|va\s+)?(?:service|company|vendor|agency|callers?|isa|va)\b[^.?!]*\b(?:suck\w*|waste\w*|useless|didn'?t work|did not work|fail\w*|flop\w*|bad|terrible)/, "obj.tried_before", 0.7],
+  // head CP5 (c): any disappointment with a provider the visitor used before (a past vendor plus a let-down word, either order)
+  [TRIED_BEFORE, "obj.tried_before", 0.7],
   // head CP4 H14: "what do you need from me/us" is what the client provides; whether the dialer costs extra is the dialer question
   [/\bwhat (?:do|will|would|did) you (?:need|require|want|expect) from (?:me|us|my side|our side|my team|our team|my end|our end)\b/, "how.what_i_provide", 0.6],
   [/\bdialers?\b[^.?!]*\b(?:extra|cost\w*|charge\w*|fees?|pay|paid|separate\w*|additional|included?|on top)\b|\b(?:extra|charge|fee|pay)\b[^.?!]*\bdialers?\b/, "price.dialer", 0.5],

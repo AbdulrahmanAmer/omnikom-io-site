@@ -215,3 +215,14 @@ describe("head CP5 (a): pay questions in verb and adjective forms, and pay-like 
     expect(reply.choices ?? []).not.toContain("Not on our pages");
   });
 });
+
+describe("head CP5 (c): disappointment with a past provider, in any words, is 'we tried this before'", () => {
+  it.each(["the last agency we hired was a big disappointment","our previous ISA company let us down badly","we were never happy with the cold calling vendor we used before","honestly the old call service left us frustrated","we paid a VA firm last year and got nothing out of it","I regret signing with our former calling company","our past vendor overpromised and underdelivered","the outsourced callers we tried were mediocre at best"])("%s -> obj.tried_before", (text) => {
+    const reply = ask(text);
+    expect(reply.intents).toEqual(["obj.tried_before"]);
+    expect(reply.text).toContain("We don't guarantee leads, appointments or deals.");
+  });
+  it.each(["is there a risk I'll be disappointed","our old CRM was frustrating","we tried calling sellers ourselves before","what happens if I'm not happy with my caller","I was disappointed with the market this spring"])("%s (no past provider let down) is not answered as obj.tried_before", (text) => {
+    expect(ask(text).intents).not.toContain("obj.tried_before");
+  });
+});
