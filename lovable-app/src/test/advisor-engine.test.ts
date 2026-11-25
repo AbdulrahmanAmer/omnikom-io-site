@@ -2,6 +2,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { Engine, FLAGS, initialState, type AdvisorState } from "@/lib/advisor-engine/engine";
+import { parseLibrary } from "@/lib/advisor-engine/library";
+import { DATA_CHAT } from "@/lib/advisor-engine/data-chat";
+import { DATA_FIT } from "@/lib/advisor-engine/data-fit";
+import { DATA_HOW } from "@/lib/advisor-engine/data-how";
+import { DATA_PRICE } from "@/lib/advisor-engine/data-price";
+import { DATA_SERVICES } from "@/lib/advisor-engine/data-services";
 import { CLAIMS } from "@/lib/claims";
 
 const engine = new Engine();
@@ -64,10 +70,12 @@ describe("Advisor engine", () => {
   });
 
   it("answers a yes after a question with the offered topic", () => {
-    const first = talk("we need 3 callers");
+    // "N callers" no longer ends on a question (head H4: the team scopes more callers), so this uses the business-type one
+    const first = talk("i run a brokerage");
     expect(first.last.text.trim().endsWith("?")).toBe(true);
     const next = engine.respond(first.state, "yes");
     expect(next.reply.band).toBe("answer");
+    expect(next.reply.intents[0]).toBe("price.base");
     expect(next.reply.text).not.toBe(first.last.text);
   });
 
@@ -104,6 +112,25 @@ describe("Advisor engine", () => {
     const { last } = talk("how much for 3 callers?");
     expect(last.text).not.toContain("$3,897");
     expect(last.text).toContain("$1,299");
+  });
+
+  it("shows no dollar amount but $1,299 for any caller count when C-26 is off (head H4: 5, 6, 12 and 50 callers)", () => {
+    FLAGS.seatTotals = false;
+    for (const m of ["5 callers", "6 callers", "12 callers", "50 callers", "how much for 7 callers?", "we need 2 to 4 callers"]) {
+      const { last } = talk(m);
+      expect(last.text, m).not.toMatch(/\$(?!1,299\b)\d/);
+      expect(last.text, m).toContain("from $1,299");
+    }
+  });
+
+  it("no reply the library can show says calls are recorded, drops 'from', or carries a glued line (head H3, H5, H12)", () => {
+    const bad =
+      /callers? record conversations|records? (?:useful )?conversations|record(?:s|ed)? (?:the |all )?calls\b|calls are recorded|\$1,299 (?:per|for each|is the monthly price per) (?:dedicated )?caller|cold calling is \$1,299|same (?:monthly|per-caller) rate|multiply by the number of callers|each added caller is the same|\.- /i;
+    const shown = parseLibrary([DATA_CHAT, DATA_FIT, DATA_HOW, DATA_PRICE, DATA_SERVICES]).flatMap((i) =>
+      i.variants.filter((v) => !v.when.some((c) => c.key === "n")).map((v) => i.id + ": " + v.text),
+    );
+    expect(shown.length).toBeGreaterThan(150);
+    expect(shown.filter((t) => bad.test(t))).toEqual([]);
   });
 
   it("drops the 10,000 records allowance when the C-20 switch is off", () => {

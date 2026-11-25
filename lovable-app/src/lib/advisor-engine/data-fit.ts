@@ -78,7 +78,8 @@ export const DATA_FIT = String.raw`
 ## comp.recording
 + label: Call recording
 + next: comp.general | trust.samples
-> Campaigns are subject to applicable recording and consent rules, and callers record conversations within the campaign's approved hours and rules. Recording and consent responsibilities are reviewed with you before outreach.
++ form
+> Our pages do not mention call recording. Callers document seller conversations, and approved calling depends on agreed scope, consent, opt-outs, and applicable rules. For a legal question, a qualified professional is the right person.
 - call recording laws
 - is call recording legal
 - do you tell people they're being recorded
@@ -355,7 +356,7 @@ export const DATA_FIT = String.raw`
 + label: For investors
 + next: price.base | svc.cold
 + svc: cold-calling
-> For investors, our team manages the calling and records useful conversations while you evaluate the assets and make the decisions. You set the direction through your buy box, and we don't promise off-market inventory.
+> For investors, our team manages the calling and documents seller conversations while you evaluate the assets and make the decisions. You set the direction through your buy box, and we don't promise off-market inventory.
 - do you work with investors
 - i'm a real estate investor
 - can you help me find off market deals
@@ -811,9 +812,9 @@ export const DATA_FIT = String.raw`
 ## slot.callers
 + label: Callers
 + next: price.calc | price.included | human.talk
-+ yes: price.included
 + svc: cold-calling
-> Got it, {callers} {callers_noun}. That's {total} per month at $1,299 for each dedicated caller. Want me to go through what's included?
++ form
+> Got it, {callers} {callers_noun}. Cold calling starts from $1,299 a month for one dedicated caller, and the team scopes {callers} {callers_noun} with you.
 - i want two callers
 - we'd like 4 dedicated callers
 - looking for 5 callers
@@ -889,7 +890,7 @@ export const DATA_FIT = String.raw`
 + yes: price.base
 > Thanks for telling me. That helps me point you to the right place on the site.
 >biz=wholesaler> Thanks. For wholesalers, Omnikom helps your acquisition team reach owners and hand over documented opportunities matched to your buying criteria. Want the price?
->biz=investor> Thanks. For investors, Omnikom runs the calling and records useful conversations while you evaluate the assets. Want the price?
+>biz=investor> Thanks. For investors, Omnikom runs the calling and documents seller conversations while you evaluate the assets. Want the price?
 >biz=brokerage> Thanks. For brokerages and teams, Omnikom provides dedicated outbound capacity with a common approach to quality and handoff. Want the price?
 >biz=team> Thanks. For agents and teams, Omnikom handles the calling operation while you handle the relationship. Want the price?
 - i run a brokerage

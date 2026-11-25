@@ -7,7 +7,7 @@ export const DATA_PRICE = String.raw`
 + label: What does it cost?
 + next: price.included | price.team | price.calc
 + svc: cold-calling
-> Dedicated cold calling is $1,299 per caller, per month.
+> Dedicated cold calling starts from $1,299 a month for one dedicated caller. Final scope, hours and data allowance are set in your agreement.
 >n> Dedicated cold calling is $1,299 per caller, per month, so for {callers} {callers_noun} that's {total} per month.
 - what are your prices
 - how much do you charge
@@ -88,8 +88,8 @@ export const DATA_PRICE = String.raw`
 + label: Price for my team size
 + next: price.included | price.more_callers | human.talk
 + svc: cold-calling
-+ ask: callers
-> It's $1,299 for each dedicated caller per month, so multiply by the number of callers you need. How many callers are you thinking about?
++ form
+> Cold calling starts from $1,299 a month for one dedicated caller. Pricing for more callers is scoped with you; the Get Started form puts your numbers in front of the team.
 >n> For {callers} {callers_noun} that's {total} per month, at $1,299 for each dedicated caller.
 - how much for 3 callers
 - what would 2 callers cost
@@ -125,7 +125,8 @@ export const DATA_PRICE = String.raw`
 + label: Several callers
 + next: price.calc | price.more_callers | price.included
 + svc: cold-calling
-> Two callers are $2,598 per month, three are $3,897, and four are $5,196. Each added caller is the same monthly rate.
++ form
+> Cold calling starts from $1,299 a month for one dedicated caller. Pricing for more callers is scoped with you; the Get Started form puts your numbers in front of the team.
 - can i get more than one caller
 - can i hire multiple callers
 - do you offer more than one caller
@@ -145,7 +146,7 @@ export const DATA_PRICE = String.raw`
 + next: price.calc | human.talk | how.timeline
 + svc: cold-calling
 + form
-> Yes. Need more? Add another caller at the same monthly rate, subject to onboarding and staffing availability.
+> Cold calling starts from $1,299 a month for one dedicated caller. Pricing for more callers is scoped with you; the Get Started form puts your numbers in front of the team.
 - what if i need more than four callers
 - can i scale up
 - how do i add capacity
@@ -426,7 +427,7 @@ export const DATA_PRICE = String.raw`
 + label: Is that monthly?
 + next: price.contract | price.calc
 + svc: cold-calling
-> Yes, $1,299 is the monthly price per dedicated caller. Billing, term, and cancellation details are explained before you activate.
+> Yes. Cold calling starts from $1,299 a month for one dedicated caller. Billing, term, and cancellation details are explained before you activate.
 - is that a monthly price
 - is it per month or per year
 - is that price monthly or one time
@@ -495,7 +496,7 @@ export const DATA_PRICE = String.raw`
 + label: Discounts
 + next: price.multiple | price.contract | human.talk
 + form
-> I don't see discounts published. There are no bronze, silver, or gold packages: every full-time caller is backed by the same operating model at the same per-caller rate. The team can talk through terms with you.
+> I don't see discounts published. There are no bronze, silver, or gold packages: every full-time caller is backed by the same operating model. The team can talk through terms with you.
 - do you offer discounts
 - volume discount
 - is there a discount for more callers
@@ -524,7 +525,7 @@ export const DATA_PRICE = String.raw`
 ## price.expensive
 + label: Too expensive
 + next: price.included | cmp.inhouse | human.talk
-> I understand. $1,299 covers a dedicated full-time caller plus the operation behind them, including the agreed data allowance, calling technology, supervision, QA, and CRM handoff.- that's too expensive
+> I understand. $1,299 covers a dedicated full-time caller plus the operation behind them, including the agreed data allowance, calling technology, supervision, QA, and CRM handoff.
 - it's a lot of money
 - too much for me
 - out of my budget
@@ -591,7 +592,7 @@ export const DATA_PRICE = String.raw`
 ## price.currency
 + label: Currency
 + next: price.base | price.monthly
-> Prices are shown in US dollars: $1,299 per dedicated caller, per month.
+> Prices are shown in US dollars: cold calling starts from $1,299 a month for one dedicated caller.
 - is that in dollars
 - what currency
 - usd or other currency
@@ -641,8 +642,8 @@ export const DATA_PRICE = String.raw`
 + label: Does team size change the price?
 + next: price.calc | price.base | human.talk
 + svc: cold-calling
-> Pricing follows the number of dedicated callers, not the size of your team, at $1,299 per caller per month. One caller is the standard starting point.
->team> With a team of {team}, pricing still follows the number of dedicated callers, not headcount: $1,299 per caller per month. One caller is the standard starting point.
+> Pricing follows the number of dedicated callers, not the size of your team. Cold calling starts from $1,299 a month for one dedicated caller. One caller is the standard starting point.
+>team> With a team of {team}, pricing still follows the number of dedicated callers, not headcount. Cold calling starts from $1,299 a month for one dedicated caller. One caller is the standard starting point.
 - i have 10 agents what would it cost
 - we are a team of 15 how much
 - does the number of agents change the price

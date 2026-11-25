@@ -55,7 +55,7 @@ export const DATA_SERVICES = String.raw`
 + label: What does the caller do?
 + next: svc.cold_qualified | svc.cold_leadinfo | price.included
 + svc: cold-calling
-> Your caller contacts property owners within the campaign's approved hours and rules, records conversations, and identifies relevant seller interest. When a prospect meets your agreed lead standard, the details and notes are delivered through the agreed process.
+> Your caller contacts property owners within the campaign's approved hours and rules, documents seller conversations, and identifies relevant seller interest. When a prospect meets your agreed lead standard, the details and notes are delivered through the agreed process.
 - what does the caller actually do
 - what will my caller do all day
 - walk me through the calling

@@ -611,7 +611,7 @@ export class Engine {
       text =
         plain?.text ??
         this.byId.get("price.base")?.variants[0]?.text ??
-        "Dedicated cold calling is $1,299 per caller, per month.";
+        BASE_PRICE_LINE;
     }
     if (!FLAGS.seatTotals) text = scrubTotals(text);
     return text;
@@ -656,11 +656,17 @@ export class Engine {
   }
 }
 
+/** The published price line: the fallback whenever a reply loses every sentence. */
+const BASE_PRICE_LINE =
+  "Dedicated cold calling starts from $1,299 a month for one dedicated caller. Final scope, hours and data allowance are set in your agreement.";
+
+/** With seat totals off (claims register C-26), no reply may carry a dollar amount other than the published $1,299,
+ * whatever the caller count: drop every sentence holding another amount or an unfilled {total}. */
 function scrubTotals(text: string): string {
   const sentences = text
     .split(/(?<=[.?])\s+/)
-    .filter((s) => !/\$2,598|\$3,897|\$5,196|\{total\}/.test(s));
-  return sentences.join(" ") || "Dedicated cold calling is $1,299 per caller, per month.";
+    .filter((s) => !/\$(?!1,299\b)\d|\{total\}/.test(s));
+  return sentences.join(" ") || BASE_PRICE_LINE;
 }
 
 function mergeSlots(prev: Slots, now: Partial<Slots>): Slots {
