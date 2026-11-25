@@ -8,13 +8,16 @@ export type Cue = [pattern: RegExp, intent: string, delta: number];
  * on our pages, so it goes to info.unpublished. The caller must be the one paid, so "what do I pay per caller" stays a
  * price question. No lookbehind: older Safari cannot parse it. */
 const PAY_SUBJ =
-  "(?:(?:cold )?(?:callers?|reps?)|people (?:making|doing|placing) the calls|(?:your|omnikom's) (?:staff|employees|workers|team))";
+  "(?:(?:cold )?(?:callers?|reps?)|people (?:making|doing|placing) the calls|(?:people|folks|guys) (?:on the phones?|dialing|calling)|phone (?:people|folks|staff|reps)|(?:your|omnikom's) (?:staff|employees|workers|team))";
 const PAY_NOUN =
   "(?:pay|salary|salaries|wages?|income|earnings|compensation|take[- ]home(?: pay)?|pay ?(?:rate|level|scale|grade|range|band)s?|paychecks?)";
 const PAY = new RegExp(
   [
-    "\\b" + PAY_SUBJ + "(?:'s|')?\\b[^.?!]*\\b(?:paid|compensated|earn\\w*|income|bonus(?:es)?|commissions?|salar(?:y|ies)|wages?|take[- ]home|pay ?(?:rate|level|scale|grade|range|band)s?|paychecks?)\\b",
-    "\\b(?:you|omnikom|they) pay (?:your |the |its |their )?" + PAY_SUBJ + "\\b",
+    "\\b" + PAY_SUBJ + "(?:'s|')?\\b[^.?!]*\\b(?:paid|compensated|earn\\w*|income|bonus(?:es)?|commissions?|salar(?:y|ies|ied)|wages?|take[- ]home|pay ?(?:rate|level|scale|grade|range|band)s?|paychecks?|underpaid|overpaid|remunerat\\w*|make (?:good|decent|enough|a lot of|real|much|big|great|fair) money|make a (?:decent |good )?living)\\b",
+    // head CP5 (a): pay asked with a verb (paying, compensate, remunerate, underpay) or an adjective (well paid, well-paying)
+    "\\b(?:you|omnikom|they)(?: guys)? (?:pay|paying|underpay\\w*|overpay\\w*|compensat\\w*|remunerat\\w*)s? (?:your |the |its |their )?" + PAY_SUBJ + "\\b",
+    "\\b(?:how much|what kind of|what sort of) money (?:does|do|would|will|can) (?:a |an |your |the |each )?" + PAY_SUBJ + " (?:make|earn|take home|bring home|pull in)\\b",
+    "\\b(?:well|badly|poorly|fairly|decently|high|low|better)[- ](?:paid|paying)\\b[^.?!]*\\b(?:" + PAY_SUBJ + "|jobs?|positions?|roles?|gigs?)\\b",
     "\\bthe (?:starting |average |hourly |base |typical )?" + PAY_NOUN + " (?:of|for) (?:your |the |a |an |each )?" + PAY_SUBJ + "\\b",
     "\\b" + PAY_SUBJ + "(?:'s|')? " + PAY_NOUN + "\\b",
     "\\b" + PAY_NOUN + " (?:does|do|would|will) (?:a |an |your |the |each )?" + PAY_SUBJ + "\\b",
@@ -22,6 +25,18 @@ const PAY = new RegExp(
     "\\bpay ?(?:scale|level|grade|band)s?\\b|\\btake[- ]home pay\\b",
   ].join("|"),
 );
+
+/** head CP5 (a): a question about what the people doing the calls are paid, in words looser than PAY ("is the money good
+ * for your staff", "how do they get paid"). Used only to add the not-published option to a menu, never to answer. The
+ * visitor's own cost ("for us", "I pay", price, cost, fee) is not pay. */
+const PAY_PEOPLE = new RegExp("\\b(?:" + PAY_SUBJ + "|staff|employees|workers|team|people|folks|they|them)\\b");
+const PAY_WORD = /\b(?:paid|pay|paying|salar\w*|wages?|money|earn\w*|income|take[- ]home|compensat\w*|bonus\w*|commissions?|underpaid|overpaid|hourly)\b/;
+const CLIENT_COST =
+  /\b(?:i|we|me|us|my|our)\b[^.?!]*\b(?:pay|paying|paid|cost|price|charge|fee)\b|\b(?:cost\w*|pric\w*|charg\w*|fees?|invoic\w*|bill\w*|budget|afford\w*|roi)\b|\bfor (?:us|me|my|our)\b/;
+export function payLike(text: string): boolean {
+  const t = text.toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  return PAY.test(t) || (PAY_PEOPLE.test(t) && PAY_WORD.test(t) && !CLIENT_COST.test(t));
+}
 
 export const CUES: Cue[] = [
   [

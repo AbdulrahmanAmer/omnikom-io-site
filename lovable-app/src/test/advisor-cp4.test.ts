@@ -4,6 +4,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { getEngine, initialState } from "@/lib/advisor-engine";
+import { payLike } from "@/lib/advisor-engine/cues";
 
 const ask = (text: string) => getEngine().respond(initialState(), text).reply;
 
@@ -193,5 +194,24 @@ describe("head CP5 (b): the per-caller and base price replies state the publishe
 describe("head CP5 (d): a confused visitor in other words", () => {
   it("that went over my head -> chat.confused", () => {
     expect(ask("that went over my head").intents).toEqual(["chat.confused"]);
+  });
+});
+
+describe("head CP5 (a): pay questions in verb and adjective forms, and pay-like menus offer the not-published option", () => {
+  it.each(["how well paid are your callers","are your callers underpaid","how much are you paying your reps","do your callers make good money","how much money do your reps make","do you remunerate your callers fairly","are the reps salaried or hourly"])("%s -> info.unpublished", (text) => {
+    expect(ask(text).intents).toEqual(["info.unpublished"]);
+  });
+  it.each(["what do I pay per caller","how much does a caller cost per hour","will the callers make money for us","do I pay the callers directly"])("the visitor's own cost (%s) is not a pay question", (text) => {
+    expect(ask(text).intents).not.toContain("info.unpublished");
+    expect(payLike(text)).toBe(false);
+  });
+  it.each(["is it a well-paying job for the callers","what do the people on the phones take home","is the money good for your staff","how do they get paid, hourly?","is your team paid well","what kind of money do the folks dialing make","do the phone people earn much"])("a pay-like question (%s) is answered as not published, or its menu offers that", (text) => {
+    const reply = ask(text);
+    const offered = reply.intents.includes("info.unpublished") || (reply.band === "clarify" && (reply.choices ?? []).includes("Not on our pages"));
+    expect(offered).toBe(true);
+  });
+  it("a menu with no pay words does not offer it", () => {
+    const reply = ask("how does that compare");
+    expect(reply.choices ?? []).not.toContain("Not on our pages");
   });
 });

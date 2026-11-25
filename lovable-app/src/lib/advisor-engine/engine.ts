@@ -8,6 +8,7 @@ import { DATA_HOW } from "./data-how";
 import { DATA_PRICE } from "./data-price";
 import { DATA_SERVICES } from "./data-services";
 import { parseLibrary, type Intent } from "./library";
+import { payLike } from "./cues";
 import { Matcher } from "./matcher";
 import {
   EMAIL_RE,
@@ -311,6 +312,8 @@ export class Engine {
 
     if (decided.band === "clarify") {
       const options = decided.options.map((id) => this.must(id));
+      // head CP5 (a): a pay-like question that falls to a menu always offers the not-published answer
+      if (payLike(message) && !decided.options.includes("info.unpublished")) options.push(this.must("info.unpublished"));
       return this.finish(state, options, "clarify", message, ranking);
     }
     return this.fallback(state, message);
