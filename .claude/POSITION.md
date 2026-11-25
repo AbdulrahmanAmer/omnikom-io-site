@@ -766,3 +766,8 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - omnikom.io after deploy: HSTS on /, /get-started, /pricing; NO x-robots-tag; new text on /cookies and /privacy; render-mapped 10/10 clean; old URLs 60/60; lead no-token 403; claims 0.
 - Zone also injects Cloudflare bot check (cf_clearance on every page) and email-decode script; existing "may set strictly necessary cookies" wording kept; told the head.
 - Reported to the head by SendMessage (standing order). UNPROVEN: hello@ inbox delivery. Rollback: a3af6469 / 87bdb185 / re-attach omnikom (c1e1ee58).
+
+## 2026-11-25 10:55 · CLOSED by the head: b877330e verified on omnikom.io (Web Analytics line, "no advertising trackers", HSTS, no x-robots-tag)
+- Next, from the head; WAIT for each, and start nothing new on the live site until then:
+  (1) Omnikom Advisor fixes, from the head's 400+ question battery and real-browser test. Arrives as "HAND-OVER for OMNIKOM-IO-SITE".
+  (2) The first M297 search checkpoint for omnikom.io, once two checkers finish the plan.
