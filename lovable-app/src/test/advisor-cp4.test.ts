@@ -249,3 +249,18 @@ describe("head CP6: services you do not provide or turn down; other agents nearb
     expect(ids).not.toContain("svc.not_offered");
   });
 });
+
+describe("head CP7: structural exclusivity, idioms for what you do not do, what if you don't deliver (own wordings)", () => {
+  it.each([["will an agent in 30301 be able to hire you too","mkt.exclusive"],["could someone in zip 85004 get the same callers","mkt.exclusive"],["the broker two blocks over, could they sign up with you as well","mkt.exclusive"],["would a realtor a mile up the road be able to use your callers","mkt.exclusive"],["can the team around the corner book your service too","mkt.exclusive"],["would you sell the same service to another agent","mkt.exclusive"],["do you offer the same thing to rival brokerages","mkt.exclusive"],["will you take on my competitors","mkt.exclusive"],["can a rival team hire your callers","mkt.exclusive"],["is anything off the table for you","svc.not_offered"],["what kinds of work are out of bounds","svc.not_offered"],["which tasks are off-limits for omnikom","svc.not_offered"],["where do you draw the line on services","svc.not_offered"],["what's outside your wheelhouse","svc.not_offered"],["what if you don't deliver","res.guarantee"],["what if you can't do the work","res.guarantee"],["what happens if your team fails to produce","res.guarantee"],["what if omnikom underdelivers","res.guarantee"],["what if it doesn't work","res.guarantee"]])("%s -> %s", (text, id) => {
+    expect(ask(text).intents).toEqual([id]);
+  });
+  it.each(["do your callers work for other clients at the same time","how many callers do other teams use","I'm an agent in 30301, can I hire you","can my team use your callers","which markets do you cover","can you call in 85004","do you sell leads","what do other clients say about you","is a discount off the table","is month to month off the table","what if I don't like my caller","what if the caller doesn't work out","what if I want to cancel","what if you can't reach the owner","what services do you offer","do you work with other brokerages","can the agents in my office use your callers","can someone on my team use your callers","can the callers in my area use your service","is anything out of bounds for your reps"])("%s keeps its own answer", (text) => {
+    const ids = ask(text).intents;
+    expect(ids).not.toContain("mkt.exclusive");
+    expect(ids).not.toContain("svc.not_offered");
+    expect(ids).not.toContain("res.guarantee");
+  });
+  it("a no-leads worry still gets the guarantee answer", () => {
+    expect(ask("what if I get no leads").intents).toEqual(["res.guarantee"]);
+  });
+});
