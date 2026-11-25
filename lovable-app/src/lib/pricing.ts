@@ -1,0 +1,1 @@
+export const CALLER_MONTHLY_PRICE_USD = 1299;

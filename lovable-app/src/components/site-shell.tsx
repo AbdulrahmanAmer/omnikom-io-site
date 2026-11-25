@@ -1,0 +1,125 @@
+import type { ReactNode } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+
+import { Button } from "@/components/ui/button";
+import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
+import darkLogo from "@/assets/omnikom-logo-dark.png.asset.json";
+
+const navigation = [
+  { label: "Solutions", to: "/solutions" as const },
+  { label: "How It Works", to: "/how-it-works" as const },
+  { label: "Pricing", to: "/pricing" as const },
+  { label: "About", to: "/about" as const },
+  { label: "FAQ", to: "/faq" as const },
+];
+
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <div className="site-container site-header-inner">
+        <Link to="/" className="site-wordmark" aria-label="Omnikom home">
+          <img className="brand-logo brand-logo-light" src={lightLogo.url} alt="Omnikom" width={838} height={203} />
+          <img className="brand-logo brand-logo-dark" src={darkLogo.url} alt="Omnikom" width={838} height={203} />
+        </Link>
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {navigation.map((item) => (
+            <Link key={item.to} to={item.to} className="nav-link">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <Button asChild className="header-cta">
+          <Link to="/get-started" search={{ interest: "production-team" }}>
+            Build My Team <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </Button>
+        <details className="mobile-nav">
+          <summary aria-label="Open navigation menu">
+            <span>Menu</span>
+            <ChevronDown aria-hidden="true" />
+          </summary>
+          <nav aria-label="Mobile navigation">
+            {navigation.map((item) => (
+              <Link key={item.to} to={item.to} className="mobile-nav-link">
+                {item.label}
+              </Link>
+            ))}
+            <Button asChild className="mobile-menu-cta">
+              <Link to="/get-started" search={{ interest: "production-team" }}>
+                Build My Team <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </nav>
+        </details>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="site-container footer-main">
+        <div className="footer-brand-block">
+          <Link to="/" className="site-wordmark footer-wordmark" aria-label="Omnikom home">
+            <img className="brand-logo" src={darkLogo.url} alt="Omnikom" width={838} height={203} />
+          </Link>
+          <p>Real estate production support, managed around the way you work.</p>
+        </div>
+        <div className="footer-links">
+          <div>
+            <p className="footer-label">Explore</p>
+            <Link to="/solutions">Solutions</Link>
+            <Link to="/how-it-works">How It Works</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/about">About</Link>
+            <Link to="/faq">FAQ</Link>
+          </div>
+          <div>
+            <p className="footer-label">Start a conversation</p>
+            <Link to="/get-started" search={{ interest: "production-team" }}>
+              Get Started
+            </Link>
+            <span className="footer-legal-label">Privacy Policy</span>
+            <span className="footer-legal-label">Terms</span>
+          </div>
+        </div>
+      </div>
+      <div className="site-container footer-bottom">
+        <span>© {new Date().getFullYear()} Omnikom</span>
+        <span>Privacy and terms pages require approved copy before launch.</span>
+      </div>
+    </footer>
+  );
+}
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">{children}</main>
+      <SiteFooter />
+    </>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  centered = false,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  centered?: boolean;
+}) {
+  return (
+    <div className={`section-heading${centered ? " section-heading-centered" : ""}`}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {description ? <p className="section-intro">{description}</p> : null}
+    </div>
+  );
+}

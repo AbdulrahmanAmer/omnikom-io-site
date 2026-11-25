@@ -1,0 +1,4 @@
+[install]
+saveTextLockfile = true
+# Omnikom supply-chain rule (~/.claude/reference/supply-chain-2026-10.md): no version younger than 7 days.
+minimumReleaseAge = 604800
