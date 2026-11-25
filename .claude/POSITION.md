@@ -810,3 +810,10 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - Frozen build: scratchpad/cp3-public. Rollback after a CP3 go-live: redeploy bd6534a4 (CP2).
 - Pages production secrets: LEAD_SHARED_SECRET, LOVABLE_LEAD_ENDPOINT, TURNSTILE_SECRET only (no ANTHROPIC_API_KEY). @anthropic-ai/sdk now unused in package.json (left; dependency changes need their own step).
 - NEXT: head intake by SendMessage; on GO deploy scratchpad/cp3-public to omnikom-live main, live checks, send live hashes. Then CP4 (H1, H11, H9, H13, H14).
+
+## 2026-11-25 13:51 · Advisor CHECKPOINT 3 LIVE on omnikom.io (head GO 13:42): omnikom-live main deploy ebde013c
+- Deployed the frozen scratchpad/cp3-public (same bytes as preview 251dca2d; wrangler: 0 new files, 57 already uploaded).
+- Live sha256 = preview: card ae746f95… (assistant-card-B1_nbxvB.js), engine 6a82ae1a… (advisor-engine-CjH1HBZZ.js), claims bcfde3be…; all 36 live bundle files equal bundle-cp3. Home names the CP3 card, not CP2 (the old CP2 file is still fetchable at its own URL; no page links it).
+- Live: HSTS + nosniff + referrer-policy; render 10/10 (0 errors, beacon on); redirects 60/60; lead refuse 403 verification; "10,000" 0 on / /pricing /solutions /about; site-helper POST 405 / GET 404; live probe = preview probe (22/22); live browser: 7 rows + H7 rows as on preview, 0 /api/ requests (11 ERR_ADDRESS_INVALID = the beacon blocked by this laptop's DNS, one per load).
+- Rollback: redeploy bd6534a4 (CP2).
+- CP4 (head answers 13:42 + 13:48): (1) remove @anthropic-ai/sdk as its own step, show lockfile diff + tsc/vitest/e2e; (2) go-ahead link follows the named service (cold-calling -> /get-started?interest=cold-calling; production-team only when no service known), test first and shown red; (3) pay questions in unlisted words (compensation, pay level, income) reach info.unpublished; head holds 3 held-out rows 910-912 (CP3: 1 PASS 1 PARTIAL 1 FAIL), do NOT write held-out rows; plus H1, H11, then H9, H13, H14. Bar: 0 newly failing vs the head's checkpoints/cp3-results.jsonl (912 rows).
