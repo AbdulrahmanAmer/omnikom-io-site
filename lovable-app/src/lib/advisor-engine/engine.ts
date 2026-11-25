@@ -134,6 +134,31 @@ export class Engine {
   }
 
   respond(prev: AdvisorState, rawMessage: string): { state: AdvisorState; reply: EngineReply } {
+    const out = this.respondTo(prev, rawMessage);
+    if (out.reply.band === "answer" || !SPANISH.test(rawMessage)) return out;
+    return this.inSpanish(prev, rawMessage);
+  }
+
+  /** A message in Spanish we could not answer: the site works with US markets in English (head CP4 H13). */
+  private inSpanish(
+    prev: AdvisorState,
+    rawMessage: string,
+  ): { state: AdvisorState; reply: EngineReply } {
+    const message = rawMessage.replace(/\s+/g, " ").trim().slice(0, 300);
+    const state: AdvisorState = { ...prev, turns: prev.turns + 1, asked: [...prev.asked] };
+    const intent = this.must("who.international");
+    if (ASKS_LANGUAGE.test(message)) {
+      const out = this.finish(state, [intent], "answer", message);
+      return {
+        state: out.state,
+        reply: { ...out.reply, showContactLink: true, handoff: this.handoffFor(out.state, intent) },
+      };
+    }
+    // we cannot read the question itself, so this stays a fallback: the language line and the link
+    return this.fallback(state, message, this.render(intent, state));
+  }
+
+  private respondTo(prev: AdvisorState, rawMessage: string): { state: AdvisorState; reply: EngineReply } {
     const message = rawMessage.replace(/\s+/g, " ").trim().slice(0, 300);
     let state: AdvisorState = { ...prev, turns: prev.turns + 1, asked: [...prev.asked] };
 
@@ -491,14 +516,16 @@ export class Engine {
   private fallback(
     state: AdvisorState,
     message: string,
+    override?: string,
   ): { state: AdvisorState; reply: EngineReply } {
     const n = state.fallbacks;
-    const text =
+    const usual =
       n === 0
         ? "I'm not sure I understood that one. Pick a topic below, or the Get Started form puts your question in front of the team."
         : n === 1
           ? "I'm still not catching it, sorry. Try different words, pick a topic, or email hello@omnikom.io and the team will answer directly."
           : "I can't answer that from what Omnikom has published. The team can, so the Get Started form or hello@omnikom.io is the quickest route.";
+    const text = override ?? usual;
     const choices = n === 0 ? DEFAULT_MENU : ["price.base", "svc.overview", "human.talk"];
     const next: AdvisorState = {
       ...state,
@@ -734,6 +761,10 @@ function mergeSlots(prev: Slots, now: Partial<Slots>): Slots {
   }
   return out;
 }
+
+/** Spanish (head CP4 H13): an inverted question mark, an ñ, or a few common words. */
+const SPANISH = /¿|ñ|\b(?:hola|cuánto|cuanto|necesito|hablan|quiero|español)\b/i;
+const ASKS_LANGUAGE = /\b(?:hablan|habla|hablas|español|espanol|spanish|inglés|ingles|english|idioma)\b/i;
 
 const PRICE_WORD = /\b(?:how much|cost|costs|price|prices|pricing|priced|charge|rate|rates|fee|fees)\b/;
 const PRICE_FILLER =

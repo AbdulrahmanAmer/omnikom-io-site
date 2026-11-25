@@ -128,3 +128,24 @@ describe("head CP4 H9: follow-ups read the conversation", () => {
     expect(talk(lines).text).toMatch(/^To repeat:/);
   });
 });
+
+describe("head CP4 H13: a message in Spanish gets the English-only line and the link", () => {
+  const EN = "Omnikom works with US real estate markets, in English.";
+  it.each(["¿Ofrecen llamadas en español?","hola, se habla español aquí?"])("asking about Spanish (%s) is who.international, with the link", (text) => {
+    const reply = ask(text);
+    expect(reply.intents).toEqual(["who.international"]);
+    expect(reply.text).toContain(EN);
+    expect(reply.showContactLink).toBe(true);
+  });
+  it.each(["Hola, ¿cuánto cobran por mes?","Necesito ayuda con mi equipo","quiero más vendedores en Houston"])("any other Spanish message (%s) gets the English-only line and the link", (text) => {
+    const reply = ask(text);
+    expect(reply.text).toContain(EN);
+    expect(reply.showContactLink).toBe(true);
+  });
+  it.each(["do you call in spanish"])("the English question (%s) keeps its answer", (text) => {
+    expect(ask(text).intents).toEqual(["who.international"]);
+  });
+  it("an English message nobody can read keeps the usual fallback", () => {
+    expect(ask("zqxv blorf wint").text).not.toContain(EN);
+  });
+});
