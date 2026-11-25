@@ -348,6 +348,10 @@ export const RAW_LEXICON: Record<string, string> = {
   advertise: "marketing",
   wat: "what",
   wut: "what",
+  // head CP11: "performs", "perform", "performed" were split into "per" + "form" and pulled the form answers
+  perform: "perform",
+  performs: "perform",
+  performed: "perform",
   hw: "how",
   u: "you",
   ur: "your",

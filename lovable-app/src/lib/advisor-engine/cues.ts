@@ -49,6 +49,28 @@ const LET_DOWN =
   "\\b(?:disappoint\\w*|let (?:us|me) down|letdown|(?:not|never|wasn't|weren't) (?:happy|satisfied|impressed)|unhappy|dissatisfied|frustrat\\w*|regret\\w*|ripped (?:us |me )?off|scam\\w*|under-?deliver\\w*|didn'?t deliver|over-?promis\\w*|no (?:results|leads|appointments)|got nothing|went nowhere|didn'?t pan out|fell (?:flat|through|short)|poor (?:results|quality|service)|mediocre|lousy|awful|horrible|garbage|junk|ghosted|not worth|waste\\w*|useless|terrible|bad|fail\\w*|flop\\w*|burn\\w*|suck\\w*|didn'?t work|did not work)\\b";
 const TRIED_BEFORE = new RegExp("(?:" + PAST_VENDOR + ")[^.?!]*" + LET_DOWN + "|" + LET_DOWN + "[^.?!]*(?:" + PAST_VENDOR + ")");
 
+// head CP11: a message whose only content word is "what" ("like" and "ask" are stop words, "wut" is repaired to "what") keeps one
+// token, and every intent with a phrasing made only of "what" scores 1.00 on it: a tie, so a fallback. These are those intents
+// (read from the CP10 bundle). A message of one of the shapes below names one of them: lift it and push the others down.
+const LONE_WHAT_TIES = [
+  "price.included",
+  "trust.what",
+  "how.what_i_provide",
+  "svc.overview",
+  "how.omnikom_vs_you",
+  "chat.capabilities",
+  "chat.confused",
+  "follow.example",
+  "chat.bot",
+  "price.calc",
+  "chat.name",
+];
+/** The whole message is "what" ("wut", "what what"), after an "um", "wait" or "sorry". */
+const LONE_WHAT_CONFUSED = /^\W*(?:(?:um+|uh+|er+|erm|sorry|pardon|wait|say|huh|eh)[\s,!.?]+)*(?:what|wut|wat|whut|wha)(?:[\s,!.?]+(?:what|wut|wat|whut))*\W*$/;
+function loneWhat(re: RegExp, id: string): Cue[] {
+  return [[re, id, 0.6], ...LONE_WHAT_TIES.filter((x) => x !== id).map((x): Cue => [re, x, -0.6])];
+}
+
 export const CUES: Cue[] = [
   [
     new RegExp(
@@ -1405,7 +1427,7 @@ export const CUES: Cue[] = [
   // head CP10: "job" in "get the job done", "do a good job", "great job" is not about job openings;
   // a what-if failure question about the callers or the team as a whole (plural or service subject; one named caller stays with crm.replace);
   // "what if nothing comes of it" / "what if this doesn't go anywhere" (not a form or reply question).
-  [/\b(?:get(?:s|ting)?|got)\s+(?:the|this|that|a|my|our|your)\s+job\s+done\b|\b(?:do|does|doing|did)\s+(?:the|this|that|a (?:good|great|decent|bad|poor|solid|better))\s+job\b|\b(?:good|great|nice|bad|poor|solid|terrible|awful|amazing|excellent) job\b|\bjob done\b/, "jobs.apply", -0.6],
+  [/\b(?:get(?:s|ting)?|got)\s+(?:the|this|that|a|my|our|your)\s+job\s+done\b|\b(?:do|does|doing|did)\s+(?:the|this|that|a (?:(?:really|very|pretty|so)\s+)?(?:good|great|decent|bad|poor|solid|better|lousy|terrible|awful|horrible|sloppy|crappy|shoddy|weak|fine|nice|excellent|amazing|fantastic|terrific))\s+job\b|\b(?:good|great|nice|bad|poor|solid|terrible|awful|amazing|excellent) job\b|\bjob done\b/, "jobs.apply", -0.6],
   [/\bwhat (?:if|happens if|happens when|then if)\b[^.?!]*\b(?:(?:your|the|those|these|omnikom'?s)\s+(?:callers|reps|people|isas|staff|crew|team)|they)\b[^.?!]*\b(?:(?:don'?t|do not|doesn'?t|does not|can'?t|cannot|won'?t|will not|didn'?t|did not|aren'?t able to|are not able to|are unable to|couldn'?t|could not|fail(?:s|ed)? to|never)\s+(?:\w+\s+)?(?:deliver|perform|produce|get (?:the|this|that|it) (?:job|work) done|do the (?:work|job)|get (?:(?:us|me|you)\s+)?(?:any\s+|the\s+|enough\s+|real\s+|good\s+)?(?:results|leads|deals)|(?:hit|meet) (?:the |our |my |your )?(?:targets?|goals?|numbers?|quotas?|expectations?))|under-?deliver\w*|under-?perform\w*|falls? short)\b/, "res.guarantee", 0.6],
   [/(?:^|[.?!]\s*)(?![^.?!]*\b(?:form|submit\w*|send|sent|hear|reply|replies|respond\w*|email\w*|messages?|website|site|page)\b)(?=[^.?!]*\bwhat (?:if|happens if|happens when|then if)\b)[^.?!]*\b(?:(?:nothing|none of (?:it|this|that|them))\s+(?:\w+\s+)?(?:comes? (?:of|out of|from)|pans? out|works? out|goes? anywhere|leads? anywhere|comes? to anything|happens|materializ\w*|sticks?|converts?)|(?:it|this|that|the (?:service|campaign|calling|program|outreach))\s+(?:doesn'?t|does not|won'?t|will not|didn'?t|did not|never)\s+(?:pan out|go anywhere|lead anywhere|lead to anything|come to anything|amount to anything))\b/, "res.guarantee", 0.6],
   // head CP8: a zip code written in words. "code" no longer reads as programming (offtopic cue above);
@@ -1430,4 +1452,15 @@ export const CUES: Cue[] = [
   [PAY, "price.base", -0.3],
   [PAY, "price.per_lead", -0.3],
   [PAY, "price.payment", -0.3],
+  // head CP11: the whole message is "what" (or "wut", "what what", after an "um" or a "sorry"): the visitor is confused.
+  ...loneWhat(LONE_WHAT_CONFUSED, "chat.confused"),
+  // "sorry, what?" asks again; it is not an apology
+  [LONE_WHAT_CONFUSED, "chat.sorry", -0.6],
+  // "like what", "such as what exactly", "what for instance": the visitor wants an example.
+  ...loneWhat(/^\W*(?:(?:like|such as|for example|for instance)[\s,]+what|what[\s,]+(?:like|for example|for instance))(?:[\s,]+(?:exactly|specifically|for example|for instance|then|though))*\W*$/, "follow.example"),
+  // "what can I ask (you)", "what else could I ask about", "what sorts of questions am I allowed to ask": what the Advisor covers.
+  ...loneWhat(/^\W*(?:(?:so|ok|okay|and|well)[\s,]+)?what(?:\s+(?:else|sorts? of|kinds? of|types? of))?(?:\s+(?:things|stuff|questions|topics))?\s+(?:(?:can|could|should|may|do) i|am i (?:allowed|able|supposed) to)\s+(?:ask|ask about|talk about|bring up)(?:\s+(?:you|you about|here|about))?\W*$/, "chat.capabilities"),
+  // head CP11: what if ONE caller (my, the, our, your caller, rep or ISA) performs badly is the caller-quality answer; the team or
+  // the callers as a whole stay with res.guarantee (CP10).
+  [/\bwhat (?:if|happens if|happens when|then if)\b[^.?!]*\b(?:my|the|our|your|a|this|that)\s+(?:cold\s+)?(?:caller|rep|isa)\b[^.?!]*\b(?:perform(?:s|ed|ing)?\s+(?:badly|poorly|bad|terribly|awfully|below (?:par|expectations))|(?:do|does|did|doing)\s+(?:a\s+)?(?:(?:really|very|pretty|so)\s+)?(?:bad|poor|terrible|lousy|awful|weak|sloppy|crappy|shoddy|horrible)\s+job|(?:does|did|is doing|was doing)\s+(?:badly|poorly)|under-?perform\w*|(?:is|was|turns out to be)\s+(?:bad|terrible|awful|weak|lousy|useless|no good|not good(?: enough)?|not any good)|(?:isn'?t|is not|wasn'?t|was not)\s+(?:(?:any|very|that|really)\s+)?(?:good|great|up to (?:par|scratch|standard))|(?:doesn'?t|does not|didn'?t|did not)\s+perform(?:\s+well)?|(?:isn'?t|is not)\s+performing(?:\s+well)?|sucks|stinks)\b/, "svc.cold_fit", 0.6],
 ];

@@ -315,3 +315,36 @@ describe("head CP10: what-if failure questions about the callers or the team, an
     expect(ask(text).intents).toEqual([id]);
   });
 });
+
+describe("head CP11: a message whose only content word is 'what', one caller performing badly, and 'perform' (own wordings)", () => {
+  it.each([
+    ["um sorry what", "chat.confused"],
+    ["what what what", "chat.confused"],
+    ["like what exactly then", "follow.example"],
+    ["such as what exactly", "follow.example"],
+    ["what else could I ask about", "chat.capabilities"],
+    ["what sorts of questions am I allowed to ask here", "chat.capabilities"],
+  ])("%s gets %s", (text, id) => {
+    expect(ask(text).intents).toEqual([id]);
+  });
+  it("a longer question that starts with 'what can I ask' keeps its own answer", () => {
+    expect(ask("what can I ask you about pricing").intents).toEqual(["price.base"]);
+  });
+  it("a longer question that starts with 'like what' is not the example answer", () => {
+    expect(ask("so like what would the whole thing cost").intents).not.toContain("follow.example");
+  });
+  it.each(["what if our rep does a poor job", "what happens when the caller is doing a lousy job", "what happens if the rep performs poorly on calls", "what if my ISA just isn't any good"])("%s gets the caller-quality answer", (text) => {
+    expect(ask(text).intents).toEqual(["svc.cold_fit"]);
+  });
+  it("the callers as a whole not performing stays the guarantee answer", () => {
+    expect(ask("what if your callers don't perform").intents).toEqual(["res.guarantee"]);
+  });
+  it("a 'sloppy job' complaint is not a job-openings question", () => {
+    expect(ask("you guys did a really sloppy job on that").intents).not.toContain("jobs.apply");
+  });
+  it("'perform' is one word, not 'per' + 'form'", () => {
+    const { tokens } = getEngine().rank("the reps perform well");
+    expect(tokens).toContain("perform");
+    expect(tokens).not.toContain("form");
+  });
+});
