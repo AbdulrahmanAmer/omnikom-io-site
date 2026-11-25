@@ -224,3 +224,13 @@ Worktree commits bb1226c + 45bcf77 (branch design-lovable). Preview https://advi
 | A rival or other agent/team/brokerage (any place or none: a 5-digit code, "two blocks over", "up the road") plus hire/get/use/sign up/sell to/serve aimed at you or your callers | a choice menu, or cmp.inhouse | mkt.exclusive (existing text) | Head CP7 (1) |
 | "off the table", "out of bounds", "off-limits", "draw the line", "outside your wheelhouse" about what Omnikom does | a choice menu, how.omnikom_vs_you or trust.phone | svc.not_offered (existing text) | Head CP7 (2) |
 | "what if you don't deliver / can't do the work / fail to produce / underdeliver / it doesn't work" | crm.handoff, svc.not_offered, trust.what, a menu or the fallback | res.guarantee (existing text, "No. Results depend on…") | Head CP7 (3) |
+
+## 2026-11-25 19:58 · Advisor CHECKPOINT 8 (preview advisor-cp8, deploy 4e2f3461; worktree 679432b)
+
+| What | Before (CP7) | After (CP8) |
+|---|---|---|
+| Visible answer wording | — | unchanged (no library text, no new phrasing; three rule changes in cues.ts only) |
+| "will other agents in my zip code get your callers too" class | clarify menu (exclusivity tied with off-topic, both 1.00) | exclusivity answer |
+| "do you cover my zip code" | off-topic reply ("That's outside what I can help with") | the markets answer (mkt.coverage) |
+
+Details: doc/decisions/advisor-cp8-rules.md.
