@@ -341,7 +341,7 @@ export const DATA_CHAT = String.raw`
 - use simpler words
 - can you rephrase that
 - too confusing
-- you lost me
+- that went over my head
 - not getting this
 ## chat.sorry
 + label: Sorry

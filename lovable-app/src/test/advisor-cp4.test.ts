@@ -174,3 +174,24 @@ describe("head CP4 H14: long messages and two questions in one", () => {
     expect(ask(text).intents).toEqual(["price.hidden"]);
   });
 });
+
+describe("head CP5 (b): the per-caller and base price replies state the published price", () => {
+  it.each(["does the price apply to each caller","is your pricing per caller","what does one caller run per month","what's the monthly cost of a single caller"])("%s -> a price reply that names the 1,299 monthly price", (text) => {
+    const reply = ask(text);
+    expect(reply.band).toBe("answer");
+    expect(["price.per_caller", "price.base"]).toContain(reply.intents[0]);
+    expect(reply.text).toMatch(/\$1,299/);
+    expect(reply.text).toMatch(/month/);
+  });
+  it("price.per_caller itself names the published price per caller per month", () => {
+    const reply = ask("is your pricing per caller");
+    expect(reply.intents).toEqual(["price.per_caller"]);
+    expect(reply.text).toMatch(/from \$1,299 a month for one dedicated caller/);
+  });
+});
+
+describe("head CP5 (d): a confused visitor in other words", () => {
+  it("that went over my head -> chat.confused", () => {
+    expect(ask("that went over my head").intents).toEqual(["chat.confused"]);
+  });
+});

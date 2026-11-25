@@ -64,7 +64,7 @@ export const DATA_PRICE = String.raw`
 + label: Per caller or per team?
 + next: price.calc | price.included | price.team
 + svc: cold-calling
-> The price is per dedicated caller per month. Two callers are $2,598 per month and three are $3,897.
+> The price is per dedicated caller per month, from $1,299 a month for one dedicated caller. Two callers are $2,598 per month and three are $3,897.
 >n> The price is per dedicated caller per month, so {callers} {callers_noun} would be {total} per month.
 - is that per caller or per team
 - is the price per person
