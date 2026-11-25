@@ -214,3 +214,13 @@ Worktree commit c985253 (branch design-lovable). Preview https://advisor-cp6.omn
 | "which services do you not provide" and other negated provide/offer/handle forms | svc.overview (the list of services) | svc.not_offered (existing text) | Head CP6 |
 | "what jobs would you turn down" and other turn down/decline/pass on forms | jobs.apply ("I don't have information on job openings…") | svc.not_offered (existing text) | Head CP6 |
 | "other agents in my town get your callers too" and similar | a choice menu or svc.cold_dedicated | mkt.exclusive (existing text) | Head CP6 |
+
+## 2026-11-25 19:10 · Advisor CHECKPOINT 7: exclusivity by structure, idioms for what we do not do, "what if you don't deliver" (head CP7)
+
+Worktree commits bb1226c + 45bcf77 (branch design-lovable). Preview https://advisor-cp7.omnikom-live.pages.dev (deploy b8db22ac). No wording a visitor sees changed and no library phrasing was added. Only which existing answer a question reaches changed.
+
+| Where | Before | After | Why / source |
+|---|---|---|---|
+| A rival or other agent/team/brokerage (any place or none: a 5-digit code, "two blocks over", "up the road") plus hire/get/use/sign up/sell to/serve aimed at you or your callers | a choice menu, or cmp.inhouse | mkt.exclusive (existing text) | Head CP7 (1) |
+| "off the table", "out of bounds", "off-limits", "draw the line", "outside your wheelhouse" about what Omnikom does | a choice menu, how.omnikom_vs_you or trust.phone | svc.not_offered (existing text) | Head CP7 (2) |
+| "what if you don't deliver / can't do the work / fail to produce / underdeliver / it doesn't work" | crm.handoff, svc.not_offered, trust.what, a menu or the fallback | res.guarantee (existing text, "No. Results depend on…") | Head CP7 (3) |
