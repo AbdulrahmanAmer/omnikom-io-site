@@ -19,11 +19,12 @@ import {
   type AskKey,
   type Slots,
 } from "./slots";
+import { CLAIMS } from "../claims";
 
-/** Seat totals (n x $1,299) are claims-register C-26 (PROPOSED). Set false to stop quoting them. */
-export const QUOTE_SEAT_TOTALS = true;
-/** Mutable copy of the switch so a test can prove that turning it off removes every seat total. */
-export const FLAGS = { seatTotals: QUOTE_SEAT_TOTALS };
+/** Seat totals (n x $1,299) are claims-register C-26; the switch lives in src/lib/claims.ts. */
+export const QUOTE_SEAT_TOTALS = CLAIMS.seatTotals;
+/** Mutable copy of the switches so a test can prove that turning one off removes the claim. */
+export const FLAGS = { seatTotals: QUOTE_SEAT_TOTALS, records: CLAIMS.recordsAllowance };
 export const CALLER_PRICE = 1299;
 
 export const TUNING = {
@@ -592,6 +593,7 @@ export class Engine {
     const s = state.slots;
     const has = (key: string, value?: string): boolean => {
       if (key === "n") return s.n !== undefined && FLAGS.seatTotals;
+      if (key === "records") return FLAGS.records;
       const v = (s as Record<string, unknown>)[key];
       if (v === undefined || v === "" || (Array.isArray(v) && v.length === 0)) return false;
       return value === undefined ? true : v === value;

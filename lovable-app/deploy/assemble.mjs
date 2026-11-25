@@ -6,7 +6,7 @@
    Usage: node deploy/assemble.mjs <outDir>      (writes <outDir>/public; deploy and pages dev run from deploy/)
    Env:   WRANGLER_BIN (path to wrangler's bin/wrangler.js; else npx wrangler@4.163.0). Port 8850. */
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -88,8 +88,9 @@ try {
   if (!now.includes("X-Content-Type-Options"))
     appendFileSync(
       headers,
-      "\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/__variants/*\n  X-Robots-Tag: noindex\nhttps://omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\n",
+      "\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/__variants/*\n  X-Robots-Tag: noindex\nhttps://omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://omnikom-live.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-live.pages.dev/*\n  X-Robots-Tag: noindex\n",
     );
+  copyFileSync(join(APP, "deploy", "_redirects"), join(out, "public", "_redirects"));
   code = 0;
 } catch (e) {
   console.error("FAIL  " + (e?.message || e));

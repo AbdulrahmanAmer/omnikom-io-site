@@ -247,7 +247,8 @@ export const DATA_PRICE = String.raw`
 + label: Records allowance
 + next: price.record_meaning | svc.cold_lists | price.included
 + svc: cold-calling
-> The standard allowance is up to 10,000 skip-traced records per caller each month, within agreed criteria and lawful use. Scope and eligibility are confirmed before you start.
+>records> The standard allowance is up to 10,000 skip-traced records per caller each month, within agreed criteria and lawful use. Scope and eligibility are confirmed before you start.
+> Data scope and eligibility are confirmed with you before you start.
 - are property records included
 - do you provide the phone numbers
 - do you provide property owner data

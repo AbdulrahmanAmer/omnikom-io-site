@@ -1,0 +1,66 @@
+# Redirects for omnikom.io -> version B (Lovable build). deploy/assemble.mjs copies this file to <out>/public/_redirects on every build.
+# Decisions: migration/redirect-map.md (section "Version B go-live", 2026-11-25). B's pages: / /solutions /how-it-works /pricing /about /faq
+# /get-started /privacy /terms /cookies. URL convention: no trailing slash (Pages serves about.html at /about). 301, one hop, exact paths,
+# no wildcards, nothing goes to "/". Both the no-slash and the slash form of each old URL are listed. Pages limit: 2,000 static rules.
+#
+# Same path in B, no rule: / /about /how-it-works /privacy /terms /cookies.
+# Re-pointed because B has no such page: /cold-calling/, /real-estate-investors/, /brokerages-teams/, real-estate comparison pages -> /solutions;
+#   /contact and /consultation -> /get-started (the lead form); /case-studies -> /about (B has no case studies; claims C-12/C-13 have no assets);
+#   /compliance -> /privacy (B's page that covers call, text and email consent).
+#
+# Not redirected (33 of the 60 old omnikom.io URLs): pages about industries and offers B does not serve (dental, HVAC, solar, med spa,
+# automotive, legal, staffing, education, b2b, financial services, reactivation lanes, revenue lanes, AI pages). Sending them to a
+# real-estate page is what Google treats as a soft 404 and misleads the visitor, so they answer B's "Page not found" page (status 404,
+# with the site menu). The map marks them 410; a Pages Function could answer 410 later. List:
+#   /ai-automation /alternatives/ai-answering-services /industries /industries/automotive /industries/b2b /industries/commercial-services
+#   /industries/dental /industries/education /industries/financial-services /industries/hvac /industries/legal /industries/med-spa
+#   /industries/roofing /industries/solar /industries/staffing /partnerships /reactivation/automotive-equity-mining
+#   /reactivation/dental-hygiene /reactivation/hvac-database /reactivation/med-spa-leads /reactivation/solar-aged-leads
+#   /revenue-infrastructure /revenue-lanes/enterprise /revenue-lanes/expansion /revenue-lanes/multi-market /revenue-lanes/reactivation
+#   /revenue-lanes/validation /revenue-lanes/white-label /speed-to-lead /vs/ai-answering-service-vs-outbound-engine
+#   /vs/in-house-bdc-vs-outsourced-bdc /vs/lead-gen-agency-vs-owned-outbound /vs/outsourced-sdr-vs-in-house
+
+/contact /get-started 301
+/contact/ /get-started 301
+/pricing-explained /pricing 301
+/pricing-explained/ /pricing 301
+/consultation /get-started 301
+/consultation/ /get-started 301
+/why-omnikom /about 301
+/why-omnikom/ /about 301
+/industries/real-estate /solutions 301
+/industries/real-estate/ /solutions 301
+/realestaterell /solutions 301
+/realestaterell/ /solutions 301
+/vs/in-house-isa-vs-outsourced /solutions 301
+/vs/in-house-isa-vs-outsourced/ /solutions 301
+/alternatives/cold-calling-agencies /solutions 301
+/alternatives/cold-calling-agencies/ /solutions 301
+/alternatives/outbound-call-centers /solutions 301
+/alternatives/outbound-call-centers/ /solutions 301
+/alternatives/va-staffing-agencies /solutions 301
+/alternatives/va-staffing-agencies/ /solutions 301
+/vs/call-center-vs-virtual-assistant /solutions 301
+/vs/call-center-vs-virtual-assistant/ /solutions 301
+/technology /solutions 301
+/technology/ /solutions 301
+/data-infrastructure /solutions 301
+/data-infrastructure/ /solutions 301
+/outbound-operations /how-it-works 301
+/outbound-operations/ /how-it-works 301
+/qualification-routing /how-it-works 301
+/qualification-routing/ /how-it-works 301
+/reporting-optimization /how-it-works 301
+/reporting-optimization/ /how-it-works 301
+/platform /how-it-works 301
+/platform/ /how-it-works 301
+/revenue-lanes /how-it-works 301
+/revenue-lanes/ /how-it-works 301
+/revenue-lanes/growth /pricing 301
+/revenue-lanes/growth/ /pricing 301
+/riserealestatesolutions /solutions 301
+/riserealestatesolutions/ /solutions 301
+/case-studies /about 301
+/case-studies/ /about 301
+/compliance /privacy 301
+/compliance/ /privacy 301

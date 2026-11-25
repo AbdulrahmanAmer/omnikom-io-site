@@ -13,6 +13,7 @@ import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pricingFaqs } from "@/lib/site-faqs";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
 import { pageHead } from "@/lib/site-seo";
+import { CLAIMS } from "@/lib/claims";
 
 export const Route = createFileRoute("/pricing")({
   head: () => pageHead("/pricing"),
@@ -54,10 +55,12 @@ function PricingPage() {
               <li>
                 <Check aria-hidden="true" /> Agreed target-market and campaign setup.
               </li>
-              <li>
-                <Check aria-hidden="true" /> Up to 10,000 skip-traced records per caller monthly,
-                within agreed criteria and lawful use.
-              </li>
+              {CLAIMS.recordsAllowance && (
+                <li>
+                  <Check aria-hidden="true" /> Up to 10,000 skip-traced records per caller monthly,
+                  within agreed criteria and lawful use.
+                </li>
+              )}
               <li>
                 <Check aria-hidden="true" /> Appropriate calling technology and scripts.
               </li>

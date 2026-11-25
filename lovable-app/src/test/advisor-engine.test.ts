@@ -1,7 +1,8 @@
 // Behaviour of the Advisor engine over several turns: memory, follow-ups, totals, hand-off.
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { Engine, FLAGS, initialState, type AdvisorState } from "@/lib/advisor-engine/engine";
+import { CLAIMS } from "@/lib/claims";
 
 const engine = new Engine();
 
@@ -15,8 +16,14 @@ function talk(...messages: string[]) {
   return { state, replies, last: replies[replies.length - 1]! };
 }
 
-afterEach(() => {
+// The tests below describe the engine with every claim switched on; the claim tests switch one off.
+beforeEach(() => {
   FLAGS.seatTotals = true;
+  FLAGS.records = true;
+});
+afterEach(() => {
+  FLAGS.seatTotals = CLAIMS.seatTotals;
+  FLAGS.records = CLAIMS.recordsAllowance;
 });
 
 describe("Advisor engine", () => {
@@ -97,6 +104,18 @@ describe("Advisor engine", () => {
     const { last } = talk("how much for 3 callers?");
     expect(last.text).not.toContain("$3,897");
     expect(last.text).toContain("$1,299");
+  });
+
+  it("drops the 10,000 records allowance when the C-20 switch is off", () => {
+    expect(talk("how many records do i get each month").last.text).toContain("10,000");
+    FLAGS.records = false;
+    const { last } = talk("how many records do i get each month");
+    expect(last.text).not.toContain("10,000");
+    expect(last.text).toMatch(/confirmed with you/);
+  });
+
+  it("ships with the unapproved claims switched off", () => {
+    expect(CLAIMS).toEqual({ clientLogos: false, recordsAllowance: false, seatTotals: false });
   });
 
   it("uses no server call: the engine is plain synchronous code", () => {

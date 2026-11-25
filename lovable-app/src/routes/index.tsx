@@ -13,6 +13,7 @@ import expLogo from "@/assets/logo-exp-realty.png.asset.json";
 import interoLogo from "@/assets/logo-intero.png.asset.json";
 import sacLogo from "@/assets/logo-sac-platinum.png.asset.json";
 import valleyLogo from "@/assets/logo-valley-to-valley.png.asset.json";
+import { CLAIMS } from "@/lib/claims";
 
 // White silhouettes on transparent, sized so each mark carries similar visual weight.
 const trustedLogos = [
@@ -103,34 +104,36 @@ function HomePage() {
           <p className="centered-hero-reassurance">
             Dedicated talent <span>·</span> Managed operations <span>·</span> Your existing CRM
           </p>
-          <div className="hero-trusted-by">
-            <p className="hero-trusted-label">Trusted by</p>
-            <div className="hero-trusted-marquee">
-              <div className="hero-trusted-track">
-                {trustedLogos.map((logo) => (
-                  <img
-                    key={logo.name}
-                    className="hero-trusted-logo"
-                    src={logo.url}
-                    alt={logo.name}
-                    style={{ height: logo.height }}
-                    loading="lazy"
-                  />
-                ))}
-                {trustedLogos.map((logo) => (
-                  <img
-                    key={`${logo.name}-repeat`}
-                    className="hero-trusted-logo"
-                    src={logo.url}
-                    alt=""
-                    aria-hidden="true"
-                    style={{ height: logo.height }}
-                    loading="lazy"
-                  />
-                ))}
+          {CLAIMS.clientLogos && (
+            <div className="hero-trusted-by">
+              <p className="hero-trusted-label">Trusted by</p>
+              <div className="hero-trusted-marquee">
+                <div className="hero-trusted-track">
+                  {trustedLogos.map((logo) => (
+                    <img
+                      key={logo.name}
+                      className="hero-trusted-logo"
+                      src={logo.url}
+                      alt={logo.name}
+                      style={{ height: logo.height }}
+                      loading="lazy"
+                    />
+                  ))}
+                  {trustedLogos.map((logo) => (
+                    <img
+                      key={`${logo.name}-repeat`}
+                      className="hero-trusted-logo"
+                      src={logo.url}
+                      alt=""
+                      aria-hidden="true"
+                      style={{ height: logo.height }}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 

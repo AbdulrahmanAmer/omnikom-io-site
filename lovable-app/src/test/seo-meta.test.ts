@@ -204,7 +204,7 @@ describe("crawl and AI files", () => {
 
   it("keeps the go-live redirects one hop, never to the home page, only to real routes", () => {
     const paths = new Set(pages.map((p) => p.path));
-    const rules = read("deploy/_redirects.golive")
+    const rules = read("deploy/_redirects")
       .split("\n")
       .filter((l) => l && !l.startsWith("#"))
       .map((l) => l.split(/\s+/));
