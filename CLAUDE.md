@@ -37,6 +37,19 @@ The plan is `PLAN.md`; progress is `.claude/POSITION.md` (update it at the end o
   (`localhost:5191/?recipe=omnikom-signal&hero=c3#assistantly`; the hero top is owner-approved). Before calling a page ready or sending a
   link, screenshot each section beside the matching Assistantly section (desktop + phone) and fix until it is as tidy.
   "Design-farm tokens only, never its React ui/" still means: no React code; layouts are written in Astro + CSS.
+- **Two alternate versions (owner 2026-11-24 20:03 + 20:07):** the client did not like the tidy-upgrade design. Keep it exactly as it is
+  (review + main links untouched, never redeployed by this work). Build two NEW versions with the same page content (CEO copy unchanged):
+  **A** = Assistantly carbon copy (layout, tabs, components, section grammar; never their images, mascot, logos or text) and **B** = the
+  CEO's Lovable build `https://markdown-build-runner.lovable.app` (its tokens and section designs; our content, not its copy). For A and B
+  "design-farm tokens only" does not apply; Astro + CSS, no React. Both use the **original logo** (old-site PNG, no redrawn mark) and
+  **no motion we made** (no mark intro, peek, ring, card hover motion). Each deploys only to its own new preview branches of
+  `omnikom-relaunch` (never `main`, `review`, or project `omnikom`). Farm references go to `ref/` (never shipped).
+- **B = the Lovable codebase itself (owner 2026-11-25 01:49):** "here is the codebase I want exactly this not somtehing reskined from it
+  … same wording same everything". For B this replaces "our content, not its copy" and "Astro + CSS, no React": B is the zip
+  `C:\Users\DELL\Downloads\markdown-build-runner.zip` (TanStack Start + React), kept at `E:/omnikom-wt/lovable/lovable-app/`, wording
+  and design unchanged. Still binding for B: only branches `lovable` / `lovable-review` of `omnikom-relaunch`; its form is Lovable's demo (sends
+  nothing and says so; tested end to end as that); making it really send changes its words, so that is the owner's call; supply-chain rules (7-day age, scripts off, osv); never commit `.env`; its client logos and numbers
+  need claims-register approval before omnikom.io. The Astro B (commit feb4101) stays in git history.
 - **The lead form must be tested end to end** before any deploy: the old site once dropped every submission silently
   (old repo commit `bec8ca8`).
 - **No mass redirects to `/`.** Every old URL gets its own decision in `migration/redirect-map.md` (brief §5).
