@@ -123,3 +123,15 @@ node "C:\Users\DELL\.claude\skills\programmatic-enterprise-web-performance\scrip
 Then reconcile the PEWP result against this file: every old path with clicks or links must be a 301 or a keep here. The `site/dist` path is a guess at the build folder; use the real one.
 
 Signed by: ______________________  Date: ____________
+
+
+## Version B go-live (2026-11-25)
+
+The live site is version B (the Lovable build), which has 10 pages: / /solutions /how-it-works /pricing /about /faq /get-started /privacy
+/terms /cookies. The rules are in the worktree file `lovable-app/deploy/_redirects` (44 rules), and every one of the 60 URLs the old omnikom.io
+answered on 2026-11-25 has a decision there:
+- **6 keep the same path:** / /about /how-it-works /privacy /terms /cookies.
+- **21 get a 301 to the closest B page.** The B-specific decisions are /contact and /consultation to /get-started, /case-studies to /about
+  (B has no case studies, and claims C-12/C-13 have no assets), and /compliance to /privacy (the B page that covers call, text and email consent).
+- **33 are not redirected:** the industry, reactivation, revenue-lane and AI pages, for businesses B does not serve. They answer B's
+  "Page not found" page with status 404. This map marks them 410; a Pages Function can answer 410 later. A real-estate redirect would be a soft 404.

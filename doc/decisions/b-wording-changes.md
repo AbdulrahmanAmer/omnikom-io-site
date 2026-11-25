@@ -72,3 +72,16 @@ All of these are proposals for the owner to approve. Visible headlines and body 
 | /privacy | Privacy Policy | Omnikom | How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have. |
 | /terms | Terms of Use | Omnikom | The terms that cover your use of omnikom.io, the Get Started form and Omnikom Advisor. |
 | /cookies | Cookie Notice | Omnikom | What Omnikom's website keeps in your browser, which outside services it loads, and the choices you have. |
+
+
+## 2026-11-25 09:50 · Go-live: unapproved claims hidden (owner decision via the head, 09:40)
+
+The owner decided (relayed by HEAD-OF-OPERATIONS at 09:40): client logos and the "10,000 records" line stay hidden until he approves them.
+They are switched off in `lovable-app/src/lib/claims.ts`; flipping a switch to `true` brings the CEO's original back unchanged.
+
+| # | Where | Before | Now |
+|---|---|---|---|
+| 1 | Home hero | "Trusted by" + 7 client logos (Compass, eXp Realty, CK Capital, Valley to Valley Realty, Intero, Sac Platinum Realty, Elev8) | not shown |
+| 2 | /pricing, list "What's included" | "Up to 10,000 skip-traced records per caller monthly, within agreed criteria and lawful use." | not shown (claim C-20, NEEDS-PROOF) |
+| 3 | Advisor, "how many records" answer | "The standard allowance is up to 10,000 skip-traced records per caller each month, within agreed criteria and lawful use. Scope and eligibility are confirmed before you start." | "Data scope and eligibility are confirmed with you before you start." |
+| 4 | Advisor, price for N callers | "For 3 callers that's $3,897 per month, at $1,299 for each dedicated caller." | quotes $1,299 per caller, no total (claim C-26, PROPOSED) |
