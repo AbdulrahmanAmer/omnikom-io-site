@@ -801,3 +801,12 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - Rollback: redeploy 44c48503 (CP1). Head answers: start.urgent keeps its first sentence; wording notes 1-4 accepted.
 - NOW: CHECKPOINT 3 = H2 (made-up texts), H7 (hand-off links), the 7 rows still failing ("let's get this going", "let's do it", "we'd like to hire a caller", "ready to move forward with one caller", "I want to start Monday", "we need to start this week", "contact sales"), and remove /api/public/site-helper + e2e A4 if nothing calls it (else tell the head what calls it).
   Bar: 0 newly failing rows against the CP2 results file (copy: scratchpad/advisor-harness-cp2-baseline.jsonl). Harness runs from scratchpad/head-scripts-cp2 (card-sim = card-sim-cp2).
+
+## 2026-11-25 13:40 · Advisor CHECKPOINT 3 on preview advisor-cp3 (deploy 251dca2d), waiting for the head's GO
+- Worktree b3ed5fe: H2 texts (head's verbatim, 5 deviations flagged in doc/decisions/b-wording-changes.md), H7 links + info.unpublished, cues for the 7 buyer rows, /api/public/site-helper removed (POST 405, GET 404), e2e A4 checks it, get-started scroll "instant" (A1 race).
+- Gates: tsc 0; vitest 12 files / 184 tests pass; new advisor-cp3.test.ts 14/16 red on CP2 data; e2e all passed x2 on this build (A4 405, A1 y 190.2 both runs).
+- Harness (head-scripts-cp2): TOTAL 909 766 61 82 84.3% (CP2 701 64 144 77.1%), madeUp 0 (CP2 61). Row compare vs CP2: 0 newly failing; 65 newly PASS (46 held-out), 2 FAIL->PARTIAL. All 7 named rows PASS.
+- sha256 (preview = local): card ae746f95… assistant-card-B1_nbxvB.js, engine 6a82ae1a… advisor-engine-CjH1HBZZ.js, claims bcfde3be… (unchanged).
+- Frozen build: scratchpad/cp3-public. Rollback after a CP3 go-live: redeploy bd6534a4 (CP2).
+- Pages production secrets: LEAD_SHARED_SECRET, LOVABLE_LEAD_ENDPOINT, TURNSTILE_SECRET only (no ANTHROPIC_API_KEY). @anthropic-ai/sdk now unused in package.json (left; dependency changes need their own step).
+- NEXT: head intake by SendMessage; on GO deploy scratchpad/cp3-public to omnikom-live main, live checks, send live hashes. Then CP4 (H1, H11, H9, H13, H14).
