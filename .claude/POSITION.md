@@ -780,3 +780,10 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - comp.recording first sentence differs from the head's text (his trips his own M3 rule): told the head. Wording log: doc/decisions/b-wording-changes.md.
 - After GO: deploy ${PUB} to omnikom-live --branch main, then live checks (headers, render-mapped, redirects 60/60, lead refuse 403, claims grep,
   probe on the live chunks). Next: CHECKPOINT 2 (H6, H8, H15 Stop button + error link).
+
+## 2026-11-25 12:30 · Advisor CHECKPOINT 1 LIVE on omnikom.io (head GO 12:25): omnikom-live main deploy 44c48503
+- Live sha256 equal to the head's intake (engine e075c92c…, card 8db694af…, claims bcfde3be…); home loads index -> assistant-card--FU0p8cY -> advisor-engine-BQ_qCEup.
+- Live probe: 5/6/12/50 callers only $1,299; recording and too-expensive replies fixed. HSTS, no x-robots, render 10/10, redirects 60/60 (6/21/33), lead refuse 403, claims 0/0.
+- Rollback: redeploy b877330e. Head: persona-page line was his error; OMK-PROG-1 comes later as its own hand-over.
+- NOW: CHECKPOINT 2 (H6 router, H8 buyer links, H15 Stop + error link + unused AI SDK transport) in the worktree, uncommitted.
+  Harness note: CP2 changes the card's minified names, so card-sim needs a copy with new names + new router (tell the head exactly what changed).
