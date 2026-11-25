@@ -226,3 +226,15 @@ describe("head CP5 (c): disappointment with a past provider, in any words, is 'w
     expect(ask(text).intents).not.toContain("obj.tried_before");
   });
 });
+
+describe("head CP5 (e): general rules for questions the library misses (own wordings)", () => {
+  it.each([["will my area be just mine","mkt.exclusive"],["do I get the zip codes all to myself","mkt.exclusive"],["would you also call for another team in my city","mkt.exclusive"],["is there any kind of work you won't take on","svc.not_offered"],["what's something you can't do for me","svc.not_offered"],["we already have a contract with omnikom","cust.existing"],["we signed up with you last month","cust.existing"]])("%s -> %s", (text, id) => {
+    expect(ask(text).intents).toEqual([id]);
+  });
+  it.each(["which markets do you cover","can you call in my area","why don't you offer a free trial","what if you don't deliver","how do I become a client","tell me the services you run"])("%s keeps its own answer", (text) => {
+    const ids = ask(text).intents;
+    expect(ids).not.toContain("mkt.exclusive");
+    expect(ids).not.toContain("svc.not_offered");
+    expect(ids).not.toContain("cust.existing");
+  });
+});
