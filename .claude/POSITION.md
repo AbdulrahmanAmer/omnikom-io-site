@@ -619,3 +619,49 @@ At about 06:00 the four owner questions (D-01, D-02, Phase 1 go, D-05 below) wer
   - Gates (main session): render gate 8/8 local + 8/8 on each live link; static vs app's own server 12/14 screenshots pixel-identical, 2 differ only by the blinking cursor; live text + title/description identical to the app on all 7 pages; form/Advisor check PASS live (form sends nothing, as it says).
   - NOT DONE (owner's call): form really sending (changes its "Demo only" words); Advisor AI answers (need an AI key: Lovable's LOVABLE_API_KEY is not exportable, or our own provider key + cost go). Client logos (Compass, eXp, CK Capital, Valley to Valley, Intero, SAC Platinum, Elev8) are not in the claims register: fine on preview links, must be approved before omnikom.io.
   - UNPROVEN: Safari/Firefox, real phones.
+
+## 2026-11-25 03:12 · B PRODUCTION-READY STARTED (owner 03:08)
+Owner: "clean up the demo data ... production ready ... unslop ... create an apps script in my amer@omnikom.io ... notify dave@omnikom.io for the time being on new leads ... make the omnikom advisor work ... api key ... or scripted?"
+Plan (lovable-app in worktree E:/omnikom-wt/lovable, branch design-lovable):
+1. Remove demo/preview wording and behaviour; real Privacy/Terms routes; clean small AI-looking touches (every wording change listed for the owner).
+2. Real form: Pages Function /api/lead (Turnstile, validation, rate limit, shared secret), then the Apps Script web app (amer@omnikom.io): Sheet row + email to dave@omnikom.io. Success only on ok:true. e2e test + watched-fail before deploy.
+3. Advisor: scripted flows for the buttons + Claude for typed questions, grounded in the site's own text; scripted answers when no key or AI down.
+Owner-only steps: log in / authorize the Apps Script as amer@omnikom.io; an Anthropic API key set as a Pages secret (never in repo or chat).
+Deploy only lovable / lovable-review.
+
+## 2026-11-25 04:10 · B PRODUCTION-READY: progress
+DONE (verified this session):
+- Gate: tsc exit 0; vitest "Test Files 6 passed (6) / Tests 25 passed (25)"; watched-fail on the Advisor fallback (scripted = () => "" gave "Tests 3 failed | 4 passed (7)"), restored.
+- e2e (deploy/e2e-form.mjs, ports 8853/8854) run 2: A1 (all fields, utm, no token/honeypot forwarded), A3 (500/html -> 502, honeypot, validation, JS-off 403), A4 (Advisor API + origin 403), A5 (typed chat) PASS.
+- Found by the e2e and fixed in code: the spam-check widget id was reused after "Send another request" (second send failed); the success panel now removes the widget (get-started-form.tsx dropTurnstile/tokenOf).
+- New deploy/assemble.mjs: build -> local worker on 8850 -> prerender -> headers -> stops the worker tree and deletes .wrangler/deploy/config.json (nitro redirect that broke pages dev).
+UNPROVEN / NOT DONE:
+- UNPROVEN: the re-send fix and the A6 hand-off (needs rebuild + e2e run 3); e2e runs B (fail secret) and C (no endpoint); watched-fail of the e2e.
+- NOT DONE: real Apps Script (owner must log in as amer@omnikom.io), Dave's email (UNPROVEN until Dave confirms), real Claude call (no key yet), preview secrets, deploy to lovable / lovable-review, render gate incl. /privacy /terms.
+Owner 03:59 asks (recorded): key kept only as an encrypted Pages secret (never in site files; scan served files for sk-ant- after deploy); ONE unticked required consent checkbox (calls, texts incl. automated, email; stored word for word with each lead); a short cookie notice page; StrykerJS on lead.js, advisor.js, advisor-script.ts, advisor-answers.ts (before deploys, not every commit). Order: consent -> cookies -> Stryker.
+Rule learned: another session runs heavy jobs (Stryker) under ~/.claude/scripts/heavy.mjs; wrap my build/e2e in it and kill only processes whose command line holds this session's scratchpad.
+
+## 2026-11-25 04:35 · B PRODUCTION-READY: consent, cookies, Stryker (owner 03:59)
+DONE (local, in E:/omnikom-wt/lovable, uncommitted):
+- Get Started: required Phone number (both docs), ONE unticked OPTIONAL consent box (calls, texts incl. automated, email; changed from "required" because site-legal US-TCPA-PEWC: never a condition of sending; owner to be told), v1's consent note under the button. Words in deploy/lib/consent.js (version 2026-11-25); each lead stores yes/no, version, exact words (Sheet columns added in Code.gs; Apps Script test 12 passed).
+- /cookies Cookie Notice page + footer link + prerender entry; privacy.tsx: phone, consent record, STOP/unsubscribe, Cookie Notice pointer. No banner (no own cookies, no trackers).
+- e2e step A7 tracker scan (own cookies, localStorage, sessionStorage keys, outside hosts) added; UNPROVEN until the pipeline runs.
+- Lead logic moved to deploy/lib/lead.js (thin Function). src/test/lead-function.test.ts 37 tests; watched-fail: 3 planted bugs (any-2xx ok, consent always yes, short phone) each turned tests red; restored. vitest 62/62, tsc 0 (after regenerating routeTree.gen.ts, which was stale), eslint 0.
+- StrykerJS 10.1.1 core + vitest-runner (33 days old, bun minimumReleaseAge, --ignore-scripts; osv: no MAL-, Stryker adds qs 6.15.1 and minimatch 10.2.6 medium advisories, dev-only; 5 other advisories pre-existing in Lovable's tree). stryker.config.mjs, "bun run test:mutation". Dry run: 1171 mutants, 61 tests pass.
+- Legal drafts: E:/omnikom-wt/lovable/legal-drafts/{form-consent.md,cookie-notice.md,summary.json}. doc-conflicts rows B1-B3.
+- deploy/README.md rewritten, integrations/apps-script/README.md new, check.mjs demo form mode retired (shots incl. legal pages).
+- Lead shared secret: C:/Users/DELL/.claude/state/omnikom-lovable-lead-secret.txt; clasp folder C:/Users/DELL/.claude/state/omnikom-lovable-leads-gas/ (Code.gs, Secret.gs, appsscript.json, .claspignore).
+QUEUED behind the VTV Stryker heavy lock: pipeline task b4mo1nkot (build, tsc, vitest, apps-script, assemble, e2e), Stryker run b8bsl8ny5, clasp 3.4.1 install brav6exau (npm installs must go through heavy.mjs: a hook enforces it).
+NOT DONE: e2e run 3; Stryker score; commit (after the gates); owner login for clasp; real TEST lead; preview secrets; deploy; live A7 scan and sk-ant- scan; render gate incl. /cookies; owner message with every wording change.
+
+
+## 2026-11-25 05:17 · B: e2e run 4 green; Stryker run 1 measured; tests added from its gaps
+- e2e run 3 (b4mo1nkot) failed 3 checks, fixed: (1) A2's deliberate 502 was counted as a page error -> console filter skips "Failed to load resource" for /api/lead only; (2) A7 found the router's scroll memory key tsr-scroll-restoration-v1_3 in session storage -> now listed in the Cookie Notice as "Scroll positions" and allowed by regex; (3) A7 counted data: URLs as an empty host -> only http(s) hosts counted.
+- e2e run 4 (bvwxgo1bq, heavy lock): build, tsc, vitest, apps-script test, assemble, e2e: "=== all steps passed", 45 PASS incl. A7. SCAN {"outside":["challenges.cloudflare.com","fonts.googleapis.com","fonts.gstatic.com"],"cookies":[],"storage":{"local":[],"session":["omnikom-utm","tsr-scroll-restoration-v1_3"]}}.
+- Stryker run 1 (b8bsl8ny5, exit 0, 12 min 45 s, 1040 tested mutants), mutation score per file: lead.js 69.3 · advisor.js 46.6 · advisor-script.ts 47.2 · advisor-answers.ts 69.2. Report lovable-app/reports/mutation/ (gitignored).
+- From its survivors: lead-function.test.ts 37 -> 49 tests; NEW advisor-server-edge.test.ts (18) and advisor-script-edge.test.ts (28, with a word-for-word snapshot of every scripted reply in src/test/__snapshots__/). vitest 120/120 (CI=true), tsc 0, eslint 0.
+- Watched-fail, each red then restored byte-identical: lead.js "status <= 300" (1 fail); advisor.js id prefix dropped (1), empty-delta guard removed (2); advisor-script.ts wording changed (snapshot fail, under CI=true), hand-off age ">=" (1).
+- PITFALL: "vitest run --update=false" UPDATES snapshots (the string "false" counts as on). Run with env CI=true so a mismatch fails instead. Stryker run 2 is started with CI=true.
+- clasp 3.4.1 installed at C:/Users/DELL/.claude/tools/clasp (heavy.mjs, --before 2026-11-18, --ignore-scripts; osv no MAL-).
+- Stryker run 2 queued under heavy.mjs (CI=true).
+NOT DONE: Stryker run 2 score; commit; owner Apps Script API toggle + clasp login; real TEST lead; preview secrets; deploy to lovable / lovable-review; live A7 + sk-ant- scans; render gate incl. /cookies; owner message with every wording change.

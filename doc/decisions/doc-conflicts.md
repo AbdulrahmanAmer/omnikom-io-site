@@ -25,3 +25,15 @@ Evidence levels used below, so nobody reads more into a row than it holds:
 | 11 | Visual direction | Hero visual: real team or call image, or a plain prospect to conversation to lead illustration; no fake dashboards, no stock people posed as staff | v2 §16 gives a fuller visual system | **Not decided here.** Design is governed by design-farm tokens and `PLAN.md`; neither doc is research-testable at this stage. Both agree on no fabricated imagery. | n/a. Logged so it is not mistaken for an unlogged conflict. |
 
 Rows 1 to 3 and 8 change the page plan. The machine-made plan in `.pewp/plan/` (13 pages) does not match them: see the research report for what to rebuild once the owner decides.
+
+## Version B (the CEO's Lovable build) against the two docs
+
+Added 2026-11-25. Version B is the Lovable codebase word for word (owner 01:49), so a row here is a place where that build
+and the docs part ways on something the owner asked to make production-ready (owner 03:08 and 03:59). Each change below is
+in the owner's list of wording changes and waits for his yes.
+
+| # | point | Lovable build | v1 | v2 | pick | evidence |
+|---|---|---|---|---|---|---|
+| B1 | Phone number on the Get Started form | no phone field | "Phone Number" in the required fields (line 719) | "3. Phone number *" (line 863) | **Add a required "Phone number" field** (half width beside Company). | Both docs agree. The owner's one consent box covers calls and texts, which mean nothing without a number. DOCS only. |
+| B2 | Consent on the form | none | the consent note under the button (line 731), "separate affirmative consent if marketing SMS/automated calls are planned", "no prechecked consent boxes" | "11. Consent checkbox and clear privacy notice (language approved by counsel)" (line 871); store consent metadata and a timestamp (lines 908, 1132) | **v1's consent note under the button word for word, plus ONE unticked box (owner 03:59: one light box for calls, texts and email). The box is optional: without it we reply to the request only.** Each lead stores yes/no, the wording version, the exact words and the time. Wording is a DRAFT for counsel (both docs). | Rule US-TCPA-PEWC (site-legal references, read 2026-11-21): consent to automated calls and texts must not be a condition of buying, and the skill's form rule is that it is never a condition of sending the form. A required box would make it one and costs form completions. 2026-11-25 03:59 the reply to the owner said "required"; changed to optional for this reason and told to the owner. |
+| B3 | Cookie page | none (footer has Privacy and Terms) | footer: Privacy, Terms, Cookies, Compliance (line 1013) | `/privacy/` `/terms/` `/cookies/` (line 175) | **Add `/cookies` (Cookie Notice) and its footer link. No cookie banner**, because the build sets no cookies of its own and loads no analytics or ad trackers (measured by e2e step A7). `/compliance` stays a main-site item, not added to B. | Both docs list a cookies page. The no-banner decision is site-legal D10 and needs counsel's read. |
