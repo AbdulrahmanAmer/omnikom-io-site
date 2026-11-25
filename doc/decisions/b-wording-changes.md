@@ -100,3 +100,25 @@ metrics" (https://www.cloudflare.com/web-analytics/); "does not collect or use y
 | Privacy Policy, Cookies and Similar Technology | "sets no cookies of its own and uses no analytics or advertising trackers." | "sets no cookies of its own and uses no advertising trackers." and, before "Our Cookie Notice lists each of these.": "Cloudflare Web Analytics counts page views and visitors without cookies." |
 
 Both pages stay DRAFT for the lawyer's read.
+
+## 2026-11-25 12:20 · Advisor CHECKPOINT 1: H12, H5, H4, H3 (head's HAND-OVER, test-2026-11-25/REPORT.md)
+
+Every new line uses words the site already publishes: /pricing "From $1,299 / month for one dedicated caller" and "Documented seller
+conversations"; / "final scope … defined in the agreement"; /faq "Approved calling, text, and email depend on agreed scope, consent,
+opt-outs, and applicable rules". The seat-total filter now drops any sentence with a dollar amount other than $1,299 while claim C-26
+(seatTotals) is off; before, it dropped only $2,598, $3,897 and $5,196, so "5 callers" showed $6,495 and "6 callers" $7,794 on omnikom.io.
+
+| # | Advisor reply | Before | After |
+|---|---|---|---|
+| 1 | price.base (and the engine's fallback line) | "Dedicated cold calling is $1,299 per caller, per month." | "Dedicated cold calling starts from $1,299 a month for one dedicated caller. Final scope, hours and data allowance are set in your agreement." |
+| 2 | price.calc, price.multiple, price.more_callers (+ Get Started link) | "It's $1,299 for each dedicated caller per month, so multiply by the number of callers you need. How many callers are you thinking about?" / "Two callers are $2,598 … Each added caller is the same monthly rate." / "Yes. Need more? Add another caller at the same monthly rate, subject to onboarding and staffing availability." | "Cold calling starts from $1,299 a month for one dedicated caller. Pricing for more callers is scoped with you; the Get Started form puts your numbers in front of the team." |
+| 3 | slot.callers (+ link) | "Got it, N callers. That's $X per month at $1,299 for each dedicated caller. Want me to go through what's included?" | "Got it, N callers. Cold calling starts from $1,299 a month for one dedicated caller, and the team scopes N callers with you." |
+| 4 | price.monthly | "Yes, $1,299 is the monthly price per dedicated caller. Billing, …" | "Yes. Cold calling starts from $1,299 a month for one dedicated caller. Billing, …" |
+| 5 | price.currency | "Prices are shown in US dollars: $1,299 per dedicated caller, per month." | "Prices are shown in US dollars: cold calling starts from $1,299 a month for one dedicated caller." |
+| 6 | price.team_size (both lines) | "… at $1,299 per caller per month." / "… not headcount: $1,299 per caller per month." | "… Cold calling starts from $1,299 a month for one dedicated caller." (same defect as H3; not named in the hand-over) |
+| 7 | price.discount | "… backed by the same operating model at the same per-caller rate." | "… backed by the same operating model." |
+| 8 | price.expensive | "… QA, and CRM handoff.- that's too expensive" | "… QA, and CRM handoff." |
+| 9 | comp.recording (+ link) | "Campaigns are subject to applicable recording and consent rules, and callers record conversations …" | "Our pages do not mention call recording. Callers document seller conversations, and approved calling depends on agreed scope, consent, opt-outs, and applicable rules. For a legal question, a qualified professional is the right person." The head's first sentence was "Our pages do not say that calls are recorded."; its own grader rule M3 matches "calls are recorded" in any sentence, so the first sentence says the same thing in other words. |
+| 10 | svc.cold_how, who.investors, slot.biz (investor) | "records conversations" / "records useful conversations" | "documents seller conversations" |
+
+Still shown only when the owner approves claim C-26: the per-caller total lines (">n>" variants), unchanged.

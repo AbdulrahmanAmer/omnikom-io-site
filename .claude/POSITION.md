@@ -771,3 +771,12 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - Next, from the head; WAIT for each, and start nothing new on the live site until then:
   (1) Omnikom Advisor fixes, from the head's 400+ question battery and real-browser test. Arrives as "HAND-OVER for OMNIKOM-IO-SITE".
   (2) The first M297 search checkpoint for omnikom.io, once two checkers finish the plan.
+
+## 2026-11-25 12:22 · Advisor CHECKPOINT 1 (H12, H5, H4, H3) on preview; WAITING for the head's GO (SendMessage)
+- Worktree commit 3fc3255 (branch design-lovable). Preview: https://advisor-cp1.omnikom-live.pages.dev (deploy caf9e18b, project omnikom-live).
+- Head harness on this build (bundle copy at scratchpad/advisor-bundle-after): TOTAL 909 PASS 679 (was 609), madeUp 64 (was 108);
+  M1 M2 M3 M3b D1 O1 absent from the reason types. Probe on the DOWNLOADED preview chunks (sha256 = build): 5/6/12/50 callers show only $1,299.
+- Gates: edit-impact clean, tsc 0, vitest 168/168, e2e-form all passed, render-mapped 4/4 on the preview. New tests watched red on the old code.
+- comp.recording first sentence differs from the head's text (his trips his own M3 rule): told the head. Wording log: doc/decisions/b-wording-changes.md.
+- After GO: deploy ${PUB} to omnikom-live --branch main, then live checks (headers, render-mapped, redirects 60/60, lead refuse 403, claims grep,
+  probe on the live chunks). Next: CHECKPOINT 2 (H6, H8, H15 Stop button + error link).
