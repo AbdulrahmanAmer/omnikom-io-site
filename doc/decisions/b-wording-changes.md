@@ -122,3 +122,16 @@ opt-outs, and applicable rules". The seat-total filter now drops any sentence wi
 | 10 | svc.cold_how, who.investors, slot.biz (investor) | "records conversations" / "records useful conversations" | "documents seller conversations" |
 
 Still shown only when the owner approves claim C-26: the per-caller total lines (">n>" variants), unchanged.
+
+## 2026-11-25 12:50 · Advisor CHECKPOINT 2: H6, H8, H15 (head hand-over)
+
+| Where | Before | After | Why / source |
+|---|---|---|---|
+| start.begin reply | The quickest way to start is the Get Started form. Tell us about your market and team, and our team will contact you to discuss scope and next steps. | Great. Share a few details on the Get Started form and our team will contact you to scope your campaign. Anything you've told me here is already filled in. | Head H8 (the card's own scripted line) |
+| price.quote reply | The Get Started form is the way to ask for a quote or plan. The team reviews your market, goals, and desired capacity, then contacts you to discuss scope, onboarding, and commercial terms. | (same line as start.begin above) | Head H8 |
+| start.urgent reply | …so I can't promise a fast start. The Get Started form puts your timing in front of the team. | …so I can't promise a fast start. Share a few details on the Get Started form and our team will contact you to scope your campaign. Anything you've told me here is already filled in. | Head H8; the "can't promise a fast start" sentence kept so an urgent buyer is not told a fast start is possible |
+| how.after_form | (no link) | Same words, now with the Get Started link | Head H8 |
+| how.contact_team reply | You'll have an Omnikom contact for concerns and reviews, and the operation is overseen with campaign management and quality review. I don't have named people to share here. | After the form, our team contacts you to discuss scope, onboarding, and terms. You can also email hello@omnikom.io. | Head H2 text (M14, "not on any page"), applied early: the H6 router now sends "who do I talk to once we start" here |
+| "which do you mean?" menus | no link | the Get Started link shows when one of the offered answers is a Get Started answer | Head H8 (buyers reach the form at once) |
+| Advisor error line | Omnikom Advisor is unavailable right now. You can still use the Get Started form. | Same words; "Get Started form" is now an underlined link to /get-started?interest=production-team | Head H15.2 |
+| start.begin / start.urgent phrasings | — | added: where do i pay, how do i register, i want to sign up, can i sign up today, i want to start next month, we'd like to start on the first; can we begin this week, we need callers by friday, i want callers starting tomorrow | Head H8 ("how do i sign up" is an eval message, so it was not added as a phrasing) |

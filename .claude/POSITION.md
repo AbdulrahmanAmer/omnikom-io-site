@@ -787,3 +787,11 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - Rollback: redeploy b877330e. Head: persona-page line was his error; OMK-PROG-1 comes later as its own hand-over.
 - NOW: CHECKPOINT 2 (H6 router, H8 buyer links, H15 Stop + error link + unused AI SDK transport) in the worktree, uncommitted.
   Harness note: CP2 changes the card's minified names, so card-sim needs a copy with new names + new router (tell the head exactly what changed).
+
+## 2026-11-25 12:56 · Advisor CHECKPOINT 2 (H6, H8, H15) on preview advisor-cp2 (815af154); WAITING for the head's GO (SendMessage)
+- Worktree commit 8b2cb9b. Frozen build for the GO: C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/cp2-public (deploy THIS folder to omnikom-live main).
+- sha256: card 1a642044… (assistant-card-CGKu9mOL), engine 0d08b827… (advisor-engine-Ca1rZ_Ut), claims bcfde3be… (unchanged).
+- Head harness with card-sim-cp2.mjs (in his scripts folder; card-sim.mjs untouched): PASS 701 (CP1 679), madeUp 61 (CP1 64), 22 rows better, 0 worse.
+- Browser on preview: Stop drops the answer; error line links the form; "ok thanks"/"nevermind" in a flow not stored; "I want to start Monday" shows the link (via a menu, PARTIAL in his harness).
+- Gates: tsc 0, vitest 201/201, watched-fail 31 red on old code, e2e all passed (one A1 scroll flake, re-run passed).
+- Next: after GO deploy + live probe + live sha256 to the head; then CHECKPOINT 3 (H2, H7).
