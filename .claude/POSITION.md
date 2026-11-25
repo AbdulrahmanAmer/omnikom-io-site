@@ -737,3 +737,21 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - READY 87bdb185 sent to the head 09:56. The head moves omnikom.io from project omnikom to omnikom-live; rollback = re-attach to omnikom (c1e1ee58).
 - UNPROVEN until the head reports: omnikom.io serving B; a real-browser TEST lead from omnikom.io; hello@ inbox delivery; GSC/Bing sitemap submit.
 - Worktree commit: 87fb779 B go-live build: unapproved claims hidden, old-URL redirects, omnikom-live noindex host
+
+## 2026-11-25 10:35 · omnikom.io LIVE on omnikom-live; head findings (a) HSTS, (b) thank-you box fixed on preview; prod redeploy waits for owner go
+- Head report: omnikom.io serves omnikom-live 87bdb185 since 10:02:56; old project "omnikom" no longer holds the domain. Checks 1-4 PASS (200 + title, www/http 301s, 60 old URLs 6/21/33, sitemap+robots 200). Google sitemap submit 204, Bing SubmitFeed 200. Evidence: E:\Omnikom Platform\head-of-operations\domains\exposure-2026-11-25\omnikom-cutover\.
+- Real-browser TEST lead on omnikom.io 10:13:50 showed "Thank you. Your request is in." hello@ inbox delivery: UNPROVEN.
+- Fix (a): deploy/assemble.mjs _headers /* adds Strict-Transport-Security: max-age=31536000 (no includeSubDomains/preload). Live omnikom.io had none at 10:17.
+- Fix (b): get-started-form.tsx scrolls the thank-you panel into view (no smooth) and focuses it (tabIndex -1). e2e A1 now sends from a 1440x600 screen and checks the panel is on screen: FAIL on old build (y=-193.78), PASS after (y=102.2).
+- Gates (main session): tsc 0; CI=true bun run test 14 files / 166 passed; build 0; assemble 0; e2e 46 PASS "all passed".
+- Preview deploy e1a4a95d, https://fix-thankyou.omnikom-live.pages.dev: HSTS header present; render gate pass 10/10, 0 console errors; old URLs 60/60 (6/21/33).
+- Worktree commit e35dfe7. Asked the head (10:34) for the owner's GO/WAIT typed into this window. NOT DONE: production redeploy of omnikom-live main with the fixes.
+- Rollback: re-attach omnikom.io to project omnikom (c1e1ee58), or redeploy 87bdb185.
+
+## 2026-11-25 10:43 · Fixes (a) HSTS + (b) thank-you box LIVE on omnikom.io (deploy a3af6469); Cookie Notice gap found
+- GO typed into this window by the head on the owner's authority (10:37, option 1).
+- Deploy a3af6469 to omnikom-live main from worktree commit e35dfe7 (edit-impact: nothing to fix).
+- omnikom.io checks: /, /get-started, /pricing 200 with Strict-Transport-Security: max-age=31536000, NO x-robots-tag; new form asset served; old URLs 60/60 (6/21/33); no-token lead POST 403 verification; logos/10,000 0 matches.
+- Render gate on omnikom.io FAILED 10/10 with 1 console error each: net::ERR_NAME_NOT_RESOLVED for static.cloudflareinsights.com. Cause: this laptop's AdGuard DNS (94.140.14.14) answers 0.0.0.0; 1.1.1.1 answers 104.16.79.73. Re-run with the host mapped to the public answer (scratchpad render-mapped.mjs): 10/10 status 200, 0 errors, 0 failed requests. Use render-mapped.mjs (or map that host) for omnikom.io render checks from this laptop.
+- FINDING: the omnikom.io zone injects Cloudflare Web Analytics (static.cloudflareinsights.com/beacon.min.js) on every page; omnikom-live.pages.dev does not. The Cookie Notice does not name it, so it is incomplete on omnikom.io. Asked the owner via the head (10:43): 1 KEEP + add one Cookie Notice sentence (recommended), or 2 TURN OFF in the CF dashboard. NOT DONE until he picks.
+- Still UNPROVEN: hello@ inbox delivery of the TEST leads.
