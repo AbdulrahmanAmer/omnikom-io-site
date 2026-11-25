@@ -672,3 +672,9 @@ NOT DONE: Stryker run 2 score; commit; owner Apps Script API toggle + clasp logi
 - Render gate on the assembled build (served at :8856 with clean URLs): pass, 10 routes incl. /privacy /terms /cookies, 0 console errors. check.mjs shots: 20 pages (1440 + 390), 0 page errors; looked at cookies + get-started desktop/phone: clean.
 - Owner steps still open: Advisor key file exists = false; clasp logged in = false.
 NOT DONE: Apps Script create/push/deploy (needs owner's Apps Script API toggle + clasp login), real TEST lead, preview secrets, deploy to lovable / lovable-review, live A7 + sk-ant- scans, owner message with every wording change. Deploy waits for the lead endpoint, so the live form is not shown broken.
+
+## 2026-11-25 05:37 · Apps Script handed to the head; email-test rule
+- Owner 05:35: the HEAD-OF-OPERATIONS session (holds the amer@omnikom.io browser login, did the same for VTV) sets up and deploys the lead Apps Script. Sent it the steps; it writes the /exec URL to C:/Users/DELL/.claude/state/omnikom-lovable-lead-endpoint.txt and messages back.
+- Owner rule (also in CLAUDE.md + memory): email tests go to his personal email (NOTIFY_TO) first; swap to dave@omnikom.io only after he confirms.
+- Ready: scratchpad send-test-lead.mjs posts one TEST lead to the endpoint (status + ok/mailed only).
+NEXT when the URL lands: send-test-lead -> owner confirms inbox -> preview secrets (TURNSTILE_SECRET, LOVABLE_LEAD_ENDPOINT, LEAD_SHARED_SECRET) -> deploy lovable -> live form test, A7 and sk-ant- scans -> owner link + wording list -> swap NOTIFY_TO to dave@omnikom.io.
