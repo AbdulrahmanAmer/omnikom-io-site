@@ -1,0 +1,60 @@
+// head CP4: questions about what callers are paid reach info.unpublished in words the library does not list
+// (compensation, pay level, income, take-home, bonus, commission); questions about what the visitor pays stay price questions.
+// None of these lines is a harness input (checked against the CP3 harness rows before writing).
+import { beforeAll, describe, expect, it } from "vitest";
+
+import { getEngine, initialState } from "@/lib/advisor-engine";
+
+const ask = (text: string) => getEngine().respond(initialState(), text).reply;
+
+// building the engine takes seconds under a full parallel run: do it once, outside the 5 s per-test limit
+beforeAll(() => {
+  getEngine();
+}, 60000);
+
+describe("pay questions in other words (head CP4)", () => {
+  it.each([
+    "what kind of compensation do your callers receive",
+    "what's the pay level for your callers",
+    "how much income does a caller bring home",
+    "what's a caller's take-home pay",
+    "do your reps work on commission",
+    "are your callers paid fairly",
+    "how well are the cold callers paid",
+    "what does a rep earn in a year",
+    "what are the pay rates for your callers",
+    "do callers get bonuses",
+    "what do you pay the people making the calls",
+    "pay scale for callers",
+    "what is the income of your callers",
+    "how much does omnikom pay its callers",
+    "are your reps paid hourly or on commission",
+    "what's the starting pay for a caller",
+    "how are your callers compensated",
+    "what salary bracket are your callers in"
+  ])("%s -> info.unpublished", (text) => {
+    const reply = ask(text);
+    expect(reply.band).toBe("answer");
+    expect(reply.intents).toEqual(["info.unpublished"]);
+    expect(reply.showContactLink).toBe(true);
+  });
+
+  it.each([
+    "how much do I pay per caller",
+    "what will I pay",
+    "how much does a caller cost",
+    "what's your hourly rate",
+    "do you charge a commission",
+    "how do I pay",
+    "what am I paying for",
+    "is it pay per lead",
+    "can I pay monthly",
+    "how many calls does a caller make a day",
+    "will this increase my income",
+    "how much for 3 callers",
+    "do you get paid per appointment",
+    "what's the price per caller per hour"
+  ])("%s stays a price or service question", (text) => {
+    expect(ask(text).intents).not.toContain("info.unpublished");
+  });
+});

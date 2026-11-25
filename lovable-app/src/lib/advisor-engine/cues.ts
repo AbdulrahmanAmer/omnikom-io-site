@@ -4,6 +4,25 @@
 
 export type Cue = [pattern: RegExp, intent: string, delta: number];
 
+/** head CP4: what callers are paid, in any words (compensation, pay level, income, take-home, bonus, commission), is not
+ * on our pages, so it goes to info.unpublished. The caller must be the one paid, so "what do I pay per caller" stays a
+ * price question. No lookbehind: older Safari cannot parse it. */
+const PAY_SUBJ =
+  "(?:(?:cold )?(?:callers?|reps?)|people (?:making|doing|placing) the calls|(?:your|omnikom's) (?:staff|employees|workers|team))";
+const PAY_NOUN =
+  "(?:pay|salary|salaries|wages?|income|earnings|compensation|take[- ]home(?: pay)?|pay ?(?:rate|level|scale|grade|range|band)s?|paychecks?)";
+const PAY = new RegExp(
+  [
+    "\\b" + PAY_SUBJ + "(?:'s|')?\\b[^.?!]*\\b(?:paid|compensated|earn\\w*|income|bonus(?:es)?|commissions?|salar(?:y|ies)|wages?|take[- ]home|pay ?(?:rate|level|scale|grade|range|band)s?|paychecks?)\\b",
+    "\\b(?:you|omnikom|they) pay (?:your |the |its |their )?" + PAY_SUBJ + "\\b",
+    "\\bthe (?:starting |average |hourly |base |typical )?" + PAY_NOUN + " (?:of|for) (?:your |the |a |an |each )?" + PAY_SUBJ + "\\b",
+    "\\b" + PAY_SUBJ + "(?:'s|')? " + PAY_NOUN + "\\b",
+    "\\b" + PAY_NOUN + " (?:does|do|would|will) (?:a |an |your |the |each )?" + PAY_SUBJ + "\\b",
+    "\\bhow much (?:does|do|would|will) (?:a |an |your |the |each )?" + PAY_SUBJ + " (?:make|earn|take home|bring home|get paid)\\b",
+    "\\bpay ?(?:scale|level|grade|band)s?\\b|\\btake[- ]home pay\\b",
+  ].join("|"),
+);
+
 export const CUES: Cue[] = [
   [
     new RegExp(
@@ -1333,4 +1352,9 @@ export const CUES: Cue[] = [
     "svc.cold_lists",
     -0.3,
   ],
+  // head CP4: pay questions in other words (PAY above)
+  [PAY, "info.unpublished", 0.6],
+  [PAY, "price.base", -0.3],
+  [PAY, "price.per_lead", -0.3],
+  [PAY, "price.payment", -0.3],
 ];
