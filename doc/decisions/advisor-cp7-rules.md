@@ -22,6 +22,6 @@ Inputs one word from a graded input (test inputs only, none is a library phrasin
 - Harness, 909 local rows vs CP6: 813/62/34 (89.4% / 89.0%), 0 worse, 1 better (786 "what if it doesn't work?" PARTIAL -> PASS, now res.guarantee: the rule's "it" subject). Results: scratchpad advisor-harness-cp7/results.jsonl.
 - e2e form test on the frozen build: all passed. Preview download = local: c946b8ed5538789475cfe5f61bd4f0f026c215bfe22d9a17d6a5c0ebd7e6e5b5 *advisor-engine--tmTI6SE.js; 1398b0d78896aad5b9ecf512a8347d354820c86528a6c709e10b9b86547c2a77 *assistant-card-CmpUgZNv.js; bcfde3bec8d409a545ac4e211a4cee2790a5ab77671ac9ea6ee2b20abe6f885e *claims-adb7afm0.js.
 
-## Note for the owner (not changed)
+## Note for the owner (not changed; head 19:24: the "No." opener is CEO copy and stays, proposal kept on file)
 
 The guarantee answer opens with "No." It reads well after "do you guarantee results?" but abruptly after "what if you don't deliver". A softer opening would change CEO copy, so it is a proposal only.
