@@ -30,6 +30,7 @@ export const DATA_FIT = String.raw`
 - is this lawful
 - do you follow the law
 - how compliant are you
+- is omnikom compliant with fair housing law
 ## comp.dnc
 + label: Do Not Call
 + next: comp.general | comp.optout
@@ -75,6 +76,8 @@ export const DATA_FIT = String.raw`
 - is this tcpa compliant
 - tcpa compliance
 - how do you handle tcpa
+- do you autodial mobile numbers
+- is it legal to use an autodialer on cell phones
 ## comp.recording
 + label: Call recording
 + next: comp.general | trust.samples
@@ -94,6 +97,8 @@ export const DATA_FIT = String.raw`
 - are the calls recorded
 - are conversations recorded
 - call recording policy
+- is there a tape of each call
+- do you tape the conversations
 ## comp.texting
 + label: Texting and email
 + next: comp.general | svc.isa
@@ -118,6 +123,8 @@ export const DATA_FIT = String.raw`
 - emails too
 - do you also do text
 - text and email outreach
+- do you send ringless voicemails
+- ringless voicemail drops
 ## comp.lists
 + label: Where does the data come from?
 + next: price.record_meaning | svc.cold_lists | comp.general
@@ -184,6 +191,9 @@ export const DATA_FIT = String.raw`
 - what time do you call
 - what hours do callers dial
 - do you call late
+- what times are callers allowed to call
+- are there limits on what time you can call
+- restrictions on calling hours
 ## comp.licensed
 + label: Who does licensed work?
 + next: how.control | svc.cold_nego
@@ -262,6 +272,14 @@ export const DATA_FIT = String.raw`
 - security measures
 - is my lead information protected
 
+- how do you keep our data secure
+- is my data secure with you
+- what security do you have for client information
+- do you have SOC 2
+- any security certifications like SOC 2 or ISO
+- what do you do to protect client data
+- how safe is client information with omnikom
+- is our information safe
 ## who.general
 + label: Who do you work with?
 + next: who.agents | who.investors | svc.overview
@@ -332,6 +350,10 @@ export const DATA_FIT = String.raw`
 - teams with many agents
 - multi-agent teams
 - brokerage with lots of agents
+- does this work for a team of agents
+- do you work with real estate teams
+- is omnikom a good fit for real estate teams
+- good for a real estate team?
 ## who.wholesalers
 + label: For wholesalers
 + next: price.base | svc.cold
@@ -402,6 +424,10 @@ export const DATA_FIT = String.raw`
 - too small for this
 - is it worth it for a small team
 - small shop
+- is a small brokerage too small for you
+- is this just for large teams
+- only for big brokerages?
+- do you only work with big companies
 ## who.new
 + label: New agents
 + next: who.general | human.talk
@@ -503,6 +529,10 @@ export const DATA_FIT = String.raw`
 - which areas do you cover
 - what markets do you cover
 - what regions do you serve
+- which parts of the US do you serve
+- what regions do you work in
+- what parts of the US do you work in
+- which parts of the country are covered
 ## mkt.state
 + label: My specific market
 + next: mkt.timezones | how.what_i_provide | human.talk
@@ -592,6 +622,11 @@ export const DATA_FIT = String.raw`
 - are the owners shared with other clients
 - is my zip code exclusive
 
+- do you work with other agents in my market
+- do I get my area exclusively
+- am I the only agent you work with in my area
+- would I be your only client in this market
+- is the territory exclusive
 ## mkt.multi
 + label: Multiple markets
 + next: price.calc | mkt.coverage
@@ -662,6 +697,12 @@ export const DATA_FIT = String.raw`
 - cheaper vas
 - how are you different from a va
 - is this better than a virtual assistant
+- what's the difference between your caller and a virtual assistant
+- caller vs virtual assistant
+- how is a VA different from your caller
+- what makes you different from a virtual assistant
+- is your caller just a VA
+- are callers basically VAs
 ## cmp.staffing
 + label: Staffing agency or software?
 + next: cmp.why | how.control
@@ -769,6 +810,10 @@ export const DATA_FIT = String.raw`
 - what outcomes can i expect
 - what does a good result look like
 - what does success mean here
+- what kind of results do people get
+- what can I expect to get out of it
+- what outcomes do your clients get
+- what outcomes can clients expect
 ## res.volume
 + label: Call volume
 + next: res.expect | svc.cold_reports

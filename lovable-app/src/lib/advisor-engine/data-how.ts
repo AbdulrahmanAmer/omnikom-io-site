@@ -60,6 +60,8 @@ export const DATA_HOW = String.raw`
 - how do we agree responsibilities
 - what is step two
 
+- what's the next step after the first one
+- and after step 1
 ## how.step3
 + label: Step 3
 + next: how.step4 | how.step2
@@ -111,6 +113,7 @@ export const DATA_HOW = String.raw`
 - what happens after setup is done
 - once the work starts what do you do
 
+- what happens in the fourth stage
 ## how.step5
 + label: Step 5
 + next: how.control | how.reporting
@@ -278,6 +281,10 @@ export const DATA_HOW = String.raw`
 - will someone call me after
 - will a salesperson call me
 
+- what happens after I send the form
+- after submitting what's next
+- after I hit submit, what happens next
+- then what happens after submitting
 ## how.customize
 + label: Custom setup
 + next: how.connect | human.talk
@@ -398,6 +405,10 @@ export const DATA_HOW = String.raw`
 - how are leads delivered to my crm
 - how do leads land in my crm
 - how does the lead handoff to my crm work
+- how do the leads get to my agents
+- how are leads handed over to us
+- how are leads passed to us
+- how are leads passed along to our agents
 ## crm.none
 + label: I don't have a CRM
 + next: crm.integrate | how.what_i_provide
@@ -617,6 +628,7 @@ export const DATA_HOW = String.raw`
 - more
 
 - tell me a bit more
+- elaborate on that
 ## follow.example
 + label: Give an example
 + next: svc.cold_leadinfo | price.calc

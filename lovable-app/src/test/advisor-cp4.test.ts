@@ -12,6 +12,21 @@ beforeAll(() => {
   getEngine();
 }, 60000);
 
+describe("general rules added for head CP4 H1", () => {
+  it.each(["heyyy folks","hello there omnikom crew","hiiii everyone"])("a greeting-only message (%s) is a greeting", (text) => {
+    expect(ask(text).intents).toEqual(["chat.greeting"]);
+  });
+  it.each(["are the reps based in india","is your calling team offshore","do you use overseas callers"])("where the callers are based (%s) is the caller-location question", (text) => {
+    expect(ask(text).intents).toEqual(["svc.cold_location"]);
+  });
+  it.each(["we're based in mexico","our team is in india","do you work outside the united states"])("the visitor's own location (%s) stays who.international", (text) => {
+    expect(ask(text).intents).toEqual(["who.international"]);
+  });
+  it.each([["tell me about stage three","how.step3"],["what is phase 2","how.step2"]])("%s reads stage/phase as a step", (text, step) => {
+    expect(ask(text).intents).toEqual([step]);
+  });
+});
+
 describe("pay questions in other words (head CP4)", () => {
   it.each([
     "what kind of compensation do your callers receive",

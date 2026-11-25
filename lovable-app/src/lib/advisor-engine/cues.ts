@@ -1352,6 +1352,14 @@ export const CUES: Cue[] = [
     "svc.cold_lists",
     -0.3,
   ],
+  // head CP4 H1: a message that is only a greeting (any length of "hi"/"hey"/"hello", plus who it greets) is a greeting,
+  // not a question about the company it names
+  [/^\s*(?:h+i+|he+y+|hel+o+|howdy|yo|hiya|good (?:morning|afternoon|evening))\b[\s,!.]*(?:(?:to |the |you |all )*(?:omnikom|team|folks|guys|everyone|there|crew|all|people)\b[\s,!.]*)*$/, "chat.greeting", 0.6],
+  [/^\s*(?:h+i+|he+y+|hel+o+|howdy|yo|hiya)\b[\s,!.]*(?:(?:to |the |you |all )*(?:omnikom|team|folks|guys|everyone|there|crew|all|people)\b[\s,!.]*)+$/, "trust.what", -0.4],
+  // head CP4 H1: where the callers are based (a country or "offshore") is the caller-location question, not "do you work
+  // outside the US"; the subject must be the callers, so "we're in Mexico" stays who.international
+  [/\b(?:(?:your |the )?(?:callers?|reps?|calling team)|they|your (?:team|staff|people))\b[^.?!]*\b(?:in|from|based in|located in|out of)\s+(?:the\s+)?(?:philippines|india|pakistan|mexico|colombia|latin america|south africa|offshore|overseas|abroad|another country)\b|\b(?:offshore|overseas)\s+(?:callers?|team|staff|reps?)\b|\b(?:callers?|reps?|calling team|your (?:team|staff))\b[^.?!]*\b(?:offshore|overseas|abroad)\b/, "svc.cold_location", 0.6],
+  [/\b(?:(?:your |the )?(?:callers?|reps?|calling team)|they|your (?:team|staff|people))\b[^.?!]*\b(?:in|from|based in|located in|out of)\s+(?:the\s+)?(?:philippines|india|pakistan|mexico|colombia|latin america|south africa|offshore|overseas|abroad|another country)\b|\b(?:offshore|overseas)\s+(?:callers?|team|staff|reps?)\b|\b(?:callers?|reps?|calling team|your (?:team|staff))\b[^.?!]*\b(?:offshore|overseas|abroad)\b/, "who.international", -0.4],
   // head CP4: pay questions in other words (PAY above)
   [PAY, "info.unpublished", 0.6],
   [PAY, "price.base", -0.3],

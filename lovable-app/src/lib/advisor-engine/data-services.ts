@@ -310,6 +310,8 @@ export const DATA_SERVICES = String.raw`
 - caller geography
 - where do callers live
 - are callers in the us or abroad
+- are your callers based in the philippines
+- where are the callers located
 ## svc.cold_fit
 + label: What if the caller isn't a fit?
 + next: svc.cold_supervise | price.contract
@@ -357,6 +359,9 @@ export const DATA_SERVICES = String.raw`
 - how do you monitor callers
 - who keeps the callers accountable
 - is call quality monitored
+- does someone oversee the callers' work
+- who oversees the reps
+- is someone overseeing the callers
 ## svc.cold_ai
 + label: Are the callers AI?
 + next: svc.cold_how | chat.llm
@@ -385,6 +390,8 @@ export const DATA_SERVICES = String.raw`
 - ai voice calls
 - are real humans calling
 - synthetic voices
+- wouldn't an AI caller be cheaper
+- AI bots could do this for less
 ## svc.cold_scripts
 + label: Scripts
 + next: how.connect | svc.cold_ops
@@ -411,6 +418,9 @@ export const DATA_SERVICES = String.raw`
 - can i see the call script
 - who creates the call scripts
 - are scripts included
+- who writes the scripts the callers use
+- do callers use a script you write
+- do you make the scripts the callers read
 ## svc.cold_nego
 + label: Do you close or negotiate?
 + next: how.control | svc.cold_appointments
@@ -657,6 +667,8 @@ export const DATA_SERVICES = String.raw`
 - tell me about the production team
 - production team details
 - what does the production team include
+- the production team, what is it exactly
+- what does production team mean
 ## svc.team_dedicated
 + label: Dedicated or shared team?
 + next: svc.production_team | price.team
@@ -753,6 +765,11 @@ export const DATA_SERVICES = String.raw`
 - what services do you not provide
 - do you offer lists
 - what's outside your scope
+- what's outside your services
+- what can't you do for us
+- which services are not available
+- what can't you help us with
+- tell me what you don't handle
 ## svc.buy_leads
 + label: Do you sell leads?
 + next: svc.cold | price.per_lead

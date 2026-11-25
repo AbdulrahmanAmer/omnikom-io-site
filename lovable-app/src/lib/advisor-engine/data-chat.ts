@@ -32,6 +32,8 @@ export const DATA_CHAT = String.raw`
 - hi hi
 - greetings to you
 - hey, anyone around
+- hi omnikom folks
+- hello to the omnikom crew
 ## chat.howareyou
 + label: How are you
 + next: price.base | svc.overview | chat.capabilities
@@ -202,6 +204,10 @@ export const DATA_CHAT = String.raw`
 - pretty good bot
 - good job
 - that was a great answer
+- that's awesome
+- this is pretty neat
+- cool tool you have here
+- pretty cool stuff
 ## chat.bot
 + label: Are you a person
 + next: chat.llm | human.talk | chat.capabilities
@@ -335,6 +341,8 @@ export const DATA_CHAT = String.raw`
 - use simpler words
 - can you rephrase that
 - too confusing
+- you lost me
+- not getting this
 ## chat.sorry
 + label: Sorry
 + next: price.base | svc.overview
@@ -491,6 +499,9 @@ export const DATA_CHAT = String.raw`
 - you're stupid
 - you are garbage
 - piss off
+- you're a useless bot
+- this bot is terrible
+- this is the worst chatbot
 ## chat.frustrated
 + label: Not helping
 + next: human.talk | price.base
@@ -550,6 +561,10 @@ export const DATA_CHAT = String.raw`
 - what's omnikom
 - what does omnikom do for agents
 - tell me what you are
+- who is omnikom and what do you do
+- what is your company and what does it do
+- what's omnikom's registered business name
+- the legal name of your business
 ## trust.real
 + label: Is it a real company
 + next: trust.contact | cmp.staffing | human.talk
@@ -773,6 +788,8 @@ export const DATA_CHAT = String.raw`
 - gdpr
 - cookie policy
 
+- what do you do with my personal information
+- how is my personal data used
 ## trust.credentials
 + label: Licenses and insurance
 + next: trust.contact | human.talk
@@ -792,6 +809,9 @@ export const DATA_CHAT = String.raw`
 - any licenses or certifications
 - what certifications do you hold
 - do you have any accreditations
+- do you carry liability coverage
+- does omnikom have business insurance
+- is omnikom covered by liability insurance
 ## human.talk
 + label: Talk to someone
 + next: price.base | how.after_form

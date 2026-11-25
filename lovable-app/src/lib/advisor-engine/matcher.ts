@@ -66,11 +66,11 @@ function markSteps(raw: string): string {
   return raw
     .toLowerCase()
     .replace(
-      /\bstep\s+(?:no\.?\s*|number\s+|#)?(1|2|3|4|5|one|two|three|four|five)\b/g,
+      /\b(?:step|stage|phase)\s+(?:no\.?\s*|number\s+|#)?(1|2|3|4|5|one|two|three|four|five)\b/g,
       (_m, n: string) => " step" + (STEP_NUM[n] ?? n) + " ",
     )
     .replace(
-      /\b(1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last|final)\s+step\b/g,
+      /\b(1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last|final)\s+(?:step|stage|phase)\b/g,
       (_m, n: string) => " step" + (STEP_NUM[n] ?? n) + " ",
     );
 }

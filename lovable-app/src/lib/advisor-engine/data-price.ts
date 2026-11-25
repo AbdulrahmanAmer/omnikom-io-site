@@ -36,6 +36,8 @@ export const DATA_PRICE = String.raw`
 - what does it run
 - what's the monthly cost
 - what do i pay
+- what's the monthly price for a full-time caller
+- how much is a dedicated caller each month
 ## price.starting
 + label: Starting price
 + next: price.included | price.calc | price.team
@@ -169,6 +171,7 @@ export const DATA_PRICE = String.raw`
 - can i expand the team later
 - add callers later
 - can i grow beyond one caller
+- can extra callers be added after launch
 ## price.team
 + label: Production Team price
 + next: svc.production_team | human.talk | price.base
@@ -273,6 +276,9 @@ export const DATA_PRICE = String.raw`
 - is there a records cap
 - how many contacts per caller
 - records per month
+- how many records do I get with one caller
+- how much calling data is included per caller
+- how much data do I get per caller
 ## price.more_records
 + label: More records
 + next: price.records | human.talk
@@ -316,6 +322,10 @@ export const DATA_PRICE = String.raw`
 - is a record a person i can talk to
 - every record has a working number
 - records versus contacts
+- are the records real homeowners
+- is each record a property owner we can reach
+- are all the records actual homeowners
+- can I call every homeowner on the list
 ## price.dialer
 + label: Is the dialer included?
 + next: price.included | price.hidden
@@ -493,6 +503,8 @@ export const DATA_PRICE = String.raw`
 - what's the return
 - what return will i get
 - does this pay for itself
+- will the caller cover the cost of the service
+- does a caller cover its cost
 ## price.discount
 + label: Discounts
 + next: price.multiple | price.contract | human.talk
