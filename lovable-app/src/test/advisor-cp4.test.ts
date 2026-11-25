@@ -276,3 +276,12 @@ describe("head CP8: a zip code written in words (own wordings)", () => {
     expect(ids).not.toContain("mkt.coverage");
   });
 });
+
+describe("head CP9: the guarantee reply opens to fit a yes/no question and a what-if question (approved text)", () => {
+  it.each(["can you promise me a set number of deals","is there any guarantee on results","what if omnikom fails to deliver","what if you can't do the work"])("%s opens with the approved no-guarantee sentence", (text) => {
+    const reply = ask(text);
+    expect(reply.intents).toEqual(["res.guarantee"]);
+    expect(reply.text.startsWith("No fixed outcome is guaranteed. Results depend on market conditions")).toBe(true);
+    expect(reply.text).not.toMatch(/^No\.\s/);
+  });
+});

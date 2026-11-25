@@ -781,7 +781,7 @@ export const DATA_FIT = String.raw`
 + label: Do you guarantee results?
 + next: res.expect | svc.cold_reports | price.per_lead
 + svc: cold-calling
-> No. Results depend on market conditions, contact quality, outreach permissions, seller interest, and your team's follow-up. We focus on organized execution, useful conversations, clear qualification, and transparent reporting, not fixed lead quotas or guaranteed deals.
+> No fixed outcome is guaranteed. Results depend on market conditions, contact quality, outreach permissions, seller interest, and your team's follow-up. We focus on organized execution, useful conversations, clear qualification, and transparent reporting, not fixed lead quotas or guaranteed deals.
 - can you guarantee appointments
 - do you guarantee closed deals
 - what if i get no leads
