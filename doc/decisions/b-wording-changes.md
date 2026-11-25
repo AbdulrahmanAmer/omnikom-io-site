@@ -234,3 +234,13 @@ Worktree commits bb1226c + 45bcf77 (branch design-lovable). Preview https://advi
 | "do you cover my zip code" | off-topic reply ("That's outside what I can help with") | the markets answer (mkt.coverage) |
 
 Details: doc/decisions/advisor-cp8-rules.md.
+
+## 2026-11-25 21:39 · Advisor CHECKPOINT 9 (preview advisor-cp9, deploy acaedd30; worktree 7444483)
+
+| What | Before (CP8) | After (CP9) |
+|---|---|---|
+| Advisor guarantee answer (res.guarantee), first sentence | "No. Results depend on market conditions, …" | "No fixed outcome is guaranteed. Results depend on market conditions, …" |
+| Rest of that answer | — | unchanged |
+| Site FAQ page answer to "Do you guarantee…" (src/lib/site-faqs.ts:106) | "No. Results depend…" | unchanged (it answers a yes/no question) |
+
+Why: head 20:08, a bare "No." does not fit "what if you can't do the work". Source of the new sentence: CEO doc v2 line 315 (pricing small print, "No fixed outcome is guaranteed."), claims register C-33 (no-guarantee statements; PROPOSED, never tagged so never hidden; the same row as the old "No." sentence). Details: doc/decisions/advisor-cp9-rules.md.
