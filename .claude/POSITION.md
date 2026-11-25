@@ -665,3 +665,10 @@ NOT DONE: e2e run 3; Stryker score; commit (after the gates); owner login for cl
 - clasp 3.4.1 installed at C:/Users/DELL/.claude/tools/clasp (heavy.mjs, --before 2026-11-18, --ignore-scripts; osv no MAL-).
 - Stryker run 2 queued under heavy.mjs (CI=true).
 NOT DONE: Stryker run 2 score; commit; owner Apps Script API toggle + clasp login; real TEST lead; preview secrets; deploy to lovable / lovable-review; live A7 + sk-ant- scans; render gate incl. /cookies; owner message with every wording change.
+
+## 2026-11-25 05:32 · B: Stryker run 2 measured; committed; render gate green
+- Stryker run 2 (b3o4bgbv8, CI=true, exit 0, 14 min 20 s): total 92.50 (was 51.49). lead.js 90.23 (69.3) · advisor.js 91.29 (46.6) · advisor-script.ts 96.68 (47.2) · advisor-answers.ts 95.38 (69.2). 962 killed, 69 survived, 9 no coverage. Most remaining survivors are log-field strings, the 5000-address memory guard and optional chaining on always-present fields (equivalent or not worth a test).
+- Commits: worktree design-lovable e1eed04 (73 files; gitleaks: no leaks; staged diff checked for the lead secret, the Turnstile secret and sk-ant-: none). Main repo tidy-upgrade e549255 (POSITION, CLAUDE.md, doc-conflicts; gitleaks: no leaks).
+- Render gate on the assembled build (served at :8856 with clean URLs): pass, 10 routes incl. /privacy /terms /cookies, 0 console errors. check.mjs shots: 20 pages (1440 + 390), 0 page errors; looked at cookies + get-started desktop/phone: clean.
+- Owner steps still open: Advisor key file exists = false; clasp logged in = false.
+NOT DONE: Apps Script create/push/deploy (needs owner's Apps Script API toggle + clasp login), real TEST lead, preview secrets, deploy to lovable / lovable-review, live A7 + sk-ant- scans, owner message with every wording change. Deploy waits for the lead endpoint, so the live form is not shown broken.
