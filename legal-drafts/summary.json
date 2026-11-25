@@ -1,0 +1,226 @@
+{
+  "skill": "site-legal",
+  "skill_rules_checked_on": "2026-11-21",
+  "drafted_on": "2026-11-25",
+  "test": false,
+  "business": {
+    "legal_name": "[MISSING]",
+    "public_name": "Omnikom",
+    "website": "omnikom.io (version B preview)"
+  },
+  "facts_file": "none yet: facts from the owner's messages of 2026-11-25 03:08 and 03:59, the two CEO docs and the build's A7 scan",
+  "status": "DRAFT - for a licensed lawyer's read; not legal advice",
+  "pages": [
+    {
+      "file": "form-consent.md",
+      "route": "/get-started (form)",
+      "missing": 1,
+      "check": 2
+    },
+    {
+      "file": "cookie-notice.md",
+      "route": "/cookies",
+      "missing": 1,
+      "check": 1
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-form",
+      "question": "What consent does the Get Started form collect?",
+      "answer": "applies",
+      "reason": "owner wants to call, text and email leads; one unticked optional box naming Omnikom, automated technology, not a condition of buying, STOP/unsubscribe",
+      "facts_used": [
+        "after_form.calls",
+        "after_form.texts",
+        "after_form.marketing_email"
+      ],
+      "rules": [
+        "US-TCPA-PEWC",
+        "US-TCPA-TEXTS-ARE-CALLS",
+        "US-TCPA-ONE-TO-ONE",
+        "US-TCPA-REVOCATION",
+        "US-CANSPAM",
+        "US-CTIA-MESSAGING"
+      ]
+    },
+    {
+      "id": "D10",
+      "question": "Is a cookie banner needed?",
+      "answer": "does-not-apply",
+      "reason": "the A7 scan finds no own cookies, no analytics or ad trackers; only Google Fonts and Cloudflare Turnstile load",
+      "facts_used": [
+        "trackers_on_build"
+      ],
+      "rules": [
+        "CA-CCPA-COOKIE-BANNER",
+        "CA-CALOPPA-CONTENT"
+      ]
+    }
+  ],
+  "laws_applied": [
+    {
+      "law": "TCPA (47 CFR 64.1200), texts count as calls",
+      "answer": "applies",
+      "decision": "D-form"
+    },
+    {
+      "law": "CAN-SPAM",
+      "answer": "applies",
+      "decision": "D-form"
+    },
+    {
+      "law": "CTIA Messaging Principles (industry code, not law)",
+      "answer": "applies",
+      "decision": "D-form"
+    }
+  ],
+  "facts_used": [
+    {
+      "field": "after_form.calls/texts/marketing_email",
+      "value": "yes",
+      "source": "owner message 2026-11-25 03:59"
+    },
+    {
+      "field": "form fields incl. phone",
+      "value": "required phone number",
+      "source": "v1 line 719, v2 line 863"
+    },
+    {
+      "field": "trackers_on_build",
+      "value": "Google Fonts, Cloudflare Turnstile",
+      "source": "deploy/e2e-form.mjs A7 (local build); live preview scan pending"
+    }
+  ],
+  "missing_facts": [
+    {
+      "field": "business.legal_name",
+      "pages": [
+        "form-consent.md",
+        "cookie-notice.md"
+      ],
+      "question": "What is the exact legal name of the business, as registered with the state?",
+      "client_topic": "Legal sign-off"
+    },
+    {
+      "field": "after_form.text_sender_number",
+      "pages": [
+        "form-consent.md"
+      ],
+      "question": "Which number will texts come from?",
+      "client_topic": "Legal sign-off"
+    },
+    {
+      "field": "after_form.help_keyword_works",
+      "pages": [
+        "form-consent.md"
+      ],
+      "question": "Does replying HELP get an automatic reply?",
+      "client_topic": "Legal sign-off"
+    },
+    {
+      "field": "privacy_contact.mailing_address",
+      "pages": [
+        "form-consent.md"
+      ],
+      "question": "What postal address goes in every marketing email?",
+      "client_topic": "Legal sign-off"
+    }
+  ],
+  "schema_gaps": [],
+  "check_facts": [
+    {
+      "field": "after_form.automated_dialing_or_texting_platform",
+      "why": "the line says 'including with automated technology'; confirm a dialer or texting platform will be used"
+    },
+    {
+      "field": "after_form.who_contacts",
+      "why": "confirm only Omnikom's own team calls and texts"
+    },
+    {
+      "field": "after_form.stop_keyword_works",
+      "why": "confirm STOP stops texts automatically"
+    }
+  ],
+  "questions": [
+    {
+      "to": "client",
+      "topic": "Legal sign-off",
+      "question": "Will follow-up calls or texts use a dialer or texting tool?",
+      "fact": "after_form.automated_dialing_or_texting_platform"
+    },
+    {
+      "to": "client",
+      "topic": "Legal sign-off",
+      "question": "Which number will texts come from, and does STOP (and HELP) work automatically there?",
+      "fact": "after_form.text_sender_number"
+    },
+    {
+      "to": "client",
+      "topic": "Legal sign-off",
+      "question": "What postal address should marketing emails carry?",
+      "fact": "privacy_contact.mailing_address"
+    },
+    {
+      "to": "lawyer",
+      "question": "Is one combined box for calls, texts and email, ticked and then sent with the button, enough as signed consent (E-SIGN)?",
+      "decision": "D-form"
+    },
+    {
+      "to": "lawyer",
+      "question": "Is a notice page without a banner enough, given Google Fonts and Cloudflare Turnstile?",
+      "decision": "D10"
+    }
+  ],
+  "escalations": [],
+  "rules_cited": [
+    {
+      "id": "US-TCPA-PEWC",
+      "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-47?part=64&section=64.1200",
+      "read_on": "2026-11-21",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "US-TCPA-TEXTS-ARE-CALLS",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-23-107A1.txt",
+      "read_on": "2026-11-21",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "US-TCPA-ONE-TO-ONE",
+      "url": "https://docs.fcc.gov/public/attachments/DA-25-621A1.txt",
+      "read_on": "2026-11-21",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "US-TCPA-REVOCATION",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-26-67A1.txt",
+      "read_on": "2026-11-21",
+      "status": "CONFIRMED (effective date UNCONFIRMED)"
+    },
+    {
+      "id": "US-CANSPAM",
+      "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "read_on": "2026-11-21",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "US-CTIA-MESSAGING",
+      "url": "https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf",
+      "read_on": "2026-11-21",
+      "status": "industry code, not law"
+    },
+    {
+      "id": "US-TCPA-HOURS-DNC",
+      "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-47?part=64&section=64.1200",
+      "read_on": "2026-11-21",
+      "status": "CONFIRMED"
+    }
+  ],
+  "next_steps": [
+    "Run the official legal plugin's compliance-check on these drafts and summary.json",
+    "Owner answers the questions; update the drafts",
+    "Licensed lawyer reads and approves; owner approves",
+    "Remove the review boxes and notes; no page with [MISSING or [CHECK goes to omnikom.io"
+  ]
+}

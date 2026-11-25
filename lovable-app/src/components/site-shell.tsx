@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
 import darkLogo from "@/assets/omnikom-logo-dark.png.asset.json";
+import { rememberUtm } from "@/lib/utm";
 
 const navigation = [
   { label: "Solutions", to: "/solutions" as const },
@@ -19,8 +20,20 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-container site-header-inner">
         <Link to="/" className="site-wordmark" aria-label="Omnikom home">
-          <img className="brand-logo brand-logo-light" src={lightLogo.url} alt="Omnikom" width={838} height={203} />
-          <img className="brand-logo brand-logo-dark" src={darkLogo.url} alt="Omnikom" width={838} height={203} />
+          <img
+            className="brand-logo brand-logo-light"
+            src={lightLogo.url}
+            alt="Omnikom"
+            width={838}
+            height={203}
+          />
+          <img
+            className="brand-logo brand-logo-dark"
+            src={darkLogo.url}
+            alt="Omnikom"
+            width={838}
+            height={203}
+          />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => (
@@ -81,20 +94,21 @@ export function SiteFooter() {
             <Link to="/get-started" search={{ interest: "production-team" }}>
               Get Started
             </Link>
-            <span className="footer-legal-label">Privacy Policy</span>
-            <span className="footer-legal-label">Terms</span>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/cookies">Cookie Notice</Link>
           </div>
         </div>
       </div>
       <div className="site-container footer-bottom">
         <span>© {new Date().getFullYear()} Omnikom</span>
-        <span>Privacy and terms pages require approved copy before launch.</span>
       </div>
     </footer>
   );
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
+  useEffect(() => rememberUtm(window.location.search), []);
   return (
     <>
       <SiteHeader />

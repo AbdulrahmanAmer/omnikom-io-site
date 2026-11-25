@@ -1,0 +1,715 @@
+#!/usr/bin/env node
+/* End-to-end test of version B's Get Started form and Omnikom Advisor (owner 2026-11-25 03:08).
+   Serves the prerendered site with `wrangler pages dev` and the REAL Pages Functions in deploy/functions, drives it
+   with Playwright and with direct POSTs, and checks what reached a local mock of the Apps Script web app.
+   Nothing is sent to the real lead sheet. The Advisor runs with no ANTHROPIC_API_KEY (its scripted answers).
+
+   Usage:  node deploy/e2e-form.mjs --public <prerendered public dir>
+   Env:    WRANGLER_BIN (path to wrangler's bin/wrangler.js; else npx wrangler@4.163.0)
+           PLAYWRIGHT_MODULE (file URL of playwright's index.mjs; default: the dna-website skill's copy)
+   Ports:  8853 (site), 8854 (inspector); the mock takes a free port. Never run two at once.
+   Prints PASS/FAIL per check; exits 1 on any FAIL or crash. */
+import { spawn, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { CONSENT_TEXT, CONSENT_VERSION } from "./lib/consent.js";
+
+const DEPLOY = dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const argVal = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
+const PUBLIC = argVal("--public") && resolve(argVal("--public"));
+if (!PUBLIC) {
+  console.error("usage: node deploy/e2e-form.mjs --public <prerendered public dir>");
+  process.exit(2);
+}
+// nitro's build writes ../.wrangler/deploy/config.json (a redirect for "wrangler deploy" of the Worker). Wrangler finds it
+// from deploy/ and then runs the Worker config instead of these Pages Functions, so it must be gone first.
+const REDIRECT = resolve(DEPLOY, "..", ".wrangler", "deploy", "config.json");
+if (existsSync(REDIRECT)) {
+  console.error("FAIL  " + REDIRECT + " exists (left by the build). Delete it, then run again.");
+  process.exit(1);
+}
+const PORT = 8853;
+const INSPECTOR = 8854;
+const BASE = "http://127.0.0.1:" + PORT;
+const PW =
+  process.env.PLAYWRIGHT_MODULE ||
+  "file:///C:/Users/DELL/.claude/skills/dna-website/node_modules/playwright/index.mjs";
+const SECRET_PASS = "1x0000000000000000000000000000000AA"; // Cloudflare's always-pass Turnstile test secret
+const SECRET_FAIL = "2x0000000000000000000000000000000AA"; // always-fail
+const DUMMY_TOKEN = "XXXX.DUMMY.TOKEN.XXXX";
+const SHARED = "e2e-shared-secret";
+const TEST = {
+  name: "TEST Omnikom B, please ignore",
+  email: "test+lovable@example.com",
+  phone: "(555) 010-0142",
+  company: "TEST company, please ignore",
+  markets: "TEST, please ignore",
+  notes: "automated test, please ignore",
+};
+const MSG = {
+  sent: "Thank you. Your request is in.",
+  fallback: "Your request was not sent. Please try again in a minute.",
+  verification: "We couldn't confirm this request came from a person. Please try again.",
+};
+
+let failures = 0;
+const check = (name, ok, detail = "") => {
+  if (!ok) failures++;
+  console.log((ok ? "PASS  " : "FAIL  ") + name + (detail ? "  :: " + detail : ""));
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ------------------------------------------------------------------ mock Apps Script web app
+const mock = { mode: "ok", hits: [] };
+const mockServer = createServer((req, res) => {
+  let body = "";
+  req.on("data", (c) => (body += c));
+  req.on("end", () => {
+    const p = new URLSearchParams(body);
+    mock.hits.push(Object.fromEntries(p.entries()));
+    const send = (status, type, text) => {
+      res.writeHead(status, { "content-type": type });
+      res.end(text);
+    };
+    if (mock.mode === "500")
+      return send(500, "application/json", '{"ok":false,"error":"mock 500"}');
+    if (mock.mode === "okfalse")
+      return send(200, "application/json", '{"ok":false,"error":"store-failed"}');
+    if (mock.mode === "html") return send(200, "text/html", "<html><body>Sign in</body></html>");
+    send(200, "application/json", '{"ok":true,"id":"L-TEST","mailed":true}');
+  });
+});
+await new Promise((r) => mockServer.listen(0, "127.0.0.1", r));
+const MOCK_URL = "http://127.0.0.1:" + mockServer.address().port + "/exec";
+
+// ------------------------------------------------------------------ wrangler pages dev
+const persist = mkdtempSync(join(tmpdir(), "lovable-e2e-"));
+let site = null;
+async function startSite(label, bindings) {
+  const wargs = [
+    "pages",
+    "dev",
+    PUBLIC,
+    "--port",
+    String(PORT),
+    "--inspector-port",
+    String(INSPECTOR),
+    "--ip",
+    "127.0.0.1",
+    "--compatibility-date",
+    "2026-11-23",
+    "--persist-to",
+    persist,
+  ];
+  for (const [k, v] of Object.entries(bindings)) wargs.push("--binding", k + "=" + v);
+  const env = { ...process.env, WRANGLER_SEND_METRICS: "false", NO_COLOR: "1", FORCE_COLOR: "0" };
+  delete env.CLOUDFLARE_API_TOKEN;
+  const child = process.env.WRANGLER_BIN
+    ? spawn(process.execPath, [process.env.WRANGLER_BIN, ...wargs], {
+        cwd: DEPLOY,
+        env,
+        stdio: ["ignore", "pipe", "pipe"],
+      })
+    : spawn("npx --yes wrangler@4.163.0 " + wargs.map((a) => JSON.stringify(a)).join(" "), {
+        cwd: DEPLOY,
+        env,
+        shell: true,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+  const s = { label, child, out: "", leads: [], advisor: [] };
+  const onData = (d) => {
+    s.out += d;
+    for (const m of String(d).matchAll(/\[lead\] (\{.*\})/g)) s.leads.push(JSON.parse(m[1]));
+    for (const m of String(d).matchAll(/\[advisor\] (\{.*\})/g)) s.advisor.push(JSON.parse(m[1]));
+  };
+  child.stdout.on("data", onData);
+  child.stderr.on("data", onData);
+  const until = Date.now() + 120000;
+  while (Date.now() < until) {
+    if (child.exitCode !== null)
+      throw new Error(label + ": wrangler exited\n" + s.out.slice(-2000));
+    try {
+      const r = await fetch(BASE + "/", { signal: AbortSignal.timeout(5000) });
+      if (r.status === 200) {
+        site = s;
+        console.log("      site up (" + label + ")");
+        return s;
+      }
+    } catch {
+      /* not up yet */
+    }
+    await sleep(1000);
+  }
+  throw new Error(label + ": site did not come up\n" + s.out.slice(-2000));
+}
+async function stopSite() {
+  if (!site) return;
+  const pid = site.child.pid;
+  if (process.platform === "win32")
+    spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", timeout: 15000 });
+  else site.child.kill("SIGTERM");
+  site = null;
+  for (let i = 0; i < 30; i++) {
+    try {
+      await fetch(BASE + "/", { signal: AbortSignal.timeout(1000) });
+      await sleep(500);
+    } catch {
+      return;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ helpers
+const lead = (fields = {}) => ({
+  name: TEST.name,
+  email: TEST.email,
+  phone: TEST.phone,
+  company: TEST.company,
+  businessType: "investor",
+  services: ["cold-calling"],
+  markets: TEST.markets,
+  notes: TEST.notes,
+  consent: "yes",
+  consent_version: CONSENT_VERSION,
+  website: "",
+  page: "/get-started",
+  referrer: "",
+  utm: "",
+  "cf-turnstile-response": DUMMY_TOKEN,
+  ...fields,
+});
+async function post(body, { json = true, origin = BASE } = {}) {
+  const r = await fetch(BASE + "/api/lead", {
+    method: "POST",
+    headers: json
+      ? { "content-type": "application/json", accept: "application/json", origin }
+      : { "content-type": "application/x-www-form-urlencoded", accept: "text/html", origin },
+    body: json ? JSON.stringify(body) : new URLSearchParams(body).toString(),
+    redirect: "manual",
+    signal: AbortSignal.timeout(40000),
+  });
+  const text = await r.text();
+  let data = null;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    /* html */
+  }
+  return { status: r.status, type: r.headers.get("content-type") || "", text, data };
+}
+async function askAdvisor(question, origin = BASE) {
+  const r = await fetch(BASE + "/api/public/site-helper", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin },
+    body: JSON.stringify({
+      messages: [{ id: "q1", role: "user", parts: [{ type: "text", text: question }] }],
+    }),
+    signal: AbortSignal.timeout(40000),
+  });
+  const raw = await r.text();
+  const text = raw
+    .split("\n")
+    .filter((l) => l.startsWith("data: ") && l !== "data: [DONE]")
+    .map((l) => {
+      try {
+        return JSON.parse(l.slice(6));
+      } catch {
+        return {};
+      }
+    })
+    .filter((c) => c.type === "text-delta")
+    .map((c) => c.delta)
+    .join("");
+  return { status: r.status, text };
+}
+const IGNORED_CONSOLE = /challenges\.cloudflare\.com|turnstile|Private Access Token|preload/i;
+function watch(page, errs) {
+  page.on("console", (m) => {
+    if (m.type() !== "error" || IGNORED_CONSOLE.test(m.text())) return;
+    // the browser logs every non-2xx answer as an error; A2 makes /api/lead answer 502 on purpose
+    if (/^Failed to load resource/.test(m.text()) && /\/api\/lead$/.test(m.location().url)) return;
+    errs.push(m.text().slice(0, 200));
+  });
+  page.on("pageerror", (e) => errs.push("PAGEERROR " + e.message.slice(0, 200)));
+}
+const consentBox = (page) => page.getByRole("checkbox", { name: /Omnikom may contact me/ });
+async function fillForm(
+  page,
+  { businessType = "investor", service = "Cold Calling", consent = true } = {},
+) {
+  await page.fill("input[name=name]", TEST.name);
+  await page.fill("input[name=email]", TEST.email);
+  await page.fill("input[name=phone]", TEST.phone);
+  await page.fill("input[name=company]", TEST.company);
+  await page.selectOption("select[name=businessType]", businessType);
+  const box = page.getByRole("checkbox", { name: service });
+  if ((await box.getAttribute("aria-checked")) !== "true") await box.click();
+  await page.fill("[name=markets]", TEST.markets);
+  await page.fill("[name=notes]", TEST.notes);
+  const ticked = (await consentBox(page).getAttribute("aria-checked")) === "true";
+  if (ticked !== consent) await consentBox(page).click();
+}
+const submitBtn = (page) => page.getByRole("button", { name: /Request My Team Plan/ });
+
+// ------------------------------------------------------------------ run
+const { chromium } = await import(PW);
+const browser = await chromium.launch();
+try {
+  // ============ A: everything configured, Turnstile test secret that always passes
+  await startSite("A configured", {
+    TURNSTILE_SECRET: SECRET_PASS,
+    LOVABLE_LEAD_ENDPOINT: MOCK_URL,
+    LEAD_SHARED_SECRET: SHARED,
+    LEAD_RATE_LIMIT: "1000",
+    ADVISOR_RATE_LIMIT: "1000",
+  });
+
+  // A1. real browser, JavaScript on: the visitor sees "sent" and the sheet got exactly the lead
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const errs = [];
+    watch(page, errs);
+    await page.goto(BASE + "/get-started?utm_source=e2e-test&utm_campaign=b-form", {
+      waitUntil: "networkidle",
+    });
+    const before = mock.hits.length;
+    mock.mode = "ok";
+    check(
+      "A1 the consent box starts unticked",
+      (await consentBox(page).getAttribute("aria-checked")) === "false",
+    );
+    const shownConsent = (await page.locator("#form-consent-text").innerText())
+      .replace(/\s+/g, " ")
+      .trim();
+    check(
+      "A1 the consent words on the page are the stored wording",
+      shownConsent === CONSENT_TEXT,
+      JSON.stringify(shownConsent),
+    );
+    await fillForm(page);
+    await submitBtn(page).click();
+    const shown = await page
+      .getByText(MSG.sent)
+      .waitFor({ timeout: 30000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    check(
+      "A1 browser submit shows " + JSON.stringify(MSG.sent),
+      shown,
+      shown
+        ? ""
+        : await page
+            .locator(".form-result, [role=alert]")
+            .allInnerTexts()
+            .then((t) => t.join(" | ")),
+    );
+    const hit = mock.hits[before];
+    check(
+      "A1 the mock sheet got exactly one row",
+      mock.hits.length === before + 1,
+      "hits " + (mock.hits.length - before),
+    );
+    if (hit) {
+      const want = {
+        secret: SHARED,
+        source: "omnikom-lovable",
+        name: TEST.name,
+        email: TEST.email,
+        phone: TEST.phone,
+        company: TEST.company,
+        business_type: "Investor or Acquisition Company",
+        services: "Cold Calling",
+        markets: TEST.markets,
+        notes: TEST.notes,
+        utm_source: "e2e-test",
+        utm_campaign: "b-form",
+        contact_consent: "yes",
+        consent_version: CONSENT_VERSION,
+        consent_wording: CONSENT_TEXT,
+      };
+      const wrong = Object.entries(want)
+        .filter(([k, v]) => hit[k] !== v)
+        .map(([k]) => k + "=" + JSON.stringify(hit[k]));
+      check(
+        "A1 every field arrived as typed (incl. shared secret and first-touch utm)",
+        wrong.length === 0,
+        wrong.join(", "),
+      );
+      check("A1 page path sent", /^\/get-started/.test(hit.page || ""), hit.page);
+      check(
+        "A1 the Turnstile token and the honeypot are not forwarded",
+        !("cf-turnstile-response" in hit) && !("website" in hit),
+        Object.keys(hit).join(","),
+      );
+      check(
+        "A1 received_at is set",
+        /^\d{4}-\d\d-\d\dT/.test(hit.received_at || ""),
+        hit.received_at,
+      );
+    }
+    check(
+      "A1 the function logged outcome ok",
+      site.leads.at(-1)?.outcome === "ok",
+      JSON.stringify(site.leads.at(-1)),
+    );
+
+    // A2. the sheet says ok:false -> the visitor is told it was NOT sent, and keeps what they typed
+    await page.getByRole("button", { name: "Send another request" }).click();
+    mock.mode = "okfalse";
+    const before2 = mock.hits.length;
+    await fillForm(page, { consent: false });
+    await submitBtn(page).click();
+    const err2 = await page
+      .getByText(MSG.fallback)
+      .waitFor({ timeout: 30000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    check("A2 sheet answers ok:false -> " + JSON.stringify(MSG.fallback), err2);
+    check("A2 no success panel", !(await page.getByText(MSG.sent).isVisible()));
+    check(
+      "A2 entries kept after the error",
+      (await page.inputValue("input[name=name]")) === TEST.name &&
+        (await page.inputValue("[name=markets]")) === TEST.markets,
+    );
+    check(
+      "A2 the request did reach the sheet (so the error is the sheet's answer)",
+      mock.hits.length === before2 + 1,
+    );
+    const hit2 = mock.hits[before2];
+    check(
+      "A2 box left unticked -> contact_consent no, no consent wording",
+      hit2?.contact_consent === "no" && !hit2?.consent_wording && !hit2?.consent_version,
+      JSON.stringify({ c: hit2?.contact_consent, w: hit2?.consent_wording }),
+    );
+    check(
+      "A2 logged outcome upstream",
+      site.leads.at(-1)?.outcome === "upstream",
+      JSON.stringify(site.leads.at(-1)),
+    );
+    check("A1/A2 no page errors on /get-started", errs.length === 0, errs.join(" ; "));
+    await page.close();
+  }
+
+  // A3. direct POSTs: every failure is a failure, nothing invalid reaches the sheet
+  {
+    mock.mode = "ok";
+    let n = mock.hits.length;
+    let r = await post(lead());
+    check(
+      "A3 direct JSON POST, sheet ok -> 200 ok:true",
+      r.status === 200 && r.data?.ok === true,
+      r.status + " " + r.text.slice(0, 120),
+    );
+    check("A3 ... and one row", mock.hits.length === n + 1);
+    for (const mode of ["500", "html"]) {
+      mock.mode = mode;
+      n = mock.hits.length;
+      r = await post(lead());
+      check(
+        "A3 sheet answers " + mode + " -> 502 upstream, never ok",
+        r.status === 502 && r.data?.ok === false && r.data?.error === "upstream",
+        r.status + " " + r.text.slice(0, 120),
+      );
+    }
+    mock.mode = "ok";
+    n = mock.hits.length;
+    r = await post(lead({ website: "http://spam.example" }));
+    check(
+      "A3 honeypot filled -> refused, not forwarded",
+      r.data?.ok !== true && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 120),
+    );
+    r = await post(lead({ email: "" }));
+    check(
+      "A3 missing email -> 400 invalid with fields.email, not forwarded",
+      r.status === 400 &&
+        r.data?.error === "invalid" &&
+        !!r.data?.fields?.email &&
+        mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 160),
+    );
+    r = await post(lead({ services: [] }));
+    check(
+      "A3 no service -> 400 invalid, not forwarded",
+      r.status === 400 && !!r.data?.fields?.services && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 160),
+    );
+    r = await post(lead({ phone: "" }));
+    check(
+      "A3 missing phone -> 400 invalid with fields.phone, not forwarded",
+      r.status === 400 && !!r.data?.fields?.phone && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 160),
+    );
+    r = await post(lead({ phone: "12345" }));
+    check(
+      "A3 too-short phone -> 400 invalid with fields.phone, not forwarded",
+      r.status === 400 && r.data?.fields?.phone === "phone" && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 160),
+    );
+    r = await post(lead({ email: "not-an-email" }));
+    check(
+      "A3 bad email -> 400, not forwarded",
+      r.status === 400 && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 160),
+    );
+    const plain = {
+      name: TEST.name,
+      email: TEST.email,
+      phone: TEST.phone,
+      company: TEST.company,
+      businessType: "team",
+      services: "cold-calling",
+      markets: TEST.markets,
+    };
+    r = await post(plain, { json: false });
+    check(
+      "A3 plain form POST (JavaScript off, so no Turnstile token) -> HTML page, 403, not forwarded",
+      r.status === 403 && /text\/html/.test(r.type) && mock.hits.length === n,
+      r.status +
+        " " +
+        r.type +
+        " " +
+        r.text
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .slice(0, 160),
+    );
+  }
+
+  // A4. Advisor API, no AI key: answers from the site's own wording; other sites refused
+  {
+    const a = await askAdvisor("How much does cold calling cost?");
+    check(
+      "A4 Advisor API answers the price from the site's text",
+      a.status === 200 && a.text.includes("$1,299"),
+      a.status + " " + a.text.slice(0, 160),
+    );
+    check(
+      "A4 Advisor logged mode scripted",
+      site.advisor.at(-1)?.mode === "scripted",
+      JSON.stringify(site.advisor.at(-1)),
+    );
+    const evil = await askAdvisor("hi", "https://evil.example");
+    check("A4 Advisor refuses another site's origin (403)", evil.status === 403);
+  }
+
+  // A5 + A6. Advisor in the browser: typed question, then the guided flow hands its answers to the form
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const errs = [];
+    watch(page, errs);
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const input = page.getByLabel("Message Omnikom").first();
+    await input.fill("How much does it cost?");
+    await input.press("Enter");
+    const answered = await page
+      .locator("[aria-label='Omnikom Advisor']")
+      .getByText(/\$1,299/)
+      .first()
+      .waitFor({ timeout: 30000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    check("A5 typed question gets the price answer in the chat", answered);
+    check(
+      "A5 no 'unavailable' message",
+      !(await page
+        .getByText(/unavailable right now/)
+        .first()
+        .isVisible()
+        .catch(() => false)),
+    );
+
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page
+      .getByRole("button", { name: /Build my team/ })
+      .first()
+      .click();
+    const steps = [
+      ["button", "Find more sellers"],
+      ["button", "Investor or acquisition company"],
+      ["type", "Texas"],
+      ["button", "One caller"],
+    ];
+    let flowOk = true;
+    for (const [kind, value] of steps) {
+      await page.waitForTimeout(500);
+      if (kind === "button") {
+        const b = page.getByRole("button", { name: value, exact: true }).first();
+        if (!(await b.isVisible().catch(() => false))) {
+          flowOk = false;
+          check("A6 flow step button " + JSON.stringify(value) + " is shown", false);
+          break;
+        }
+        await b.click();
+      } else {
+        await input.fill(value);
+        await input.press("Enter");
+      }
+    }
+    if (flowOk) {
+      const link = page.getByRole("link", { name: /Request my team plan/ }).first();
+      const linkShown = await link.waitFor({ timeout: 10000 }).then(
+        () => true,
+        () => false,
+      );
+      check("A6 guided flow ends with the 'Request my team plan' link", linkShown);
+      if (linkShown) {
+        await link.click();
+        await page.waitForURL(/\/get-started/, { timeout: 15000 });
+        await page.waitForTimeout(1200);
+        const got = {
+          url: page.url().replace(BASE, ""),
+          businessType: await page.inputValue("select[name=businessType]"),
+          markets: await page.inputValue("[name=markets]"),
+          notes: await page.inputValue("[name=notes]"),
+          coldCalling: await page
+            .getByRole("checkbox", { name: "Cold Calling" })
+            .getAttribute("aria-checked"),
+        };
+        check(
+          "A6 the form is filled from the Advisor's answers",
+          got.businessType === "investor" &&
+            got.markets === "Texas" &&
+            /Callers: One caller/.test(got.notes) &&
+            got.coldCalling === "true",
+          JSON.stringify(got),
+        );
+      }
+    }
+    check("A5/A6 no page errors", errs.length === 0, errs.join(" ; "));
+    await page.close();
+  }
+
+  // A7. what the site keeps in the browser and which outside hosts it loads: the Cookie Notice and Privacy Policy
+  // state exactly this (src/routes/cookies.tsx), so a change to either must change both.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const own = new URL(BASE);
+    const hosts = new Set();
+    page.on("request", (req) => {
+      const u = new URL(req.url());
+      if (u.protocol === "http:" || u.protocol === "https:") hosts.add(u.host); // not data: or blob:
+    });
+    await page.goto(BASE + "/?utm_source=e2e-scan", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
+    await page.focus("input[name=name]");
+    await page.waitForTimeout(6000);
+    for (const p of ["/pricing", "/privacy", "/cookies"])
+      await page.goto(BASE + p, { waitUntil: "networkidle" });
+    const cookies = await ctx.cookies();
+    const ownCookies = cookies.filter((c) => c.domain.replace(/^\./, "") === own.hostname);
+    const storage = await page.evaluate(() => ({
+      local: Object.keys(localStorage),
+      session: Object.keys(sessionStorage),
+    }));
+    const outside = [...hosts].filter((h) => h !== own.host).sort();
+    const LISTED_HOSTS = ["challenges.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
+    // the router's scroll memory (tsr-scroll-restoration-v<n>) is listed in the notice as "scroll positions"
+    const LISTED_SESSION = [
+      /^omnikom-utm$/,
+      /^omnikom-advisor-handoff$/,
+      /^tsr-scroll-restoration-v\d+(_\d+)*$/,
+    ];
+    console.log(
+      "SCAN " +
+        JSON.stringify({
+          outside,
+          cookies: cookies.map((c) => c.domain + " " + c.name),
+          storage,
+        }),
+    );
+    check(
+      "A7 the site sets no cookie of its own",
+      ownCookies.length === 0,
+      ownCookies.map((c) => c.name).join(","),
+    );
+    check("A7 nothing in localStorage", storage.local.length === 0, storage.local.join(","));
+    check(
+      "A7 session storage holds only the keys the Cookie Notice describes",
+      storage.session.every((k) => LISTED_SESSION.some((re) => re.test(k))),
+      storage.session.join(","),
+    );
+    check("A7 campaign tags are kept in session storage", storage.session.includes("omnikom-utm"));
+    check(
+      "A7 outside hosts are only the ones the Cookie Notice lists",
+      outside.every((h) => LISTED_HOSTS.includes(h)),
+      outside.join(","),
+    );
+    const cookiePage = await page.locator("main, body").first().innerText();
+    check(
+      "A7 /cookies renders the notice",
+      /Cookie Notice/.test(cookiePage) && /Google Fonts/.test(cookiePage),
+    );
+    await ctx.close();
+  }
+  await stopSite();
+
+  // ============ B: Turnstile says "not a person"
+  await startSite("B turnstile-fail", {
+    TURNSTILE_SECRET: SECRET_FAIL,
+    LOVABLE_LEAD_ENDPOINT: MOCK_URL,
+    LEAD_SHARED_SECRET: SHARED,
+    LEAD_RATE_LIMIT: "1000",
+  });
+  {
+    mock.mode = "ok";
+    const n = mock.hits.length;
+    const r = await post(lead());
+    check(
+      "B direct POST -> 403 verification, not forwarded",
+      r.status === 403 && r.data?.error === "verification" && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 120),
+    );
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
+    await fillForm(page);
+    await submitBtn(page).click();
+    const shown = await page
+      .getByText(MSG.verification)
+      .waitFor({ timeout: 30000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    check("B browser shows " + JSON.stringify(MSG.verification), shown);
+    check("B nothing reached the sheet", mock.hits.length === n);
+    await page.close();
+  }
+  await stopSite();
+
+  // ============ C: no lead endpoint configured -> refused, never "sent"
+  await startSite("C not-configured", {
+    TURNSTILE_SECRET: SECRET_PASS,
+    LEAD_SHARED_SECRET: SHARED,
+  });
+  {
+    const n = mock.hits.length;
+    const r = await post(lead());
+    check(
+      "C endpoint unset -> 503 not-configured",
+      r.status === 503 && r.data?.error === "not-configured" && mock.hits.length === n,
+      r.status + " " + r.text.slice(0, 120),
+    );
+  }
+} catch (e) {
+  failures++;
+  console.log("FAIL  crashed: " + (e?.stack || e));
+} finally {
+  await stopSite().catch(() => {});
+  await browser.close().catch(() => {});
+  mockServer.close();
+  rmSync(persist, { recursive: true, force: true });
+}
+console.log(failures ? "\n" + failures + " FAILED" : "\nall passed");
+process.exit(failures ? 1 : 0);

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/get-started")({
   head: () => ({
     meta: createPageMeta(
       "Build Your Real Estate Production Team | Omnikom",
-      "Tell Omnikom whether you need a dedicated caller or a coordinated real estate Production Team. Preview the inquiry form and demo assistant.",
+      "Tell Omnikom whether you need a dedicated caller or a coordinated real estate Production Team, and we'll help you map out the right starting point.",
     ),
   }),
   component: GetStartedPage,
@@ -42,17 +42,18 @@ function GetStartedPage() {
           </div>
           <aside className="get-started-aside">
             <div className="aside-note">
-              <span className="aside-note-label">A note about this preview</span>
+              <span className="aside-note-label">What happens next</span>
               <p>
-                The inquiry form is a demo. No inquiry is delivered or saved; Advisor questions
-                are sent for processing.
+                We'll review your market, goals and desired calling capacity, then contact you to
+                discuss the campaign scope, onboarding, and commercial terms before activation.
               </p>
             </div>
             <div className="aside-assistant-heading">
               <p className="eyebrow">Prefer to talk it through?</p>
               <h2>Ask Omnikom Advisor.</h2>
               <p>
-                Ask about pricing and services, or continue with the scripted enquiry assistant.
+                Ask about pricing and services, or answer a few questions and the Advisor fills in
+                the form for you.
               </p>
             </div>
             <AssistantCard />

@@ -1,4 +1,4 @@
-import type { AssistantProgress } from "./assistant-demo";
+import type { AssistantProgress } from "./advisor-script";
 
 export const enquiryChoices = [
   "Find more sellers",

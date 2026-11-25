@@ -34,3 +34,10 @@ dist-ssr
 # secrets
 .env
 .env.*
+# generated from src/lib by deploy/build-knowledge.ts
+deploy/lib/knowledge.json
+# the Apps Script shared secret (lives with the clasp project outside the repo)
+integrations/apps-script/Secret.gs
+# StrykerJS sandbox and reports
+.stryker-tmp/
+reports/mutation/

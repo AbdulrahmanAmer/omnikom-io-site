@@ -17,8 +17,14 @@ import {
   PromptInputSubmit,
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
-import { getMockAssistantReply, type AssistantProgress } from "@/lib/assistant-demo";
-import { enquiryChoices, shouldUseEnquiryScript } from "@/lib/helper-routing";
+import {
+  faqChoices,
+  getScriptedReply,
+  saveHandoff,
+  type AdvisorHandoff,
+  type AssistantProgress,
+} from "@/lib/advisor-script";
+import { enquiryChoices, isSiteQuestion, shouldUseEnquiryScript } from "@/lib/helper-routing";
 import logo from "@/assets/omnikom-logo-light.png.asset.json";
 
 const opening: UIMessage = {
@@ -31,24 +37,20 @@ const opening: UIMessage = {
     },
   ],
 };
-const faqChoices = [
-  "What does cold calling cost?",
-  "What is included?",
-  "What services do you offer?",
-];
+const unavailable =
+  "Omnikom Advisor is unavailable right now. You can still use the Get Started form.";
 const transport = new DefaultChatTransport({
   api: "/api/public/site-helper",
   fetch: async (input, init) => {
     const response = await fetch(input, init);
     if (!response.ok) {
-      const body = (await response.json()) as { message?: string };
-      throw new Error(
-        body.message ?? "Omnikom Advisor is unavailable. You can still start a demo enquiry.",
-      );
+      const body = (await response.json().catch(() => ({}))) as { message?: string };
+      throw new Error(body.message ?? unavailable);
     }
     return response;
   },
 });
+const defaultHandoff: AdvisorHandoff = { interest: "production-team" };
 
 export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero" }) {
   const isHero = variant === "hero";
@@ -59,14 +61,14 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   const [quickReplies, setQuickReplies] = useState(faqChoices);
   const [progress, setProgress] = useState<AssistantProgress>({ flow: "idle", step: 0 });
   const [enquiryMode, setEnquiryMode] = useState(false);
-  const [showContactLink, setShowContactLink] = useState(false);
+  const [handoff, setHandoff] = useState<AdvisorHandoff | undefined>();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastDraft = useRef("");
   const { messages, setMessages, sendMessage, status, stop, clearError } = useChat({
     transport,
     messages: [opening],
     onError: (error) => {
-      setErrorMessage(error.message);
+      setErrorMessage(error.message || unavailable);
       setDraft(lastDraft.current);
     },
   });
@@ -86,25 +88,16 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   }, [panelOpen, busy]);
 
   function appendScript(text: string) {
-    const reply = getMockAssistantReply(text, progress);
+    const reply = getScriptedReply(text, progress);
     setMessages((current) => [
       ...current,
       { id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text }] },
-      {
-        id: crypto.randomUUID(),
-        role: "assistant",
-        parts: [
-          {
-            type: "text",
-            text: `${enquiryMode ? "" : "Over to the enquiry assistant (demo only). "}${reply.text}`,
-          },
-        ],
-      },
+      { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: reply.text }] },
     ]);
     setEnquiryMode(true);
     setProgress(reply.progress);
     setQuickReplies(reply.quickReplies);
-    setShowContactLink(reply.showContactLink);
+    setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
   }
 
   async function submit(value: string) {
@@ -114,10 +107,14 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     setErrorMessage("");
     lastDraft.current = text;
     setDraft("");
-    if (shouldUseEnquiryScript(text, progress) || (enquiryMode && quickReplies.includes(text))) {
+    if (
+      shouldUseEnquiryScript(text, progress) ||
+      (enquiryMode && quickReplies.includes(text) && !isSiteQuestion(text))
+    ) {
       appendScript(text);
     } else {
       setQuickReplies([]);
+      setHandoff(undefined);
       await sendMessage({ text });
     }
     inputRef.current?.focus({ preventScroll: true });
@@ -127,19 +124,14 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     if (busy) return;
     setEnquiryMode(true);
     setProgress({ flow: "idle", step: 0 });
-    setShowContactLink(false);
+    setHandoff(undefined);
     setQuickReplies(enquiryChoices);
     setMessages((current) => [
       ...current,
       {
         id: crypto.randomUUID(),
         role: "assistant",
-        parts: [
-          {
-            type: "text",
-            text: "Over to the enquiry assistant. This is a scripted demo: no enquiry is sent or saved. What would you like help with?",
-          },
-        ],
+        parts: [{ type: "text", text: "Let's plan your team. What would you like help with?" }],
       },
     ]);
     inputRef.current?.focus({ preventScroll: true });
@@ -152,7 +144,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     setQuickReplies(faqChoices);
     setProgress({ flow: "idle", step: 0 });
     setEnquiryMode(false);
-    setShowContactLink(false);
+    setHandoff(undefined);
     setDraft("");
     inputRef.current?.focus({ preventScroll: true });
   }
@@ -198,8 +190,8 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
             </div>
           )}
           {!isHero && (
-            <div className="assistant-demo-note">
-              AI questions are processed · enquiries stay demo-only
+            <div className="assistant-note">
+              Answers come from our published pricing and services.
             </div>
           )}
           {(!isHero || hasConversation) && (
@@ -221,21 +213,20 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                         {message.parts.map((part, index) =>
                           part.type === "text" ? (
                             <MessageResponse key={index}>{part.text}</MessageResponse>
-                          ) : part.type === "reasoning" ? (
-                            <details key={index} className="assistant-mode">
-                              <summary>Thinking</summary>
-                              <MessageResponse>{part.text}</MessageResponse>
-                            </details>
                           ) : null,
                         )}
                       </MessageContent>
                     </Message>
                   ))}
-                {busy && <Shimmer>Thinking…</Shimmer>}
-                {showContactLink && (
+                {status === "submitted" && <Shimmer>One moment…</Shimmer>}
+                {handoff && (
                   <Button asChild variant="outline" size="sm">
-                    <Link to="/get-started" search={{ interest: "production-team" }}>
-                      Preview the inquiry form <ArrowRight aria-hidden="true" />
+                    <Link
+                      to="/get-started"
+                      search={{ interest: handoff.interest }}
+                      onClick={() => saveHandoff(handoff)}
+                    >
+                      Request my team plan <ArrowRight aria-hidden="true" />
                     </Link>
                   </Button>
                 )}
@@ -278,7 +269,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
             />
             <PromptInputFooter className="justify-between">
               <span className="assistant-mode">
-                {enquiryMode ? "Enquiry demo" : "Pricing & services"}
+                {enquiryMode ? "Team planning" : "Pricing & services"}
               </span>
               <PromptInputSubmit
                 status={status}
@@ -291,7 +282,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
           {!isHero && (
             <p className="assistant-human-link">
               <Button variant="link" size="sm" disabled={busy} onClick={beginEnquiry}>
-                Start an enquiry <ArrowRight aria-hidden="true" />
+                Start an inquiry <ArrowRight aria-hidden="true" />
               </Button>{" "}
               Prefer a person?{" "}
               <Link to="/get-started" search={{ interest: "production-team" }}>
@@ -326,13 +317,12 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
       )}
       {isHero && (
         <p className="hero-helper-note">
-          AI questions are processed · enquiries stay demo-only
+          Answers come from our published pricing and services.
           {hasConversation && (
             <>
               {" "}
-              ·{" "}
               <Button variant="link" size="sm" disabled={busy} onClick={beginEnquiry}>
-                Start an enquiry
+                Start an inquiry
               </Button>
             </>
           )}

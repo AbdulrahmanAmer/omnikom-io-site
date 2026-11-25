@@ -144,14 +144,14 @@ function PricingPage() {
             <SectionHeading
               eyebrow="Questions about what you need?"
               title="Choose a Starting Point With Confidence."
-              description="Tell Omnikom Advisor about your business and explore which support may fit. The Advisor answers pricing and service questions; the enquiry assistant remains a temporary demo."
+              description="Tell Omnikom Advisor about your business and explore which support may fit."
             />
             <Link
               to="/get-started"
               search={{ interest: "production-team" }}
               className="inline-action"
             >
-              Preview the inquiry form <ArrowRight aria-hidden="true" />
+              Request my team plan <ArrowRight aria-hidden="true" />
             </Link>
           </div>
           <AssistantCard />

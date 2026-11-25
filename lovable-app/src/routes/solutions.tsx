@@ -23,10 +23,12 @@ function SolutionsPage() {
         <div className="site-container subpage-hero-inner">
           <p className="eyebrow">What we do</p>
           <h1>The People Behind Your Next Deal.</h1>
-          <p className="subpage-hero-lead">One managed partner. Four connected solutions. Built around your business.</p>
+          <p className="subpage-hero-lead">
+            One managed partner. Four connected solutions. Built around your business.
+          </p>
           <p>
             From the first seller conversation to the final checklist, Omnikom runs the work behind
-            your deals—while your existing CRM stays the system of record.
+            your deals, while your existing CRM stays the system of record.
           </p>
           <Button asChild size="lg">
             <Link to="/get-started" search={{ interest: "production-team" }}>

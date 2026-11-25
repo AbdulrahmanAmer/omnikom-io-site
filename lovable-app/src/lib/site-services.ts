@@ -27,7 +27,7 @@ export const solutions = [
     name: "ISA & Lead Conversion",
     title: "Good Leads Deserve Better Follow-Up.",
     summary:
-      "ISAs respond to inquiries, reactivate past leads, qualify interest, and coordinate appointments — with notes kept in your CRM.",
+      "ISAs respond to inquiries, reactivate past leads, qualify interest, and coordinate appointments, with notes kept in your CRM.",
     points: [
       "New-inquiry response and nurture",
       "Qualification and appointment coordination",

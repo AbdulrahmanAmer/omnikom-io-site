@@ -84,7 +84,7 @@
   --popover-foreground: oklch(0.22 0.012 118);
   --primary: oklch(0.794 0.185 118);
   --primary-foreground: oklch(0.17 0 0);
-  --brand-ink: oklch(0.40 0.075 118);
+  --brand-ink: oklch(0.4 0.075 118);
   --surface-deep: oklch(0.22 0.025 125);
   --surface-deep-foreground: oklch(0.96 0.01 118);
   --secondary: oklch(0.965 0.022 118);
@@ -97,7 +97,7 @@
   --destructive-foreground: oklch(0.99 0.005 83);
   --border: oklch(0.89 0 0);
   --input: oklch(0.89 0 0);
-  --ring: oklch(0.40 0.075 118);
+  --ring: oklch(0.4 0.075 118);
   --chart-1: var(--primary);
   --chart-2: oklch(0.57 0.12 153);
   --chart-3: oklch(0.5 0.08 225);
@@ -311,40 +311,153 @@ html {
   color: var(--color-background);
   border-radius: 8px;
 }
-.home-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.home-hero-centered::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--color-foreground) 72%, transparent); }
+.home-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.home-hero-centered::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--color-foreground) 72%, transparent);
+}
 
 /* Dark theme: keep the hero photo deep and the text light. */
-.dark .home-hero-centered { background: var(--color-background); color: var(--color-foreground); }
-.dark .home-hero-centered::before { background: color-mix(in oklab, var(--color-background) 80%, transparent); }
+.dark .home-hero-centered {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+.dark .home-hero-centered::before {
+  background: color-mix(in oklab, var(--color-background) 80%, transparent);
+}
 .dark .centered-hero-content > .eyebrow,
 .dark .hero-helper-note,
-.dark .hero-service-strip a { color: var(--color-foreground); }
-.dark .hero-question-options button { background: var(--color-card); color: var(--color-card-foreground); }
-.centered-hero-content { display: flex; align-items: center; flex-direction: column; text-align: center; }
-.centered-hero-content > .eyebrow { color: var(--color-background); font-size: 0.7rem; margin-bottom: 0.7rem; }
-.centered-hero-content h1 { margin: 0; font-family: var(--font-sans); font-size: 2.8rem; font-weight: 750; line-height: 1.14; }
-.centered-hero-content h1 span { color: var(--color-primary); }
-.centered-hero-subtitle { margin: 1rem 0 1.5rem; font-size: 1rem; }
-.centered-hero-assistant { width: min(100%, 650px); scroll-margin-top: 100px; }
-.assistant-hero .assistant-card { min-height: 0; max-height: 540px; border: 0; box-shadow: none; color: var(--color-card-foreground); }
-.assistant-hero .assistant-composer { width: 100%; margin: 0; border: 0; text-align: left; }
-.assistant-hero .assistant-composer textarea { min-height: 82px; padding: 1.1rem 1.2rem; font-size: 0.95rem; }
-.assistant-hero .assistant-conversation { text-align: left; min-height: 150px; height: 230px; }
-.assistant-hero .assistant-composer [data-slot="input-group"] { border-radius: 8px; }
-.hero-question-options { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
-.hero-question-options button { border-radius: 6px; min-height: 34px; color: var(--color-foreground); background: var(--color-background); }
-.hero-helper-note { font-size: 0.7rem; margin: 0.85rem 0 0; color: var(--color-background); }
-.hero-helper-note button { color: var(--color-primary); }
-.hero-service-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2.7rem; }
-.hero-service-strip a { display: flex; align-items: center; gap: 0.5rem; color: var(--color-background); font-size: 0.86rem; font-weight: 700; text-decoration: none; }
-.hero-service-strip a:hover { color: var(--color-primary); }
-.hero-service-strip svg { width: 18px; height: 18px; color: var(--color-primary); }
-.centered-hero-reassurance { margin: 1rem 0 0; font-size: 0.72rem; }
-.centered-hero-reassurance span { margin: 0 0.4rem; color: var(--color-primary); }
+.dark .hero-service-strip a {
+  color: var(--color-foreground);
+}
+.dark .hero-question-options button {
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+}
+.centered-hero-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.centered-hero-content > .eyebrow {
+  color: var(--color-background);
+  font-size: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.centered-hero-content h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 2.8rem;
+  font-weight: 750;
+  line-height: 1.14;
+}
+.centered-hero-content h1 span {
+  color: var(--color-primary);
+}
+.centered-hero-subtitle {
+  margin: 1rem 0 1.5rem;
+  font-size: 1rem;
+}
+.centered-hero-assistant {
+  width: min(100%, 650px);
+  scroll-margin-top: 100px;
+}
+.assistant-hero .assistant-card {
+  min-height: 0;
+  max-height: 540px;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-card-foreground);
+}
+.assistant-hero .assistant-composer {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  text-align: left;
+}
+.assistant-hero .assistant-composer textarea {
+  min-height: 82px;
+  padding: 1.1rem 1.2rem;
+  font-size: 0.95rem;
+}
+.assistant-hero .assistant-conversation {
+  text-align: left;
+  min-height: 150px;
+  height: 230px;
+}
+.assistant-hero .assistant-composer [data-slot="input-group"] {
+  border-radius: 8px;
+}
+.hero-question-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+.hero-question-options button {
+  border-radius: 6px;
+  min-height: 34px;
+  color: var(--color-foreground);
+  background: var(--color-background);
+}
+.hero-helper-note {
+  font-size: 0.7rem;
+  margin: 0.85rem 0 0;
+  color: var(--color-background);
+}
+.hero-helper-note button {
+  color: var(--color-primary);
+}
+.hero-service-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2.7rem;
+}
+.hero-service-strip a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-background);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-service-strip a:hover {
+  color: var(--color-primary);
+}
+.hero-service-strip svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+.centered-hero-reassurance {
+  margin: 1rem 0 0;
+  font-size: 0.72rem;
+}
+.centered-hero-reassurance span {
+  margin: 0 0.4rem;
+  color: var(--color-primary);
+}
 
 /* Auto-scrolling "Trusted by" strip in the homepage hero. */
-.hero-trusted-by { width: 100%; margin-top: 2.4rem; }
+.hero-trusted-by {
+  width: 100%;
+  margin-top: 2.4rem;
+}
 .hero-trusted-label {
   margin: 0 0 1rem;
   font-size: 0.66rem;
@@ -366,30 +479,71 @@ html {
   animation: hero-trusted-scroll 42s linear infinite;
 }
 .hero-trusted-marquee:hover .hero-trusted-track,
-.hero-trusted-marquee:focus-within .hero-trusted-track { animation-play-state: paused; }
-.hero-trusted-logo { padding: 0 1.8rem; width: auto; opacity: 0.75; }
+.hero-trusted-marquee:focus-within .hero-trusted-track {
+  animation-play-state: paused;
+}
+.hero-trusted-logo {
+  padding: 0 1.8rem;
+  width: auto;
+  opacity: 0.75;
+}
 @keyframes hero-trusted-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-trusted-track { animation: none; }
+  .hero-trusted-track {
+    animation: none;
+  }
 }
 @media (max-width: 640px) {
-  .hero-trusted-by { margin-top: 1.6rem; }
-  .hero-trusted-label { font-size: 0.6rem; margin-bottom: 0.7rem; }
-  .hero-trusted-logo { padding: 0 1.1rem; }
+  .hero-trusted-by {
+    margin-top: 1.6rem;
+  }
+  .hero-trusted-label {
+    font-size: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+  .hero-trusted-logo {
+    padding: 0 1.1rem;
+  }
 }
 @media (max-width: 640px) {
-  .home-hero.home-hero-centered { margin: 0 0.6rem; padding: 2rem 0.75rem 1.5rem; }
-  .centered-hero-content { padding: 0; }
-  .centered-hero-content h1 { font-size: 2rem; }
-  .centered-hero-subtitle { max-width: 310px; font-size: 0.9rem; }
-  .hero-service-strip { gap: 1rem; margin-top: 1.8rem; }
-  .hero-service-strip a { font-size: 0.75rem; }
-  .hero-question-options { gap: 0.4rem; }
-  .hero-question-options button { font-size: 0.72rem; padding: 0 0.65rem; }
-  .centered-hero-reassurance { font-size: 0.65rem; }
+  .home-hero.home-hero-centered {
+    margin: 0 0.6rem;
+    padding: 2rem 0.75rem 1.5rem;
+  }
+  .centered-hero-content {
+    padding: 0;
+  }
+  .centered-hero-content h1 {
+    font-size: 2rem;
+  }
+  .centered-hero-subtitle {
+    max-width: 310px;
+    font-size: 0.9rem;
+  }
+  .hero-service-strip {
+    gap: 1rem;
+    margin-top: 1.8rem;
+  }
+  .hero-service-strip a {
+    font-size: 0.75rem;
+  }
+  .hero-question-options {
+    gap: 0.4rem;
+  }
+  .hero-question-options button {
+    font-size: 0.72rem;
+    padding: 0 0.65rem;
+  }
+  .centered-hero-reassurance {
+    font-size: 0.65rem;
+  }
 }
 
 .hero-grid {
@@ -542,7 +696,7 @@ html {
   flex: 0 0 auto;
 }
 
-.assistant-demo-note {
+.assistant-note {
   align-self: flex-start;
   margin: 0 1.2rem 0.7rem;
   padding: 0.25rem 0.5rem;
@@ -616,16 +770,48 @@ html {
   min-width: 0;
 }
 
-.assistant-conversation { min-height: 140px; height: 240px; flex: 1 1 auto; }
-.assistant-conversation-content { gap: 0.85rem; padding: 0.6rem 1.2rem; }
-.assistant-chat-user { background: var(--color-primary); color: var(--color-primary-foreground); }
-.assistant-composer { width: calc(100% - 2.4rem); margin: 0 1.2rem 0.6rem; }
-.assistant-composer textarea { min-height: 64px; max-height: 110px; font-size: 0.85rem; }
-.assistant-error { margin: 0 1.2rem 0.7rem; color: var(--color-destructive); font-size: 0.8rem; }
-.assistant-mode { color: var(--color-muted-foreground); font-size: 0.7rem; }
-.assistant-brand { width: 90px; height: auto; }
-.assistant-conversation a { color: var(--brand-ink); text-decoration: underline; }
-.assistant-human-link button { color: var(--brand-ink); }
+.assistant-conversation {
+  min-height: 140px;
+  height: 240px;
+  flex: 1 1 auto;
+}
+.assistant-conversation-content {
+  gap: 0.85rem;
+  padding: 0.6rem 1.2rem;
+}
+.assistant-chat-user {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+.assistant-composer {
+  width: calc(100% - 2.4rem);
+  margin: 0 1.2rem 0.6rem;
+}
+.assistant-composer textarea {
+  min-height: 64px;
+  max-height: 110px;
+  font-size: 0.85rem;
+}
+.assistant-error {
+  margin: 0 1.2rem 0.7rem;
+  color: var(--color-destructive);
+  font-size: 0.8rem;
+}
+.assistant-mode {
+  color: var(--color-muted-foreground);
+  font-size: 0.7rem;
+}
+.assistant-brand {
+  width: 90px;
+  height: auto;
+}
+.assistant-conversation a {
+  color: var(--brand-ink);
+  text-decoration: underline;
+}
+.assistant-human-link button {
+  color: var(--brand-ink);
+}
 
 .assistant-human-link {
   margin: 0;
@@ -734,7 +920,9 @@ html {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-card);
-  transition: transform 180ms ease, border-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
 }
 
 .service-card:hover {
@@ -1172,11 +1360,17 @@ html {
 .final-cta-section {
   padding: 4.2rem 0;
   background:
-    radial-gradient(circle at 85% 20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 55%),
+    radial-gradient(
+      circle at 85% 20%,
+      color-mix(in oklab, var(--primary) 18%, transparent),
+      transparent 55%
+    ),
     var(--surface-deep);
   color: var(--surface-deep-foreground);
 }
-.final-cta-section .final-cta-inner .eyebrow { color: var(--primary); }
+.final-cta-section .final-cta-inner .eyebrow {
+  color: var(--primary);
+}
 
 .final-cta-inner {
   display: flex;
@@ -1692,7 +1886,7 @@ html {
   font-size: 0.79rem;
 }
 
-.form-demo-note,
+.form-note,
 .aside-note {
   padding: 0.9rem 1rem;
   border-left: 3px solid var(--color-primary);
@@ -1702,11 +1896,11 @@ html {
   line-height: 1.55;
 }
 
-.form-demo-note strong {
+.form-note strong {
   color: var(--color-foreground);
 }
 
-.form-demo-result {
+.form-result {
   margin: 0;
   padding: 0.7rem 0;
   color: var(--color-secondary-foreground);
@@ -2144,4 +2338,102 @@ html {
 .site-footer .footer-label,
 .site-footer .footer-links a:hover {
   color: var(--color-primary);
+}
+
+/* Privacy Policy and Terms */
+.legal-doc {
+  max-width: 48rem;
+}
+.legal-block + .legal-block {
+  margin-top: 2.4rem;
+}
+.legal-block h2,
+.legal-confirm h2,
+.legal-cta h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+.legal-block p {
+  margin: 0 0 0.9rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.7;
+}
+.legal-confirm {
+  margin-top: 3rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-secondary);
+}
+.legal-confirm ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.8;
+}
+.legal-cta {
+  margin-top: 3rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--color-border);
+}
+.legal-cta p {
+  margin: 0 0 1.2rem;
+  color: var(--color-muted-foreground);
+}
+
+/* Get Started form: sending state, result, spam check, honeypot */
+.form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-turnstile:empty {
+  display: none;
+}
+.form-turnstile {
+  margin-top: 1rem;
+}
+.form-result-error {
+  color: var(--color-destructive);
+}
+.form-sent h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+.form-sent p {
+  margin: 0 0 1.4rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.65;
+}
+.form-privacy {
+  margin: 0.9rem 0 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.82rem;
+}
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--color-muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.form-consent > button {
+  flex: none;
+  margin-top: 0.1rem;
+}
+.form-consent a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+}
+.form-privacy a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
 }
