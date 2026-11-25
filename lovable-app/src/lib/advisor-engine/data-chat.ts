@@ -709,7 +709,8 @@ export const DATA_CHAT = String.raw`
 ## trust.samples
 + label: Hear a caller
 + next: trust.proof | human.talk
-> Ask our team for approved caller audio or sample workflows where available. Any real call recordings are shared only where legally permissible and appropriately authorized.
++ form
+> Our pages do not offer call samples. The Get Started form puts that request in front of the team.
 - can i hear a caller
 - any call samples
 - can i hear how your callers sound
@@ -827,6 +828,10 @@ export const DATA_CHAT = String.raw`
 - i'd rather talk to a human
 - get me a real person
 - connect me with a person
+- talk to sales
+- speak with your sales team
+- reach your sales department
+- sales team contact
 ## human.call
 + label: Book a call
 + next: how.after_form | trust.contact
@@ -1087,4 +1092,17 @@ export const DATA_CHAT = String.raw`
 - this is my contact info
 - my cell is
 - text me at
+## info.unpublished
++ label: Not on our pages
++ next: human.talk | price.base
++ form
+> That is not on our pages. The Get Started form puts your question in front of the team.
+- how much do you pay your callers
+- what do your callers earn
+- what is the hourly wage of a caller
+- how much does a caller make per hour
+- what are your reps paid
+- what's the pay for your callers
+- caller wages
+- what do your reps make
 `;

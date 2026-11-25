@@ -105,7 +105,8 @@ export function GetStartedForm({ interest }: { interest?: string }) {
     if (status !== "sent") return;
     const panel = sentRef.current;
     if (!panel) return;
-    panel.scrollIntoView({ block: "center" });
+    // "instant": the page sets scroll-behavior: smooth (styles.css), which a bare scrollIntoView would follow
+    panel.scrollIntoView({ block: "center", behavior: "instant" });
     panel.focus({ preventScroll: true });
   }, [status]);
 

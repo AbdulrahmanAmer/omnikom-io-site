@@ -22,9 +22,6 @@ links serve the app's own server-rendered HTML as static pages on Cloudflare Pag
   limit, then sends the lead to the Apps Script lead sheet (`integrations/apps-script`). The visitor sees "sent" only
   when the sheet answered `ok:true`. Stores the consent answer with its wording version and exact words
   (`lib/consent.js`, which the form also renders).
-- `api/public/site-helper.js` -> `lib/advisor.js`: the Omnikom Advisor. Typed questions go to Claude, grounded in the
-  site's own text (`lib/knowledge.json`, built by `deploy/build-knowledge.ts`); with no key, or if the AI fails, it
-  answers from the site's FAQ wording. The scripted buttons work in the browser without the server.
 - `get-started.js`: serves the matching prerendered page for `?interest=`; without it a page opened from a
   "Build My Team" link throws React error #418 (hydration mismatch) and redraws.
 
@@ -34,8 +31,7 @@ links serve the app's own server-rendered HTML as static pages on Cloudflare Pag
 | `TURNSTILE_SECRET` | lead | the spam check's secret key |
 | `LOVABLE_LEAD_ENDPOINT` | lead | the Apps Script web app URL |
 | `LEAD_SHARED_SECRET` | lead | the same value as the Apps Script's SHARED_SECRET property |
-| `ANTHROPIC_API_KEY` | Advisor | optional; without it the Advisor answers from the FAQ |
-| `ADVISOR_MODEL`, `ADVISOR_RATE_LIMIT`, `LEAD_RATE_LIMIT` | | optional overrides |
+| `LEAD_RATE_LIMIT` | lead | optional override |
 
 After each deploy, scan every served file for `sk-ant-` (the key must never reach a browser).
 

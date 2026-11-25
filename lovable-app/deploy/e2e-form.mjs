@@ -2,7 +2,7 @@
 /* End-to-end test of version B's Get Started form and Omnikom Advisor (owner 2026-11-25 03:08).
    Serves the prerendered site with `wrangler pages dev` and the REAL Pages Functions in deploy/functions, drives it
    with Playwright and with direct POSTs, and checks what reached a local mock of the Apps Script web app.
-   Nothing is sent to the real lead sheet. The Advisor runs with no ANTHROPIC_API_KEY (its scripted answers).
+   Nothing is sent to the real lead sheet. The Advisor runs in the browser (no server API).
 
    Usage:  node deploy/e2e-form.mjs --public <prerendered public dir>
    Env:    WRANGLER_BIN (path to wrangler's bin/wrangler.js; else npx wrangler@4.163.0)
@@ -120,11 +120,10 @@ async function startSite(label, bindings) {
         shell: true,
         stdio: ["ignore", "pipe", "pipe"],
       });
-  const s = { label, child, out: "", leads: [], advisor: [] };
+  const s = { label, child, out: "", leads: [] };
   const onData = (d) => {
     s.out += d;
     for (const m of String(d).matchAll(/\[lead\] (\{.*\})/g)) s.leads.push(JSON.parse(m[1]));
-    for (const m of String(d).matchAll(/\[advisor\] (\{.*\})/g)) s.advisor.push(JSON.parse(m[1]));
   };
   child.stdout.on("data", onData);
   child.stderr.on("data", onData);
@@ -201,30 +200,16 @@ async function post(body, { json = true, origin = BASE } = {}) {
   }
   return { status: r.status, type: r.headers.get("content-type") || "", text, data };
 }
-async function askAdvisor(question, origin = BASE) {
+async function postRemovedAdvisorApi() {
   const r = await fetch(BASE + "/api/public/site-helper", {
     method: "POST",
-    headers: { "content-type": "application/json", origin },
+    headers: { "content-type": "application/json", origin: BASE },
     body: JSON.stringify({
-      messages: [{ id: "q1", role: "user", parts: [{ type: "text", text: question }] }],
+      messages: [{ id: "q1", role: "user", parts: [{ type: "text", text: "How much does cold calling cost?" }] }],
     }),
     signal: AbortSignal.timeout(40000),
   });
-  const raw = await r.text();
-  const text = raw
-    .split("\n")
-    .filter((l) => l.startsWith("data: ") && l !== "data: [DONE]")
-    .map((l) => {
-      try {
-        return JSON.parse(l.slice(6));
-      } catch {
-        return {};
-      }
-    })
-    .filter((c) => c.type === "text-delta")
-    .map((c) => c.delta)
-    .join("");
-  return { status: r.status, text };
+  return { status: r.status, text: await r.text() };
 }
 const IGNORED_CONSOLE = /challenges\.cloudflare\.com|turnstile|Private Access Token|preload/i;
 function watch(page, errs) {
@@ -265,7 +250,6 @@ try {
     LOVABLE_LEAD_ENDPOINT: MOCK_URL,
     LEAD_SHARED_SECRET: SHARED,
     LEAD_RATE_LIMIT: "1000",
-    ADVISOR_RATE_LIMIT: "1000",
   });
 
   // A1. real browser, JavaScript on: the visitor sees "sent" and the sheet got exactly the lead
@@ -494,21 +478,15 @@ try {
     );
   }
 
-  // A4. Advisor API, no AI key: answers from the site's own wording; other sites refused
+  // A4. The old Advisor API is removed (head, CP3): the Advisor answers in the browser, so no public endpoint answers
+  // for it. A POST to the old path must not succeed and must not return an Advisor answer.
   {
-    const a = await askAdvisor("How much does cold calling cost?");
+    const a = await postRemovedAdvisorApi();
     check(
-      "A4 Advisor API answers the price from the site's text",
-      a.status === 200 && a.text.includes("$1,299"),
-      a.status + " " + a.text.slice(0, 160),
+      "A4 the removed Advisor API does not answer (no 2xx, no Advisor reply)",
+      (a.status < 200 || a.status >= 300) && !a.text.includes("text-delta") && !a.text.includes("$1,299"),
+      a.status + " " + a.text.replace(/\s+/g, " ").slice(0, 160),
     );
-    check(
-      "A4 Advisor logged mode scripted",
-      site.advisor.at(-1)?.mode === "scripted",
-      JSON.stringify(site.advisor.at(-1)),
-    );
-    const evil = await askAdvisor("hi", "https://evil.example");
-    check("A4 Advisor refuses another site's origin (403)", evil.status === 403);
   }
 
   // A5 + A6. Advisor in the browser: typed question, then the guided flow hands its answers to the form

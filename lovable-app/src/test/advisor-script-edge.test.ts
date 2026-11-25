@@ -1,9 +1,8 @@
 // Edge cases of the scripted Advisor, written to close the gaps the StrykerJS run (2026-11-25) found in
-// src/lib/advisor-script.ts and src/lib/advisor-answers.ts. The snapshot locks every scripted reply word for word: a change
+// src/lib/advisor-script.ts. The snapshot locks every scripted reply word for word: a change
 // to the Advisor's wording must show up here, be checked against the CEO copy, and be listed for the owner.
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { answerFromSite, NO_MATCH_TEXT, tokens } from "@/lib/advisor-answers";
 import {
   businessTypeOf,
   getScriptedReply,
@@ -218,40 +217,5 @@ describe("form hand-off storage", () => {
     });
     expect(() => saveHandoff(h)).not.toThrow();
     expect(takeHandoff()).toBeUndefined();
-  });
-});
-
-describe("answers without AI: matching", () => {
-  it("splits words on '&' and other marks, keeps $, drops plural s from words longer than four letters", () => {
-    expect(tokens("isa&zebras")).toEqual(expect.arrayContaining(["isa", "zebra"]));
-    expect(tokens("kiwis dogs")).toEqual(["kiwi", "dogs"]);
-    expect(tokens("$1,299")).toContain("$1");
-  });
-
-  it("keywords count most, then question words, then answer words, and two points are needed", () => {
-    const facts = [
-      { question: "bravo", answer: "first fact" },
-      { question: "alpha", answer: "second fact", keywords: ["bravo"] },
-      { question: "kilo", answer: "charlie delta echo foxtrot" },
-      { question: "kilo", answer: "later twin" },
-    ];
-    expect(answerFromSite("bravo", facts).text).toBe("second fact");
-    expect(answerFromSite("kilo", facts).text).toBe("charlie delta echo foxtrot");
-    expect(answerFromSite("charlie delta echo foxtrot", facts)).toEqual({
-      text: "charlie delta echo foxtrot",
-      matched: true,
-    });
-    expect(answerFromSite("charlie delta", facts)).toEqual({ text: NO_MATCH_TEXT, matched: false });
-    expect(answerFromSite("golf hotel india juliet", facts)).toEqual({
-      text: NO_MATCH_TEXT,
-      matched: false,
-    });
-    expect(answerFromSite("stryker", [{ question: "zulu", answer: "x" }]).matched).toBe(false);
-  });
-
-  it("reads only the first 500 characters of a question", () => {
-    const facts = [{ question: "pricing", answer: "the price" }];
-    expect(answerFromSite("pricing", facts).matched).toBe(true);
-    expect(answerFromSite("x".repeat(500) + " pricing", facts).matched).toBe(false);
   });
 });

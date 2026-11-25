@@ -1293,4 +1293,44 @@ export const CUES: Cue[] = [
     "start.urgent",
     -0.5,
   ],
+  // head CP3 (H7, the 7 buyer rows): a go-ahead is a start, not small talk or a price question
+  [
+    new RegExp(
+      "^(?:ok(?:ay)?,? |great,? |alright,? )?let'?s (?:do (?:it|this)|go(?: ahead)?|get (?:this|it|things|the ball) (?:going|started|rolling)|get going|move forward|proceed)\\b|\\bready to (?:move forward|proceed|go ahead)\\b|\\b(?:like|want|looking|ready) to hire (?:a|one|an) (?:caller|cold caller|rep)\\b",
+    ),
+    "start.begin",
+    0.5,
+  ],
+  [new RegExp("^(?:ok(?:ay)?,? )?let'?s get (?:this|it|things) going\\b"), "chat.howareyou", -0.6],
+  [
+    new RegExp(
+      "\\b(?:need|want|have|like|hoping) to (?:start|begin|get started|launch)\\b[^.?!]*\\b(?:monday|tuesday|wednesday|thursday|friday|this week|next week|tomorrow|today)\\b",
+    ),
+    "start.urgent",
+    0.3,
+  ],
+  [
+    new RegExp(
+      "\\b(?:need|want|have|like|hoping) to (?:start|begin|get started|launch)\\b[^.?!]*\\b(?:monday|tuesday|wednesday|thursday|friday|this week|next week|tomorrow|today)\\b",
+    ),
+    "how.timeline",
+    -0.3,
+  ],
+  [
+    new RegExp(
+      "\\b(?:callers?|reps?|staff)(?:'s)?\\b[^.?!]*\\b(?:salary|salaries|wages?|earn\\w*|paid|compensation)\\b|\\b(?:salary|salaries|wages?|compensation)\\b",
+    ),
+    "info.unpublished",
+    0.5,
+  ],
+  [
+    new RegExp("\\bdo (?:i|we) own\\b[^.?!]*\\b(?:leads?|data|records?|lists?)\\b|\\b(?:leads?|data|records?)\\b[^.?!]*\\b(?:mine|ours)\\b"),
+    "crm.data",
+    0.4,
+  ],
+  [
+    new RegExp("\\bdo (?:i|we) own\\b[^.?!]*\\b(?:leads?|data|records?|lists?)\\b"),
+    "svc.cold_lists",
+    -0.3,
+  ],
 ];

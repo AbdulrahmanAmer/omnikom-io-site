@@ -248,6 +248,7 @@ export const DATA_PRICE = String.raw`
 + label: Records allowance
 + next: price.record_meaning | svc.cold_lists | price.included
 + svc: cold-calling
++ form
 >records> The standard allowance is up to 10,000 skip-traced records per caller each month, within agreed criteria and lawful use. Scope and eligibility are confirmed before you start.
 > Data scope and eligibility are confirmed with you before you start.
 - are property records included
@@ -319,7 +320,7 @@ export const DATA_PRICE = String.raw`
 + label: Is the dialer included?
 + next: price.included | price.hidden
 + svc: cold-calling
-> Yes. The standard calling technology required for the agreed campaign is included. Usage or workflow exceptions are documented before activation.
+> Yes. Appropriate calling technology and scripts are part of the service. The final scope is set in your agreement.
 - is the dialer included
 - do i need to buy a dialer
 - does the price include the calling software
@@ -345,7 +346,7 @@ export const DATA_PRICE = String.raw`
 ## price.hidden
 + label: Any extra charges?
 + next: price.included | price.contract | human.talk
-> The standard managed calling setup is included in the cold-calling offer, and usage or workflow exceptions are documented before activation. The monthly record allowance and scope are defined by the agreement.
+> Appropriate calling technology and scripts are part of the service. The final scope is set in your agreement.
 - are there hidden fees
 - any extra charges
 - are there additional costs
@@ -366,7 +367,7 @@ export const DATA_PRICE = String.raw`
 + label: Setup fee?
 + next: price.contract | how.timeline | price.included
 + form
-> Your team will confirm the current setup policy and any approved exceptions before you activate.
+> No setup fee is published on our pages. Scope, start dates and commercial terms are confirmed with you before activation.
 - any onboarding fee
 - how much is setup
 - is there a startup cost
@@ -642,8 +643,7 @@ export const DATA_PRICE = String.raw`
 + label: Does team size change the price?
 + next: price.calc | price.base | human.talk
 + svc: cold-calling
-> Pricing follows the number of dedicated callers, not the size of your team. Cold calling starts from $1,299 a month for one dedicated caller. One caller is the standard starting point.
->team> With a team of {team}, pricing still follows the number of dedicated callers, not headcount. Cold calling starts from $1,299 a month for one dedicated caller. One caller is the standard starting point.
+> Cold calling is from $1,299 a month for one dedicated caller. A Managed Production Team has no flat price: the proposal defines roles and scope.
 - i have 10 agents what would it cost
 - we are a team of 15 how much
 - does the number of agents change the price

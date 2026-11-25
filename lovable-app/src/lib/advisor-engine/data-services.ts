@@ -130,7 +130,7 @@ export const DATA_SERVICES = String.raw`
 + label: What do I get per lead?
 + next: svc.cold_reports | crm.handoff
 + svc: cold-calling
-> Available property context, owner responses, expressed motivation or timing where provided, contact preferences, disposition, and next-step notes, delivered under the campaign's agreed workflow.
+> Callers document selling interest and hand off useful next steps to your team: documented seller conversations, CRM handoff, and reporting.
 - what information do i receive about a lead
 - what do the leads look like
 - what do you send me for each seller
@@ -198,7 +198,8 @@ export const DATA_SERVICES = String.raw`
 + label: Can I use my own lists?
 + next: comp.lists | price.records
 + svc: cold-calling
-> Yes, subject to a data review, campaign fit, lawful sourcing, and outreach restrictions. We'll align the qualification criteria and handling rules before dialing.
++ form
+> Every list must satisfy the applicable consent, privacy, suppression, and outreach policies before use. List eligibility is set in your agreement, so the team confirms whether your own list fits.
 - can i provide my own lists
 - can i use my own data
 - i already have a list
@@ -243,7 +244,7 @@ export const DATA_SERVICES = String.raw`
 + label: Are callers experienced?
 + next: svc.cold_fit | svc.cold_dedicated
 + svc: cold-calling
-> Callers are experienced and trained for real estate, with a focus on property-owner outreach, communication, objection handling, and useful lead documentation. Specific tenure requirements are confirmed before assignment.
+> Callers are dedicated and real estate-trained. The service is for US markets, in English.
 - are the callers experienced
 - how are callers trained
 - how do you train your callers
@@ -270,7 +271,7 @@ export const DATA_SERVICES = String.raw`
 + label: Do callers speak English well?
 + next: svc.cold_experience | svc.cold_dedicated
 + svc: cold-calling
-> Callers are hired and trained for professional communication with property owners. Specific language and tenure standards are confirmed with you before assignment.
+> Callers are dedicated and real estate-trained. The service is for US markets, in English.
 - are callers fluent in english
 - do callers speak english well
 - do the callers have american accents
@@ -360,7 +361,7 @@ export const DATA_SERVICES = String.raw`
 + label: Are the callers AI?
 + next: svc.cold_how | chat.llm
 + svc: cold-calling
-> The dedicated cold-calling offer is human-led. We may use software to support approved research, organization, QA, or reporting, but we don't represent this service as autonomous AI voice outreach.
+> The dedicated cold-calling service is a dedicated full-time real estate caller, not an AI voice. We combine people, workflows, and technology.
 - do you use ai voice callers
 - are the callers real people
 - are the calls made by robots

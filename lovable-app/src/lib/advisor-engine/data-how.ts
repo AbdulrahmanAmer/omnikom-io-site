@@ -134,7 +134,7 @@ export const DATA_HOW = String.raw`
 ## how.what_i_provide
 + label: What do I need to provide?
 + next: how.timeline | how.after_form
-> You share your market focus, qualification criteria, approved business contact details, your CRM preference, and a team member who can receive leads.
+> Share your markets, team structure, current bottlenecks, and the work you want off your plate.
 - what do i need to provide
 - what do i need to get started
 - what information do you need from me
@@ -162,7 +162,7 @@ export const DATA_HOW = String.raw`
 + label: How long to get started?
 + next: how.what_i_provide | how.after_form
 + form
-> Activation depends on market readiness, campaign approval, data availability, staffing, technical setup, and applicable compliance checks. We'll give you a realistic launch plan during onboarding rather than promising an unverified start time.
+> After the form, the team reviews your market, goals, and calling capacity. Scope, start dates and commercial terms are confirmed with you before activation.
 - how long does it take to get started
 - how fast can you start
 - when can we begin
@@ -355,8 +355,8 @@ export const DATA_HOW = String.raw`
 + label: Do you work with my CRM?
 + next: crm.replace | crm.handoff | human.talk
 + form
-> We can discuss handoff methods for your existing CRM. Standard exports, manual handoff, or supported connections can be considered during onboarding, and complex custom integrations require a separate technical scope.
->crm> We can discuss handoff methods for {crm}. Standard exports, manual handoff, or supported connections can be considered during onboarding, and complex custom integrations require a separate technical scope.
+> Your existing CRM stays your system of record, and your customer records remain yours. We agree on supported integrations, permissions, and handoffs before launch.
+>crm> Your existing CRM ({crm}) stays your system of record, and your customer records remain yours. We agree on supported integrations, permissions, and handoffs before launch.
 - do you work with my crm
 - do you integrate with follow up boss
 - do you integrate with gohighlevel
@@ -380,7 +380,7 @@ export const DATA_HOW = String.raw`
 ## crm.handoff
 + label: How do leads reach my CRM?
 + next: crm.integrate | svc.cold_leadinfo
-> The lead record and follow-up notes are delivered to your existing workflow through the agreed handoff. A custom integration beyond the standard setup is scoped before activation.
+> Your existing CRM stays your system of record, and your customer records remain yours. We agree on supported integrations, permissions, and handoffs before launch.
 - how are leads delivered to me
 - how will i receive the leads
 - do leads go straight into my crm
@@ -417,7 +417,7 @@ export const DATA_HOW = String.raw`
 ## crm.data
 + label: Who owns the data?
 + next: crm.replace | trust.privacy_policy
-> Your CRM remains your system of record, and your customer records remain yours.
+> Your customer records remain yours, and your existing CRM remains your system of record.
 - who owns my data
 - do i own the customer records
 - who owns the leads you generate
@@ -430,9 +430,16 @@ export const DATA_HOW = String.raw`
 - is the data exclusive to me
 - whose property is the data
 
+- who owns the leads you find
+- are the leads ours
+- do we keep the leads
+- do the leads belong to me
+- will the leads be mine
+- whose leads are they
 ## crm.tools
 + label: What tools do you use?
 + next: price.dialer | crm.replace
++ form
 > We combine people, workflows, and technology, and work with your approved communication, calendar, and transaction tools. I don't have a list of specific products to share.
 - what tools do you use
 - what technology do you use
@@ -480,6 +487,14 @@ export const DATA_HOW = String.raw`
 - i'd like to start
 - ready to get started
 - i'm ready to begin
+- let's get this started
+- let's get the ball rolling
+- let's do this
+- count me in
+- i'm in
+- we're ready to move forward
+- ready to proceed
+- let's move forward
 ## start.form
 + label: Where is the form?
 + next: how.after_form | human.talk
@@ -563,6 +578,11 @@ export const DATA_HOW = String.raw`
 - start right away
 - need it ASAP
 - it's urgent
+- can we start on monday
+- we want to begin next monday
+- could we start this friday
+- we have to get started this week
+- we need callers this week
 ## follow.why
 + label: Why?
 + next: price.base | svc.overview | human.talk

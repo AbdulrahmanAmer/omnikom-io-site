@@ -52,7 +52,9 @@ describe("Advisor engine", () => {
 
   it("does not multiply by team size", () => {
     const { last } = talk("we have 12 agents", "does a bigger team cost more?");
-    expect(last.text).toMatch(/number of dedicated callers/i);
+    // head H2 (M17): the reply states the published starting price and that a team has no flat price
+    expect(last.text).toMatch(/from \$1,299 a month for one dedicated caller/i);
+    expect(last.text).toMatch(/no flat price/i);
     expect(last.text).not.toContain("$15,588");
   });
 

@@ -1,6 +1,6 @@
 // Omnikom Advisor's scripted side: the guided team-planning flows behind the quick-reply buttons.
-// Free-typed questions go to /api/public/site-helper (Claude, grounded in the site's own text, with a
-// scripted fallback there). The flows below collect a few answers and hand them to the Get Started form.
+// Free-typed questions are answered in the browser by src/lib/advisor-engine (pre-written replies, no AI, no
+// server). The flows below collect a few answers and hand them to the Get Started form.
 
 export type AssistantFlow = "idle" | "cold-calling" | "production-team" | "support";
 

@@ -10,9 +10,7 @@ export default {
   vitest: { configFile: "vitest.config.ts" },
   mutate: [
     "deploy/lib/lead.js",
-    "deploy/lib/advisor.js",
     "src/lib/advisor-script.ts",
-    "src/lib/advisor-answers.ts",
   ],
   coverageAnalysis: "perTest",
   ignoreStatic: true,

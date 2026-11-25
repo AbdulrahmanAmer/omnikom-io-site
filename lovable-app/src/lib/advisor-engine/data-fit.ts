@@ -250,6 +250,7 @@ export const DATA_FIT = String.raw`
 ## comp.security
 + label: Data security
 + next: trust.privacy_policy | comp.lists
++ form
 > We use reasonable technical and organizational measures to protect information, but no system is perfectly secure. The [Privacy Policy](/privacy) has the details.
 - how secure is my data
 - do you protect my information
@@ -594,7 +595,8 @@ export const DATA_FIT = String.raw`
 ## mkt.multi
 + label: Multiple markets
 + next: price.calc | mkt.coverage
-> Set up campaigns around territories, property criteria, agent groups, or acquisition priorities. Multiple markets can be covered by adding dedicated callers, subject to onboarding and staffing availability.
++ form
+> We can design schedules for Eastern, Central, Mountain, and Pacific markets, subject to campaign setup, available data, and applicable rules. The team scopes more than one market with you.
 - can you cover multiple markets
 - we operate in several states
 - can one caller cover two markets
@@ -836,7 +838,7 @@ export const DATA_FIT = String.raw`
 ## slot.team
 + label: Team size
 + next: price.team_size | svc.recommend | human.talk
-> Thanks, a team of {team}. Pricing follows the number of dedicated callers rather than headcount, so a good place to start is how many callers you'd want.
+> Thanks, a team of {team}. Cold calling is from $1,299 a month for one dedicated caller. A Managed Production Team has no flat price: the proposal defines roles and scope.
 - i have a team of 12 agents
 - we have 8 agents
 - there are 5 of us
