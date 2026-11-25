@@ -678,3 +678,18 @@ NOT DONE: Apps Script create/push/deploy (needs owner's Apps Script API toggle +
 - Owner rule (also in CLAUDE.md + memory): email tests go to his personal email (NOTIFY_TO) first; swap to dave@omnikom.io only after he confirms.
 - Ready: scratchpad send-test-lead.mjs posts one TEST lead to the endpoint (status + ok/mailed only).
 NEXT when the URL lands: send-test-lead -> owner confirms inbox -> preview secrets (TURNSTILE_SECRET, LOVABLE_LEAD_ENDPOINT, LEAD_SHARED_SECRET) -> deploy lovable -> live form test, A7 and sk-ant- scans -> owner link + wording list -> swap NOTIFY_TO to dave@omnikom.io.
+
+## 2026-11-25 05:53 · Lead Apps Script live (head set it up); TEST lead sent
+- Head (05:51): project "Omnikom website leads" owned by amer@omnikom.io, scriptId 1ighN0HdQM93P6k0lreqRQ5Qg3wkbH5k8kpzX_c9bpIJSboILEMnA_UwH, deployment AKfycbylWBhKviOHeA_Vub_1Fe3vRgHBSGMJagivHri8FX3tzjETEj2UBuEf6puKYe27LpUV @1 (Me / Anyone). NOTIFY_TO = owner's personal email (test). .clasp.json in the GAS state folder; redeploy = clasp push --force + clasp update-deployment <id>. Endpoint file written.
+- send-test-lead.mjs: status 200 {"ok":true,"mailed":true,"id":"L-20261125-035302-8928"}. Wrong secret: status 200 {"ok":false,"error":"unauthorized"} (exit 0).
+- UNPROVEN until owner says so: the email reached his inbox. Then: preview secrets, deploy lovable, live form test, swap NOTIFY_TO to dave@omnikom.io.
+
+## 2026-11-25 06:10 · B preview LIVE with the real lead form
+- Owner (via head, 05:57): "lead arrived" (TEST lead reached his personal Gmail).
+- Preview env (omnikom-relaunch): LEAD_SHARED_SECRET, LOVABLE_LEAD_ENDPOINT, TURNSTILE_SECRET (secret_text). Production env untouched (TURNSTILE_SECRET only). No ANTHROPIC_API_KEY yet: Advisor answers from the site's FAQ (live check: 200, "Pricing starts at $1,299 per month for one dedicated caller...").
+- Live chain test: test-secret window -> deploy lovable-review addbcd45 -> POST /api/lead -> 200 {"ok":true} (Function -> Apps Script -> email) -> real secret restored -> test deployment addbcd45 DELETED (404).
+- Deployed (real secret): lovable 43299fbb (https://lovable.omnikom-relaunch.pages.dev), lovable-review 65cdf752. Made-up token -> 403 {"ok":false,"error":"verification"} on both.
+- Live scans: 470 served files on each alias, all 200, 0 hits for sk-ant-, lead secret, Turnstile secret, endpoint id. Browser scan: outside hosts fonts.googleapis.com + fonts.gstatic.com only before the form is touched; cookies []; local []; session omnikom-utm, tsr-scroll-restoration-v1_3. Turnstile loads only on form focus (10 requests, real sitekey in frame).
+- Render gate on the live lovable alias: pass, 10 routes, 0 console errors, 0 uncaught. Live shots 20 pages, 0 page errors.
+- Wording list for the owner: doc/decisions/b-wording-changes.md.
+UNPROVEN: a human submit through the real spam check (automation gets "Verify you are human"); owner asked to try it. Then swap NOTIFY_TO to dave@omnikom.io (head does it in the editor). Advisor AI waits for the key file.
