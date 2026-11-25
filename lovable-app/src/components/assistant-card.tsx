@@ -23,6 +23,7 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import {
   faqChoices,
   getScriptedReply,
+  interestOf,
   saveHandoff,
   type AdvisorHandoff,
   type AssistantProgress,
@@ -41,7 +42,6 @@ const opening: UIMessage = {
     },
   ],
 };
-const defaultHandoff: AdvisorHandoff = { interest: "production-team" };
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 /** A short, length-based pause so the reply reads like someone typing it. */
@@ -68,6 +68,8 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   const [progress, setProgress] = useState<AssistantProgress>({ flow: "idle", step: 0 });
   const [enquiryMode, setEnquiryMode] = useState(false);
   const [handoff, setHandoff] = useState<AdvisorHandoff | undefined>();
+  /** The service the visitor named so far; every Get Started link follows it, production-team only when none is known (head CP4). */
+  const [knownInterest, setKnownInterest] = useState<string | undefined>();
   const [typing, setTyping] = useState(false);
   /** True when the chips on screen came from the scripted planning, so a click on one goes back to the script. */
   const [chipsFromScript, setChipsFromScript] = useState(false);
@@ -95,7 +97,10 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   }, [panelOpen, busy]);
 
   function appendScript(text: string) {
-    const reply = getScriptedReply(text, progress);
+    const reply = getScriptedReply(text, progress, knownInterest);
+    const flow = reply.progress.flow;
+    const flowInterest = flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
+    if (flowInterest) setKnownInterest(flowInterest);
     setMessages((current) => [
       ...current,
       { id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text }] },
@@ -103,12 +108,17 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     ]);
     setEnquiryMode(true);
     void loadEngine().then(({ engine, initialState }) => {
-      engineState.current = engine.observe(engineState.current ?? initialState(), text);
+      const seen = engine.observe(engineState.current ?? initialState(), text);
+      engineState.current = flowInterest ? { ...seen, interest: flowInterest } : seen;
     });
     setProgress(reply.progress);
     setQuickReplies(reply.quickReplies);
     setChipsFromScript(true);
-    setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
+    setHandoff(
+      reply.showContactLink
+        ? (reply.handoff ?? { interest: flowInterest ?? knownInterest ?? "production-team" })
+        : undefined,
+    );
   }
 
   async function answerWithEngine(text: string) {
@@ -129,6 +139,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
       // Stop was pressed while the answer was being typed: show no answer
       if (turn !== turnRef.current) return;
       engineState.current = state;
+      setKnownInterest((known) => state.interest ?? known);
       setMessages((current) => [
         ...current,
         { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: reply.text }] },
@@ -137,7 +148,11 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
       setChipsFromScript(false);
       // an engine answer ends any team planning, so later lines are not stored as planning answers (head H6.2)
       setProgress({ flow: "idle", step: 0 });
-      setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
+      setHandoff(
+        reply.showContactLink
+          ? (reply.handoff ?? { interest: state.interest ?? knownInterest ?? "production-team" })
+          : undefined,
+      );
     } catch {
       if (turn !== turnRef.current) return;
       setFailed(true);
@@ -195,6 +210,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     setProgress({ flow: "idle", step: 0 });
     setEnquiryMode(false);
     setHandoff(undefined);
+    setKnownInterest(undefined);
     setDraft("");
     inputRef.current?.focus({ preventScroll: true });
   }
@@ -287,7 +303,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
           {failed && (
             <p role="alert" className="assistant-error">
               Omnikom Advisor is unavailable right now. You can still use the{" "}
-              <Link to="/get-started" search={{ interest: "production-team" }}>
+              <Link to="/get-started" search={{ interest: knownInterest ?? "production-team" }}>
                 Get Started form
               </Link>
               .
@@ -339,7 +355,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                 Start an inquiry <ArrowRight aria-hidden="true" />
               </Button>{" "}
               Prefer a person?{" "}
-              <Link to="/get-started" search={{ interest: "production-team" }}>
+              <Link to="/get-started" search={{ interest: knownInterest ?? "production-team" }}>
                 Talk to our team
               </Link>
             </p>

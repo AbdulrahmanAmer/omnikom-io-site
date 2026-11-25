@@ -518,6 +518,22 @@ export function findServices(raw: string): string[] {
   return out;
 }
 
+/** The service a message names, for the Get Started link (head CP4). A strong name ("cold calling", "ISA") counts when the
+ * message names exactly one service; a bare word about callers is weak and counts only when no service is known yet. */
+export function namedService(raw: string): { strong?: string | undefined; weak?: string | undefined } {
+  const t = raw.toLowerCase();
+  const found: string[] = [];
+  if (/\bcold[- ]?call(?:s|ing|ers?)?\b|\bseller prospecting\b/.test(t)) found.push("cold-calling");
+  if (/\bisas?\b|\binside sales\b/.test(t)) found.push("isa");
+  if (/\bmarketing\b/.test(t)) found.push("marketing");
+  if (/\btransaction (?:coordinat\w*|support|admin\w*)\b|\btc\b/.test(t)) found.push("transaction");
+  if (/\bproduction team\b|\bcomplete team\b/.test(t)) found.push("production-team");
+  return {
+    strong: found.length === 1 ? found[0] : undefined,
+    weak: /\bcallers?\b/.test(t) ? "cold-calling" : undefined,
+  };
+}
+
 export const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
 export const PHONE_RE = /(?:\+?1[ .-]?)?\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/;
 

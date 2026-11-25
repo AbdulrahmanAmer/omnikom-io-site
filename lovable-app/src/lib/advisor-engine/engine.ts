@@ -16,6 +16,7 @@ import {
   extractSlots,
   findMarkets,
   money,
+  namedService,
   type AskKey,
   type Slots,
 } from "./slots";
@@ -483,6 +484,7 @@ export class Engine {
       lastText: text,
       unanswered: message.slice(0, 120) || state.unanswered,
     };
+    next.interest = this.followService(next, message);
     const labels = choices.map((id) => this.must(id).label);
     next.lastChoices = labels;
     return {
@@ -511,8 +513,10 @@ export class Engine {
     if (kind === "clarify") {
       const labels = list.map((i) => i.label);
       const text = "I want to get this right. Which of these is closest to what you mean?";
+      const form = list.some((i) => i.form);
       next = {
         ...next,
+        interest: this.followService(next, message),
         lastIntent: "clarify",
         pending: list.map((i) => i.id),
         lastAsk: undefined,
@@ -523,7 +527,15 @@ export class Engine {
       return {
         state: next,
         // a menu that offers a Get Started answer also shows the link, so a buyer is never one click from it (head H8)
-        reply: { text, choices: labels, showContactLink: list.some((i) => i.form), band: "clarify", intents: [] },
+        // and that link names the service, like every other link (head CP4)
+        reply: {
+          text,
+          choices: labels,
+          showContactLink: form,
+          handoff: form ? this.handoffFor(next) : undefined,
+          band: "clarify",
+          intents: [],
+        },
       };
     }
 
@@ -554,8 +566,7 @@ export class Engine {
     if (repeated) text = "To repeat: " + text;
     const last = shown[shown.length - 1] as Intent;
 
-    next.interest = last.svc ?? shown.find((i) => i.svc)?.svc ?? next.interest;
-    if (!next.interest && next.slots.services?.[0]) next.interest = next.slots.services[0];
+    next.interest = this.followService(next, message, last.svc ?? shown.find((i) => i.svc)?.svc);
     for (const i of shown) if (!next.asked.includes(i.id)) next.asked.push(i.id);
 
     const ends = /\?\s*$/.test(parts[parts.length - 1] ?? "");
@@ -575,7 +586,6 @@ export class Engine {
       lastText: text,
       lastChoices: labels,
     };
-    void message;
     return {
       state: next,
       reply: {
@@ -639,6 +649,14 @@ export class Engine {
     if (s.crm) out = out.replace(/\{crm\}/g, s.crm);
     if (s.team) out = out.replace(/\{team\}/g, s.team);
     return out;
+  }
+
+  /** The service the Get Started link names (head CP4): a service named in this message, then the answer's own service,
+   * then the one already known, then a bare word about callers, then a service asked about; production-team only when
+   * none of those is known (handoffFor's default). */
+  private followService(state: AdvisorState, message: string, svc?: string): string | undefined {
+    const named = namedService(message);
+    return named.strong ?? svc ?? state.interest ?? named.weak ?? state.slots.services?.[0];
   }
 
   private handoffFor(state: AdvisorState, intent?: Intent, asking = false): AdvisorHandoff {

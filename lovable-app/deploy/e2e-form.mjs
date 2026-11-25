@@ -578,6 +578,44 @@ try {
     await page.close();
   }
 
+  // A8 (head CP4). The Advisor's links follow the service the visitor named; production-team only when none is known.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const errs = [];
+    watch(page, errs);
+    await page.goto(BASE + "/pricing", { waitUntil: "networkidle" });
+    const human = page.getByRole("link", { name: "Talk to our team" }).first();
+    const before = await human.getAttribute("href");
+    check("A8 before any question, 'Talk to our team' goes to production-team", /interest=production-team/.test(before ?? ""), before);
+    const input = page.getByLabel("Message Omnikom").first();
+    await input.fill("How much does one cold caller cost?");
+    await input.press("Enter");
+    const priced = await page
+      .locator("[aria-label='Omnikom Advisor']")
+      .getByText(/\$1,299/)
+      .first()
+      .waitFor({ timeout: 30000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    check("A8 the price answer arrives", priced);
+    const after = await human.getAttribute("href");
+    check("A8 after a cold-calling question, 'Talk to our team' goes to cold-calling", /interest=cold-calling/.test(after ?? ""), after);
+    await input.fill("let's get started");
+    await input.press("Enter");
+    // the Advisor's own link: /pricing also has a page button with the same name (src/routes/pricing.tsx)
+    const go = page.locator("section[aria-label='Omnikom Advisor']").getByRole("link", { name: /Request my team plan/ }).first();
+    const shown = await go.waitFor({ timeout: 15000 }).then(
+      () => true,
+      () => false,
+    );
+    const goHref = shown ? await go.getAttribute("href") : null;
+    check("A8 the go-ahead link goes to /get-started?interest=cold-calling", /interest=cold-calling/.test(goHref ?? ""), goHref);
+    check("A8 no page errors", errs.length === 0, errs.join(" ; "));
+    await page.close();
+  }
+
   // A7. what the site keeps in the browser and which outside hosts it loads: the Cookie Notice and Privacy Policy
   // state exactly this (src/routes/cookies.tsx), so a change to either must change both.
   {

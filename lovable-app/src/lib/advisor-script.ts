@@ -94,7 +94,13 @@ function priceReply() {
   );
 }
 
-export function getScriptedReply(input: string, progress: AssistantProgress): AssistantReply {
+/** `known`: the service the Advisor already knows from the conversation, so an idle "talk to someone" link follows it
+ * (head CP4); production-team only when none is known. */
+export function getScriptedReply(
+  input: string,
+  progress: AssistantProgress,
+  known?: string,
+): AssistantReply {
   const text = input.trim().slice(0, 300);
   const normalized = text.toLowerCase();
   const answers = progress.answers ?? {};
@@ -105,7 +111,7 @@ export function getScriptedReply(input: string, progress: AssistantProgress): As
       ["Ask another question"],
       noFlow,
       true,
-      handoffFor(progress.flow === "idle" ? "production-team" : interestOf(progress.flow), answers),
+      handoffFor(progress.flow === "idle" ? (known ?? "production-team") : interestOf(progress.flow), answers),
     );
   }
 
@@ -119,7 +125,7 @@ export function getScriptedReply(input: string, progress: AssistantProgress): As
       ["Ask another question"],
       noFlow,
       true,
-      handoffFor(progress.flow === "idle" ? "production-team" : interestOf(progress.flow), answers),
+      handoffFor(progress.flow === "idle" ? (known ?? "production-team") : interestOf(progress.flow), answers),
     );
   }
 
@@ -250,7 +256,7 @@ export function getScriptedReply(input: string, progress: AssistantProgress): As
   );
 }
 
-function interestOf(flow: AssistantFlow) {
+export function interestOf(flow: AssistantFlow) {
   return flow === "cold-calling"
     ? "cold-calling"
     : flow === "production-team"
