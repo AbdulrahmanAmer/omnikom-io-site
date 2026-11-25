@@ -4,15 +4,10 @@ import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { solutions } from "@/lib/site-services";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 export const Route = createFileRoute("/solutions")({
-  head: () => ({
-    meta: createPageMeta(
-      "Real Estate Cold Calling, ISA & Production Support | Omnikom",
-      "Explore Omnikom's managed cold calling, ISA follow-up, marketing, and transaction support for real estate teams.",
-    ),
-  }),
+  head: () => pageHead("/solutions"),
   component: SolutionsPage,
 });
 

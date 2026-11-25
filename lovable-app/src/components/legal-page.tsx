@@ -52,7 +52,13 @@ export function LegalPage({
           </aside>
           <div className="legal-cta">
             <h2>Questions About This Page?</h2>
-            <p>Tell us what you need through the Get Started form and our team will follow up.</p>
+            <p>
+              Tell us what you need through the Get Started form, or email{" "}
+              <a className="underline underline-offset-2" href="mailto:hello@omnikom.io">
+                hello@omnikom.io
+              </a>
+              , and our team will follow up.
+            </p>
             <Button asChild>
               <Link to="/get-started" search={{ interest: undefined }}>
                 Get Started <ArrowRight aria-hidden="true" />

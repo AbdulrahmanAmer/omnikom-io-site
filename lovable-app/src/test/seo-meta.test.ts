@@ -1,0 +1,230 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { companyFaqGroups } from "@/lib/site-faqs";
+
+// Every route file except __root, loaded as a module so a new route without SEO data fails here.
+const modules = import.meta.glob("../routes/*.tsx", { eager: true }) as Record<
+  string,
+  { Route?: { options: { head?: () => HeadResult } } }
+>;
+
+interface HeadResult {
+  meta: Record<string, unknown>[];
+  links: { rel: string; href: string }[];
+}
+
+const APP = resolve(__dirname, "../..");
+const read = (p: string) => readFileSync(resolve(APP, p), "utf8");
+
+const pages = Object.entries(modules)
+  .filter(([file]) => !file.endsWith("__root.tsx"))
+  .map(([file, mod]) => {
+    const route = mod.Route;
+    if (!route?.options.head) throw new Error(file + " has no head()");
+    const head = route.options.head();
+    // route.id is only set once a router has registered the route, so the path comes from the file name.
+    const name = file.replace(/^.*\//, "").replace(/\.tsx$/, "");
+    return { file, path: name === "index" ? "/" : "/" + name, head };
+  });
+
+const metaOf = (head: HeadResult, key: string) =>
+  head.meta.find((m) => m["name"] === key || m["property"] === key) as
+    Record<string, string> | undefined;
+const titleOf = (head: HeadResult) =>
+  (head.meta.find((m) => "title" in m)?.["title"] ?? "") as string;
+const graphOf = (head: HeadResult) => {
+  const scripts = head.meta.filter((m) => "script:ld+json" in m);
+  expect(scripts).toHaveLength(1);
+  // Same round trip the router does: it serializes this object into the script element.
+  const parsed = JSON.parse(JSON.stringify(scripts[0]!["script:ld+json"])) as {
+    "@context": string;
+    "@graph": Record<string, unknown>[];
+  };
+  expect(parsed["@context"]).toBe("https://schema.org");
+  return parsed["@graph"];
+};
+const typesOf = (head: HeadResult) => graphOf(head).map((n) => n["@type"]);
+
+describe("page head: title, description, canonical, social tags", () => {
+  it("covers all ten pages", () => {
+    expect(pages.map((p) => p.path).sort()).toEqual(
+      [
+        "/",
+        "/about",
+        "/cookies",
+        "/faq",
+        "/get-started",
+        "/how-it-works",
+        "/pricing",
+        "/privacy",
+        "/solutions",
+        "/terms",
+      ].sort(),
+    );
+  });
+
+  it("has a unique title of at most 60 characters ending in the brand", () => {
+    const titles = pages.map((p) => titleOf(p.head));
+    for (const t of titles) {
+      expect(t.length).toBeGreaterThan(0);
+      expect(t.length).toBeLessThanOrEqual(60);
+      expect(t.endsWith("| Omnikom")).toBe(true);
+    }
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it("has a unique description of at most 155 characters", () => {
+    const descriptions = pages.map((p) => metaOf(p.head, "description")?.["content"] ?? "");
+    for (const d of descriptions) {
+      expect(d.length).toBeGreaterThan(40);
+      expect(d.length).toBeLessThanOrEqual(155);
+    }
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
+  it("has one canonical on omnikom.io, no trailing slash except the home page, equal to og:url", () => {
+    const canon = new Set<string>();
+    for (const p of pages) {
+      const links = p.head.links.filter((l) => l.rel === "canonical");
+      expect(links, p.path).toHaveLength(1);
+      const href = links[0]!.href;
+      expect(href).toBe(p.path === "/" ? "https://omnikom.io/" : "https://omnikom.io" + p.path);
+      expect(metaOf(p.head, "og:url")?.["content"]).toBe(href);
+      canon.add(href);
+    }
+    expect(canon.size).toBe(pages.length);
+  });
+
+  it("repeats title and description in Open Graph and Twitter tags", () => {
+    for (const p of pages) {
+      expect(metaOf(p.head, "og:title")?.["content"]).toBe(titleOf(p.head));
+      expect(metaOf(p.head, "twitter:title")?.["content"]).toBe(titleOf(p.head));
+      expect(metaOf(p.head, "og:description")?.["content"]).toBe(
+        metaOf(p.head, "description")?.["content"],
+      );
+      expect(metaOf(p.head, "twitter:description")?.["content"]).toBe(
+        metaOf(p.head, "description")?.["content"],
+      );
+    }
+  });
+
+  it("gives og:image only where an absolute image URL exists (home), and a matching twitter card", () => {
+    for (const p of pages) {
+      const image = metaOf(p.head, "og:image")?.["content"];
+      if (p.path === "/") {
+        expect(image).toMatch(/^https:\/\/omnikom\.io\/__l5e\/assets-v1\//);
+        expect(metaOf(p.head, "twitter:card")?.["content"]).toBe("summary_large_image");
+      } else {
+        expect(image, p.path).toBeUndefined();
+        expect(metaOf(p.head, "twitter:card")?.["content"], p.path).toBe("summary");
+      }
+    }
+  });
+});
+
+describe("JSON-LD", () => {
+  it("parses on every page with Organization (email) and WebSite", () => {
+    for (const p of pages) {
+      const graph = graphOf(p.head);
+      const org = graph.find((n) => n["@type"] === "Organization");
+      expect(org?.["email"], p.path).toBe("hello@omnikom.io");
+      expect(org?.["url"]).toBe("https://omnikom.io/");
+      expect(org).not.toHaveProperty("sameAs");
+      expect(typesOf(p.head)).toContain("WebSite");
+      const webPage = graph.find((n) => n["@type"] === "WebPage");
+      expect(webPage?.["url"], p.path).toBe(p.head.links[0]!.href);
+      expect(webPage?.["@id"]).toBe(p.head.links[0]!.href + "#webpage");
+    }
+  });
+
+  it("has BreadcrumbList on subpages only", () => {
+    for (const p of pages) {
+      const has = typesOf(p.head).includes("BreadcrumbList");
+      expect(has, p.path).toBe(p.path !== "/");
+    }
+  });
+
+  it("has FAQPage on /faq only, built from exactly the visible FAQs", () => {
+    for (const p of pages)
+      expect(typesOf(p.head).includes("FAQPage"), p.path).toBe(p.path === "/faq");
+    const faq = pages.find((p) => p.path === "/faq")!;
+    const node = graphOf(faq.head).find((n) => n["@type"] === "FAQPage") as {
+      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+    };
+    const visible = companyFaqGroups.flatMap((g) => g.items);
+    expect(node.mainEntity.map((q) => q.name)).toEqual(visible.map((f) => f.question));
+    expect(node.mainEntity.map((q) => q.acceptedAnswer.text)).toEqual(visible.map((f) => f.answer));
+  });
+
+  it("has the four services on /solutions and the 1,299 USD offer on /pricing only", () => {
+    const solutions = pages.find((p) => p.path === "/solutions")!;
+    expect(graphOf(solutions.head).filter((n) => n["@type"] === "Service")).toHaveLength(4);
+    for (const p of pages) {
+      const offers = JSON.stringify(graphOf(p.head)).includes('"Offer"');
+      expect(offers, p.path).toBe(p.path === "/pricing");
+    }
+    const pricing = pages.find((p) => p.path === "/pricing")!;
+    expect(JSON.stringify(graphOf(pricing.head))).toContain('"price":1299');
+  });
+});
+
+describe("crawl and AI files", () => {
+  const canonicals = pages.map((p) => p.head.links[0]!.href);
+
+  it("lists every page in sitemap.xml and nothing else", () => {
+    const locs = [...read("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect([...locs].sort()).toEqual([...canonicals].sort());
+  });
+
+  it("allows the search and AI crawlers and names the sitemap", () => {
+    const robots = read("public/robots.txt");
+    for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "OAI-SearchBot"])
+      expect(robots).toMatch(new RegExp("User-agent: " + bot + "\\nAllow: /\\n"));
+    expect(robots).toContain("Sitemap: https://omnikom.io/sitemap.xml");
+    expect(robots).not.toMatch(/Disallow:\s*\//);
+  });
+
+  it("serves llms.txt (llmstxt.org shape) and llms-full.txt linking every page", () => {
+    const llms = read("public/llms.txt");
+    expect(llms.startsWith("# Omnikom\n")).toBe(true);
+    expect(llms).toMatch(/\n> /);
+    for (const c of canonicals) expect(llms).toContain("](" + c + ")");
+    const full = read("public/llms-full.txt");
+    for (const g of companyFaqGroups) for (const f of g.items) expect(full).toContain(f.question);
+  });
+
+  it("adds noindex for the preview hosts in the headers assemble.mjs appends, not for omnikom.io", () => {
+    const asm = read("deploy/assemble.mjs");
+    expect(asm).toContain("https://omnikom-relaunch.pages.dev/*\\n  X-Robots-Tag: noindex");
+    expect(asm).toContain("https://:branch.omnikom-relaunch.pages.dev/*\\n  X-Robots-Tag: noindex");
+    expect(asm).not.toMatch(/https:\/\/omnikom\.io\/\*/);
+  });
+
+  it("keeps the go-live redirects one hop, never to the home page, only to real routes", () => {
+    const paths = new Set(pages.map((p) => p.path));
+    const rules = read("deploy/_redirects.golive")
+      .split("\n")
+      .filter((l) => l && !l.startsWith("#"))
+      .map((l) => l.split(/\s+/));
+    expect(rules.length).toBeGreaterThan(30);
+    const sources = rules.map((r) => r[0]!);
+    for (const [from, to, status] of rules) {
+      expect(status).toBe("301");
+      expect(to).not.toBe("/");
+      expect(paths.has(to!), from + " -> " + to).toBe(true);
+      expect(sources, to).not.toContain(to);
+    }
+    expect(new Set(sources).size).toBe(sources.length);
+  });
+});
+
+describe("contact email", () => {
+  it("is shown in the footer and the legal pages", () => {
+    expect(read("src/components/site-shell.tsx")).toContain("mailto:hello@omnikom.io");
+    expect(read("src/components/legal-page.tsx")).toContain("mailto:hello@omnikom.io");
+    expect(read("src/routes/get-started.tsx")).toContain("mailto:hello@omnikom.io");
+    expect(read("src/routes/privacy.tsx")).toContain("hello@omnikom.io");
+  });
+});

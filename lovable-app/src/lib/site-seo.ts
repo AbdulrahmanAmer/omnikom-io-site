@@ -1,0 +1,267 @@
+import { companyFaqGroups } from "@/lib/site-faqs";
+import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
+import { solutions } from "@/lib/site-services";
+import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
+import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
+
+/**
+ * Search and AI-crawler metadata for every page (one source for title, description, canonical, social tags, JSON-LD).
+ * URL convention: no trailing slash. Cloudflare Pages serves the prerendered about.html at /about, so /about is the
+ * canonical form; only the home page is "/". Keep src/test/seo-meta.test.ts and public/sitemap.xml in step with this list.
+ */
+export const SITE_URL = "https://omnikom.io";
+export const CONTACT_EMAIL = "hello@omnikom.io";
+const BRAND = "Omnikom";
+
+export interface PageSeo {
+  path: string;
+  title: string;
+  description: string;
+  /** Breadcrumb label; the home page has none. */
+  crumb?: string;
+}
+
+/** Titles <= 60 characters, descriptions <= 155, main search term first, brand last. Evidence: doc/decisions/b-headline-proposals.md. */
+export const PAGES: Record<string, PageSeo> = {
+  "/": {
+    path: "/",
+    title: "Dedicated Real Estate Cold Callers From $1,299/Mo | Omnikom",
+    description:
+      "Hire a dedicated real estate cold caller from $1,299 a month, or build a managed team with ISA follow-up, marketing, and transaction support.",
+  },
+  "/solutions": {
+    path: "/solutions",
+    title: "Real Estate Cold Calling, ISA & Marketing Services | Omnikom",
+    description:
+      "Managed real estate cold calling, ISA lead follow-up, marketing, and transaction coordination, run beside your CRM and your team.",
+    crumb: "Solutions",
+  },
+  "/how-it-works": {
+    path: "/how-it-works",
+    title: "How Managed Real Estate Production Teams Work | Omnikom",
+    description:
+      "See how Omnikom learns your workflow, sets responsibilities and scope, connects your CRM, and manages the work with you in five steps.",
+    crumb: "How It Works",
+  },
+  "/pricing": {
+    path: "/pricing",
+    title: "Real Estate Cold Calling Pricing: $1,299/Caller | Omnikom",
+    description:
+      "A dedicated real estate cold caller starts at $1,299 a month. Managed Production Teams are priced from a proposal built around your roles and markets.",
+    crumb: "Pricing",
+  },
+  "/about": {
+    path: "/about",
+    title: "About Our Managed Real Estate Production Teams | Omnikom",
+    description:
+      "Omnikom runs prospecting, lead follow-up, marketing, and transaction support for real estate teams, with management and quality oversight.",
+    crumb: "About",
+  },
+  "/faq": {
+    path: "/faq",
+    title: "Real Estate Cold Calling & ISA Support FAQ | Omnikom",
+    description:
+      "Answers about managed cold calling, ISA follow-up, marketing, transaction support, pricing, and how Omnikom works with your team and CRM.",
+    crumb: "FAQ",
+  },
+  "/get-started": {
+    path: "/get-started",
+    title: "Hire a Real Estate Cold Caller or Production Team | Omnikom",
+    description:
+      "Tell Omnikom whether you need a dedicated caller or a coordinated production team, and we will help you map out the right starting point.",
+    crumb: "Get Started",
+  },
+  "/privacy": {
+    path: "/privacy",
+    title: "Privacy Policy | Omnikom",
+    description:
+      "How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have.",
+    crumb: "Privacy Policy",
+  },
+  "/terms": {
+    path: "/terms",
+    title: "Terms of Use | Omnikom",
+    description:
+      "The terms that cover your use of omnikom.io, the Get Started form and Omnikom Advisor.",
+    crumb: "Terms",
+  },
+  "/cookies": {
+    path: "/cookies",
+    title: "Cookie Notice | Omnikom",
+    description:
+      "What Omnikom's website keeps in your browser, which outside services it loads, and the choices you have.",
+    crumb: "Cookie Notice",
+  },
+};
+
+export function canonicalUrl(path: string): string {
+  return path === "/" ? SITE_URL + "/" : SITE_URL + path;
+}
+
+const ORG_ID = SITE_URL + "/#organization";
+const SITE_ID = SITE_URL + "/#website";
+
+type Node = Record<string, unknown>;
+
+function organization(): Node {
+  // No sameAs: the CEO docs state no social or directory profile, so none is claimed.
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: BRAND,
+    url: SITE_URL + "/",
+    logo: SITE_URL + lightLogo.url,
+    email: CONTACT_EMAIL,
+    areaServed: { "@type": "Country", name: "United States" },
+    description:
+      "Omnikom provides fully managed real estate production support: cold calling, ISA follow-up, marketing, and transaction coordination.",
+  };
+}
+
+function website(): Node {
+  return {
+    "@type": "WebSite",
+    "@id": SITE_ID,
+    url: SITE_URL + "/",
+    name: BRAND,
+    inLanguage: "en-US",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+function serviceNodes(): Node[] {
+  return solutions.map((s) => ({
+    "@type": "Service",
+    "@id": SITE_URL + "/solutions#" + s.id,
+    name: s.name,
+    description: s.summary,
+    url: SITE_URL + "/solutions#" + s.id,
+    serviceType: s.name,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "United States" },
+  }));
+}
+
+function faqNode(): Node {
+  return {
+    "@type": "FAQPage",
+    "@id": SITE_URL + "/faq#faqpage",
+    url: SITE_URL + "/faq",
+    mainEntity: companyFaqGroups.flatMap((g) =>
+      g.items.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    ),
+  };
+}
+
+/** The $1,299 price (claims register C-15, APPROVED) as shown on /pricing: "From $1,299 / month for one dedicated caller". */
+function pricingNode(): Node {
+  return {
+    "@type": "Service",
+    "@id": SITE_URL + "/pricing#dedicated-cold-calling",
+    name: "Dedicated Cold Calling",
+    serviceType: "Real estate cold calling",
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "United States" },
+    offers: {
+      "@type": "Offer",
+      url: SITE_URL + "/pricing",
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        priceCurrency: "USD",
+        price: CALLER_MONTHLY_PRICE_USD,
+        unitText: "month per dedicated caller",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "dedicated caller" },
+        billingDuration: "P1M",
+      },
+      description:
+        "From " +
+        CALLER_MONTHLY_PRICE_USD.toLocaleString("en-US") +
+        " USD per month for one dedicated caller.",
+    },
+  };
+}
+
+function webPage(page: PageSeo): Node {
+  const url = canonicalUrl(page.path);
+  return {
+    "@type": "WebPage",
+    "@id": url + "#webpage",
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": SITE_ID },
+    about: { "@id": ORG_ID },
+    ...(page.path === "/" ? {} : { breadcrumb: { "@id": url + "#breadcrumb" } }),
+  };
+}
+
+function breadcrumb(page: PageSeo): Node {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": canonicalUrl(page.path) + "#breadcrumb",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: page.crumb ?? page.title,
+        item: canonicalUrl(page.path),
+      },
+    ],
+  };
+}
+
+/** The JSON-LD @graph of one page. */
+export function pageGraph(path: string): Node[] {
+  const page = PAGES[path];
+  if (!page) throw new Error("no SEO entry for " + path);
+  const nodes: Node[] = [organization(), website(), webPage(page)];
+  if (path === "/solutions") nodes.push(...serviceNodes());
+  if (path === "/faq") nodes.push(faqNode());
+  if (path === "/pricing") nodes.push(pricingNode());
+  if (path !== "/") nodes.push(breadcrumb(page));
+  return nodes;
+}
+
+/** The JSON-LD document of one page. TanStack Router renders a "script:ld+json" meta entry as a script in the head and escapes it. */
+export function jsonLd(path: string) {
+  return { "@context": "https://schema.org", "@graph": pageGraph(path) };
+}
+
+/** The head() content of a page: title, description, canonical, Open Graph, Twitter card, JSON-LD. */
+export function pageHead(path: string) {
+  const page = PAGES[path];
+  if (!page) throw new Error("no SEO entry for " + path);
+  const url = canonicalUrl(path);
+  // Only the home page has an image we can use (its hero photo, a design-sample placeholder: replace before go-live).
+  const image = path === "/" ? SITE_URL + neighborhood.url : null;
+  return {
+    meta: [
+      { title: page.title },
+      { name: "description", content: page.description },
+      { property: "og:title", content: page.title },
+      { property: "og:description", content: page.description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:site_name", content: BRAND },
+      { property: "og:locale", content: "en_US" },
+      { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+      { name: "twitter:title", content: page.title },
+      { name: "twitter:description", content: page.description },
+      { "script:ld+json": jsonLd(path) },
+      ...(image
+        ? [
+            { property: "og:image", content: image },
+            { name: "twitter:image", content: image },
+          ]
+        : []),
+    ],
+    links: [{ rel: "canonical", href: url }],
+  };
+}

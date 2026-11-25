@@ -4,7 +4,7 @@ import { ArrowRight, Check, ClipboardList, Headset, Megaphone, PhoneCall } from 
 import { Button } from "@/components/ui/button";
 import { AssistantCard } from "@/components/assistant-card";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
 import ckLogo from "@/assets/logo-ck-capital.png.asset.json";
 import compassLogo from "@/assets/logo-compass.png.asset.json";
@@ -65,14 +65,7 @@ const services = [
 ];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [...createPageMeta(
-      "Fully Managed Real Estate Production Teams | Omnikom",
-      "Omnikom builds and manages real estate cold calling, ISA follow-up, marketing, and transaction support teams. Keep producing while we run the work behind the deal.",
-    ),
-    { property: "og:image", content: neighborhood.url },
-    { name: "twitter:image", content: neighborhood.url }],
-  }),
+  head: () => pageHead("/"),
   component: HomePage,
 });
 

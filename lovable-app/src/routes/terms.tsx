@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage, type LegalSection } from "@/components/legal-page";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 // Adapted from the relaunch site's drafted terms to this site's services. A draft for the owner and a lawyer to review.
 const sections: LegalSection[] = [
@@ -69,12 +69,7 @@ const sections: LegalSection[] = [
 ];
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: createPageMeta(
-      "Terms | Omnikom",
-      "The terms that cover your use of omnikom.io, the Get Started form and Omnikom Advisor.",
-    ),
-  }),
+  head: () => pageHead("/terms"),
   component: () => (
     <LegalPage
       eyebrow="Legal"

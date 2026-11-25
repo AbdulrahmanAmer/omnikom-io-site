@@ -1,0 +1,30 @@
+# Omnikom
+
+> Omnikom provides fully managed real estate production support in the United States: cold calling and seller prospecting, ISA follow-up, marketing, and transaction coordination. Start with one function or connect them in a managed Production Team around your existing CRM.
+
+Dedicated cold calling starts at $1,299 per month for one dedicated caller. Managed Production Teams are priced from a proposal built around your roles, markets and workflow. Contact: hello@omnikom.io.
+
+## Pages
+
+- [Omnikom home](https://omnikom.io/): Hire a dedicated real estate cold caller from $1,299 a month, or build a managed team with ISA follow-up, marketing, and transaction support.
+- [Solutions](https://omnikom.io/solutions): Managed real estate cold calling, ISA lead follow-up, marketing, and transaction coordination, run beside your CRM and your team.
+- [How It Works](https://omnikom.io/how-it-works): See how Omnikom learns your workflow, sets responsibilities and scope, connects your CRM, and manages the work with you in five steps.
+- [Pricing](https://omnikom.io/pricing): A dedicated real estate cold caller starts at $1,299 a month. Managed Production Teams are priced from a proposal built around your roles and markets.
+- [About](https://omnikom.io/about): Omnikom runs prospecting, lead follow-up, marketing, and transaction support for real estate teams, with management and quality oversight.
+- [FAQ](https://omnikom.io/faq): Answers about managed cold calling, ISA follow-up, marketing, transaction support, pricing, and how Omnikom works with your team and CRM.
+- [Get Started](https://omnikom.io/get-started): Tell Omnikom whether you need a dedicated caller or a coordinated production team, and we will help you map out the right starting point.
+
+## Services
+
+- [Cold Calling & Seller Prospecting](https://omnikom.io/solutions#cold-calling): Dedicated, real estate-trained callers start seller conversations in your markets and hand useful next steps to your team.
+- [ISA & Lead Conversion](https://omnikom.io/solutions#isa): ISAs respond to inquiries, reactivate past leads, qualify interest, and coordinate appointments, with notes kept in your CRM.
+- [Real Estate Marketing](https://omnikom.io/solutions#marketing): Marketing specialists turn your listings and market expertise into consistent, approved campaigns using your brand and tools.
+- [Transaction Coordination](https://omnikom.io/solutions#transaction-support): Broker-supervised administration keeps active files organized, on schedule, and moving toward close.
+
+## Optional
+
+- [Privacy Policy](https://omnikom.io/privacy): How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have.
+- [Terms](https://omnikom.io/terms): The terms that cover your use of omnikom.io, the Get Started form and Omnikom Advisor.
+- [Cookie Notice](https://omnikom.io/cookies): What Omnikom's website keeps in your browser, which outside services it loads, and the choices you have.
+
+Full text of the site's pages: https://omnikom.io/llms-full.txt

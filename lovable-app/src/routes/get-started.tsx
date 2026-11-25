@@ -4,18 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { AssistantCard } from "@/components/assistant-card";
 import { GetStartedForm } from "@/components/get-started-form";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 export const Route = createFileRoute("/get-started")({
   validateSearch: (search: Record<string, unknown>) => ({
     interest: typeof search["interest"] === "string" ? search["interest"] : undefined,
   }),
-  head: () => ({
-    meta: createPageMeta(
-      "Build Your Real Estate Production Team | Omnikom",
-      "Tell Omnikom whether you need a dedicated caller or a coordinated real estate Production Team, and we'll help you map out the right starting point.",
-    ),
-  }),
+  head: () => pageHead("/get-started"),
   component: GetStartedPage,
 });
 
@@ -46,6 +41,13 @@ function GetStartedPage() {
               <p>
                 We'll review your market, goals and desired calling capacity, then contact you to
                 discuss the campaign scope, onboarding, and commercial terms before activation.
+              </p>
+              <p>
+                Prefer email? Write to{" "}
+                <a className="underline underline-offset-2" href="mailto:hello@omnikom.io">
+                  hello@omnikom.io
+                </a>
+                .
               </p>
             </div>
             <div className="aside-assistant-heading">

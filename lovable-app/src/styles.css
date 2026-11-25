@@ -845,6 +845,7 @@ html {
 }
 
 .section-heading h2,
+.section-heading h1,
 .production-copy h2,
 .calling-layout h2,
 .audience-layout h2,
@@ -1334,6 +1335,13 @@ html {
 .faq-list [data-radix-accordion-content] {
   color: var(--color-muted-foreground);
   line-height: 1.65;
+}
+
+/* FAQ answers stay in the page HTML (forceMount) so search engines read them; closed ones take no space and are hidden from readers. */
+.faq-list [data-radix-accordion-content][data-state="closed"] {
+  height: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 0.2s;
 }
 
 .faq-closing {
@@ -2144,6 +2152,7 @@ html {
   }
 
   .section-heading h2,
+  .section-heading h1,
   .production-copy h2,
   .calling-layout h2,
   .audience-layout h2,

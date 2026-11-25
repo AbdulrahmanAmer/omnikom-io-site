@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 const steps = [
   {
@@ -29,12 +29,7 @@ const steps = [
 ];
 
 export const Route = createFileRoute("/how-it-works")({
-  head: () => ({
-    meta: createPageMeta(
-      "How Omnikom Managed Real Estate Teams Work",
-      "See how Omnikom learns your workflow, designs the right support mix, and manages real estate production operations around your team.",
-    ),
-  }),
+  head: () => pageHead("/how-it-works"),
   component: HowItWorksPage,
 });
 

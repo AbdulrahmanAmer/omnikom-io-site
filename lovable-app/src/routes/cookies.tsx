@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage, type LegalSection } from "@/components/legal-page";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 // DRAFT for the owner and a lawyer (site-legal skill, 2026-11-25). Every statement about what the site stores or loads
 // is checked by deploy/e2e-form.mjs step A7 (cookies, browser storage, outside hosts); change both together.
@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     heading: "What the Website Keeps in Your Browser",
     body: [
       "Campaign tags. If you arrive through a link with campaign tags (such as utm_source), the site keeps them so your request shows how you found us.",
-      "Omnikom Advisor answers. If you answer the Advisor's guided questions, your answers are kept so they can fill in the Get Started form for you.",
+      "Omnikom Advisor answers. When you continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) are kept in this browser tab so they can fill in the form for you.",
       "Scroll positions. The site remembers how far down each page you were, so the Back button takes you to the same place.",
       "All three are kept in your browser tab's session storage, not in cookies, and are cleared when you close the tab.",
     ],
@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
     body: [
       "Google Fonts. The site's typefaces load from Google's servers, so Google receives your network address, the page address and your browser's standard details. Google says its Fonts service does not set cookies.",
       "Cloudflare. Cloudflare hosts the website and runs the spam check on the Get Started form, which loads once you start filling in the form. To tell people from automated traffic, Cloudflare may set strictly necessary cookies, as described in its Cookie Policy and its Turnstile Privacy Addendum.",
-      "Omnikom Advisor. Questions you type go through our own server to the AI service that writes the answer. Your browser does not load anything from that service.",
+      "Omnikom Advisor. The Advisor answers inside your browser. It loads nothing from outside services, and what you type is not sent anywhere.",
     ],
   },
   {
@@ -48,12 +48,7 @@ const sections: LegalSection[] = [
 ];
 
 export const Route = createFileRoute("/cookies")({
-  head: () => ({
-    meta: createPageMeta(
-      "Cookie Notice | Omnikom",
-      "What Omnikom's website keeps in your browser, which outside services it loads, and the choices you have.",
-    ),
-  }),
+  head: () => pageHead("/cookies"),
   component: () => (
     <LegalPage
       eyebrow="Legal"

@@ -9,7 +9,11 @@ import {
   ConversationContent,
   ConversationScrollButton,
 } from "@/components/ai-elements/conversation";
-import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
+import {
+  AdvisorMessage as Message,
+  AdvisorMessageContent as MessageContent,
+  AdvisorReply,
+} from "@/components/advisor-reply";
 import {
   PromptInput,
   PromptInputTextarea,
@@ -25,6 +29,7 @@ import {
   type AssistantProgress,
 } from "@/lib/advisor-script";
 import { enquiryChoices, isSiteQuestion, shouldUseEnquiryScript } from "@/lib/helper-routing";
+import type { AdvisorState, Engine } from "@/lib/advisor-engine";
 import logo from "@/assets/omnikom-logo-light.png.asset.json";
 
 const opening: UIMessage = {
@@ -52,6 +57,23 @@ const transport = new DefaultChatTransport({
 });
 const defaultHandoff: AdvisorHandoff = { interest: "production-team" };
 
+/** Typed questions are answered in the browser by the Advisor engine. Flip to true to let questions the engine cannot answer go to the old server helper. */
+const SERVER_FALLBACK = false;
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+/** A short, length-based pause so the reply reads like someone typing it. */
+const typingDelay = (text: string) => Math.min(900, 350 + text.length * 4);
+
+let enginePromise: Promise<{ engine: Engine; initialState: () => AdvisorState }> | undefined;
+/** The engine is its own chunk: it loads on the first Advisor open or question, not with the page. */
+function loadEngine() {
+  enginePromise ??= import("@/lib/advisor-engine").then((mod) => ({
+    engine: mod.getEngine(),
+    initialState: mod.initialState,
+  }));
+  return enginePromise;
+}
+
 export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero" }) {
   const isHero = variant === "hero";
   const [isDesktop, setIsDesktop] = useState(false);
@@ -62,6 +84,8 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   const [progress, setProgress] = useState<AssistantProgress>({ flow: "idle", step: 0 });
   const [enquiryMode, setEnquiryMode] = useState(false);
   const [handoff, setHandoff] = useState<AdvisorHandoff | undefined>();
+  const [typing, setTyping] = useState(false);
+  const engineState = useRef<AdvisorState | undefined>(undefined);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastDraft = useRef("");
   const { messages, setMessages, sendMessage, status, stop, clearError } = useChat({
@@ -72,7 +96,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
       setDraft(lastDraft.current);
     },
   });
-  const busy = status === "submitted" || status === "streaming";
+  const busy = typing || status === "submitted" || status === "streaming";
   const panelOpen = isHero || isDesktop || isExpanded;
   const hasConversation = messages.length > 1;
 
@@ -83,6 +107,9 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+  useEffect(() => {
+    if (panelOpen) void loadEngine();
+  }, [panelOpen]);
   useEffect(() => {
     if (panelOpen && !busy) inputRef.current?.focus({ preventScroll: true });
   }, [panelOpen, busy]);
@@ -95,9 +122,44 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
       { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: reply.text }] },
     ]);
     setEnquiryMode(true);
+    void loadEngine().then(({ engine, initialState }) => {
+      engineState.current = engine.observe(engineState.current ?? initialState(), text);
+    });
     setProgress(reply.progress);
     setQuickReplies(reply.quickReplies);
     setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
+  }
+
+  async function answerWithEngine(text: string) {
+    setTyping(true);
+    setQuickReplies([]);
+    setHandoff(undefined);
+    try {
+      const { engine, initialState } = await loadEngine();
+      const { state, reply } = engine.respond(engineState.current ?? initialState(), text);
+      if (SERVER_FALLBACK && reply.band === "fallback") {
+        setTyping(false);
+        await sendMessage({ text });
+        return;
+      }
+      engineState.current = state;
+      setMessages((current) => [
+        ...current,
+        { id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text }] },
+      ]);
+      await wait(typingDelay(reply.text));
+      setMessages((current) => [
+        ...current,
+        { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: reply.text }] },
+      ]);
+      setQuickReplies(reply.choices);
+      setHandoff(reply.showContactLink ? (reply.handoff ?? defaultHandoff) : undefined);
+    } catch {
+      setErrorMessage(unavailable);
+      setDraft(text);
+    } finally {
+      setTyping(false);
+    }
   }
 
   async function submit(value: string) {
@@ -113,9 +175,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     ) {
       appendScript(text);
     } else {
-      setQuickReplies([]);
-      setHandoff(undefined);
-      await sendMessage({ text });
+      await answerWithEngine(text);
     }
     inputRef.current?.focus({ preventScroll: true });
   }
@@ -138,6 +198,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   }
 
   function startOver() {
+    engineState.current = undefined;
     setMessages([opening]);
     clearError();
     setErrorMessage("");
@@ -212,13 +273,13 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                       >
                         {message.parts.map((part, index) =>
                           part.type === "text" ? (
-                            <MessageResponse key={index}>{part.text}</MessageResponse>
+                            <AdvisorReply key={index} text={part.text} />
                           ) : null,
                         )}
                       </MessageContent>
                     </Message>
                   ))}
-                {status === "submitted" && <Shimmer>One moment…</Shimmer>}
+                {(typing || status === "submitted") && <Shimmer>One moment…</Shimmer>}
                 {handoff && (
                   <Button asChild variant="outline" size="sm">
                     <Link

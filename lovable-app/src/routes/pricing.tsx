@@ -12,15 +12,10 @@ import { AssistantCard } from "@/components/assistant-card";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pricingFaqs } from "@/lib/site-faqs";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: createPageMeta(
-      "Real Estate Calling & Managed Production Team Pricing | Omnikom",
-      "Compare dedicated real estate cold calling with a managed Production Team scoped around your roles, markets, and workflow.",
-    ),
-  }),
+  head: () => pageHead("/pricing"),
   component: PricingPage,
 });
 

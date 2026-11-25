@@ -1,0 +1,93 @@
+# GO-LIVE redirects for omnikom.io -> version B (Lovable build). NOT ACTIVE: the main session copies this to <out>/public/_redirects at go-live.
+# Source of the decisions: migration/redirect-map.md (DRAFT, owner has not signed) and migration/_redirects.draft. This file re-points each decided
+# target to the nearest page that exists in B (B has: / /solutions /how-it-works /pricing /about /faq /get-started /privacy /terms /cookies).
+# URL convention in B: no trailing slash (Cloudflare Pages serves about.html at /about). 301, one hop, exact paths, no wildcards, nothing goes to "/".
+# Both the no-slash and the slash form of each old URL are listed (as in the draft). Pages limits: 2,000 static rules; this file has 38.
+#
+# Re-pointed because B has no such page (owner to confirm; each is UNSURE in the map or a weaker match than the map's own target):
+#   /cold-calling/, /real-estate-investors/, /brokerages-teams/  -> /solutions   (B has no audience or flagship page; /solutions is the nearest)
+#   /contact/ (the map's lead-form URL)                          -> /get-started (B's lead form lives at /get-started)
+#
+# KEEP rows (same path in B, no rule needed): /about /how-it-works /privacy /terms /cookies  (Pages sends /about/ to /about itself; UNPROVEN until seen on a deploy)
+# UNDECIDED (the map says keep at the same path, but B has no page there; they answer 404 until the owner decides):
+#   /case-studies  (map: keep, noindex until proof exists; B has no case-studies page)
+#   /compliance    (map: keep, text by counsel; B has no compliance page)
+#   /contact       (map: keep; proposed rule below sends /contact and /contact/ to /get-started: delete those two lines if the owner wants a real /contact page)
+#
+# 410 GONE rows (33 + 2 extra) are NOT rules: _redirects cannot answer 410. They answer 404 until a Pages Function answers 410:
+#   /ai-automation
+#   /alternatives/ai-answering-services
+#   /industries
+#   /industries/automotive
+#   /industries/b2b
+#   /industries/commercial-services
+#   /industries/dental
+#   /industries/education
+#   /industries/financial-services
+#   /industries/hvac
+#   /industries/legal
+#   /industries/med-spa
+#   /industries/roofing
+#   /industries/solar
+#   /industries/staffing
+#   /partnerships
+#   /reactivation/automotive-equity-mining
+#   /reactivation/dental-hygiene
+#   /reactivation/hvac-database
+#   /reactivation/med-spa-leads
+#   /reactivation/solar-aged-leads
+#   /revenue-infrastructure
+#   /revenue-lanes/enterprise
+#   /revenue-lanes/expansion
+#   /revenue-lanes/multi-market
+#   /revenue-lanes/reactivation
+#   /revenue-lanes/validation
+#   /revenue-lanes/white-label
+#   /speed-to-lead
+#   /vs/ai-answering-service-vs-outbound-engine
+#   /vs/in-house-bdc-vs-outsourced-bdc
+#   /vs/lead-gen-agency-vs-owned-outbound
+#   /vs/outsourced-sdr-vs-in-house
+#   /industries/insurance
+#   /alternatives/shared-lead-marketplaces
+
+/contact /get-started 301
+/contact/ /get-started 301
+/pricing-explained /pricing 301
+/pricing-explained/ /pricing 301
+/consultation /get-started 301
+/consultation/ /get-started 301
+/why-omnikom /about 301
+/why-omnikom/ /about 301
+/industries/real-estate /solutions 301
+/industries/real-estate/ /solutions 301
+/realestaterell /solutions 301
+/realestaterell/ /solutions 301
+/vs/in-house-isa-vs-outsourced /solutions 301
+/vs/in-house-isa-vs-outsourced/ /solutions 301
+/alternatives/cold-calling-agencies /solutions 301
+/alternatives/cold-calling-agencies/ /solutions 301
+/alternatives/outbound-call-centers /solutions 301
+/alternatives/outbound-call-centers/ /solutions 301
+/alternatives/va-staffing-agencies /solutions 301
+/alternatives/va-staffing-agencies/ /solutions 301
+/vs/call-center-vs-virtual-assistant /solutions 301
+/vs/call-center-vs-virtual-assistant/ /solutions 301
+/technology /solutions 301
+/technology/ /solutions 301
+/data-infrastructure /solutions 301
+/data-infrastructure/ /solutions 301
+/outbound-operations /how-it-works 301
+/outbound-operations/ /how-it-works 301
+/qualification-routing /how-it-works 301
+/qualification-routing/ /how-it-works 301
+/reporting-optimization /how-it-works 301
+/reporting-optimization/ /how-it-works 301
+/platform /how-it-works 301
+/platform/ /how-it-works 301
+/revenue-lanes /how-it-works 301
+/revenue-lanes/ /how-it-works 301
+/revenue-lanes/growth /pricing 301
+/revenue-lanes/growth/ /pricing 301
+/riserealestatesolutions /solutions 301
+/riserealestatesolutions/ /solutions 301

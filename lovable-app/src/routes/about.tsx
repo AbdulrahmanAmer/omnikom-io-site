@@ -3,7 +3,7 @@ import { ArrowRight, Check, Handshake, Settings2, UsersRound } from "lucide-reac
 
 import { Button } from "@/components/ui/button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 const approach = [
   {
@@ -29,12 +29,7 @@ const approach = [
 ];
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: createPageMeta(
-      "About Omnikom | Managed Real Estate Production Teams",
-      "Learn about Omnikom's people-first approach to managed prospecting, follow-up, marketing, and transaction support for real estate teams.",
-    ),
-  }),
+  head: () => pageHead("/about"),
   component: AboutPage,
 });
 

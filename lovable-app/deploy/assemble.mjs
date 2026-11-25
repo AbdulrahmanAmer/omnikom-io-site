@@ -88,7 +88,7 @@ try {
   if (!now.includes("X-Content-Type-Options"))
     appendFileSync(
       headers,
-      "\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/__variants/*\n  X-Robots-Tag: noindex\n",
+      "\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/__variants/*\n  X-Robots-Tag: noindex\nhttps://omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:branch.omnikom-relaunch.pages.dev/*\n  X-Robots-Tag: noindex\n",
     );
   code = 0;
 } catch (e) {

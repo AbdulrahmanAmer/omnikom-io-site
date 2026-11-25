@@ -5,15 +5,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { companyFaqGroups } from "@/lib/site-faqs";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: createPageMeta(
-      "FAQ | Omnikom Real Estate Production Teams",
-      "Answers about Omnikom's managed cold calling, ISA follow-up, marketing, transaction support, pricing, and how we work with your team and CRM.",
-    ),
-  }),
+  head: () => pageHead("/faq"),
   component: FaqPage,
 });
 
@@ -25,7 +20,11 @@ function FaqPage() {
           <div className="site-container faq-layout">
             {groupIndex === 0 ? (
               <div>
-                <SectionHeading eyebrow="Frequently asked questions" title="Questions? Answered." />
+                <SectionHeading
+                  eyebrow="Frequently asked questions"
+                  title="Questions? Answered."
+                  level={1}
+                />
                 <p className="section-intro">{group.title}</p>
               </div>
             ) : (
@@ -35,7 +34,7 @@ function FaqPage() {
               {group.items.map((faq, index) => (
                 <AccordionItem value={`${group.id}-${index}`} key={faq.question}>
                   <AccordionTrigger>{faq.question}</AccordionTrigger>
-                  <AccordionContent>{faq.answer}</AccordionContent>
+                  <AccordionContent forceMount>{faq.answer}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

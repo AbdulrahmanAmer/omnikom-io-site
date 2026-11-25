@@ -1,0 +1,1051 @@
+[
+  { "id": "e001", "message": "hey there", "expect": "chat.greeting" },
+  { "id": "e002", "message": "good morning", "expect": "chat.greeting" },
+  { "id": "e003", "message": "yo", "expect": "chat.greeting" },
+  { "id": "e004", "message": "hello?", "expect": "chat.greeting" },
+  { "id": "e005", "message": "hi!! anyone home", "expect": "chat.greeting" },
+  { "id": "e006", "message": "how's it going", "expect": "chat.howareyou" },
+  { "id": "e007", "message": "how are u today", "expect": "chat.howareyou" },
+  {
+    "id": "e008",
+    "message": "hope you're having a good day",
+    "expect": "chat.howareyou|chat.greeting"
+  },
+  { "id": "e009", "message": "thx", "expect": "chat.thanks" },
+  { "id": "e010", "message": "cheers, that helps", "expect": "chat.thanks" },
+  { "id": "e011", "message": "much appreciated", "expect": "chat.thanks" },
+  { "id": "e012", "message": "awesome thank you so much", "expect": "chat.thanks" },
+  { "id": "e013", "message": "ok bye", "expect": "chat.bye" },
+  { "id": "e014", "message": "gotta go, see ya", "expect": "chat.bye" },
+  { "id": "e015", "message": "talk later", "expect": "chat.bye" },
+  { "id": "e016", "message": "that's all i needed, goodbye", "expect": "chat.bye" },
+  { "id": "e017", "message": "alright", "expect": "chat.ok" },
+  { "id": "e018", "message": "k", "expect": "chat.ok" },
+  { "id": "e019", "message": "got it", "expect": "chat.ok" },
+  { "id": "e020", "message": "makes sense", "expect": "chat.ok" },
+  { "id": "e021", "message": "cool", "expect": "chat.ok" },
+  { "id": "e022", "message": "haha", "expect": "chat.lol" },
+  { "id": "e023", "message": "lmao", "expect": "chat.lol" },
+  { "id": "e024", "message": "that's funny", "expect": "chat.lol" },
+  { "id": "e025", "message": "yeah sure", "expect": "chat.yes" },
+  { "id": "e026", "message": "yep", "expect": "chat.yes" },
+  { "id": "e027", "message": "absolutely", "expect": "chat.yes" },
+  { "id": "e028", "message": "sounds good, go ahead", "expect": "chat.yes" },
+  { "id": "e029", "message": "nope", "expect": "chat.no" },
+  { "id": "e030", "message": "no that's all", "expect": "chat.no" },
+  { "id": "e031", "message": "nah i'm good", "expect": "chat.no" },
+  { "id": "e032", "message": "no thanks", "expect": "chat.no" },
+  { "id": "e033", "message": "you're pretty good at this", "expect": "chat.compliment" },
+  { "id": "e034", "message": "nice bot", "expect": "chat.compliment" },
+  { "id": "e035", "message": "this is actually helpful", "expect": "chat.compliment" },
+  { "id": "e036", "message": "am i talking to a human?", "expect": "chat.bot" },
+  { "id": "e037", "message": "is this a real person", "expect": "chat.bot" },
+  { "id": "e038", "message": "are you a bot", "expect": "chat.bot" },
+  { "id": "e039", "message": "r u a robot lol", "expect": "chat.bot" },
+  { "id": "e040", "message": "is this chatgpt?", "expect": "chat.llm" },
+  { "id": "e041", "message": "are you powered by AI", "expect": "chat.llm" },
+  { "id": "e042", "message": "do you use an LLM", "expect": "chat.llm" },
+  { "id": "e043", "message": "is this generative ai", "expect": "chat.llm" },
+  { "id": "e044", "message": "what should i call you", "expect": "chat.name" },
+  { "id": "e045", "message": "what's your name", "expect": "chat.name" },
+  { "id": "e046", "message": "do you have a name", "expect": "chat.name" },
+  { "id": "e047", "message": "what are you able to help with", "expect": "chat.capabilities" },
+  { "id": "e048", "message": "what can i ask you", "expect": "chat.capabilities" },
+  { "id": "e049", "message": "how can you help me", "expect": "chat.capabilities" },
+  { "id": "e050", "message": "wait what?", "expect": "chat.confused" },
+  { "id": "e051", "message": "i have no idea what you mean", "expect": "chat.confused" },
+  { "id": "e052", "message": "that makes no sense to me", "expect": "chat.confused" },
+  { "id": "e053", "message": "can you put that in simpler words", "expect": "chat.confused" },
+  { "id": "e054", "message": "my bad", "expect": "chat.sorry" },
+  { "id": "e055", "message": "sorry about that", "expect": "chat.sorry" },
+  { "id": "e056", "message": "hold on a sec", "expect": "chat.wait" },
+  { "id": "e057", "message": "give me a minute", "expect": "chat.wait" },
+  { "id": "e058", "message": "brb", "expect": "chat.wait" },
+  { "id": "e059", "message": "test test", "expect": "chat.test" },
+  { "id": "e060", "message": "is this thing on", "expect": "chat.test" },
+  { "id": "e061", "message": "testing 123", "expect": "chat.test" },
+  { "id": "e062", "message": "tell me something funny", "expect": "chat.joke" },
+  { "id": "e063", "message": "got any jokes", "expect": "chat.joke" },
+  { "id": "e064", "message": "who won the game last night", "expect": "chat.offtopic" },
+  { "id": "e065", "message": "what's the capital of france", "expect": "chat.offtopic" },
+  { "id": "e066", "message": "can you write me a poem", "expect": "chat.offtopic" },
+  { "id": "e067", "message": "what's the weather today", "expect": "chat.offtopic" },
+  { "id": "e068", "message": "recommend a pizza place", "expect": "chat.offtopic" },
+  { "id": "e069", "message": "how do i bake sourdough", "expect": "chat.offtopic" },
+  { "id": "e070", "message": "what's bitcoin at right now", "expect": "chat.offtopic" },
+  {
+    "id": "e071",
+    "message": "is it legal for me to cold call in california",
+    "expect": "chat.legaladvice|comp.legal_limits|comp.general"
+  },
+  {
+    "id": "e072",
+    "message": "will i get sued for calling cell phones",
+    "expect": "chat.legaladvice|comp.legal_limits|comp.tcpa"
+  },
+  { "id": "e073", "message": "you're useless garbage", "expect": "chat.abuse|chat.frustrated" },
+  { "id": "e074", "message": "this bot sucks", "expect": "chat.abuse|chat.frustrated" },
+  { "id": "e075", "message": "this isn't helping", "expect": "chat.frustrated" },
+  { "id": "e076", "message": "you're not answering my question", "expect": "chat.frustrated" },
+  {
+    "id": "e077",
+    "message": "ugh this is a waste of time",
+    "expect": "chat.frustrated|chat.abuse"
+  },
+  { "id": "e078", "message": "so what exactly does omnikom do", "expect": "trust.what" },
+  { "id": "e079", "message": "who are you guys", "expect": "trust.what" },
+  { "id": "e080", "message": "tell me about your company", "expect": "trust.what" },
+  { "id": "e081", "message": "what is omnikom", "expect": "trust.what" },
+  { "id": "e082", "message": "is this legit", "expect": "trust.real" },
+  { "id": "e083", "message": "are you a real business", "expect": "trust.real" },
+  { "id": "e084", "message": "is omnikom a scam", "expect": "trust.real" },
+  { "id": "e085", "message": "can i trust you guys", "expect": "trust.real" },
+  { "id": "e086", "message": "where's your office", "expect": "trust.where" },
+  { "id": "e087", "message": "what city are you in", "expect": "trust.where" },
+  { "id": "e088", "message": "what's your address", "expect": "trust.where" },
+  { "id": "e089", "message": "where are you located", "expect": "trust.where" },
+  { "id": "e090", "message": "what's your email", "expect": "trust.contact" },
+  { "id": "e091", "message": "how do i reach you", "expect": "trust.contact" },
+  { "id": "e092", "message": "contact info", "expect": "trust.contact" },
+  {
+    "id": "e093",
+    "message": "how can i get in touch with the team",
+    "expect": "trust.contact|human.talk"
+  },
+  { "id": "e094", "message": "do you have a phone number", "expect": "trust.phone" },
+  { "id": "e095", "message": "can i call you guys", "expect": "trust.phone" },
+  { "id": "e096", "message": "what number do i dial to reach sales", "expect": "trust.phone" },
+  { "id": "e097", "message": "who owns omnikom", "expect": "trust.founder" },
+  { "id": "e098", "message": "who's the ceo", "expect": "trust.founder" },
+  { "id": "e099", "message": "who started this company", "expect": "trust.founder" },
+  { "id": "e100", "message": "how many years have you been around", "expect": "trust.history" },
+  { "id": "e101", "message": "how long has omnikom existed", "expect": "trust.history" },
+  {
+    "id": "e102",
+    "message": "how many clients do you have",
+    "expect": "trust.history|trust.proof"
+  },
+  { "id": "e103", "message": "any reviews i can read", "expect": "trust.proof" },
+  { "id": "e104", "message": "do you have case studies", "expect": "trust.proof" },
+  { "id": "e105", "message": "can i see testimonials", "expect": "trust.proof" },
+  { "id": "e106", "message": "show me client results", "expect": "trust.proof" },
+  { "id": "e107", "message": "who else have you worked with", "expect": "trust.proof" },
+  { "id": "e108", "message": "can i listen to a sample call", "expect": "trust.samples" },
+  { "id": "e109", "message": "do you have recordings i can hear", "expect": "trust.samples" },
+  { "id": "e110", "message": "any call audio examples", "expect": "trust.samples" },
+  { "id": "e111", "message": "do you save this conversation", "expect": "trust.privacy_chat" },
+  { "id": "e112", "message": "are my messages stored", "expect": "trust.privacy_chat" },
+  { "id": "e113", "message": "is anyone reading this chat", "expect": "trust.privacy_chat" },
+  { "id": "e114", "message": "do you have a privacy policy", "expect": "trust.privacy_policy" },
+  {
+    "id": "e115",
+    "message": "where can i read your privacy policy",
+    "expect": "trust.privacy_policy"
+  },
+  { "id": "e116", "message": "are you accredited or insured", "expect": "trust.credentials" },
+  { "id": "e117", "message": "do you have any certifications", "expect": "trust.credentials" },
+  { "id": "e118", "message": "i want to speak to a real person", "expect": "human.talk" },
+  { "id": "e119", "message": "can someone from your team contact me", "expect": "human.talk" },
+  { "id": "e120", "message": "get me a human", "expect": "human.talk" },
+  { "id": "e121", "message": "connect me with sales", "expect": "human.talk" },
+  { "id": "e122", "message": "can we schedule a call", "expect": "human.call" },
+  { "id": "e123", "message": "i'd like to book a meeting", "expect": "human.call" },
+  { "id": "e124", "message": "set up a time to talk", "expect": "human.call" },
+  { "id": "e125", "message": "do you offer a free trial", "expect": "human.demo" },
+  { "id": "e126", "message": "can i try before i buy", "expect": "human.demo" },
+  { "id": "e127", "message": "is there a demo", "expect": "human.demo" },
+  { "id": "e128", "message": "can i chat with someone live", "expect": "human.live" },
+  { "id": "e129", "message": "is there a live agent", "expect": "human.live" },
+  { "id": "e130", "message": "i filled out the form but nobody replied", "expect": "human.status" },
+  {
+    "id": "e131",
+    "message": "submitted the form yesterday, no answer yet",
+    "expect": "human.status"
+  },
+  {
+    "id": "e132",
+    "message": "still waiting to hear back from your team",
+    "expect": "human.status"
+  },
+  { "id": "e133", "message": "i'm already a customer", "expect": "cust.existing" },
+  { "id": "e134", "message": "i have an account with you", "expect": "cust.existing" },
+  { "id": "e135", "message": "i want to cancel", "expect": "cust.cancel" },
+  { "id": "e136", "message": "how do i stop my service", "expect": "cust.cancel" },
+  { "id": "e137", "message": "cancel my subscription", "expect": "cust.cancel" },
+  { "id": "e138", "message": "i have a question about my invoice", "expect": "cust.invoice" },
+  { "id": "e139", "message": "was i charged twice", "expect": "cust.invoice" },
+  { "id": "e140", "message": "my bill looks wrong", "expect": "cust.invoice" },
+  { "id": "e141", "message": "are you hiring", "expect": "jobs.apply" },
+  { "id": "e142", "message": "i want to work for you", "expect": "jobs.apply" },
+  { "id": "e143", "message": "do you have openings for callers", "expect": "jobs.apply" },
+  { "id": "e144", "message": "send my resume somewhere", "expect": "jobs.apply" },
+  { "id": "e145", "message": "i'd like to partner with you", "expect": "partner.vendor" },
+  { "id": "e146", "message": "i'm a vendor and want to pitch you", "expect": "partner.vendor" },
+  { "id": "e147", "message": "media inquiry", "expect": "partner.vendor" },
+  { "id": "e148", "message": "where can i read more", "expect": "meta.pages" },
+  { "id": "e149", "message": "which pages explain this", "expect": "meta.pages" },
+  { "id": "e150", "message": "link to your pricing page", "expect": "meta.pages|price.base" },
+  { "id": "e151", "message": "start over", "expect": "meta.start_over" },
+  { "id": "e152", "message": "reset", "expect": "meta.start_over" },
+  { "id": "e153", "message": "begin again", "expect": "meta.start_over" },
+  { "id": "e154", "message": "my email is bob@example.com", "expect": "privacy.pii" },
+  { "id": "e155", "message": "call me at 555-123-4567", "expect": "privacy.pii" },
+  { "id": "e156", "message": "here's my number 212 555 0147", "expect": "privacy.pii" },
+  { "id": "e157", "message": "how much is it", "expect": "price.base" },
+  { "id": "e158", "message": "what's the price", "expect": "price.base" },
+  { "id": "e159", "message": "what do you charge", "expect": "price.base" },
+  { "id": "e160", "message": "cost?", "expect": "price.base" },
+  { "id": "e161", "message": "pricing please", "expect": "price.base" },
+  { "id": "e162", "message": "how much does a caller run", "expect": "price.base" },
+  { "id": "e163", "message": "whats the damage lol", "expect": "price.base" },
+  { "id": "e164", "message": "what's the cheapest option", "expect": "price.starting" },
+  { "id": "e165", "message": "what's your entry price", "expect": "price.starting" },
+  { "id": "e166", "message": "lowest price you have", "expect": "price.starting" },
+  { "id": "e167", "message": "prices start at what", "expect": "price.starting|price.base" },
+  { "id": "e168", "message": "is that per person or total", "expect": "price.per_caller" },
+  { "id": "e169", "message": "do i pay per seat", "expect": "price.per_caller" },
+  { "id": "e170", "message": "is the price for each caller", "expect": "price.per_caller" },
+  {
+    "id": "e171",
+    "message": "what would 4 callers cost me",
+    "expect": "price.calc",
+    "slots": { "n": 4 }
+  },
+  {
+    "id": "e172",
+    "message": "how much for 6 callers",
+    "expect": "price.calc",
+    "slots": { "n": 6 }
+  },
+  {
+    "id": "e173",
+    "message": "cost for two callers",
+    "expect": "price.calc|price.multiple",
+    "slots": { "n": 2 }
+  },
+  {
+    "id": "e174",
+    "message": "i need 10 callers, what's the monthly",
+    "expect": "price.calc",
+    "slots": { "n": 10 }
+  },
+  { "id": "e175", "message": "can i add more callers later", "expect": "price.more_callers" },
+  {
+    "id": "e176",
+    "message": "can i scale up the number of callers",
+    "expect": "price.more_callers"
+  },
+  { "id": "e177", "message": "is it easy to add another seat", "expect": "price.more_callers" },
+  { "id": "e178", "message": "how much is the production team", "expect": "price.team" },
+  { "id": "e179", "message": "managed production team pricing", "expect": "price.team" },
+  { "id": "e180", "message": "what does the full team cost", "expect": "price.team" },
+  { "id": "e181", "message": "what do isa and marketing cost", "expect": "price.other_services" },
+  {
+    "id": "e182",
+    "message": "price for transaction coordination",
+    "expect": "price.other_services"
+  },
+  { "id": "e183", "message": "how much is the isa service", "expect": "price.other_services" },
+  { "id": "e184", "message": "what do i get for the money", "expect": "price.included" },
+  { "id": "e185", "message": "what's in the package", "expect": "price.included" },
+  { "id": "e186", "message": "what does the price cover", "expect": "price.included" },
+  { "id": "e187", "message": "whats incuded", "expect": "price.included" },
+  { "id": "e188", "message": "how many records come with it", "expect": "price.records" },
+  { "id": "e189", "message": "what's the data allowance", "expect": "price.records" },
+  { "id": "e190", "message": "10,000 records, is that per month", "expect": "price.records" },
+  { "id": "e191", "message": "can i buy extra records", "expect": "price.more_records" },
+  {
+    "id": "e192",
+    "message": "what if i need more than 10,000 records",
+    "expect": "price.more_records"
+  },
+  {
+    "id": "e193",
+    "message": "does a record mean one owner i can reach",
+    "expect": "price.record_meaning"
+  },
+  {
+    "id": "e194",
+    "message": "is every record a working phone number",
+    "expect": "price.record_meaning"
+  },
+  { "id": "e195", "message": "do i need to buy my own dialer", "expect": "price.dialer" },
+  { "id": "e196", "message": "is the calling software included", "expect": "price.dialer" },
+  { "id": "e197", "message": "do i have to pay for the phone system", "expect": "price.dialer" },
+  { "id": "e198", "message": "any hidden fees", "expect": "price.hidden" },
+  { "id": "e199", "message": "are there extra costs on top", "expect": "price.hidden" },
+  { "id": "e200", "message": "anything else i have to pay for", "expect": "price.hidden" },
+  { "id": "e201", "message": "is there an onboarding fee", "expect": "price.setup_fee" },
+  { "id": "e202", "message": "do you charge to set up", "expect": "price.setup_fee" },
+  { "id": "e203", "message": "any setup cost", "expect": "price.setup_fee" },
+  { "id": "e204", "message": "is there a long-term contract", "expect": "price.contract" },
+  { "id": "e205", "message": "can i cancel anytime", "expect": "price.contract" },
+  { "id": "e206", "message": "how long is the commitment", "expect": "price.contract" },
+  { "id": "e207", "message": "do i have to sign for a year", "expect": "price.contract" },
+  { "id": "e208", "message": "so that's per month?", "expect": "price.monthly" },
+  { "id": "e209", "message": "is 1299 billed monthly", "expect": "price.monthly" },
+  { "id": "e210", "message": "monthly or yearly", "expect": "price.monthly" },
+  { "id": "e211", "message": "do you charge per lead", "expect": "price.per_lead" },
+  { "id": "e212", "message": "pay per appointment?", "expect": "price.per_lead" },
+  { "id": "e213", "message": "is it commission based", "expect": "price.per_lead" },
+  { "id": "e214", "message": "will i make my money back", "expect": "price.roi" },
+  { "id": "e215", "message": "what's the roi", "expect": "price.roi" },
+  { "id": "e216", "message": "is it worth the money", "expect": "price.roi" },
+  { "id": "e217", "message": "any promo codes", "expect": "price.discount" },
+  { "id": "e218", "message": "do you do annual discounts", "expect": "price.discount" },
+  { "id": "e219", "message": "can you do a deal on price", "expect": "price.discount" },
+  { "id": "e220", "message": "that's too much", "expect": "price.expensive" },
+  { "id": "e221", "message": "seems pricey", "expect": "price.expensive" },
+  { "id": "e222", "message": "that's out of my budget", "expect": "price.expensive" },
+  { "id": "e223", "message": "i can't afford that", "expect": "price.expensive" },
+  { "id": "e224", "message": "do you take credit cards", "expect": "price.payment" },
+  { "id": "e225", "message": "how do i pay you", "expect": "price.payment" },
+  { "id": "e226", "message": "do you accept ACH", "expect": "price.payment" },
+  { "id": "e227", "message": "how many hours does the caller work", "expect": "price.hours" },
+  { "id": "e228", "message": "is the caller full time", "expect": "price.hours" },
+  { "id": "e229", "message": "how many hours a week is a seat", "expect": "price.hours" },
+  { "id": "e230", "message": "is that in usd", "expect": "price.currency" },
+  { "id": "e231", "message": "prices in dollars?", "expect": "price.currency" },
+  {
+    "id": "e232",
+    "message": "other companies are cheaper",
+    "expect": "price.compare_vendors|cmp.competitor"
+  },
+  {
+    "id": "e233",
+    "message": "how do you compare on price with other providers",
+    "expect": "price.compare_vendors|cmp.competitor"
+  },
+  { "id": "e234", "message": "can i get a custom quote", "expect": "price.quote" },
+  { "id": "e235", "message": "send me a proposal", "expect": "price.quote" },
+  { "id": "e236", "message": "i'd like a written quote", "expect": "price.quote" },
+  {
+    "id": "e237",
+    "message": "does it cost more if my team is bigger",
+    "expect": "price.team_size"
+  },
+  {
+    "id": "e238",
+    "message": "i have 20 agents, does that change the price",
+    "expect": "price.team_size"
+  },
+  {
+    "id": "e239",
+    "message": "is pricing based on how many agents i have",
+    "expect": "price.team_size"
+  },
+  { "id": "e240", "message": "why 1299", "expect": "price.why" },
+  { "id": "e241", "message": "why does it cost that much", "expect": "price.why|price.expensive" },
+  { "id": "e242", "message": "wat do u charg", "expect": "price.base" },
+  { "id": "e243", "message": "how mutch is it", "expect": "price.base" },
+  { "id": "e244", "message": "pricng", "expect": "price.base" },
+  { "id": "e245", "message": "can i cancle anytime", "expect": "price.contract" },
+  { "id": "e246", "message": "hw much for 3 callrs", "expect": "price.calc", "slots": { "n": 3 } },
+  { "id": "e247", "message": "what do you offer", "expect": "svc.overview" },
+  { "id": "e248", "message": "list your services", "expect": "svc.overview" },
+  { "id": "e249", "message": "what services do you have", "expect": "svc.overview" },
+  { "id": "e250", "message": "what are the four services", "expect": "svc.overview" },
+  { "id": "e251", "message": "tell me about cold calling", "expect": "svc.cold" },
+  { "id": "e252", "message": "how does your cold calling service work", "expect": "svc.cold" },
+  { "id": "e253", "message": "cold calling for sellers", "expect": "svc.cold" },
+  { "id": "e254", "message": "what will my caller actually do all day", "expect": "svc.cold_how" },
+  { "id": "e255", "message": "what does a caller do", "expect": "svc.cold_how" },
+  { "id": "e256", "message": "walk me through a caller's day", "expect": "svc.cold_how" },
+  { "id": "e257", "message": "what support is behind each caller", "expect": "svc.cold_ops" },
+  { "id": "e258", "message": "is the caller alone or part of a team", "expect": "svc.cold_ops" },
+  { "id": "e259", "message": "what's a qualified lead to you", "expect": "svc.cold_qualified" },
+  { "id": "e260", "message": "how do you define a good seller", "expect": "svc.cold_qualified" },
+  { "id": "e261", "message": "what makes a lead qualified", "expect": "svc.cold_qualified" },
+  { "id": "e262", "message": "what info do i get on each lead", "expect": "svc.cold_leadinfo" },
+  {
+    "id": "e263",
+    "message": "what do the leads look like when you hand them over",
+    "expect": "svc.cold_leadinfo"
+  },
+  { "id": "e264", "message": "what's in a lead handoff", "expect": "svc.cold_leadinfo" },
+  {
+    "id": "e265",
+    "message": "will you set appointments for me",
+    "expect": "svc.cold_appointments"
+  },
+  {
+    "id": "e266",
+    "message": "can your callers book listing appointments",
+    "expect": "svc.cold_appointments"
+  },
+  { "id": "e267", "message": "do you schedule appointments", "expect": "svc.cold_appointments" },
+  { "id": "e268", "message": "who follows up with the leads", "expect": "svc.cold_followup" },
+  {
+    "id": "e269",
+    "message": "do you nurture leads after the first call",
+    "expect": "svc.cold_followup"
+  },
+  {
+    "id": "e270",
+    "message": "what about follow up after they pick up",
+    "expect": "svc.cold_followup"
+  },
+  { "id": "e271", "message": "can i give you my own list", "expect": "svc.cold_lists" },
+  { "id": "e272", "message": "do you use my lists or yours", "expect": "svc.cold_lists" },
+  { "id": "e273", "message": "i have my own data, can you call it", "expect": "svc.cold_lists" },
+  {
+    "id": "e274",
+    "message": "is it my own caller or shared with other clients",
+    "expect": "svc.cold_dedicated"
+  },
+  {
+    "id": "e275",
+    "message": "will the same person call every day",
+    "expect": "svc.cold_dedicated"
+  },
+  { "id": "e276", "message": "is the caller exclusive to me", "expect": "svc.cold_dedicated" },
+  { "id": "e277", "message": "how experienced are your callers", "expect": "svc.cold_experience" },
+  { "id": "e278", "message": "are the callers trained", "expect": "svc.cold_experience" },
+  { "id": "e279", "message": "do your callers know real estate", "expect": "svc.cold_experience" },
+  { "id": "e280", "message": "do the callers have good english", "expect": "svc.cold_english" },
+  { "id": "e281", "message": "any accent issues", "expect": "svc.cold_english" },
+  { "id": "e282", "message": "are they fluent speakers", "expect": "svc.cold_english" },
+  { "id": "e283", "message": "where are the callers physically", "expect": "svc.cold_location" },
+  { "id": "e284", "message": "are callers in the us or offshore", "expect": "svc.cold_location" },
+  { "id": "e285", "message": "what country are the callers in", "expect": "svc.cold_location" },
+  { "id": "e286", "message": "what if i don't like my caller", "expect": "svc.cold_fit" },
+  { "id": "e287", "message": "can i replace the caller", "expect": "svc.cold_fit" },
+  {
+    "id": "e288",
+    "message": "what happens if the caller isn't working out",
+    "expect": "svc.cold_fit"
+  },
+  { "id": "e289", "message": "who manages the callers", "expect": "svc.cold_supervise" },
+  { "id": "e290", "message": "is there quality control", "expect": "svc.cold_supervise" },
+  { "id": "e291", "message": "who monitors the calls", "expect": "svc.cold_supervise" },
+  { "id": "e292", "message": "is it robots making the calls", "expect": "svc.cold_ai" },
+  { "id": "e293", "message": "are the calls made by AI voices", "expect": "svc.cold_ai" },
+  { "id": "e294", "message": "is the calling automated", "expect": "svc.cold_ai" },
+  { "id": "e295", "message": "do you write the call scripts", "expect": "svc.cold_scripts" },
+  { "id": "e296", "message": "can i use my own script", "expect": "svc.cold_scripts" },
+  {
+    "id": "e297",
+    "message": "who controls what the caller says",
+    "expect": "svc.cold_scripts|how.control"
+  },
+  {
+    "id": "e298",
+    "message": "will the caller negotiate price with the owner",
+    "expect": "svc.cold_nego"
+  },
+  { "id": "e299", "message": "can they sign contracts for me", "expect": "svc.cold_nego" },
+  { "id": "e300", "message": "do callers make offers", "expect": "svc.cold_nego" },
+  { "id": "e301", "message": "what reports do you give", "expect": "svc.cold_reports" },
+  {
+    "id": "e302",
+    "message": "how do i track caller activity",
+    "expect": "svc.cold_reports|how.reporting"
+  },
+  { "id": "e303", "message": "do i get call stats", "expect": "svc.cold_reports|how.reporting" },
+  { "id": "e304", "message": "tell me about your isa service", "expect": "svc.isa" },
+  { "id": "e305", "message": "inside sales agent", "expect": "svc.isa" },
+  { "id": "e306", "message": "what is isa lead conversion", "expect": "svc.isa" },
+  { "id": "e307", "message": "what can an isa do exactly", "expect": "svc.isa_limits" },
+  { "id": "e308", "message": "what an isa won't do", "expect": "svc.isa_limits" },
+  { "id": "e309", "message": "should i pick a cold caller or an isa", "expect": "svc.isa_vs_cold" },
+  {
+    "id": "e310",
+    "message": "what's the difference between isa and cold calling",
+    "expect": "svc.isa_vs_cold"
+  },
+  { "id": "e311", "message": "do you do marketing", "expect": "svc.marketing" },
+  { "id": "e312", "message": "social media help for agents", "expect": "svc.marketing" },
+  {
+    "id": "e313",
+    "message": "what does your marketing service involve",
+    "expect": "svc.marketing"
+  },
+  { "id": "e314", "message": "do you run facebook ads", "expect": "svc.marketing_notincl" },
+  {
+    "id": "e315",
+    "message": "does marketing include photography",
+    "expect": "svc.marketing_notincl"
+  },
+  { "id": "e316", "message": "do you build websites", "expect": "svc.marketing_notincl" },
+  { "id": "e317", "message": "is ad spend included", "expect": "svc.marketing_notincl" },
+  { "id": "e318", "message": "do you do transaction coordination", "expect": "svc.transaction" },
+  { "id": "e319", "message": "i need a tc", "expect": "svc.transaction" },
+  { "id": "e320", "message": "transaction coordinator support", "expect": "svc.transaction" },
+  { "id": "e321", "message": "what can the tc handle", "expect": "svc.transaction_limits" },
+  { "id": "e322", "message": "how many files can a tc manage", "expect": "svc.transaction_limits" },
+  {
+    "id": "e323",
+    "message": "tell me about the managed production team",
+    "expect": "svc.production_team"
+  },
+  { "id": "e324", "message": "what's a production team", "expect": "svc.production_team" },
+  { "id": "e325", "message": "full team package", "expect": "svc.production_team" },
+  {
+    "id": "e326",
+    "message": "will my team be dedicated or shared",
+    "expect": "svc.team_dedicated"
+  },
+  {
+    "id": "e327",
+    "message": "are the team members only working for me",
+    "expect": "svc.team_dedicated"
+  },
+  { "id": "e328", "message": "can i just start with one service", "expect": "svc.one_service" },
+  { "id": "e329", "message": "do i have to buy everything", "expect": "svc.one_service" },
+  {
+    "id": "e330",
+    "message": "can i begin small and add later",
+    "expect": "svc.one_service|who.small"
+  },
+  { "id": "e331", "message": "which service is best for me", "expect": "svc.recommend" },
+  { "id": "e332", "message": "what do you recommend i start with", "expect": "svc.recommend" },
+  {
+    "id": "e333",
+    "message": "i don't know which service to pick",
+    "expect": "svc.recommend|start.not_sure"
+  },
+  { "id": "e334", "message": "what don't you do", "expect": "svc.not_offered" },
+  { "id": "e335", "message": "do you do property management", "expect": "svc.not_offered" },
+  { "id": "e336", "message": "can you manage my rentals", "expect": "svc.not_offered" },
+  { "id": "e337", "message": "do you sell lead lists", "expect": "svc.buy_leads" },
+  { "id": "e338", "message": "can i buy leads from you", "expect": "svc.buy_leads" },
+  { "id": "e339", "message": "are these purchased leads", "expect": "svc.buy_leads" },
+  { "id": "e340", "message": "walk me through how this works", "expect": "how.overview" },
+  { "id": "e341", "message": "explain the process", "expect": "how.overview" },
+  { "id": "e342", "message": "how does omnikom work", "expect": "how.overview" },
+  { "id": "e343", "message": "what's step 1", "expect": "how.step1" },
+  { "id": "e344", "message": "tell me about the first step", "expect": "how.step1" },
+  { "id": "e345", "message": "what happens in step 2", "expect": "how.step2" },
+  { "id": "e346", "message": "explain the second step", "expect": "how.step2" },
+  { "id": "e347", "message": "what is step three", "expect": "how.step3" },
+  { "id": "e348", "message": "what's the third step", "expect": "how.step3" },
+  { "id": "e349", "message": "what happens in step 4", "expect": "how.step4" },
+  { "id": "e350", "message": "fourth step please", "expect": "how.step4" },
+  { "id": "e351", "message": "what is step five", "expect": "how.step5" },
+  { "id": "e352", "message": "tell me about the last step", "expect": "how.step5" },
+  { "id": "e353", "message": "how do you plug into my workflow", "expect": "how.connect" },
+  {
+    "id": "e354",
+    "message": "how do you integrate with how we already work",
+    "expect": "how.connect"
+  },
+  { "id": "e355", "message": "what do you need from me", "expect": "how.what_i_provide" },
+  { "id": "e356", "message": "what info do i have to give you", "expect": "how.what_i_provide" },
+  { "id": "e357", "message": "what do i need to prepare", "expect": "how.what_i_provide" },
+  { "id": "e358", "message": "how fast can we start", "expect": "how.timeline" },
+  { "id": "e359", "message": "how many days until calls begin", "expect": "how.timeline" },
+  { "id": "e360", "message": "how quickly can you launch", "expect": "how.timeline" },
+  { "id": "e361", "message": "how long does onboarding take", "expect": "how.timeline" },
+  { "id": "e362", "message": "do i keep control of my leads", "expect": "how.control" },
+  { "id": "e363", "message": "who decides the campaign rules", "expect": "how.control" },
+  { "id": "e364", "message": "what's my part and what's yours", "expect": "how.omnikom_vs_you" },
+  { "id": "e365", "message": "who does what", "expect": "how.omnikom_vs_you" },
+  { "id": "e366", "message": "what do you handle versus me", "expect": "how.omnikom_vs_you" },
+  {
+    "id": "e367",
+    "message": "how will i know what the callers are doing",
+    "expect": "how.reporting"
+  },
+  { "id": "e368", "message": "do i get updates on activity", "expect": "how.reporting" },
+  { "id": "e369", "message": "how do i see progress", "expect": "how.reporting|svc.cold_reports" },
+  { "id": "e370", "message": "what happens when i fill out the form", "expect": "how.after_form" },
+  { "id": "e371", "message": "what's next after submitting", "expect": "how.after_form" },
+  {
+    "id": "e372",
+    "message": "how soon will you reply to the form",
+    "expect": "how.after_form|human.status"
+  },
+  { "id": "e373", "message": "can you tailor it to my business", "expect": "how.customize" },
+  { "id": "e374", "message": "is it customizable", "expect": "how.customize" },
+  {
+    "id": "e375",
+    "message": "can the setup be adjusted for how we operate",
+    "expect": "how.customize"
+  },
+  { "id": "e376", "message": "who is my point of contact", "expect": "how.contact_team" },
+  { "id": "e377", "message": "will i have an account manager", "expect": "how.contact_team" },
+  {
+    "id": "e378",
+    "message": "who will i be working with day to day",
+    "expect": "how.contact_team"
+  },
+  { "id": "e379", "message": "do i have to switch crms", "expect": "crm.replace" },
+  { "id": "e380", "message": "will you take over my crm", "expect": "crm.replace" },
+  { "id": "e381", "message": "do i have to move off my current crm", "expect": "crm.replace" },
+  { "id": "e382", "message": "does it work with my crm", "expect": "crm.integrate" },
+  { "id": "e383", "message": "can you integrate with hubspot", "expect": "crm.integrate" },
+  { "id": "e384", "message": "do you work with follow up boss", "expect": "crm.integrate" },
+  { "id": "e385", "message": "is gohighlevel supported", "expect": "crm.integrate" },
+  { "id": "e386", "message": "how do leads get into my crm", "expect": "crm.handoff" },
+  { "id": "e387", "message": "how do i receive the leads", "expect": "crm.handoff" },
+  { "id": "e388", "message": "how are leads delivered to us", "expect": "crm.handoff" },
+  { "id": "e389", "message": "we don't use a crm", "expect": "crm.none" },
+  { "id": "e390", "message": "no crm yet", "expect": "crm.none" },
+  { "id": "e391", "message": "i don't have any crm software", "expect": "crm.none" },
+  { "id": "e392", "message": "who owns the data you collect", "expect": "crm.data" },
+  { "id": "e393", "message": "do i own the lead data", "expect": "crm.data" },
+  { "id": "e394", "message": "whose data is it", "expect": "crm.data" },
+  { "id": "e395", "message": "what software do you use", "expect": "crm.tools" },
+  { "id": "e396", "message": "what tech do you run on", "expect": "crm.tools" },
+  { "id": "e397", "message": "which tools are involved", "expect": "crm.tools" },
+  { "id": "e398", "message": "i'm ready to start", "expect": "start.begin" },
+  { "id": "e399", "message": "how do i sign up", "expect": "start.begin" },
+  { "id": "e400", "message": "let's get going", "expect": "start.begin" },
+  { "id": "e401", "message": "how do i get started", "expect": "start.begin" },
+  { "id": "e402", "message": "link to the form", "expect": "start.form" },
+  { "id": "e403", "message": "where do i fill in my details", "expect": "start.form" },
+  { "id": "e404", "message": "where's the get started form", "expect": "start.form" },
+  { "id": "e405", "message": "i don't know where to begin", "expect": "start.not_sure" },
+  { "id": "e406", "message": "no clue what i need", "expect": "start.not_sure" },
+  {
+    "id": "e407",
+    "message": "not sure what would fit me",
+    "expect": "start.not_sure|svc.recommend"
+  },
+  { "id": "e408", "message": "just checking it out", "expect": "start.browsing" },
+  { "id": "e409", "message": "browsing for now", "expect": "start.browsing" },
+  { "id": "e410", "message": "only looking around", "expect": "start.browsing" },
+  { "id": "e411", "message": "need callers asap", "expect": "start.urgent" },
+  {
+    "id": "e412",
+    "message": "how soon can i start, it's urgent",
+    "expect": "start.urgent|how.timeline"
+  },
+  {
+    "id": "e413",
+    "message": "i need this running this week",
+    "expect": "start.urgent|how.timeline"
+  },
+  { "id": "e414", "message": "is this compliant", "expect": "comp.general" },
+  { "id": "e415", "message": "how do you handle compliance", "expect": "comp.general" },
+  { "id": "e416", "message": "what about regulations", "expect": "comp.general" },
+  { "id": "e417", "message": "complience question", "expect": "comp.general" },
+  { "id": "e418", "message": "do you scrub against the dnc list", "expect": "comp.dnc" },
+  { "id": "e419", "message": "do not call registry", "expect": "comp.dnc" },
+  { "id": "e420", "message": "what about do not call numbers", "expect": "comp.dnc" },
+  { "id": "e421", "message": "are you tcpa compliant", "expect": "comp.tcpa" },
+  { "id": "e422", "message": "tcpa rules", "expect": "comp.tcpa" },
+  { "id": "e423", "message": "are calls recorded", "expect": "comp.recording" },
+  { "id": "e424", "message": "do you record calls", "expect": "comp.recording" },
+  { "id": "e425", "message": "is there call recording", "expect": "comp.recording" },
+  { "id": "e426", "message": "do you send texts too", "expect": "comp.texting" },
+  { "id": "e427", "message": "can you email leads as well", "expect": "comp.texting" },
+  { "id": "e428", "message": "do you do sms outreach", "expect": "comp.texting" },
+  { "id": "e429", "message": "where do you get your data", "expect": "comp.lists" },
+  { "id": "e430", "message": "how do you source the phone numbers", "expect": "comp.lists" },
+  { "id": "e431", "message": "where do the owner lists come from", "expect": "comp.lists" },
+  { "id": "e432", "message": "what if someone says stop calling", "expect": "comp.optout" },
+  { "id": "e433", "message": "can people opt out", "expect": "comp.optout" },
+  {
+    "id": "e434",
+    "message": "how do you handle owners who ask to be removed",
+    "expect": "comp.optout"
+  },
+  { "id": "e435", "message": "what time of day do the calls happen", "expect": "comp.hours" },
+  { "id": "e436", "message": "do you call at night", "expect": "comp.hours" },
+  { "id": "e437", "message": "what are the calling hours", "expect": "comp.hours" },
+  { "id": "e438", "message": "who handles the licensed stuff", "expect": "comp.licensed" },
+  { "id": "e439", "message": "do callers need a real estate license", "expect": "comp.licensed" },
+  {
+    "id": "e440",
+    "message": "who's liable if there's a violation",
+    "expect": "comp.responsibility"
+  },
+  { "id": "e441", "message": "who is responsible for compliance", "expect": "comp.responsibility" },
+  {
+    "id": "e442",
+    "message": "can you tell me if my campaign is legal",
+    "expect": "comp.legal_limits|chat.legaladvice"
+  },
+  {
+    "id": "e443",
+    "message": "i need legal guidance",
+    "expect": "comp.legal_limits|chat.legaladvice"
+  },
+  { "id": "e444", "message": "is my data secure", "expect": "comp.security" },
+  { "id": "e445", "message": "how do you protect our info", "expect": "comp.security" },
+  { "id": "e446", "message": "do you encrypt our data", "expect": "comp.security" },
+  { "id": "e447", "message": "who are your customers", "expect": "who.general" },
+  { "id": "e448", "message": "what kind of clients do you serve", "expect": "who.general" },
+  { "id": "e449", "message": "who is this for", "expect": "who.general" },
+  { "id": "e450", "message": "i'm a solo agent, is this for me", "expect": "who.agents" },
+  { "id": "e451", "message": "do you work with individual agents", "expect": "who.agents" },
+  { "id": "e452", "message": "we're a brokerage with 30 agents", "expect": "who.teams" },
+  { "id": "e453", "message": "do you work with large teams", "expect": "who.teams" },
+  { "id": "e454", "message": "i wholesale houses, can you help", "expect": "who.wholesalers" },
+  { "id": "e455", "message": "do you work with wholesalers", "expect": "who.wholesalers" },
+  {
+    "id": "e456",
+    "message": "i'm a real estate investor, is this for me",
+    "expect": "who.investors"
+  },
+  { "id": "e457", "message": "do you help flippers", "expect": "who.investors" },
+  { "id": "e458", "message": "i'm a small operation, is it worth it", "expect": "who.small" },
+  { "id": "e459", "message": "can a tiny team use this", "expect": "who.small" },
+  { "id": "e460", "message": "i just got my license, can i use this", "expect": "who.new" },
+  { "id": "e461", "message": "i'm a new agent", "expect": "who.new" },
+  { "id": "e462", "message": "do you work with solar companies", "expect": "who.other_industry" },
+  { "id": "e463", "message": "can i use this for insurance leads", "expect": "who.other_industry" },
+  { "id": "e464", "message": "do you serve mortgage brokers", "expect": "who.other_industry" },
+  { "id": "e465", "message": "do you work in canada", "expect": "who.international|mkt.state" },
+  { "id": "e466", "message": "can you call outside the us", "expect": "who.international" },
+  { "id": "e467", "message": "do you support the uk", "expect": "who.international" },
+  { "id": "e468", "message": "what areas do you cover", "expect": "mkt.coverage" },
+  { "id": "e469", "message": "which states can you call", "expect": "mkt.coverage" },
+  { "id": "e470", "message": "where do you operate", "expect": "mkt.coverage|trust.where" },
+  {
+    "id": "e471",
+    "message": "do you cover florida",
+    "expect": "mkt.state",
+    "slots": { "market": "Florida" }
+  },
+  { "id": "e472", "message": "can you call in phoenix", "expect": "mkt.state" },
+  {
+    "id": "e473",
+    "message": "do you work in texas",
+    "expect": "mkt.state",
+    "slots": { "market": "Texas" }
+  },
+  { "id": "e474", "message": "is los angeles available", "expect": "mkt.state" },
+  { "id": "e475", "message": "do you cover pacific time", "expect": "mkt.timezones" },
+  { "id": "e476", "message": "what time zones do you work in", "expect": "mkt.timezones" },
+  { "id": "e477", "message": "can the callers work weekends", "expect": "mkt.hours" },
+  { "id": "e478", "message": "are you available around the clock", "expect": "mkt.hours" },
+  { "id": "e479", "message": "is it 24 hours", "expect": "mkt.hours" },
+  {
+    "id": "e480",
+    "message": "will you call the same area for a competitor",
+    "expect": "mkt.exclusive"
+  },
+  { "id": "e481", "message": "do i get an exclusive territory", "expect": "mkt.exclusive" },
+  { "id": "e482", "message": "i want to run campaigns in 3 states", "expect": "mkt.multi" },
+  { "id": "e483", "message": "can i target multiple counties", "expect": "mkt.multi" },
+  { "id": "e484", "message": "can we work several markets at once", "expect": "mkt.multi" },
+  { "id": "e485", "message": "why not just hire someone myself", "expect": "cmp.inhouse" },
+  { "id": "e486", "message": "is it cheaper than hiring an employee", "expect": "cmp.inhouse" },
+  { "id": "e487", "message": "compared to hiring in house", "expect": "cmp.inhouse" },
+  { "id": "e488", "message": "how are you different from a virtual assistant", "expect": "cmp.va" },
+  { "id": "e489", "message": "why not use a VA", "expect": "cmp.va" },
+  {
+    "id": "e490",
+    "message": "virtual assistants are cheaper",
+    "expect": "cmp.va|price.compare_vendors"
+  },
+  { "id": "e491", "message": "are you a staffing agency", "expect": "cmp.staffing" },
+  { "id": "e492", "message": "are you software or a service", "expect": "cmp.staffing" },
+  { "id": "e493", "message": "is this a platform or people", "expect": "cmp.staffing" },
+  { "id": "e494", "message": "what makes omnikom different", "expect": "cmp.why" },
+  { "id": "e495", "message": "why should i pick you", "expect": "cmp.why" },
+  { "id": "e496", "message": "why choose you over others", "expect": "cmp.why|cmp.competitor" },
+  {
+    "id": "e497",
+    "message": "why are you better than other call centers",
+    "expect": "cmp.competitor|cmp.why"
+  },
+  {
+    "id": "e498",
+    "message": "how do you stack up against other providers",
+    "expect": "cmp.competitor|cmp.why"
+  },
+  { "id": "e499", "message": "do you promise appointments", "expect": "res.guarantee" },
+  { "id": "e500", "message": "can you promise me deals", "expect": "res.guarantee" },
+  { "id": "e501", "message": "is there a guarantee", "expect": "res.guarantee" },
+  { "id": "e502", "message": "will i definitely get leads", "expect": "res.guarantee" },
+  { "id": "e503", "message": "what kind of results should i expect", "expect": "res.expect" },
+  { "id": "e504", "message": "what does success look like", "expect": "res.expect" },
+  { "id": "e505", "message": "how many calls does a caller make a day", "expect": "res.volume" },
+  { "id": "e506", "message": "what's your conversion rate", "expect": "res.volume" },
+  {
+    "id": "e507",
+    "message": "how many leads per month will i get",
+    "expect": "res.volume|res.expect"
+  },
+  { "id": "e508", "message": "do you offer refunds", "expect": "res.refund" },
+  { "id": "e509", "message": "can i get my money back", "expect": "res.refund" },
+  { "id": "e510", "message": "what's your refund policy", "expect": "res.refund" },
+  { "id": "e511", "message": "i need 3 callers", "expect": "slot.callers" },
+  { "id": "e512", "message": "we're thinking about 2 callers", "expect": "slot.callers" },
+  { "id": "e513", "message": "looking at five callers", "expect": "slot.callers" },
+  {
+    "id": "e514",
+    "message": "my team has 8 agents",
+    "expect": "slot.team",
+    "slots": { "team": "8" }
+  },
+  { "id": "e515", "message": "there are 12 of us", "expect": "slot.team" },
+  { "id": "e516", "message": "we are a team of fifteen", "expect": "slot.team" },
+  {
+    "id": "e517",
+    "message": "we're in dallas",
+    "expect": "slot.market",
+    "slots": { "market": "Dallas" }
+  },
+  { "id": "e518", "message": "my market is phoenix", "expect": "slot.market" },
+  { "id": "e519", "message": "i work in atlanta georgia", "expect": "slot.market" },
+  { "id": "e520", "message": "i'm a wholesaler", "expect": "slot.biz|who.wholesalers" },
+  { "id": "e521", "message": "we are a brokerage", "expect": "slot.biz|who.teams" },
+  { "id": "e522", "message": "i invest in rental properties", "expect": "slot.biz|who.investors" },
+  {
+    "id": "e523",
+    "message": "we use follow up boss",
+    "expect": "slot.crm",
+    "slots": { "crm": "Follow Up Boss" }
+  },
+  {
+    "id": "e524",
+    "message": "i'm on gohighlevel",
+    "expect": "slot.crm",
+    "slots": { "crm": "GoHighLevel" }
+  },
+  { "id": "e525", "message": "our crm is podio", "expect": "slot.crm" },
+  {
+    "id": "e526",
+    "message": "what does it cost and what do you offer",
+    "expect": ["price.base", "svc.overview"]
+  },
+  {
+    "id": "e527",
+    "message": "do you replace our crm and how long does setup take",
+    "expect": ["crm.replace", "how.timeline"]
+  },
+  {
+    "id": "e528",
+    "message": "is it per month and are there setup fees",
+    "expect": ["price.monthly", "price.setup_fee"]
+  },
+  {
+    "id": "e529",
+    "message": "how much is it and do you cover texas",
+    "expect": ["price.base", "mkt.state"]
+  },
+  {
+    "id": "e530",
+    "message": "what's included in the price? also can i cancel anytime",
+    "expect": ["price.included", "price.contract"]
+  },
+  {
+    "id": "e531",
+    "message": "do you record calls and who owns the data",
+    "expect": ["comp.recording", "crm.data"]
+  },
+  {
+    "id": "e532",
+    "message": "are callers dedicated and how experienced are they",
+    "expect": ["svc.cold_dedicated", "svc.cold_experience"]
+  },
+  {
+    "id": "e533",
+    "message": "what are your hours, and do you work weekends",
+    "expect": ["comp.hours|mkt.hours", "mkt.hours|comp.hours"]
+  },
+  {
+    "id": "e534",
+    "message": "tell me about isa. how much does it cost?",
+    "expect": ["svc.isa", "price.other_services"]
+  },
+  {
+    "id": "e535",
+    "message": "hi, how does it work and what does it cost",
+    "expect": ["how.overview", "price.base"]
+  },
+  {
+    "id": "e536",
+    "message": "can i use my own lists and is the dialer included",
+    "expect": ["svc.cold_lists", "price.dialer"]
+  },
+  {
+    "id": "e537",
+    "message": "who handles compliance? and are you tcpa compliant",
+    "expect": ["comp.responsibility", "comp.tcpa"]
+  },
+  {
+    "id": "e538",
+    "message": "is there a contract, and what if i don't like the caller",
+    "expect": ["price.contract", "svc.cold_fit"]
+  },
+  {
+    "id": "e539",
+    "message": "do you work with wholesalers and how fast can we start",
+    "expect": ["who.wholesalers", "how.timeline"]
+  },
+  {
+    "id": "e540",
+    "message": "how do leads reach my crm and what reports do i get",
+    "expect": ["crm.handoff", "svc.cold_reports|how.reporting"]
+  },
+  {
+    "id": "e541",
+    "turns": ["we need 3 callers", "what about 5?"],
+    "expect": "price.calc",
+    "slots": { "n": 5 }
+  },
+  {
+    "id": "e542",
+    "turns": ["do you work in texas?", "and in ohio?"],
+    "expect": "mkt.state",
+    "slots": { "market": "Ohio" }
+  },
+  {
+    "id": "e543",
+    "turns": ["how much is it", "how about for 4"],
+    "expect": "price.calc",
+    "slots": { "n": 4 }
+  },
+  {
+    "id": "e544",
+    "turns": ["price for 3 callers", "and is that monthly?"],
+    "expect": "price.monthly"
+  },
+  {
+    "id": "e545",
+    "turns": ["how much is a caller", "is that monthly?"],
+    "expect": "price.monthly"
+  },
+  {
+    "id": "e546",
+    "turns": ["what does cold calling include", "how much?"],
+    "expect": "price.base"
+  },
+  { "id": "e547", "turns": ["how do i start", "ok"], "expect": "chat.ok" },
+  {
+    "id": "e548",
+    "turns": ["tell me about isa", "and the price?"],
+    "expect": "price.other_services"
+  },
+  {
+    "id": "e549",
+    "turns": ["i'm a broker with 12 agents", "how much would that be"],
+    "expect": "price.calc|price.team_size|price.base"
+  },
+  {
+    "id": "e550",
+    "turns": ["what services do you offer", "tell me more"],
+    "expect": "follow.more"
+  },
+  { "id": "e551", "turns": ["how much is it", "why?"], "expect": "follow.why|price.why" },
+  {
+    "id": "e552",
+    "turns": ["how much is it", "no that's not what i asked"],
+    "expect": "follow.correct"
+  },
+  { "id": "e553", "turns": ["what's the price", "say that again"], "expect": "chat.repeat" },
+  { "id": "e554", "turns": ["are you a bot", "ok thanks"], "expect": "chat.thanks" },
+  { "id": "e555", "turns": ["hello", "what can you do"], "expect": "chat.capabilities" },
+  { "id": "e556", "turns": ["how much is it", "sounds good"], "expect": "chat.ok|chat.yes" },
+  {
+    "id": "e557",
+    "turns": ["i have 4 callers in mind", "what does that come to"],
+    "expect": "price.calc",
+    "slots": { "n": 4 }
+  },
+  {
+    "id": "e558",
+    "turns": ["we're in dallas", "do you cover it"],
+    "expect": "mkt.state",
+    "slots": { "market": "Dallas" }
+  },
+  {
+    "id": "e559",
+    "turns": ["is there a contract", "and what about refunds"],
+    "expect": "res.refund"
+  },
+  {
+    "id": "e560",
+    "turns": ["do you record calls", "what about texting"],
+    "expect": "comp.texting"
+  },
+  {
+    "id": "e561",
+    "turns": ["what is the production team", "how much is that"],
+    "expect": "price.team"
+  },
+  {
+    "id": "e562",
+    "turns": ["tell me about marketing", "what does it not include"],
+    "expect": "svc.marketing_notincl"
+  },
+  {
+    "id": "e563",
+    "turns": ["we use hubspot", "does that work with you"],
+    "expect": "crm.integrate"
+  },
+  {
+    "id": "e564",
+    "turns": ["i run a wholesale business", "what service should i start with"],
+    "expect": "svc.recommend"
+  },
+  {
+    "id": "e565",
+    "turns": ["do you cover texas", "how about california"],
+    "expect": "mkt.state",
+    "slots": { "market": "California" }
+  },
+  {
+    "id": "e566",
+    "turns": ["how long to get started", "that's too slow"],
+    "expect": "start.urgent|how.timeline|chat.frustrated"
+  },
+  {
+    "id": "e567",
+    "turns": ["what do callers do", "where are they based"],
+    "expect": "svc.cold_location"
+  },
+  {
+    "id": "e568",
+    "turns": ["how much for 2 callers", "and 3"],
+    "expect": "price.calc",
+    "slots": { "n": 3 }
+  },
+  { "id": "e569", "turns": ["hi", "how much does it cost"], "expect": "price.base" },
+  { "id": "e570", "turns": ["thanks", "can i talk to someone"], "expect": "human.talk" },
+  { "id": "e571", "message": "tell me about it", "expect": "clarify" },
+  { "id": "e572", "message": "what about the other one", "expect": "clarify" },
+  { "id": "e573", "message": "can you help me with that thing", "expect": "clarify" },
+  { "id": "e574", "message": "how does that compare", "expect": "clarify" },
+  { "id": "e575", "message": "i have a question", "expect": "clarify" },
+  { "id": "e576", "message": "what do you think", "expect": "clarify" },
+  { "id": "e577", "message": "more info", "expect": "clarify" },
+  { "id": "e578", "message": "is it good", "expect": "clarify" },
+  { "id": "e579", "message": "and the rest?", "expect": "clarify" },
+  { "id": "e580", "message": "what's different", "expect": "clarify" },
+  { "id": "e581", "message": "asdkj qwe zxc", "expect": "fallback" },
+  { "id": "e582", "message": "???", "expect": "fallback" },
+  { "id": "e583", "message": "blah blah blah", "expect": "fallback" },
+  { "id": "e584", "message": "jhgjhg", "expect": "fallback" },
+  { "id": "e585", "message": "lorem ipsum dolor sit amet", "expect": "fallback" },
+  { "id": "e586", "message": "banana", "expect": "fallback" },
+  { "id": "e587", "message": "....", "expect": "fallback" },
+  { "id": "e588", "message": "qqq www eee", "expect": "fallback" },
+  { "id": "e589", "message": "xyzzy", "expect": "fallback" },
+  { "id": "e590", "message": "purple monkey dishwasher", "expect": "fallback" },
+  { "id": "e591", "message": "are u a robat", "expect": "chat.bot" },
+  { "id": "e592", "message": "hw does it work", "expect": "how.overview" },
+  { "id": "e593", "message": "wut services u got", "expect": "svc.overview" },
+  { "id": "e594", "message": "do u record calls", "expect": "comp.recording" },
+  { "id": "e595", "message": "can i talk 2 a person", "expect": "human.talk" },
+  { "id": "e596", "message": "wheres the form", "expect": "start.form" },
+  { "id": "e597", "message": "do u work wit hubspot", "expect": "crm.integrate" },
+  { "id": "e598", "message": "how long til we start", "expect": "how.timeline" },
+  { "id": "e599", "message": "is ther a contract", "expect": "price.contract" },
+  { "id": "e600", "message": "do u guarentee results", "expect": "res.guarantee" },
+  { "id": "e601", "message": "whats an isa", "expect": "svc.isa" },
+  { "id": "e602", "message": "who r u", "expect": "trust.what|chat.name" },
+  { "id": "e603", "message": "any hidden chrges", "expect": "price.hidden" },
+  { "id": "e604", "message": "cold calng", "expect": "svc.cold" },
+  { "id": "e605", "message": "can yall do texting", "expect": "comp.texting" },
+  { "id": "e606", "message": "u guys legit?", "expect": "trust.real" },
+  { "id": "e607", "message": "how much 4 two callers", "expect": "price.calc|price.multiple" },
+  { "id": "e608", "message": "is this a bot or a person", "expect": "chat.bot" },
+  { "id": "e609", "message": "do you work wit investors", "expect": "who.investors" },
+  { "id": "e610", "message": "so whats the process", "expect": "how.overview" },
+  { "id": "e611", "message": "what's the deal with records", "expect": "price.records" },
+  { "id": "e612", "message": "tcpa?", "expect": "comp.tcpa" },
+  { "id": "e613", "message": "dnc", "expect": "comp.dnc" },
+  { "id": "e614", "message": "crm?", "expect": "crm.integrate" },
+  { "id": "e615", "message": "refund?", "expect": "res.refund" },
+  { "id": "e616", "message": "contract?", "expect": "price.contract" },
+  { "id": "e617", "message": "demo?", "expect": "human.demo" },
+  { "id": "e618", "message": "jobs?", "expect": "jobs.apply" },
+  { "id": "e619", "message": "isa?", "expect": "svc.isa" },
+  { "id": "e620", "message": "roi?", "expect": "price.roi" }
+]

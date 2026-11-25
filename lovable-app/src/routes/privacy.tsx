@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage, type LegalSection } from "@/components/legal-page";
-import { createPageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/site-seo";
 
 // Adapted from the relaunch site's drafted policy (doc/claims-register.md C-28..C-42) to what this site collects.
 // A draft for the owner and a lawyer to review; the three details at the end are still to be filled in.
@@ -18,19 +18,19 @@ const sections: LegalSection[] = [
     body: [
       "What you give us. When you use the Get Started form we receive your name, work email, phone number, company or team name, the kind of real estate business you run, the services you are interested in, your markets, and anything you write in the notes box. If you tick the box that lets us call, text and email you, we also keep the exact words you agreed to, their version and the time.",
       "Information sent by your browser. When you submit the form we also receive the page you were on, any campaign tags in the link you came from, your browser type, the referring page, and the time of the request. We also receive your network address, which is used to protect the form from abuse and is not stored with your request.",
-      "Questions to Omnikom Advisor. What you type into the Advisor is sent to our AI service provider to write the answer. We do not save the conversation, so please do not type personal or sensitive details into it.",
+      "Questions to Omnikom Advisor. The Advisor answers inside your browser from the information on this site. What you type is not sent to us or to anyone else and is not saved. If you choose to continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) fill in the form for you, and they reach us only if you send the form.",
     ],
   },
   {
     heading: "How We Use Information",
     body: [
-      "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. We use Advisor questions only to answer them.",
+      "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. Advisor questions stay in your browser and are used only to answer you.",
     ],
   },
   {
     heading: "Who We Share It With",
     body: [
-      "We share information only with service providers that help us run the website and the form, such as website hosting and security (including the spam check on the form), our email and spreadsheet tools that store and deliver your request, and the AI service that writes Advisor answers. We may also share it when the law requires.",
+      "We share information only with service providers that help us run the website and the form, such as website hosting and security (including the spam check on the form), and our email and spreadsheet tools that store and deliver your request. We may also share it when the law requires.",
       "We do not sell personal information.",
     ],
   },
@@ -61,7 +61,7 @@ const sections: LegalSection[] = [
   {
     heading: "Your Choices and Rights",
     body: [
-      "You can ask us to show you the information we hold about you, correct it, delete it, or stop contacting you. Depending on the state where you live, you may have additional privacy rights. Send your request through the Get Started form, say what you need in the notes box, and we will respond.",
+      "You can ask us to show you the information we hold about you, correct it, delete it, or stop contacting you. Depending on the state where you live, you may have additional privacy rights. Send your request through the Get Started form (say what you need in the notes box) or email hello@omnikom.io, and we will respond.",
     ],
   },
   {
@@ -77,12 +77,7 @@ const sections: LegalSection[] = [
 ];
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: createPageMeta(
-      "Privacy Policy | Omnikom",
-      "How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have.",
-    ),
-  }),
+  head: () => pageHead("/privacy"),
   component: () => (
     <LegalPage
       eyebrow="Legal"

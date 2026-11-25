@@ -94,6 +94,7 @@ export function SiteFooter() {
             <Link to="/get-started" search={{ interest: "production-team" }}>
               Get Started
             </Link>
+            <a href="mailto:hello@omnikom.io">hello@omnikom.io</a>
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/cookies">Cookie Notice</Link>
@@ -123,16 +124,19 @@ export function SectionHeading({
   title,
   description,
   centered = false,
+  level = 2,
 }: {
   eyebrow: string;
   title: string;
   description?: string;
   centered?: boolean;
+  level?: 1 | 2;
 }) {
+  const Heading = level === 1 ? "h1" : "h2";
   return (
     <div className={`section-heading${centered ? " section-heading-centered" : ""}`}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       {description ? <p className="section-intro">{description}</p> : null}
     </div>
   );
