@@ -255,3 +255,16 @@ Why: head 20:08, a bare "No." does not fit "what if you can't do the work". Sour
 | "great job" / "nice job" | the job-openings answer | not the job-openings answer |
 
 Details: doc/decisions/advisor-cp10-rules.md.
+
+## 2026-11-25 22:36 · Advisor CHECKPOINT 11 (preview advisor-cp11, deploy fdf30be9; worktree 5ae7e09)
+
+| What | Before (CP10) | After (CP11) |
+|---|---|---|
+| Visible answer wording | — | unchanged (rule changes in cues.ts and text.ts only) |
+| "like what" | fallback | the example answer (existing text) |
+| "what can I ask you" | fallback | the "I can answer questions about..." answer (existing text) |
+| "wut" / "sorry, what?" | fallback / menu | the "Let me make it simpler" answer (existing text) |
+| "what happens if the caller performs badly", "what if our rep does a poor job" | menu / how-it-works answer | the caller-quality answer (existing text) |
+| "doing a lousy job" | the job-openings answer | not the job-openings answer |
+
+Details: doc/decisions/advisor-cp11-rules.md.
