@@ -285,3 +285,33 @@ describe("head CP9: the guarantee reply opens to fit a yes/no question and a wha
     expect(reply.text).not.toMatch(/^No\.\s/);
   });
 });
+
+describe("head CP10: what-if failure questions about the callers or the team, and 'job' idioms (own wordings)", () => {
+  it.each([
+    "what if your reps can't get the job done for us",
+    "what happens if your people fail to get the job done",
+    "what if the reps don't deliver",
+    "what if the callers never get us results",
+    "what if none of it pans out",
+    "what happens if nothing comes out of this",
+    "what if this doesn't go anywhere",
+  ])("%s gets the guarantee answer", (text) => {
+    expect(ask(text).intents).toEqual(["res.guarantee"]);
+  });
+  it.each(["what happens if my caller underperforms", "what if they don't answer the phone"])("%s does not get the guarantee answer", (text) => {
+    expect(ask(text).intents).not.toContain("res.guarantee");
+  });
+  it.each(["are you hiring for any jobs", "can I get a job as a cold caller"])("%s still gets the job-openings answer", (text) => {
+    expect(ask(text).intents).toEqual(["jobs.apply"]);
+  });
+  it("a 'great job' compliment is not a job-openings question", () => {
+    expect(ask("great job on the website").intents).not.toContain("jobs.apply");
+  });
+  it.each([
+    ["what if nothing happens after I send the form", "how.after_form"],
+    ["what if it doesn't pay off", "price.roi"],
+    ["what if your callers can't book us any appointments", "svc.cold_appointments"],
+  ])("%s keeps its answer %s", (text, id) => {
+    expect(ask(text).intents).toEqual([id]);
+  });
+});
