@@ -238,3 +238,14 @@ describe("head CP5 (e): general rules for questions the library misses (own word
     expect(ids).not.toContain("cust.existing");
   });
 });
+
+describe("head CP6: services you do not provide or turn down; other agents nearby using the same callers (own wordings)", () => {
+  it.each([["which services do you not provide","svc.not_offered"],["services you don't provide","svc.not_offered"],["is there anything your company doesn't handle","svc.not_offered"],["what jobs would you turn down","svc.not_offered"],["are there jobs you turn down","svc.not_offered"],["what kind of work do you turn down","svc.not_offered"],["is there work omnikom passes on","svc.not_offered"],["could the team down the street hire your callers as well","mkt.exclusive"],["do you also work for other teams near me","mkt.exclusive"],["will other agents in my town get your callers too","mkt.exclusive"],["does someone else in my market use your service","mkt.exclusive"]])("%s -> %s", (text, id) => {
+    expect(ask(text).intents).toEqual([id]);
+  });
+  it.each(["what services do you offer","do you provide leads","what do I need to provide","why don't you offer a free trial","can I turn down a caller I don't like","are you hiring callers","do you have jobs","which markets do you cover","can you call in my area","what crm do you not support","how many callers do other teams use"])("%s keeps its own answer", (text) => {
+    const ids = ask(text).intents;
+    expect(ids).not.toContain("mkt.exclusive");
+    expect(ids).not.toContain("svc.not_offered");
+  });
+});
