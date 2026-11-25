@@ -244,3 +244,14 @@ Details: doc/decisions/advisor-cp8-rules.md.
 | Site FAQ page answer to "Do you guarantee…" (src/lib/site-faqs.ts:106) | "No. Results depend…" | unchanged (it answers a yes/no question) |
 
 Why: head 20:08, a bare "No." does not fit "what if you can't do the work". Source of the new sentence: CEO doc v2 line 315 (pricing small print, "No fixed outcome is guaranteed."), claims register C-33 (no-guarantee statements; PROPOSED, never tagged so never hidden; the same row as the old "No." sentence). Details: doc/decisions/advisor-cp9-rules.md.
+
+## 2026-11-25 22:04 · Advisor CHECKPOINT 10 (preview advisor-cp10, deploy 6e45a1c0; worktree ed8f46a)
+
+| What | Before (CP9) | After (CP10) |
+|---|---|---|
+| Visible answer wording | — | unchanged (three rule changes in cues.ts only) |
+| "what if your callers can't get the job done" class | the job-openings answer | the guarantee answer (existing text) |
+| "what if the callers don't perform", "what if your team can't get us any results", "what if nothing comes of it" | clarify menu | the guarantee answer (existing text) |
+| "great job" / "nice job" | the job-openings answer | not the job-openings answer |
+
+Details: doc/decisions/advisor-cp10-rules.md.
