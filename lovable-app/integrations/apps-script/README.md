@@ -1,7 +1,7 @@
 # Lead sheet: Google Apps Script (owned by amer@omnikom.io)
 
 `Code.gs` is a web app that receives each Get Started lead from the Pages Function `/api/lead`, writes one row to the
-Sheet "Omnikom website leads" (tab "Leads"), then emails the team (dave@omnikom.io for now, owner 2026-11-25; change it
+Sheet "Omnikom website leads" (tab "Leads"), then emails the team (hello@omnikom.io, owner 2026-11-25 06:36; change it
 with the Script Property NOTIFY_TO). It answers `{"ok":true,...}` only after the row is written; the website tells the
 visitor "sent" only then.
 

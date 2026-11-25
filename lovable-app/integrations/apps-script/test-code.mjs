@@ -106,7 +106,7 @@ t("wrong secret: refused, nothing stored, no mail", () => {
   assert.equal(e.rows.length, 0);
   assert.equal(e.mails.length, 0);
 });
-t("valid lead: header + row stored, then one email to dave with reply-to", () => {
+t("valid lead: header + row stored, then one email to hello@ with reply-to", () => {
   const e = makeEnv();
   const r = e.post(good);
   assert.equal(r.ok, true);
@@ -119,7 +119,7 @@ t("valid lead: header + row stored, then one email to dave with reply-to", () =>
   assert.equal(e.rows[1].at(-1), "yes");
   assert.equal(e.props.get("SHEET_ID"), "sheet-1");
   assert.equal(e.mails.length, 1);
-  assert.equal(e.mails[0].to, "dave@omnikom.io");
+  assert.equal(e.mails[0].to, "hello@omnikom.io");
   assert.equal(e.mails[0].replyTo, "test@example.com");
   assert.match(e.mails[0].body, /Markets: Texas/);
 });

@@ -14,7 +14,7 @@
  * Script Properties: SHARED_SECRET (required), SHEET_ID (set by setup), NOTIFY_TO (optional, overrides NOTIFY_TO_DEFAULT).
  */
 
-var NOTIFY_TO_DEFAULT = 'dave@omnikom.io'; // owner 2026-11-25: "notify dave@omnikom.io for the time being"
+var NOTIFY_TO_DEFAULT = 'hello@omnikom.io'; // owner 2026-11-25 06:36: lead notifications go to hello@omnikom.io (was dave@)
 var SHEET_NAME = 'Leads';
 var SPREADSHEET_TITLE = 'Omnikom website leads';
 var COLUMNS = [
