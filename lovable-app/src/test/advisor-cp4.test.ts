@@ -264,3 +264,15 @@ describe("head CP7: structural exclusivity, idioms for what you do not do, what 
     expect(ask("what if I get no leads").intents).toEqual(["res.guarantee"]);
   });
 });
+
+describe("head CP8: a zip code written in words (own wordings)", () => {
+  it.each([["could a rival brokerage in my zip code sign up with you as well","mkt.exclusive"],["does another team in our postal code use your callers","mkt.exclusive"],["can other realtors in my zip code hire your reps","mkt.exclusive"],["would you sell the same service to an agent in my zip code","mkt.exclusive"],["can I keep my zip code exclusive","mkt.exclusive"],["do you cover my zip code","mkt.coverage"],["what zip codes do you cover","mkt.coverage"],["can you call every zip code in my county","mkt.coverage"],["which zip codes can your callers work","mkt.coverage"],["can your callers cover 85004","mkt.coverage"],["do your callers work in 85004","mkt.coverage"],["can you write python code for me","chat.offtopic"],["do you write code","chat.offtopic"],["is there a promo code I can use","price.discount"]])("%s -> %s", (text, id) => {
+    expect(ask(text).intents).toEqual([id]);
+  });
+  it.each(["I'm an agent in zip code 30301, can I hire you","I'm an agent in 30301, can I hire you","how much does it cost in 85004","do your callers show a local area code"])("%s (the visitor's own place) is not exclusivity or off topic", (text) => {
+    const ids = ask(text).intents;
+    expect(ids).not.toContain("mkt.exclusive");
+    expect(ids).not.toContain("chat.offtopic");
+    expect(ids).not.toContain("mkt.coverage");
+  });
+});
