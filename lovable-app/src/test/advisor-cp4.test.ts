@@ -95,3 +95,36 @@ describe("pay questions in other words (head CP4)", () => {
     expect(ask(text).intents).not.toContain("info.unpublished");
   });
 });
+
+describe("head CP4 H9: follow-ups read the conversation", () => {
+  const talk = (lines: string[]) => {
+    const engine = getEngine();
+    let out = engine.respond(initialState(), lines[0] ?? "");
+    for (const line of lines.slice(1)) out = engine.respond(out.state, line);
+    return out.reply;
+  };
+  it.each([[["what is the production team","and how much?"],"price.team"],[["can you handle ISA follow-up","how much then"],"price.other_services"],[["what marketing do you do","ok, the fee?"],"price.other_services"]] as Array<[string[], string]>)("a bare price question after a service topic (%j) answers that service's price: %s", (lines, id) => {
+    expect(talk(lines).intents).toEqual([id]);
+  });
+  it.each([[["tell me about cold calling","so how much would it be?"]],[["what is the production team","how much for 3 callers"]]] as Array<[string[]]>)("cold calling, or a price question that names more (%j), is not a team or other-service price", (lines) => {
+    const ids = talk(lines).intents;
+    expect(ids).not.toContain("price.team");
+    expect(ids).not.toContain("price.other_services");
+  });
+  it("a bare price question with no topic is the starting price", () => {
+    expect(ask("what's the cost?").intents).toEqual(["price.base"]);
+  });
+  it.each([[["how much is one caller","what about for 3 callers","4"]],[["how much is one caller","what about for 3 callers","6 callers then"]]] as Array<[string[]]>)("a number after a caller-count price question (%j) fills the caller count", (lines) => {
+    const reply = talk(lines);
+    expect(reply.intents).toEqual(["slot.callers"]);
+    expect(reply.text).toMatch(/^Got it, /);
+  });
+  it.each([[["do you record the calls","what about states where both sides must agree to recording?"]]] as Array<[string[]]>)("a new question that lands on the same answer (%j) is not marked as a repeat", (lines) => {
+    const reply = talk(lines);
+    expect(reply.text).not.toMatch(/^To repeat:/);
+    expect(reply.text).toContain("Callers document seller conversations");
+  });
+  it.each([[["do you record the calls","do you record the calls"]]] as Array<[string[]]>)("the same question twice (%j) still says it is a repeat", (lines) => {
+    expect(talk(lines).text).toMatch(/^To repeat:/);
+  });
+});

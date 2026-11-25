@@ -50,6 +50,8 @@ export interface AdvisorState {
   fallbacks: number;
   lastText?: string | undefined;
   lastChoices?: string[] | undefined;
+  /** the visitor's previous message: a repeat is only called a repeat when they asked the same thing (head CP4 H9) */
+  lastInput?: string | undefined;
   interest?: string | undefined;
   unanswered?: string | undefined;
   turns: number;
@@ -145,6 +147,10 @@ export class Engine {
     this.lastMessage = message;
     const slotsNow = extractSlots(message, state.lastAsk);
     state = { ...state, slots: mergeSlots(state.slots, slotsNow) };
+
+    // "how much?" right after a service topic asks that service's price, even when it reads like a chip label (head CP4 H9)
+    const svcPrice = this.servicePrice(state, message);
+    if (svcPrice) return this.finish(state, [this.must(svcPrice)], "answer", message);
 
     // a button label is an exact intent
     const byLabel = this.matcher.byLabel(message);
@@ -304,6 +310,17 @@ export class Engine {
 
   private lastMessage = "";
 
+  /** A price question with nothing else in it, asked right after a non-cold-calling service topic. */
+  private servicePrice(state: AdvisorState, message: string): string | undefined {
+    if (!isBarePriceAsk(message)) return undefined;
+    const last = state.lastIntent ?? "";
+    let svc = /^(?:svc|price)\./.test(last) ? this.byId.get(last)?.svc : undefined;
+    if (!svc && !/^(?:svc|price)\./.test(last)) svc = state.interest;
+    if (svc === "production-team") return "price.team";
+    if (svc === "isa" || svc === "marketing" || svc === "transaction") return "price.other_services";
+    return undefined;
+  }
+
   private slotRemap(id: string, now: Partial<Slots>, state: AdvisorState): string {
     if (id === "slot.callers" && now.n === undefined) return "price.calc";
     if (id === "slot.team" && state.slots.team === undefined) return "price.team_size";
@@ -335,6 +352,8 @@ export class Engine {
     const last = state.lastIntent ?? "";
     if (count) {
       if (state.lastAsk === "team") return "slot.team";
+      // a number right after the caller-count price fills the caller count instead of repeating the price (head CP4 H9)
+      if (last === "price.calc") return "slot.callers";
       if (
         state.lastAsk === "callers" ||
         last.startsWith("price.") ||
@@ -402,6 +421,13 @@ export class Engine {
       )
         return "mkt.multi";
     }
+    // consent rules for recording, asked right after the recording answer (head CP4 H9)
+    if (
+      last === "comp.recording" &&
+      msg.split(" ").length <= 16 &&
+      /\b(?:consent|two[- ]party|all[- ]party|one[- ]party|both (?:sides|parties|people)|everyone|agree\w*)\b/.test(msg)
+    )
+      return "comp.recording";
     if (
       state.slots.market &&
       /^(?:do|can|will|would) you (?:cover|serve|work in|call in|operate in|work there|cover that|cover it)\b.*\b(?:it|there|that|them)?\??$/i.test(
@@ -482,6 +508,7 @@ export class Engine {
       yes: undefined,
       pending: undefined,
       lastText: text,
+      lastInput: message,
       unanswered: message.slice(0, 120) || state.unanswered,
     };
     next.interest = this.followService(next, message);
@@ -523,6 +550,7 @@ export class Engine {
         yes: undefined,
         lastText: text,
         lastChoices: labels,
+        lastInput: message,
       };
       return {
         state: next,
@@ -562,7 +590,8 @@ export class Engine {
       form = form || intent.form;
     }
     let text = parts.join("\n\n");
-    if (text === next.lastText && !primary.id.startsWith("chat.")) repeated = true;
+    if (text === next.lastText && !primary.id.startsWith("chat.") && sameAsk(message, state.lastInput))
+      repeated = true;
     if (repeated) text = "To repeat: " + text;
     const last = shown[shown.length - 1] as Intent;
 
@@ -585,6 +614,7 @@ export class Engine {
       yes: ends ? last.yes : undefined,
       lastText: text,
       lastChoices: labels,
+      lastInput: message,
     };
     return {
       state: next,
@@ -703,6 +733,22 @@ function mergeSlots(prev: Slots, now: Partial<Slots>): Slots {
     } else (out as Record<string, unknown>)[k] = v;
   }
   return out;
+}
+
+const PRICE_WORD = /\b(?:how much|cost|costs|price|prices|pricing|priced|charge|rate|rates|fee|fees)\b/;
+const PRICE_FILLER =
+  /\b(?:ok|okay|and|so|then|great|cool|nice|thanks|sure|what|what's|whats|how|much|is|are|does|do|would|will|it|its|it's|that|that's|this|the|a|cost|costs|price|prices|pricing|priced|be|run|come|to|for|about|on|me|us|you|your|charge|rate|rates|fee|fees|of|roughly|ballpark|monthly|month|per)\b/g;
+
+/** "how much?", "what does it cost?", "and the fee?": a price question that names nothing else. */
+function isBarePriceAsk(message: string): boolean {
+  const m = message.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!PRICE_WORD.test(m)) return false;
+  return m.replace(PRICE_FILLER, " ").trim() === "";
+}
+
+function sameAsk(a: string, b: string | undefined): boolean {
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  return b !== undefined && norm(a) === norm(b);
 }
 
 function contextBoost(state: AdvisorState, byId: Map<string, Intent>): Record<string, number> {
