@@ -624,7 +624,13 @@ try {
       session: Object.keys(sessionStorage),
     }));
     const outside = [...hosts].filter((h) => h !== own.host).sort();
-    const LISTED_HOSTS = ["challenges.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
+    const LISTED_HOSTS = [
+      "challenges.cloudflare.com",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com",
+      // Cloudflare Web Analytics: the omnikom.io zone adds it (never in the local build); listed in the Cookie Notice
+      "static.cloudflareinsights.com",
+    ];
     // the router's scroll memory (tsr-scroll-restoration-v<n>) is listed in the notice as "scroll positions"
     const LISTED_SESSION = [
       /^omnikom-utm$/,

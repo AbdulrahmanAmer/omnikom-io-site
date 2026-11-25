@@ -43,7 +43,7 @@ const sections: LegalSection[] = [
   {
     heading: "Cookies and Similar Technology",
     body: [
-      "Our website sets no cookies of its own and uses no analytics or advertising trackers. It keeps campaign tags and your Advisor answers in your browser tab for the length of your visit. The spam check on the form, provided by Cloudflare, may use what it needs to tell people from automated traffic. Our Cookie Notice lists each of these.",
+      "Our website sets no cookies of its own and uses no advertising trackers. It keeps campaign tags and your Advisor answers in your browser tab for the length of your visit. The spam check on the form, provided by Cloudflare, may use what it needs to tell people from automated traffic. Cloudflare Web Analytics counts page views and visitors without cookies. Our Cookie Notice lists each of these.",
     ],
   },
   {

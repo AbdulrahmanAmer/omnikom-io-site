@@ -7,12 +7,14 @@ import { pageHead } from "@/lib/site-seo";
 // is checked by deploy/e2e-form.mjs step A7 (cookies, browser storage, outside hosts); change both together.
 // Sources: Google Fonts privacy FAQ https://developers.google.com/fonts/faq/privacy ; Cloudflare Cookie Policy
 // https://www.cloudflare.com/cookie-policy/ and Turnstile Privacy Addendum https://www.cloudflare.com/turnstile-privacy-policy/
-// (read 2026-11-25).
+// (read 2026-11-25). Cloudflare Web Analytics (added by the omnikom.io zone, not by this build): "does not use any client-side
+// state, such as cookies or localStorage, to collect usage metrics" https://www.cloudflare.com/web-analytics/ ; "does not collect or
+// use your visitors' personal data" https://developers.cloudflare.com/web-analytics/about/ (both read 2026-11-25).
 const sections: LegalSection[] = [
   {
     heading: "The Short Version",
     body: [
-      "Omnikom's website sets no cookies of its own and uses no analytics or advertising trackers. Nothing on it follows you across other websites, which is why there is no cookie banner.",
+      "Omnikom's website sets no cookies of its own and uses no advertising trackers. Nothing on it follows you across other websites, which is why there is no cookie banner.",
     ],
   },
   {
@@ -29,6 +31,7 @@ const sections: LegalSection[] = [
     body: [
       "Google Fonts. The site's typefaces load from Google's servers, so Google receives your network address, the page address and your browser's standard details. Google says its Fonts service does not set cookies.",
       "Cloudflare. Cloudflare hosts the website and runs the spam check on the Get Started form, which loads once you start filling in the form. To tell people from automated traffic, Cloudflare may set strictly necessary cookies, as described in its Cookie Policy and its Turnstile Privacy Addendum.",
+      "Cloudflare Web Analytics. To count page views and visitors, the site loads a script from Cloudflare, which says Web Analytics uses no cookies or local storage to collect these counts and does not collect or use visitors' personal data.",
       "Omnikom Advisor. The Advisor answers inside your browser. It loads nothing from outside services, and what you type is not sent anywhere.",
     ],
   },
