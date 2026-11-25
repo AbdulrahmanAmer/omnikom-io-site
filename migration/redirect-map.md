@@ -68,39 +68,39 @@ Search demand check on the topics of the UNSURE rows (autocomplete from Google a
 | `/platform` | 301 to `/how-it-works/` | UNSURE: The old page showed the client-facing layer (dispositions, recordings, reporting). The new site has no platform page; How It Works is the nearest. Recordings and dashboards are unapproved claims (C-11, C-12). |
 | `/revenue-lanes` | 301 to `/how-it-works/` | UNSURE: The old hub listed seven ways to deploy. The new offer has one seat and one rate, so there is no match; How It Works is the nearest page about how an engagement runs. Alternative: 410. |
 | `/revenue-lanes/growth` | 301 to `/pricing/` | UNSURE: "Scale without headcount" is the closest idea to the new "add callers as you grow" on the pricing page. Weak match; alternative is 410. |
-| `/ai-automation` | 410 gone | AI calling is not part of the new offer. Real estate only, and v2 lists no AI product. |
-| `/alternatives/ai-answering-services` | 410 gone | About inbound AI answering. The new site sells outbound calling to property owners; no matching page. |
-| `/industries` | 410 gone | A hub for 13 verticals. The new site serves real estate only, so the hub has no equivalent. |
-| `/industries/automotive` | 410 gone | Car dealership calling. Off-topic for a real estate only site. |
-| `/industries/b2b` | 410 gone | B2B software outbound. Off-topic. |
-| `/industries/commercial-services` | 410 gone | Commercial services outbound. Off-topic. |
-| `/industries/dental` | 410 gone | Dental patient calling. Off-topic. |
-| `/industries/education` | 410 gone | Education admissions calling. Off-topic. |
-| `/industries/financial-services` | 410 gone | Financial advisor calling. Off-topic. |
-| `/industries/hvac` | 410 gone | HVAC calling. Off-topic. |
-| `/industries/legal` | 410 gone | Law firm intake calling. Off-topic. |
-| `/industries/med-spa` | 410 gone | Med spa calling. Off-topic. |
-| `/industries/roofing` | 410 gone | Roofing calling. Off-topic. |
-| `/industries/solar` | 410 gone | Solar calling. Off-topic. |
-| `/industries/staffing` | 410 gone | Staffing agency calling. Off-topic. |
-| `/partnerships` | 410 gone | White label and referral program for agencies. The new site has no partner offer. If the owner keeps taking partners, send them to /contact/ instead. |
-| `/reactivation/automotive-equity-mining` | 410 gone | Car dealer equity mining. Off-topic. |
-| `/reactivation/dental-hygiene` | 410 gone | Dental hygiene recall. Off-topic. |
-| `/reactivation/hvac-database` | 410 gone | HVAC database revival. Off-topic. |
-| `/reactivation/med-spa-leads` | 410 gone | Med spa follow-up. Off-topic. |
-| `/reactivation/solar-aged-leads` | 410 gone | Aged solar leads. Off-topic. |
-| `/revenue-infrastructure` | 410 gone | A definition page for the old "revenue infrastructure" positioning. The new site speaks about a managed real estate calling team; the term is gone. Owner may want to keep it if the page ranks (needs Search Console). |
-| `/revenue-lanes/enterprise` | 410 gone | Enterprise lane. The new offer has one seat and one rate. |
-| `/revenue-lanes/expansion` | 410 gone | Expansion lane. No equivalent. |
-| `/revenue-lanes/multi-market` | 410 gone | Multi-market lane for franchises and dealer groups. Off-topic. |
-| `/revenue-lanes/reactivation` | 410 gone | Reactivation lane for old customer lists. No equivalent. |
-| `/revenue-lanes/validation` | 410 gone | Validation lane. No equivalent. |
-| `/revenue-lanes/white-label` | 410 gone | White label lane for agencies. No equivalent. |
-| `/speed-to-lead` | 410 gone | Evidence on response speed by industry (inbound). Off-topic. |
-| `/vs/ai-answering-service-vs-outbound-engine` | 410 gone | Compares AI answering (inbound). Off-topic. |
-| `/vs/in-house-bdc-vs-outsourced-bdc` | 410 gone | Car dealership BDC math. Off-topic. |
-| `/vs/lead-gen-agency-vs-owned-outbound` | 410 gone | Generic lead agency comparison for the old "owned infrastructure" pitch. No equivalent. |
-| `/vs/outsourced-sdr-vs-in-house` | 410 gone | B2B sales development comparison. Off-topic for real estate sellers. |
+| `/ai-automation` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | AI calling is not part of the new offer. Real estate only, and v2 lists no AI product. |
+| `/alternatives/ai-answering-services` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | About inbound AI answering. The new site sells outbound calling to property owners; no matching page. |
+| `/industries` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | A hub for 13 verticals. The new site serves real estate only, so the hub has no equivalent. |
+| `/industries/automotive` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Car dealership calling. Off-topic for a real estate only site. |
+| `/industries/b2b` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | B2B software outbound. Off-topic. |
+| `/industries/commercial-services` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Commercial services outbound. Off-topic. |
+| `/industries/dental` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Dental patient calling. Off-topic. |
+| `/industries/education` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Education admissions calling. Off-topic. |
+| `/industries/financial-services` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Financial advisor calling. Off-topic. |
+| `/industries/hvac` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | HVAC calling. Off-topic. |
+| `/industries/legal` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Law firm intake calling. Off-topic. |
+| `/industries/med-spa` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Med spa calling. Off-topic. |
+| `/industries/roofing` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Roofing calling. Off-topic. |
+| `/industries/solar` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Solar calling. Off-topic. |
+| `/industries/staffing` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Staffing agency calling. Off-topic. |
+| `/partnerships` | 301 to `/about` (B, head order 2026-11-25 23:20; was 410 gone) | White label and referral program for agencies. The new site has no partner offer. If the owner keeps taking partners, send them to /contact/ instead. |
+| `/reactivation/automotive-equity-mining` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Car dealer equity mining. Off-topic. |
+| `/reactivation/dental-hygiene` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Dental hygiene recall. Off-topic. |
+| `/reactivation/hvac-database` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | HVAC database revival. Off-topic. |
+| `/reactivation/med-spa-leads` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Med spa follow-up. Off-topic. |
+| `/reactivation/solar-aged-leads` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Aged solar leads. Off-topic. |
+| `/revenue-infrastructure` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | A definition page for the old "revenue infrastructure" positioning. The new site speaks about a managed real estate calling team; the term is gone. Owner may want to keep it if the page ranks (needs Search Console). |
+| `/revenue-lanes/enterprise` | 301 to `/how-it-works` (B, head order 2026-11-25 23:20; was 410 gone) | Enterprise lane. The new offer has one seat and one rate. |
+| `/revenue-lanes/expansion` | 301 to `/how-it-works` (B, head order 2026-11-25 23:20; was 410 gone) | Expansion lane. No equivalent. |
+| `/revenue-lanes/multi-market` | 301 to `/how-it-works` (B, head order 2026-11-25 23:20; was 410 gone) | Multi-market lane for franchises and dealer groups. Off-topic. |
+| `/revenue-lanes/reactivation` | 301 to `/how-it-works` (B, head order 2026-11-25 23:20; was 410 gone) | Reactivation lane for old customer lists. No equivalent. |
+| `/revenue-lanes/validation` | 301 to `/how-it-works` (B, head order 2026-11-25 23:20; was 410 gone) | Validation lane. No equivalent. |
+| `/revenue-lanes/white-label` | 301 to `/how-it-works` (B, head order 2026-11-25 23:20; was 410 gone) | White label lane for agencies. No equivalent. |
+| `/speed-to-lead` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Evidence on response speed by industry (inbound). Off-topic. |
+| `/vs/ai-answering-service-vs-outbound-engine` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Compares AI answering (inbound). Off-topic. |
+| `/vs/in-house-bdc-vs-outsourced-bdc` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Car dealership BDC math. Off-topic. |
+| `/vs/lead-gen-agency-vs-owned-outbound` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | Generic lead agency comparison for the old "owned infrastructure" pitch. No equivalent. |
+| `/vs/outsourced-sdr-vs-in-house` | 301 to `/solutions` (B, head order 2026-11-25 23:20; was 410 gone) | B2B sales development comparison. Off-topic for real estate sellers. |
 
 ## Extra old addresses (not in the 60-path inventory)
 
@@ -135,3 +135,24 @@ answered on 2026-11-25 has a decision there:
   (B has no case studies, and claims C-12/C-13 have no assets), and /compliance to /privacy (the B page that covers call, text and email consent).
 - **33 are not redirected:** the industry, reactivation, revenue-lane and AI pages, for businesses B does not serve. They answer B's
   "Page not found" page with status 404. This map marks them 410; a Pages Function can answer 410 later. A real-estate redirect would be a soft 404.
+
+## Head order 2026-11-25 23:20: the 33 "gone" pages now 301 in version B
+
+Search Console (16 months) still shows 48 old URLs (both slash forms) that answered 404 on live B. The head ordered each one to a one-hop 301 to
+the closest live page, never to `/`, never over a live page. This replaces the 410 / 404 choice above for version B (the soft-404 risk stays:
+Google may treat a trade page sent to /solutions as a soft 404, which still keeps the visitor on the site instead of a dead end).
+
+| Old path (both slash forms) | B page | Why this page |
+|---|---|---|
+| `/industries` and all 12 trade pages (automotive, b2b, commercial-services, dental, education, financial-services, hvac, legal, med-spa, roofing, solar, staffing) | `/solutions` | B has no trade pages; Solutions says what the service is |
+| `/ai-automation`, `/alternatives/ai-answering-services` | `/solutions` | same as the other alternatives pages |
+| `/vs/ai-answering-service-vs-outbound-engine`, `/vs/lead-gen-agency-vs-owned-outbound`, `/vs/outsourced-sdr-vs-in-house`, `/vs/in-house-bdc-vs-outsourced-bdc` | `/solutions` | same as the other `/vs/` pages |
+| `/revenue-infrastructure`, `/speed-to-lead` | `/solutions` | the old positioning and the response-speed page: closest is what the service is |
+| `/reactivation/*` (automotive-equity-mining, dental-hygiene, hvac-database, med-spa-leads, solar-aged-leads) | `/solutions` | closest solution |
+| `/revenue-lanes/*` (enterprise, expansion, multi-market, reactivation, validation, white-label) | `/how-it-works` | as their hub `/revenue-lanes` already does |
+| `/partnerships` | `/about` | head's pick; B has no partner page |
+
+Gates: `lovable-app/src/test/old-urls.test.ts` (103 Search Console URLs in `deploy/old-urls-gsc.txt` + the 60 old-sitemap addresses in
+`deploy/old-urls-sitemap.txt`; red before the rules "63 failed", green after "122 passed"), and against a deployed site
+`node deploy/check-old-urls.mjs [base]` (live before: 48 of 103 and 33 of 60 fail; preview old-urls: 0 and 0).
+Not in either list and still 404 on B: `/industries/insurance`, `/alternatives/shared-lead-marketplaces` (no search history found).
