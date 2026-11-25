@@ -149,3 +149,28 @@ describe("head CP4 H13: a message in Spanish gets the English-only line and the 
     expect(ask("zqxv blorf wint").text).not.toContain(EN);
   });
 });
+
+describe("head CP4 H14: long messages and two questions in one", () => {
+  it.each([["I've been a realtor for nine years, mostly on referrals and open houses, and lately the phone has gone quiet because of where rates are. My team lead keeps telling me to try outbound work to find new sellers before the spring market, and a friend of mine uses a service like yours with decent luck so far. So, what's the monthly price?","So, what's the monthly price?"],["We are a small team of 5 agents in Ohio and our pipeline has been thin since the summer. My partner handled the prospecting but she moved to another brokerage. Can your callers work inside Follow Up Boss?","Can your callers work inside Follow Up Boss?"]])("a story followed by a question gets the answer the question gets alone (%#)", (text, question) => {
+    expect(text.length).toBeGreaterThan(140);
+    const reply = ask(text);
+    expect(reply.band).toBe("answer");
+    expect(reply.intents).toEqual(ask(question).intents);
+  });
+  it("past 300 characters the question at the end is kept", () => {
+    expect("I've been a realtor for nine years, mostly on referrals and open houses, and lately the phone has gone quiet because of where rates are. My team lead keeps telling me to try outbound work to find new sellers before the spring market, and a friend of mine uses a service like yours with decent luck so far. So, what's the monthly price?".length).toBeGreaterThan(300);
+    expect(ask("I've been a realtor for nine years, mostly on referrals and open houses, and lately the phone has gone quiet because of where rates are. My team lead keeps telling me to try outbound work to find new sellers before the spring market, and a friend of mine uses a service like yours with decent luck so far. So, what's the monthly price?").intents[0]?.startsWith("price.")).toBe(true);
+  });
+  it.each([["how soon can we start, and what will you want from my side?",["how.timeline","how.what_i_provide"]]] as Array<[string, string[]]>)("two questions in one (%s) get both answers", (text, ids) => {
+    expect(ask(text).intents).toEqual(ids);
+  });
+  it("what the visitor must provide, in other words (what would you require from my end), is how.what_i_provide", () => {
+    expect(ask("what would you require from my end").intents).toEqual(["how.what_i_provide"]);
+  });
+  it.each(["is the dialer an extra cost?","do I pay separately for the dialer"])("whether the dialer costs extra (%s) is the dialer question", (text) => {
+    expect(ask(text).intents).toEqual(["price.dialer"]);
+  });
+  it.each(["are there extra fees I should know about"])("extra fees with no dialer named (%s) stay the hidden-fees question", (text) => {
+    expect(ask(text).intents).toEqual(["price.hidden"]);
+  });
+});

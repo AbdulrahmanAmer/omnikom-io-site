@@ -159,18 +159,20 @@ export class Engine {
   }
 
   private respondTo(prev: AdvisorState, rawMessage: string): { state: AdvisorState; reply: EngineReply } {
-    const message = rawMessage.replace(/\s+/g, " ").trim().slice(0, 300);
+    const whole = rawMessage.replace(/\s+/g, " ").trim();
+    const message = focusOn(whole);
     let state: AdvisorState = { ...prev, turns: prev.turns + 1, asked: [...prev.asked] };
 
     if (!message) return this.fallback(state, "");
 
     // personal contact details do not belong in the chat
-    if (EMAIL_RE.test(message) || PHONE_RE.test(message)) {
+    if (EMAIL_RE.test(whole) || PHONE_RE.test(whole)) {
       return this.finish(state, [this.byId.get("privacy.pii") as Intent], "answer", message);
     }
 
     this.lastMessage = message;
-    const slotsNow = extractSlots(message, state.lastAsk);
+    // what the visitor says about themselves counts from the whole message, the story included
+    const slotsNow = extractSlots(whole.slice(0, 600), state.lastAsk);
     state = { ...state, slots: mergeSlots(state.slots, slotsNow) };
 
     // "how much?" right after a service topic asks that service's price, even when it reads like a chip label (head CP4 H9)
@@ -872,6 +874,32 @@ export function band(r: {
 
 const QUESTION_START =
   /^(?:what|whats|what's|how|hows|how's|why|where|wheres|where's|who|whos|who's|when|which|do|does|can|could|is|are|will|would|should|tell|explain)\b/i;
+/**
+ * Long messages (head CP4 H14): a story followed by a question is matched on the question sentences, and past
+ * 300 characters the end is kept rather than the start, because that is where the question usually is.
+ */
+function focusOn(whole: string): string {
+  let text = whole;
+  if (whole.length > 140) {
+    const sentences = whole.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const asks = sentences.filter((s) => isQuestion(s));
+    if (asks.length && asks.length < sentences.length) text = asks.join(" ");
+  }
+  return clipEnd(text, 300);
+}
+
+function clipEnd(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  let out = "";
+  for (let i = sentences.length - 1; i >= 0; i--) {
+    const next = out ? (sentences[i] ?? "") + " " + out : (sentences[i] ?? "");
+    if (next.length > max) break;
+    out = next;
+  }
+  return out || text.slice(-max);
+}
+
 function isQuestion(seg: string): boolean {
   return (
     /\?\s*$/.test(seg) || QUESTION_START.test(seg.replace(/^(?:and|also|then|so|but)\s+/i, ""))

@@ -1369,6 +1369,10 @@ export const CUES: Cue[] = [
   [/\b(?:integrat\w*|connect\w*|sync\w*|plug into|work inside|works? with)\b/, "cmp.competitor", -0.6],
   // head CP4 H11: a past attempt with callers, a calling company, an ISA or a VA that went badly
   [/\b(?:tried|used|hired|had|worked with)\b[^.?!]*\b(?:before|in the past|last year|previously)\b[^.?!]*\b(?:suck\w*|waste\w*|useless|didn'?t work|did not work|fail\w*|flop\w*|bad|terrible|burn\w*)|\b(?:burn(?:ed|t)|bad experience)\b[^.?!]*\b(?:calling|callers?|isas?|vas?|vendors?|compan(?:y|ies)|services?|outsourc\w*)\b|\b(?:old|last|previous|former|past)\s+(?:cold\s+)?(?:calling\s+|isa\s+|va\s+)?(?:service|company|vendor|agency|callers?|isa|va)\b[^.?!]*\b(?:suck\w*|waste\w*|useless|didn'?t work|did not work|fail\w*|flop\w*|bad|terrible)/, "obj.tried_before", 0.7],
+  // head CP4 H14: "what do you need from me/us" is what the client provides; whether the dialer costs extra is the dialer question
+  [/\bwhat (?:do|will|would|did) you (?:need|require|want|expect) from (?:me|us|my side|our side|my team|our team|my end|our end)\b/, "how.what_i_provide", 0.6],
+  [/\bdialers?\b[^.?!]*\b(?:extra|cost\w*|charge\w*|fees?|pay|paid|separate\w*|additional|included?|on top)\b|\b(?:extra|charge|fee|pay)\b[^.?!]*\bdialers?\b/, "price.dialer", 0.5],
+  [/\bdialers?\b[^.?!]*\b(?:extra|cost\w*|charge\w*|fees?|pay|paid|separate\w*|additional|included?|on top)\b|\b(?:extra|charge|fee|pay)\b[^.?!]*\bdialers?\b/, "price.hidden", -0.3],
   // head CP4: pay questions in other words (PAY above)
   [PAY, "info.unpublished", 0.6],
   [PAY, "price.base", -0.3],
