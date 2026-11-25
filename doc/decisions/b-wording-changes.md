@@ -35,3 +35,40 @@ Live preview: https://lovable.omnikom-relaunch.pages.dev (also lovable-review). 
 3. The company's legal name and postal address for the Privacy Policy and Terms.
 4. Effective date of the legal pages.
 5. The client logos ("Trusted by") and numbers need your approval in the claims register before omnikom.io.
+
+
+## 2026-11-25 08:10 · Owner 06:36 work (hello@ contact, search tags, Advisor privacy lines)
+
+All of these are proposals for the owner to approve. Visible headlines and body copy are unchanged; headline ideas are in `b-headline-proposals.md` and NOT applied.
+
+### Contact email added (owner asked for it)
+1. Footer, "Start a conversation" column: new link `hello@omnikom.io`.
+2. Get Started, "What happens next" aside: new line "Prefer email? Write to hello@omnikom.io."
+3. Privacy, Terms and Cookie Notice, "Questions About This Page?" box: "Tell us what you need through the Get Started form and our team will follow up." -> "Tell us what you need through the Get Started form, or email hello@omnikom.io, and our team will follow up."
+4. Privacy, "Your Choices and Rights": "Send your request through the Get Started form, say what you need in the notes box, and we will respond." -> "Send your request through the Get Started form (say what you need in the notes box) or email hello@omnikom.io, and we will respond."
+
+### Advisor privacy lines (made true again: the Advisor now answers in the browser, nothing is sent to an AI service)
+5. Privacy, what we collect: "Questions to Omnikom Advisor. What you type into the Advisor is sent to our AI service provider to write the answer. We do not save the conversation, so please do not type personal or sensitive details into it." -> "Questions to Omnikom Advisor. The Advisor answers inside your browser from the information on this site. What you type is not sent to us or to anyone else and is not saved. If you choose to continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) fill in the form for you, and they reach us only if you send the form."
+6. Privacy, how we use it: "We use Advisor questions only to answer them." -> "Advisor questions stay in your browser and are used only to answer you."
+7. Privacy, who we share with: removed ", and the AI service that writes Advisor answers" (now ends "...and our email and spreadsheet tools that store and deliver your request.").
+8. Cookie Notice, what the site keeps: "Omnikom Advisor answers. If you answer the Advisor's guided questions, your answers are kept so they can fill in the Get Started form for you." -> "Omnikom Advisor answers. When you continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) are kept in this browser tab so they can fill in the form for you."
+9. Cookie Notice, outside services: "Omnikom Advisor. Questions you type go through our own server to the AI service that writes the answer. Your browser does not load anything from that service." -> "Omnikom Advisor. The Advisor answers inside your browser. It loads nothing from outside services, and what you type is not sent anywhere."
+(Legal wording stays DRAFT for the lawyer's read.)
+
+### Structure only, no wording change
+- FAQ page: "Questions? Answered." is now the page's main heading (h1) instead of a sub-heading; it looks the same.
+- FAQ answers are now in the page HTML while closed, so Google can read them. Closing an answer is unchanged to the eye.
+
+### New search titles and descriptions (not visible on the page; shown in the browser tab and on Google)
+| Page | Title (browser tab and Google) | Description (Google snippet) |
+|---|---|---|
+| / | Dedicated Real Estate Cold Callers From $1,299/Mo | Omnikom | Hire a dedicated real estate cold caller from $1,299 a month, or build a managed team with ISA follow-up, marketing, and transaction support. |
+| /solutions | Real Estate Cold Calling, ISA & Marketing Services | Omnikom | Managed real estate cold calling, ISA lead follow-up, marketing, and transaction coordination, run beside your CRM and your team. |
+| /how-it-works | How Managed Real Estate Production Teams Work | Omnikom | See how Omnikom learns your workflow, sets responsibilities and scope, connects your CRM, and manages the work with you in five steps. |
+| /pricing | Real Estate Cold Calling Pricing: $1,299/Caller | Omnikom | A dedicated real estate cold caller starts at $1,299 a month. Managed Production Teams are priced from a proposal built around your roles and markets. |
+| /about | About Our Managed Real Estate Production Teams | Omnikom | Omnikom runs prospecting, lead follow-up, marketing, and transaction support for real estate teams, with management and quality oversight. |
+| /faq | Real Estate Cold Calling & ISA Support FAQ | Omnikom | Answers about managed cold calling, ISA follow-up, marketing, transaction support, pricing, and how Omnikom works with your team and CRM. |
+| /get-started | Hire a Real Estate Cold Caller or Production Team | Omnikom | Tell Omnikom whether you need a dedicated caller or a coordinated production team, and we will help you map out the right starting point. |
+| /privacy | Privacy Policy | Omnikom | How Omnikom collects, uses and protects information from visitors and people who contact us, and the choices you have. |
+| /terms | Terms of Use | Omnikom | The terms that cover your use of omnikom.io, the Get Started form and Omnikom Advisor. |
+| /cookies | Cookie Notice | Omnikom | What Omnikom's website keeps in your browser, which outside services it loads, and the choices you have. |
