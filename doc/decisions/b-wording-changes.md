@@ -204,3 +204,13 @@ Worktree commits cd60e8d, 355ecc3, 57b4f6f, 18329bf (Advisor) and 1319c92 (form 
 | chat.confused example phrasing (never shown) | you lost me | that went over my head | Head CP5 (d): the old one was one word from a harness input |
 | a pay-like question that falls to a choice menu | up to 3 options | the menu also offers "Not on our pages" (info.unpublished, CP3 text) | Head CP5 (a) |
 | cues.ts (not words) | — | pay in verb and adjective forms (paying, underpaid, salaried, make good money, well-paid…); tried-before = any past vendor + any disappointment word; general rules for an exclusive area, what you won't take on, an existing client | Head CP5 (a)(c)(e) |
+
+## 2026-11-25 18:30 · Advisor CHECKPOINT 6: services you do not provide or turn down; other agents nearby (head CP6)
+
+Worktree commit c985253 (branch design-lovable). Preview https://advisor-cp6.omnikom-live.pages.dev (deploy 3b16beb1). No wording a visitor sees changed and no library phrasing was added. Only which existing answer a question reaches changed.
+
+| Where | Before | After | Why / source |
+|---|---|---|---|
+| "which services do you not provide" and other negated provide/offer/handle forms | svc.overview (the list of services) | svc.not_offered (existing text) | Head CP6 |
+| "what jobs would you turn down" and other turn down/decline/pass on forms | jobs.apply ("I don't have information on job openings…") | svc.not_offered (existing text) | Head CP6 |
+| "other agents in my town get your callers too" and similar | a choice menu or svc.cold_dedicated | mkt.exclusive (existing text) | Head CP6 |
