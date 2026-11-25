@@ -171,3 +171,24 @@ Worktree commit b3ed5fe (branch design-lovable). Preview https://advisor-cp3.omn
 | cues.ts (not words) | — | 7 keyword cues: a go-ahead ("let's do it", "ready to move forward", "like to hire a caller") lifts start.begin; a start date (Monday … this week) lifts start.urgent over how.timeline; "do I/we own … leads" lifts crm.data over svc.cold_lists; caller pay words lift info.unpublished; "let's get this going" is not small talk | Head CP3 rows; written with those rows in view, so rows 291 and 271 (held-out) passing is not held-out evidence |
 | /api/public/site-helper | the old AI Advisor endpoint (unused since the browser engine) | removed (function, lib, knowledge build, tests); the path now answers 405 to POST, 404 to GET | Head CP3 ("an unused public endpoint is only risk"); nothing in the built site called it |
 | get-started form after sending | scrollIntoView followed the page's smooth scroll, so the thank-you panel was sometimes still above the screen when measured (e2e A1 failed 2 of 2 on the first CP3 build, 1 of 3 on CP2) | scrollIntoView behavior "instant" (the code's own comment already said "no smooth scroll") | e2e A1; panel now lands at the same spot every run |
+
+## 2026-11-25 16:15 · Advisor CHECKPOINT 4: SDK removal, links follow the service, pay questions, H1, H11, H9, H13, H14 (head hand-over)
+
+Worktree commit 6638185 (branch design-lovable). Preview https://advisor-cp4.omnikom-live.pages.dev (deploy 09d0a956).
+
+| Where | Before | After | Why / source |
+|---|---|---|---|
+| cmp.competitor reply | I can't compare named providers. I can tell you what Omnikom includes and how it's set up, so you can compare it yourself. | I can't compare us with other companies here. Our service is a dedicated full-time real estate caller from $1,299 a month, with calling technology, supervision and quality reviews, documented seller conversations, CRM handoff, and reporting. | Head H11 text verbatim |
+| obj.tried_before (new intent, "Tried this before") | — | Fair concern. We don't guarantee leads, appointments or deals. What you get is a dedicated full-time caller with supervision and quality reviews, documented seller conversations, CRM handoff, and reporting. | Head H11 text verbatim; 8 own phrasings |
+| Advisor's Get Started links | always /get-started?interest=production-team | follow the service the visitor named (cold calling -> ?interest=cold-calling); production-team only when no service is known | Head CP4 step 2 (test shown red first; e2e A8) |
+| "To repeat:" prefix | added whenever the same answer came out twice | only when the visitor sends the same message again | Head H9 (tone rule T3) |
+| "how much?" right after a service topic | base cold-calling price | that service's price reply (price.team or price.other_services, existing texts) | Head H9 |
+| a bare number after "how many callers?" | asked again | fills the count (slot.callers, existing text) | Head H9 |
+| a consent question after a recording question | other intents | the recording answer (comp.recording, existing text) | Head H9 |
+| a message in Spanish | fallback or a wrong English intent | Omnikom works with US real estate markets, in English. For anything outside that, the team can answer at hello@omnikom.io. (who.international, existing text) + form link | Head H13 |
+| long messages | matched on the first 300 characters | matched on the question sentences; past 300 characters the end is kept; team, market and CRM still read from the whole message | Head H14; no words changed |
+| "is the dialer extra?" | price.hidden reply | price.dialer reply (CP3 text) | Head H14 (two-question rows) |
+| caller pay in other words (compensation, pay level, income) | other intents | info.unpublished (CP3 text) | Head CP4 step 3 |
+| phrasings | — | 115 added in our own words (106 H1, 8 obj.tried_before, 1 transaction-coordination holding phrasing); list in doc/decisions/advisor-cp4-phrasings.md; none equals a harness input; one is one word away: chat.confused "you lost me" ~ "you misunderstood me" | Head H1 (13:53 ruling: target, never training text) |
+| cues.ts (not words) | — | pay words; H1 general rules (greeting, caller location, stage/phase); competitor names; tried-before; "hire myself" -> cmp.inhouse; "connect/integrate with <tool>" is not a comparison; "what do you need from me/us"; dialer extra cost | Written with the head's rows in view: those rows passing is not held-out evidence |
+| @anthropic-ai/sdk | dependency | removed (package.json, bun.lock -15 lines, 0 added) | Head CP4 step 1; not wording |
