@@ -795,3 +795,9 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - Browser on preview: Stop drops the answer; error line links the form; "ok thanks"/"nevermind" in a flow not stored; "I want to start Monday" shows the link (via a menu, PARTIAL in his harness).
 - Gates: tsc 0, vitest 201/201, watched-fail 31 red on old code, e2e all passed (one A1 scroll flake, re-run passed).
 - Next: after GO deploy + live probe + live sha256 to the head; then CHECKPOINT 3 (H2, H7).
+
+## 2026-11-25 13:03 · Advisor CHECKPOINT 2 LIVE on omnikom.io (head GO 12:58): omnikom-live main deploy bd6534a4
+- Live sha256 equal to the preview (card 1a642044…, engine 0d08b827…, claims bcfde3be…). Live probe + live browser (Stop, error link, flow, Monday) as on preview. HSTS, render 10/10, redirects 60/60, lead refuse 403, claims 0/0.
+- Rollback: redeploy 44c48503 (CP1). Head answers: start.urgent keeps its first sentence; wording notes 1-4 accepted.
+- NOW: CHECKPOINT 3 = H2 (made-up texts), H7 (hand-off links), the 7 rows still failing ("let's get this going", "let's do it", "we'd like to hire a caller", "ready to move forward with one caller", "I want to start Monday", "we need to start this week", "contact sales"), and remove /api/public/site-helper + e2e A4 if nothing calls it (else tell the head what calls it).
+  Bar: 0 newly failing rows against the CP2 results file (copy: scratchpad/advisor-harness-cp2-baseline.jsonl). Harness runs from scratchpad/head-scripts-cp2 (card-sim = card-sim-cp2).
