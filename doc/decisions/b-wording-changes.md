@@ -192,3 +192,15 @@ Worktree commit 6638185 (branch design-lovable). Preview https://advisor-cp4.omn
 | phrasings | — | 115 added in our own words (106 H1, 8 obj.tried_before, 1 transaction-coordination holding phrasing); list in doc/decisions/advisor-cp4-phrasings.md; none equals a harness input; one is one word away: chat.confused "you lost me" ~ "you misunderstood me" | Head H1 (13:53 ruling: target, never training text) |
 | cues.ts (not words) | — | pay words; H1 general rules (greeting, caller location, stage/phase); competitor names; tried-before; "hire myself" -> cmp.inhouse; "connect/integrate with <tool>" is not a comparison; "what do you need from me/us"; dialer extra cost | Written with the head's rows in view: those rows passing is not held-out evidence |
 | @anthropic-ai/sdk | dependency | removed (package.json, bun.lock -15 lines, 0 added) | Head CP4 step 1; not wording |
+
+## 2026-11-25 18:00 · Advisor CHECKPOINT 5: pay questions, per-caller price, tried-before, "you lost me", H1 rules (head CP5)
+
+Worktree commits cd60e8d, 355ecc3, 57b4f6f, 18329bf (Advisor) and 1319c92 (form test only; branch design-lovable). Preview https://advisor-cp5.omnikom-live.pages.dev (deploy d8c429ac).
+
+| Where | Before | After | Why / source |
+|---|---|---|---|
+| price.per_caller reply (visible) | The price is per dedicated caller per month. | The price is per dedicated caller per month, from $1,299 a month for one dedicated caller. | Head CP5 (b); $1,299 is C-15 APPROVED; "from $1,299 a month for one dedicated caller" is the form the H12 test allows. A second sentence with the two- and three-caller totals is in the library but the page drops it while seat totals (C-26) are PROPOSED. |
+| price.base reply | already "Dedicated cold calling starts from $1,299 a month for one dedicated caller. Final scope, hours and data allowance are set in your agreement." | unchanged | Head CP5 (b): checked, now covered by a test |
+| chat.confused example phrasing (never shown) | you lost me | that went over my head | Head CP5 (d): the old one was one word from a harness input |
+| a pay-like question that falls to a choice menu | up to 3 options | the menu also offers "Not on our pages" (info.unpublished, CP3 text) | Head CP5 (a) |
+| cues.ts (not words) | — | pay in verb and adjective forms (paying, underpaid, salaried, make good money, well-paid…); tried-before = any past vendor + any disappointment word; general rules for an exclusive area, what you won't take on, an existing client | Head CP5 (a)(c)(e) |
