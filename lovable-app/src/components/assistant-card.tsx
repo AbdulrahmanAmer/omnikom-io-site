@@ -97,7 +97,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   }, [panelOpen, busy]);
 
   function appendScript(text: string) {
-    const reply = getScriptedReply(text, progress, knownInterest);
+    const reply = getScriptedReply(text, { ...progress, knownInterest });
     const flow = reply.progress.flow;
     const flowInterest = flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
     if (flowInterest) setKnownInterest(flowInterest);

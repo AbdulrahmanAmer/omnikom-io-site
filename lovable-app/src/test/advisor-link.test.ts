@@ -57,7 +57,11 @@ describe("Advisor link follows the named service (head CP4)", () => {
   }, 60000);
 
   it("the scripted 'talk to someone' link follows the service the Advisor already knows", () => {
-    const known = getScriptedReply("can I talk to someone", { flow: "idle", step: 0 }, "cold-calling");
+    const known = getScriptedReply("can I talk to someone", {
+      flow: "idle",
+      step: 0,
+      knownInterest: "cold-calling",
+    });
     expect(known.showContactLink).toBe(true);
     expect(known.handoff?.interest).toBe("cold-calling");
     const none = getScriptedReply("can I talk to someone", { flow: "idle", step: 0 });

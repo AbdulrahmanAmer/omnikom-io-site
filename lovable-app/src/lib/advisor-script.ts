@@ -13,6 +13,9 @@ export interface AdvisorAnswers {
 }
 
 export interface AssistantProgress {
+  /** The service the conversation already named, set by the card at call time, so an idle "talk to someone" link follows
+   * it (head CP4). Kept on progress, not as a third argument, so getScriptedReply keeps its (input, progress) shape. */
+  knownInterest?: string | undefined;
   flow: AssistantFlow;
   step: number;
   answers?: AdvisorAnswers;
@@ -94,13 +97,7 @@ function priceReply() {
   );
 }
 
-/** `known`: the service the Advisor already knows from the conversation, so an idle "talk to someone" link follows it
- * (head CP4); production-team only when none is known. */
-export function getScriptedReply(
-  input: string,
-  progress: AssistantProgress,
-  known?: string,
-): AssistantReply {
+export function getScriptedReply(input: string, progress: AssistantProgress): AssistantReply {
   const text = input.trim().slice(0, 300);
   const normalized = text.toLowerCase();
   const answers = progress.answers ?? {};
@@ -111,7 +108,7 @@ export function getScriptedReply(
       ["Ask another question"],
       noFlow,
       true,
-      handoffFor(progress.flow === "idle" ? (known ?? "production-team") : interestOf(progress.flow), answers),
+      handoffFor(progress.flow === "idle" ? (progress.knownInterest ?? "production-team") : interestOf(progress.flow), answers),
     );
   }
 
@@ -125,7 +122,7 @@ export function getScriptedReply(
       ["Ask another question"],
       noFlow,
       true,
-      handoffFor(progress.flow === "idle" ? (known ?? "production-team") : interestOf(progress.flow), answers),
+      handoffFor(progress.flow === "idle" ? (progress.knownInterest ?? "production-team") : interestOf(progress.flow), answers),
     );
   }
 
