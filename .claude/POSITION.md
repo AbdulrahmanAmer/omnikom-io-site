@@ -923,3 +923,15 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
 - Captures: C:/Users/DELL/.claude/state/omnikom-round2-captures/r4a-card-waking-1440x900.png, r4a-card-ready-1440x900.png, r4a-card-waking-390x844.png, r4a-card-ready-390x844.png, r4a-home-1440x900.png, r4a-home-390x844.png.
 - F10 saved aside (verified identical) in C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/f10-save (deploy/e2e-form.mjs with A18 but WITHOUT A19, make-images.py, public/img/*, hero-photo.tsx, page-hero.tsx, site-shell.tsx, routes/index.tsx WITHOUT the A19 head script). On restore: merge, never copy over.
 - NEXT: head intake on 70cd985d -> live (M299) + live check; then F10 with the loading="lazy" check.
+
+
+## 2026-11-27 00:22 A19 LIVE dbcd251b (rollback e7122044)
+- Head 00:18 intake GREEN + GO. Deployed exactly C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/r4a/public (commit 951d93f, = preview 70cd985d) to omnikom-live main: dbcd251b. omnikom.io serves /assets/index-CQWPjp_9.js (= r4a) and __omkEarly in its head.
+- Live render-gate (dns preload for the AdGuard-blocked CF beacon): pass true; all 11 routes ok=true consoleErrors=0 uncaught=0.
+- Live early-typing check (C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/a19-live.mjs, chunk held until after the action):
+  typed text stays: ok=true before.mode="Getting ready…" early={"text":"How much does it cost?","send":false,"chip":"","done":false} after.value="How much does it cost?" pageErrors=0 nonGET=/cdn-cgi/challenge-platform/…,/cdn-cgi/rum
+  Enter sends: ok=true before.mode="Getting ready…" early={"text":"How much does it cost?","send":true,"chip":"","done":false} after.value="" pageErrors=0 nonGET=/cdn-cgi/challenge-platform/…,/cdn-cgi/rum
+  a chip click answers: ok=true before.mode="Getting ready…" early={"text":"","send":false,"chip":"Explore pricing","done":false} after.value="" pageErrors=0 nonGET=/cdn-cgi/challenge-platform/…,/cdn-cgi/rum
+  No booking or lead sent (only Cloudflare challenge-platform + /cdn-cgi/rum).
+- Heavy lock: ~/.claude/state/heavy.lock absent; this session holds nothing.
+- F10 stays parked in C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/f10-save (merge, never copy over). "Getting ready…" stays until the owner words it.
