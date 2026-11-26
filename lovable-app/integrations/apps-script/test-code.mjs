@@ -49,6 +49,7 @@ function makeEnv({
   const triggers = [];
   const sheets = [];
   let uuid = 0;
+  let active = null;
   const ss = {
     getId: () => "sheet-1",
     getUrl: () => "https://docs.google.com/spreadsheets/d/sheet-1",
@@ -59,9 +60,25 @@ function makeEnv({
       sheets.push(s);
       return s;
     },
+    setActiveSheet: (s) => ((active = s), s),
+    moveActiveSheet: (pos) => {
+      sheets.splice(sheets.indexOf(active), 1);
+      sheets.splice(pos - 1, 0, active);
+    },
   };
   function makeSheet(name) {
     const rows = [];
+    const fmt = {
+      frozenRows: 0,
+      frozenCols: 0,
+      tabColor: null,
+      rowHeights: {},
+      widths: {},
+      rules: [],
+      filter: null,
+      filtersMade: 0,
+      header: {},
+    };
     const cell = (r, c) => (rows[r - 1] || [])[c - 1] ?? "";
     const put = (r, c, v) => {
       while (rows.length < r) rows.push([]);
@@ -70,6 +87,7 @@ function makeEnv({
     const sh = {
       name,
       rows,
+      fmt,
       setName(n) {
         this.name = n;
       },
@@ -79,16 +97,47 @@ function makeEnv({
       getLastRow: () => rows.length,
       getLastColumn: () => rows.reduce((m, r) => Math.max(m, r.length), 0),
       appendRow: (r) => rows.push([...r]), // copy into this realm so deepEqual compares values
-      setFrozenRows() {},
-      getRange: (r, c, nr = 1, nc = 1) => ({
-        getValue: () => cell(r, c),
-        setValue: (v) => put(r, c, v),
-        getValues: () =>
-          Array.from({ length: nr }, (_, i) =>
-            Array.from({ length: nc }, (_, j) => cell(r + i, c + j)),
-          ),
-        setValues: (vals) => vals.forEach((row, i) => row.forEach((v, j) => put(r + i, c + j, v))),
-      }),
+      setFrozenRows: (n) => (fmt.frozenRows = n),
+      setFrozenColumns: (n) => (fmt.frozenCols = n),
+      setTabColor: (c) => (fmt.tabColor = c),
+      setRowHeight: (r, h) => (fmt.rowHeights[r] = h),
+      setColumnWidth: (c, w) => (fmt.widths[c] = w),
+      getMaxRows: () => 1000,
+      getFilter: () => fmt.filter,
+      setConditionalFormatRules: (rs) => (fmt.rules = [...rs]),
+      getConditionalFormatRules: () => fmt.rules.slice(),
+      getRange: (r, c, nr = 1, nc = 1) => {
+        const head = (k) =>
+          function (v) {
+            if (r === 1) fmt.header[k] = v;
+            return this;
+          };
+        return {
+          row: r,
+          col: c,
+          nr,
+          nc,
+          getValue: () => cell(r, c),
+          setValue: (v) => put(r, c, v),
+          getValues: () =>
+            Array.from({ length: nr }, (_, i) =>
+              Array.from({ length: nc }, (_, j) => cell(r + i, c + j)),
+            ),
+          setValues: (vals) =>
+            vals.forEach((row, i) => row.forEach((v, j) => put(r + i, c + j, v))),
+          setFontWeight: head("weight"),
+          setFontColor: head("color"),
+          setBackground: head("background"),
+          setWrap: head("wrap"),
+          setVerticalAlignment: head("valign"),
+          createFilter: () => {
+            if (fmt.filter) throw new Error("This sheet already has a filter.");
+            fmt.filtersMade++;
+            fmt.filter = { r, c, nr, nc, remove: () => (fmt.filter = null) };
+            return fmt.filter;
+          },
+        };
+      },
       getDataRange: () =>
         sh.getRange(1, 1, Math.max(rows.length, 1), Math.max(sh.getLastColumn(), 1)),
       getParent: () => ss,
@@ -125,6 +174,16 @@ function makeEnv({
         return ss;
       },
       flush() {},
+      newConditionalFormatRule: () => {
+        const rule = {};
+        const b = {
+          whenFormulaSatisfied: (f) => ((rule.formula = f), b),
+          setBackground: (c) => ((rule.background = c), b),
+          setRanges: (rs) => ((rule.ranges = rs), b),
+          build: () => rule,
+        };
+        return b;
+      },
     },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     MailApp: {
@@ -182,7 +241,7 @@ function makeEnv({
   const post = (p) => JSON.parse(ctx.doPost({ parameter: p }).text);
   const leadsSheet = () => ss.getSheetByName("Leads");
   const rows = leads.rows;
-  const events = () => (ss.getSheetByName("booking-events") || { rows: [] }).rows;
+  const events = () => (ss.getSheetByName("Booking log") || { rows: [] }).rows;
   const col = (label) => rows[0].indexOf(label);
   const ev = (label) => events()[0].indexOf(label);
   return {
@@ -198,7 +257,21 @@ function makeEnv({
     col,
     ev,
     logs,
+    ss,
   };
+}
+
+const letterIndex = (s) => [...s].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+/** The colour a row gets from the sheet's conditional rules: the first rule that matches wins, as in Google Sheets. */
+function colourOf(sh, rowNo) {
+  for (const rule of sh.fmt.rules) {
+    const m = /^=\$([A-Z]+)2="([^"]*)"$/.exec(rule.formula);
+    assert.ok(m, "rule formula shape: " + rule.formula);
+    const inside = rule.ranges.some((g) => rowNo >= g.row && rowNo < g.row + g.nr);
+    const v = String((sh.rows[rowNo - 1] || [])[letterIndex(m[1])] ?? "");
+    if (inside && v.toLowerCase() === m[2].toLowerCase()) return rule.background;
+  }
+  return null;
 }
 
 const good = {
@@ -298,7 +371,7 @@ t("an existing sheet gets the 4 headers and every old row gets Booked = No", () 
   assert.deepEqual(e.post({ secret: "s3cret", action: "health" }), {
     ok: true,
     rows: 2,
-    version: 3,
+    version: 4,
     columns: 29,
   });
   assert.equal(e.rows[0].length, 29);
@@ -356,7 +429,7 @@ t("health check counts rows without writing", () => {
   assert.deepEqual(e.post({ secret: "s3cret", action: "health" }), {
     ok: true,
     rows: 1,
-    version: 3,
+    version: 4,
     columns: 29,
   });
   assert.equal(e.rows.length, 2);
@@ -795,4 +868,144 @@ t("nightly check: a missed booking with no form row gets all its answers from Ca
     /What is your biggest challenge or goal right now: TEST grow/,
   );
 });
+t(
+  "styleSheet: Leads first in green, Booking log second in grey, dark bold headers, filter on, Name frozen",
+  () => {
+    const e = makeEnv();
+    e.post(good);
+    e.post({
+      secret: "s3cret",
+      action: "booking",
+      verified: "no",
+      reason: "bad-signature",
+      event: "PING",
+      uid: "",
+    });
+    e.ss.insertSheet("Owner notes");
+    e.ss.getSheets().reverse(); // tabs in another order, as hand-moved tabs might be
+    e.ctx.styleSheet();
+    assert.deepEqual(
+      e.ss.getSheets().map((s) => s.name),
+      ["Leads", "Booking log", "Owner notes"],
+    );
+    const L = e.leadsSheet();
+    const G = e.ss.getSheetByName("Booking log");
+    assert.equal(L.fmt.tabColor, "#1e8e3e");
+    assert.equal(G.fmt.tabColor, "#9aa0a6");
+    for (const s of [L, G]) {
+      assert.deepEqual(
+        { ...s.fmt.header },
+        { weight: "bold", color: "#ffffff", background: "#202124", wrap: true, valign: "middle" },
+      );
+      assert.equal(s.fmt.frozenRows, 1);
+      assert.equal(s.fmt.rowHeights[1], 36);
+      assert.deepEqual(
+        [s.fmt.filter.r, s.fmt.filter.c, s.fmt.filter.nc],
+        [1, 1, s.getLastColumn()],
+      );
+      for (let i = 1; i <= s.getLastColumn(); i++)
+        assert.ok(s.fmt.widths[i] >= 80, s.name + " width " + i);
+    }
+    assert.equal(L.fmt.frozenCols, e.col("Name") + 1);
+    assert.ok(L.fmt.widths[e.col("Booking answers") + 1] > L.fmt.widths[e.col("Booked") + 1]);
+  },
+);
+t(
+  "styleSheet: rows colour by Booked; a booking without a form is blue over Yes; No has none; new rows colour by themselves",
+  () => {
+    const e = makeEnv();
+    for (const email of ["a@example.com", "b@example.com", "c@example.com", "d@example.com"])
+      e.post({ ...good, email });
+    const B = e.col("Booked");
+    const S = e.col("Source");
+    e.rows[2][B] = "Yes";
+    e.rows[3][B] = "Rescheduled";
+    e.rows[4][B] = "Cancelled";
+    e.ctx.styleSheet();
+    const L = e.leadsSheet();
+    assert.equal(e.rows[1][B], "No");
+    assert.deepEqual(
+      [2, 3, 4, 5].map((n) => colourOf(L, n)),
+      [null, "#d9ead3", "#fff2cc", "#f4cccc"],
+    );
+    e.post({ ...good, email: "late@example.com" });
+    e.rows[5][B] = "Yes";
+    e.rows[5][S] = "Booked without form";
+    assert.equal(colourOf(L, 6), "#cfe2f3");
+    e.rows[5][B] = "Cancelled";
+    assert.equal(colourOf(L, 6), "#f4cccc");
+    for (const g of L.fmt.rules.flatMap((r) => r.ranges))
+      assert.deepEqual([g.row, g.col, g.nc, g.row + g.nr - 1], [2, 1, L.getLastColumn(), 1000]);
+  },
+);
+t("styleSheet: a Booking log line with Verified = no is red, others have no colour", () => {
+  const e = makeEnv();
+  e.post(good);
+  e.ctx.styleSheet();
+  e.post({
+    secret: "s3cret",
+    action: "booking",
+    verified: "no",
+    reason: "bad-signature",
+    event: "PING",
+    uid: "",
+  });
+  const G = e.ss.getSheetByName("Booking log");
+  const V = e.ev("Verified");
+  const last = G.rows.length;
+  assert.equal(G.rows[last - 1][V], "no");
+  assert.equal(colourOf(G, last), "#f4cccc");
+  G.rows[last - 1][V] = "yes";
+  assert.equal(colourOf(G, last), null);
+});
+t(
+  "styleSheet run twice replaces its colour rules and filter, never stacks them, and keeps two tabs",
+  () => {
+    const e = makeEnv();
+    e.post(good);
+    e.ctx.styleSheet();
+    e.ctx.styleSheet();
+    const L = e.leadsSheet();
+    assert.equal(L.fmt.rules.length, 4);
+    assert.equal(e.ss.getSheetByName("Booking log").fmt.rules.length, 1);
+    assert.equal(e.ss.getSheets().length, 2);
+    assert.equal(L.fmt.filtersMade, 2);
+  },
+);
+t(
+  "the old booking-events tab is renamed Booking log with its lines kept; no second tab; setupBooking styles the sheet",
+  () => {
+    const e = makeEnv();
+    e.post(good);
+    const old = e.ss.insertSheet("booking-events");
+    old.appendRow([
+      "Received at",
+      "Event",
+      "Booking UID",
+      "Verified",
+      "Matched row",
+      "Result",
+      "Source",
+      "Event time",
+      "Key",
+    ]);
+    old.appendRow(["2026-11-26T13:29:27Z", "PING-OLD"]);
+    e.ctx.setupBooking();
+    e.post({
+      secret: "s3cret",
+      action: "booking",
+      verified: "no",
+      reason: "bad-signature",
+      event: "PING",
+      uid: "",
+    });
+    assert.deepEqual(
+      e.ss.getSheets().map((s) => s.name),
+      ["Leads", "Booking log"],
+    );
+    assert.equal(e.events()[1][1], "PING-OLD");
+    assert.equal(e.events().length, 3);
+    assert.equal(e.leadsSheet().fmt.tabColor, "#1e8e3e");
+  },
+);
 console.log(passed + " passed");

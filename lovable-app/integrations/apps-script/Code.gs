@@ -9,7 +9,7 @@
  *
  * Bookings: the Pages Function /api/cal-webhook checks Cal.com's signature, then POSTs action=booking here with the
  * same shared secret. The lead row gets Booked (No / Yes / Rescheduled / Cancelled), the meeting time in Los Angeles
- * time, the booking id and when it changed. Every webhook (signed or not) gets a line in the tab "booking-events".
+ * time, the booking id and when it changed. Every webhook (signed or not) gets a line in the tab "Booking log" (called "booking-events" before 2026-11-26).
  * nightlyCheck() asks Cal.com for the event's bookings each night and corrects any row a webhook missed.
  *
  * Setup (once, as amer@omnikom.io): run setup() from the editor and accept the permissions. It creates the Sheet
@@ -21,10 +21,27 @@
  * CALCOM_API_KEY (for nightlyCheck; without it the nightly check does nothing).
  */
 
-var SCRIPT_VERSION = 3; // 3 = booking answers columns; 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
+var SCRIPT_VERSION = 4; // 4 = styled tabs, "Booking log" (2026-11-26); 3 = booking answers columns; 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
 var NOTIFY_TO_DEFAULT = 'hello@omnikom.io'; // owner 2026-11-25 06:36: lead notifications go to hello@omnikom.io (was dave@)
 var SHEET_NAME = 'Leads';
-var EVENTS_SHEET_NAME = 'booking-events';
+var EVENTS_SHEET_NAME = 'Booking log';
+var OLD_EVENTS_SHEET_NAME = 'booking-events'; // its name before 2026-11-26; events_ renames it
+// Row colours on Leads (owner 2026-11-26). Google Sheets uses the first rule that matches, so a cancelled or moved booking
+// shows red or yellow even on a "Booked without form" row, and blue (no form) wins over green (Yes). Booked = No has none.
+var ROW_COLOURS = [
+  ['Booked', 'Cancelled', '#f4cccc'],
+  ['Booked', 'Rescheduled', '#fff2cc'],
+  ['Source', 'Booked without form', '#cfe2f3'],
+  ['Booked', 'Yes', '#d9ead3'],
+];
+var WIDTHS = {
+  'Received': 150, 'Lead ID': 150, 'Name': 160, 'Email': 220, 'Phone': 130, 'Company': 160, 'Business type': 150,
+  'Needs help with': 200, 'Markets': 160, 'Notes': 260, 'OK to call, text and email': 110, 'Consent version': 110,
+  'Consent wording': 260, 'Page': 200, 'Referrer': 200, 'Browser': 220, 'Source': 150, 'Email sent': 90, 'Booked': 110,
+  'Meeting time (LA)': 180, 'Booking ID': 200, 'Booking updated at': 180, 'Biggest challenge or goal': 260,
+  'Booking answers': 320, 'Received at': 180, 'Event': 170, 'Booking UID': 200, 'Verified': 80, 'Matched row': 100,
+  'Result': 200, 'Event time': 180, 'Key': 200,
+};
 var SPREADSHEET_TITLE = 'Omnikom website leads';
 var CAL_EVENT_TYPE_ID = '8069806'; // cal.com/dave-hany-palhwl/15min
 var CAL_API = 'https://api.cal.com/v2/bookings';
@@ -151,13 +168,75 @@ function setupBooking() {
   var props = PropertiesService.getScriptProperties();
   var sh = sheet_(props);
   events_(sh.getParent());
+  styleSheet();
   var triggers = ScriptApp.getProjectTriggers();
   for (var i = 0; i < triggers.length; i++) {
     if (triggers[i].getHandlerFunction() === 'nightlyCheck') ScriptApp.deleteTrigger(triggers[i]);
   }
   ScriptApp.newTrigger('nightlyCheck').timeBased().everyDays(1).atHour(3).create();
-  console.log('Booking columns and the booking-events tab are ready; nightlyCheck runs every night at about 3 am.');
+  console.log('Booking columns and the Booking log tab are ready and styled; nightlyCheck runs every night at about 3 am.');
   console.log(props.getProperty('CALCOM_API_KEY') ? 'CALCOM_API_KEY is set.' : 'CALCOM_API_KEY is not set yet: the nightly check does nothing until it is.');
+}
+
+/**
+ * Owner 2026-11-26: clear tabs and a colour for leads that booked. Run it from the editor (setupBooking runs it too).
+ * Leads goes first (green tab), Booking log second (grey tab); headers dark, frozen and filtered; rows colour themselves
+ * by conditional rules, so no write needs extra code. Safe to run again: it replaces the two tabs' colour rules and
+ * filters instead of adding more.
+ */
+function styleSheet() {
+  var leads = sheet_(PropertiesService.getScriptProperties());
+  var ss = leads.getParent();
+  var log = events_(ss);
+  styleTab_(leads, '#1e8e3e');
+  styleTab_(log, '#9aa0a6');
+  var c = columns_(leads);
+  if (c['Name']) leads.setFrozenColumns(c['Name']);
+  leads.setConditionalFormatRules(ROW_COLOURS.filter(function (r) { return c[r[0]]; }).map(function (r) {
+    return colourRule_(leads, c[r[0]], r[1], r[2]);
+  }));
+  var v = columns_(log)['Verified'];
+  log.setConditionalFormatRules(v ? [colourRule_(log, v, 'no', '#f4cccc')] : []);
+  ss.setActiveSheet(leads);
+  ss.moveActiveSheet(1);
+  ss.setActiveSheet(log);
+  ss.moveActiveSheet(2);
+  ss.setActiveSheet(leads);
+  console.log('Styled: Leads first (green tab), Booking log second (grey tab); rows colour by Booked.');
+}
+
+function styleTab_(sh, colour) {
+  var n = sh.getLastColumn();
+  if (!n) return;
+  sh.setTabColor(colour);
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, n).setFontWeight('bold').setFontColor('#ffffff').setBackground('#202124')
+    .setWrap(true).setVerticalAlignment('middle');
+  sh.setRowHeight(1, 36);
+  var header = sh.getRange(1, 1, 1, n).getValues()[0];
+  for (var i = 0; i < n; i++) sh.setColumnWidth(i + 1, WIDTHS[String(header[i])] || 120);
+  var f = sh.getFilter();
+  if (f) f.remove();
+  sh.getRange(1, 1, sh.getMaxRows(), n).createFilter();
+}
+
+/** One whole-row colour: every data row (to the sheet's last row) whose cell in column col equals value. */
+function colourRule_(sh, col, value, colour) {
+  return SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied('=$' + letter_(col) + '2="' + value + '"')
+    .setBackground(colour)
+    .setRanges([sh.getRange(2, 1, Math.max(sh.getMaxRows() - 1, 1), sh.getLastColumn())])
+    .build();
+}
+
+function letter_(n) {
+  var s = '';
+  while (n > 0) {
+    var m = (n - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
 }
 
 function sheet_(props) {
@@ -231,7 +310,11 @@ function newLeadId_() {
 
 function events_(ss) {
   var sh = ss.getSheetByName(EVENTS_SHEET_NAME);
-  if (!sh) sh = ss.insertSheet(EVENTS_SHEET_NAME);
+  if (!sh) {
+    sh = ss.getSheetByName(OLD_EVENTS_SHEET_NAME);
+    if (sh) sh.setName(EVENTS_SHEET_NAME);
+    else sh = ss.insertSheet(EVENTS_SHEET_NAME);
+  }
   if (sh.getLastRow() === 0) {
     sh.appendRow(EVENT_COLUMNS);
     sh.setFrozenRows(1);

@@ -16,7 +16,7 @@ The Pages Function `/api/cal-webhook` checks Cal.com's signature and forwards ea
 (`action=booking`). The row is found by the lead id the thank-you link carries, then by the booking id, then by the
 email (any case); a booking with no row gets a new row marked "Booked without form". The same event twice changes
 nothing, and an older event cannot undo a newer one. Every webhook, signed or not, gets a line in the tab
-`booking-events` (unsigned ones at most 50 a day). `nightlyCheck()` runs each night, asks Cal.com (API v2, Script
+`Booking log` (called `booking-events` before 2026-11-26; `events_` renames it) (unsigned ones at most 50 a day). `styleSheet()` (run from the editor; `setupBooking` runs it too) puts Leads first with a green tab and Booking log second with a grey one, styles and filters both headers, freezes up to the Name column, and colours Leads rows by Booked (Yes green, Rescheduled yellow, Cancelled red, "Booked without form" blue) with conditional rules; running it again replaces them. `nightlyCheck()` runs each night, asks Cal.com (API v2, Script
 Property `CALCOM_API_KEY`) for the event's bookings from 14 days ago on, and fixes and logs any row a webhook missed.
 
 ## Set up (once)
