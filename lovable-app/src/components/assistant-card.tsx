@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, MessageCircle, RotateCcw, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { UIMessage } from "ai";
 import { Button } from "@/components/ui/button";
+import type { EarlyInput } from "@/components/assistant-card-lazy";
 import { BookButton } from "@/components/book-button";
 import { servicesForInterest } from "@/lib/booking-wizard";
 import {
@@ -59,8 +60,17 @@ function loadEngine() {
   return enginePromise;
 }
 
-export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero" }) {
+export function AssistantCard({
+  variant = "panel",
+  takeEarly,
+}: {
+  variant?: "panel" | "hero";
+  /** The home hero's input from before this code arrived (head A19), handed over once. */
+  takeEarly?: () => EarlyInput | undefined;
+}) {
   const isHero = variant === "hero";
+  /** False only while the page's HTML shows the card without its code: the card says it is getting ready (head A19). */
+  const [ready, setReady] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [draft, setDraft] = useState("");
@@ -102,6 +112,24 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     if (active && active !== document.body && !wrap?.contains(active)) return;
     inputRef.current?.focus({ preventScroll: true });
   }, [panelOpen, busy]);
+  useLayoutEffect(() => {
+    setReady(true);
+    const early = takeEarly?.();
+    if (!early) return;
+    // Put back what the visitor typed, then do what they asked for while the card was getting ready.
+    if (!early.send) setDraft(early.text);
+    const chip = [
+      ...(inputRef.current
+        ?.closest(".assistant-wrap")
+        ?.querySelectorAll<HTMLButtonElement>(".hero-question-options button") ?? []),
+    ].find((button) => button.textContent?.trim() === early.chip);
+    queueMicrotask(() => {
+      if (early.send && early.text.trim()) void submit(early.text);
+      else chip?.click();
+    });
+    // Once, when the card wakes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function appendScript(text: string) {
     const reply = getScriptedReply(text, { ...progress, knownInterest });
@@ -358,7 +386,7 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
             />
             <PromptInputFooter className="justify-between">
               <span className="assistant-mode">
-                {enquiryMode ? "Team planning" : "Pricing & services"}
+                {!ready ? "Getting ready…" : enquiryMode ? "Team planning" : "Pricing & services"}
               </span>
               <PromptInputSubmit
                 status={typing ? "streaming" : "ready"}

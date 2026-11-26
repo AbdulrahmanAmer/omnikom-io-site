@@ -1345,6 +1345,191 @@ try {
     await ctx.close();
   }
 
+  // A19 (head, F9 live defect 2026-11-26). What a visitor does in the home hero Advisor before its code arrives is
+  // kept and acted on when the code wakes: typed text stays, Enter sends, a suggested-question click answers. Until
+  // then the card says it is getting ready and stays typeable. Then the same on a slow phone (CPU x4, slow network),
+  // acting from the first paint.
+  {
+    const res = await (await browser.newContext()).request.get(BASE + "/");
+    const html = await res.text();
+    const cspHeader = res.headers()["content-security-policy"] ?? null;
+    const csp = [];
+    const at = html.indexOf("__omkEarly");
+    check(
+      "A19 home HTML catches early input from its head, before the page body",
+      at > -1 && at < html.indexOf("<body"),
+      JSON.stringify({ at, body: html.indexOf("<body") }),
+    );
+    const QUESTION = "How much does it cost?";
+    const answered = (page, timeout) =>
+      page
+        .locator("[aria-label='Omnikom Advisor']")
+        .getByText(/\$1,299/)
+        .first()
+        .waitFor({ timeout })
+        .then(
+          () => true,
+          () => false,
+        );
+    const mode = (page) =>
+      page.evaluate(
+        () => document.querySelector(".assistant-wrap .assistant-mode")?.textContent ?? null,
+      );
+    const woke = (page, timeout) =>
+      page
+        .waitForFunction(
+          () => {
+            const t = document.querySelector(".assistant-wrap .assistant-mode")?.textContent;
+            return t && t !== "Getting ready…";
+          },
+          null,
+          { timeout },
+        )
+        .then(
+          () => true,
+          () => false,
+        );
+    const acts = [
+      [
+        "typed text stays",
+        async (page, input) => {
+          await input.click();
+          await page.keyboard.type(QUESTION);
+        },
+      ],
+      [
+        "Enter sends",
+        async (page, input) => {
+          await input.click();
+          await page.keyboard.type(QUESTION);
+          await page.keyboard.press("Enter");
+        },
+      ],
+      [
+        "a chip click answers",
+        async (page) => {
+          await page
+            .locator(".assistant-wrap")
+            .getByRole("button", { name: "Explore pricing" })
+            .click();
+        },
+      ],
+    ];
+    // Typed text counts only once the card's code has really arrived and run (the old build never says "Getting ready").
+    const codeRan = (page, timeout) =>
+      page
+        .waitForFunction(
+          () =>
+            performance
+              .getEntriesByType("resource")
+              .some((r) => /\/assistant-card-[^/]*\.js$/.test(r.name)),
+          null,
+          { timeout },
+        )
+        .then(
+          () => page.waitForTimeout(2500).then(() => true),
+          () => false,
+        );
+    const landed = async (label, page, input, timeout) =>
+      label === "typed text stays"
+        ? (await woke(page, timeout)) &&
+          (await codeRan(page, timeout)) &&
+          (await input.inputValue()) === QUESTION
+        : await answered(page, timeout);
+    for (const [label, act] of acts) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      page.on("console", (m) => {
+        if (/content security policy|csp violation/i.test(m.text()))
+          csp.push(m.text().slice(0, 160));
+      });
+      await page.addInitScript(() =>
+        document.addEventListener("securitypolicyviolation", (e) =>
+          console.error("CSP violation " + e.violatedDirective),
+        ),
+      );
+      let release;
+      const held = new Promise((r) => (release = r));
+      // The card's code is held back until the visitor has acted, so the action surely happens before it.
+      await page.route(/\/assistant-card-[^/]*\.js$/, async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const input = page.getByLabel("Message Omnikom").first();
+      const before = { mode: await mode(page) };
+      await act(page, input);
+      before.value = await input.inputValue();
+      before.early = await page.evaluate(() => window.__omkEarly && { ...window.__omkEarly });
+      await page.waitForTimeout(800);
+      release();
+      const ok = await landed(label, page, input, 30000);
+      check(
+        `A19 before the Advisor's code arrives: ${label}; the card said it was getting ready and kept the typing`,
+        ok &&
+          before.mode === "Getting ready…" &&
+          before.value === (label === "a chip click answers" ? "" : QUESTION),
+        JSON.stringify({
+          ok,
+          before,
+          after: { mode: await mode(page), value: await input.inputValue() },
+        }),
+      );
+      await ctx.close();
+    }
+    const slow = {};
+    for (const [label, act] of acts) {
+      const ctx = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+      });
+      const page = await ctx.newPage();
+      page.on("console", (m) => {
+        if (/content security policy|csp violation/i.test(m.text()))
+          csp.push(m.text().slice(0, 160));
+      });
+      await page.addInitScript(() =>
+        document.addEventListener("securitypolicyviolation", (e) =>
+          console.error("CSP violation " + e.violatedDirective),
+        ),
+      );
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await cdp.send("Network.enable");
+      await cdp.send("Network.emulateNetworkConditions", {
+        offline: false,
+        latency: 150,
+        downloadThroughput: 200000,
+        uploadThroughput: 93750,
+      });
+      await page.goto(BASE + "/", { waitUntil: "commit" });
+      const input = page.getByLabel("Message Omnikom").first();
+      let err;
+      try {
+        await input.waitFor({ state: "visible", timeout: 30000 });
+        await act(page, input);
+      } catch (e) {
+        err = String(e).slice(0, 160);
+      }
+      const early = await page
+        .evaluate(() => window.__omkEarly && { ...window.__omkEarly })
+        .catch(() => "?");
+      slow[label] = { ok: !err && (await landed(label, page, input, 60000)), early, err };
+      await ctx.close();
+    }
+    check(
+      "A19 slow phone (CPU x4, slow network), acting from the first paint: typed text, Enter and a chip click all land",
+      Object.values(slow).every((s) => s.ok),
+      JSON.stringify(slow),
+    );
+    check(
+      "A19 0 CSP violations on the six A19 pages, served with the production _headers",
+      csp.length === 0,
+      JSON.stringify({ cspHeader, violations: csp.length, csp }),
+    );
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ClipboardList, Headset, Megaphone, PhoneCall } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { LazyAssistantCard } from "@/components/assistant-card-lazy";
+import { LazyAssistantCard, earlyInputScript } from "@/components/assistant-card-lazy";
 import { BookButton } from "@/components/book-button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
@@ -67,7 +67,7 @@ const services = [
 ];
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/"),
+  head: () => ({ ...pageHead("/"), scripts: [{ children: earlyInputScript }] }),
   component: HomePage,
 });
 
