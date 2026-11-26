@@ -893,3 +893,10 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
   Gates: unit booking+advisor files alone 40/40; FULL UNIT 19 files 615/615 exit 0 (under heavy lock, r3-chain2); e2e "all passed" on r3d; heights old vs new same on every route except /founder 1440; lint changed files 0; gitleaks no leaks.
   Deploy note: first deploy try failed "auth token has expired and could not be refreshed ... auth server could not be reached"; retry worked.
   NEXT: report to head; live (omnikom-live main) ONLY on head intake (M299). Then F10 (images) test first; then HOLD for the search round.
+
+## 2026-11-26 22:36 ROUND 3 LIVE: production e7122044 (omnikom-live main), rollback e8e33949 — head LIVE GO 22:23 (M299)
+  Deployed exactly the 8597b66e build (C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/r3d/public, commit c4697fe). Live serves index-BRSrcUpB.js, 0 assistant-card modulepreload links.
+  Live render-gate 11 routes: run 1 FAIL, every route 1 console error "Failed to load resource: net::ERR_NAME_NOT_RESOLVED" = https://static.cloudflareinsights.com/beacon.min.js (Cloudflare Web Analytics, injected by the omnikom.io zone; not in our build; pages.dev copy has 0 failed requests). Cause: this machine's DNS is AdGuard 94.140.14.14 and answers 0.0.0.0; 1.1.1.1 + 8.8.8.8 resolve 104.16.79.73/80.73, beacon 200 via real IP. Run 2 with only that name mapped (node --import C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/rg-dns-preload.mjs, --host-resolver-rules=MAP static.cloudflareinsights.com 104.16.79.73): pass true, all 11 routes ok, errs 0, uncaught 0.
+  Live home bytes at load: total 2,992,654 B / JS 166,035 B / 13 requests (live before: 3,192,937 / 295,079 / 15). After idle: 3,122,048 B; assistant-card-DLqT1IRy.js 60,074 B starts 2,321 ms.
+  Live Advisor click: answered ($1,299), 0 page errors; only POST = Cloudflare /cdn-cgi/challenge-platform; no booking or lead submitted.
+  NEXT: F10 (images AVIF/WebP + sizes, lazy below fold, LCP preload), test first; then HOLD for the search round.
