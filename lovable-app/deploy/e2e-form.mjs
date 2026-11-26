@@ -10,6 +10,7 @@
    Ports:  8853 (site), 8854 (inspector); the mock takes a free port. Never run two at once.
    Prints PASS/FAIL per check; exits 1 on any FAIL or crash. */
 import { spawn, spawnSync } from "node:child_process";
+import { createHmac } from "node:crypto";
 import { createServer } from "node:http";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -40,6 +41,7 @@ const PW =
   "file:///C:/Users/DELL/.claude/skills/dna-website/node_modules/playwright/index.mjs";
 const SECRET_PASS = "1x0000000000000000000000000000000AA"; // Cloudflare's always-pass Turnstile test secret
 const SECRET_FAIL = "2x0000000000000000000000000000000AA"; // always-fail
+const CAL_SECRET = "whsec-e2e-test-only";
 const DUMMY_TOKEN = "XXXX.DUMMY.TOKEN.XXXX";
 const SHARED = "e2e-shared-secret";
 const TEST = {
@@ -254,6 +256,7 @@ try {
     LOVABLE_LEAD_ENDPOINT: MOCK_URL,
     LEAD_SHARED_SECRET: SHARED,
     LEAD_RATE_LIMIT: "1000",
+    CALCOM_WEBHOOK_SECRET: CAL_SECRET,
   });
 
   // A1. real browser, JavaScript on: the visitor sees "sent" and the sheet got exactly the lead
@@ -708,6 +711,85 @@ try {
       /Cookie Notice/.test(cookiePage) && /Google Fonts/.test(cookiePage),
     );
     await ctx.close();
+  }
+
+  // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
+  {
+    mock.mode = "ok";
+    const LEAD_ID = "L-20261126-120000-0a1b2c3d4e5f";
+    const calBody = JSON.stringify({
+      triggerEvent: "BOOKING_CREATED",
+      createdAt: "2026-11-26T12:00:00.000Z",
+      payload: {
+        uid: "bk_e2e_1",
+        startTime: "2026-11-27T17:00:00Z",
+        eventTypeId: 8069806,
+        attendees: [{ name: TEST.name, email: " Test+Lovable@Example.com " }],
+        metadata: { leadId: LEAD_ID },
+      },
+    });
+    const sig = (raw, key = CAL_SECRET) => createHmac("sha256", key).update(raw).digest("hex");
+    const cal = (raw, headers = {}) =>
+      fetch(BASE + "/api/cal-webhook", {
+        method: "POST",
+        headers: { "content-type": "application/json", ...headers },
+        body: raw,
+        signal: AbortSignal.timeout(40000),
+      });
+    let n = mock.hits.length;
+    let r = await cal(calBody, { "x-cal-signature-256": sig(calBody) });
+    const h1 = mock.hits[n] || {};
+    check(
+      "A9 signed booking -> 200, sheet told verified=yes with the lead id and the email in lower case",
+      r.status === 200 &&
+        mock.hits.length === n + 1 &&
+        h1.action === "booking" &&
+        h1.verified === "yes" &&
+        h1.secret === SHARED &&
+        h1.lead_id === LEAD_ID &&
+        h1.email === "test+lovable@example.com",
+      r.status + " " + JSON.stringify({ v: h1.verified, l: h1.lead_id, e: h1.email }),
+    );
+    n = mock.hits.length;
+    r = await cal(calBody, { "x-cal-signature-256": sig(calBody, "wrong-secret") });
+    const h2 = mock.hits[n] || {};
+    check(
+      "A9 wrong signature -> 401, sheet told verified=no only (no email, no lead id)",
+      r.status === 401 &&
+        h2.verified === "no" &&
+        h2.reason === "bad-signature" &&
+        !("email" in h2) &&
+        !("lead_id" in h2),
+      r.status + " " + Object.keys(h2).join(","),
+    );
+    n = mock.hits.length;
+    r = await cal(calBody);
+    check(
+      "A9 no signature -> 401 missing-signature",
+      r.status === 401 && mock.hits[n]?.reason === "missing-signature",
+      String(r.status),
+    );
+    const ping = JSON.stringify({
+      triggerEvent: "PING",
+      createdAt: "2026-11-26T12:00:00.000Z",
+      payload: { type: "Test" },
+    });
+    n = mock.hits.length;
+    r = await cal(ping, { "x-cal-signature-256": sig(ping) });
+    check(
+      "A9 signed Ping test -> 200, forwarded as PING",
+      r.status === 200 && mock.hits[n]?.event === "PING",
+      String(r.status),
+    );
+    r = await fetch(BASE + "/api/cal-webhook", { signal: AbortSignal.timeout(40000) });
+    check("A9 GET is not answered with success", r.status >= 400, String(r.status));
+    await sleep(500);
+    const calLog = site.out.split("\n").filter((l) => l.includes("[cal-webhook]"));
+    check(
+      "A9 the function logged each request, with no email or secret",
+      calLog.length >= 4 && !/lovable@example|wrong-secret|whsec/i.test(calLog.join("\n")),
+      calLog.length + " lines",
+    );
   }
   await stopSite();
 
