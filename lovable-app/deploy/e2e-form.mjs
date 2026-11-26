@@ -725,6 +725,12 @@ try {
         startTime: "2026-11-27T17:00:00Z",
         eventTypeId: 8069806,
         attendees: [{ name: TEST.name, email: " Test+Lovable@Example.com " }],
+        responses: {
+          "What-best-describes-your-real-estate-business": {
+            label: "What best describes your real estate business?",
+            value: ["Investor"],
+          },
+        },
         metadata: { leadId: LEAD_ID },
       },
     });
@@ -747,8 +753,9 @@ try {
         h1.verified === "yes" &&
         h1.secret === SHARED &&
         h1.lead_id === LEAD_ID &&
-        h1.email === "test+lovable@example.com",
-      r.status + " " + JSON.stringify({ v: h1.verified, l: h1.lead_id, e: h1.email }),
+        h1.email === "test+lovable@example.com" &&
+        h1.business_type === "Investor",
+      r.status + " " + JSON.stringify({ v: h1.verified, l: h1.lead_id, e: h1.email, b: h1.business_type }),
     );
     n = mock.hits.length;
     r = await cal(calBody, { "x-cal-signature-256": sig(calBody, "wrong-secret") });

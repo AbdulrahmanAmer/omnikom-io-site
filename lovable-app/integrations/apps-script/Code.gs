@@ -21,7 +21,7 @@
  * CALCOM_API_KEY (for nightlyCheck; without it the nightly check does nothing).
  */
 
-var SCRIPT_VERSION = 2; // 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
+var SCRIPT_VERSION = 3; // 3 = booking answers columns; 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
 var NOTIFY_TO_DEFAULT = 'hello@omnikom.io'; // owner 2026-11-25 06:36: lead notifications go to hello@omnikom.io (was dave@)
 var SHEET_NAME = 'Leads';
 var EVENTS_SHEET_NAME = 'booking-events';
@@ -59,8 +59,10 @@ var COLUMNS = [
   ['meeting_time', 'Meeting time (LA)'],
   ['booking_id', 'Booking ID'],
   ['booking_updated', 'Booking updated at'],
+  ['goal', 'Biggest challenge or goal'],
+  ['booking_answers', 'Booking answers'],
 ];
-var BOOKING_KEYS = { booked: 1, meeting_time: 1, booking_id: 1, booking_updated: 1 };
+var BOOKING_KEYS = { booked: 1, meeting_time: 1, booking_id: 1, booking_updated: 1, goal: 1, booking_answers: 1 };
 var EVENT_COLUMNS = ['Received at', 'Event', 'Booking UID', 'Verified', 'Matched row', 'Result', 'Source', 'Event time', 'Key'];
 var LIMITS = { name: 120, email: 200, phone: 40, company: 160, contact_consent: 10, consent_version: 20, consent_wording: 1000, business_type: 80, services: 300, markets: 300, notes: 3000, page: 500, referrer: 500, browser: 300, source: 40 };
 var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
@@ -251,6 +253,49 @@ function logEvent_(ev, line) {
   ]);
 }
 
+var F_GOAL = 'What-is-your-biggest-challenge-or-goal-right-now';
+var F_BUSINESS = 'What-best-describes-your-real-estate-business';
+var F_SERVICES = 'Which-services-are-you-interested-in';
+var F_MARKETS = 'Which-markets-or-states-do-you-operate-in';
+var FIELD_LABELS = { name: 'Name', email: 'Email', attendeePhoneNumber: 'Phone', notes: 'Additional notes', location: 'Location', guests: 'Guests', rescheduleReason: 'Reschedule reason' };
+
+/** A Cal.com answer as plain words: a list joined with commas, a split name joined, a location as its value. */
+function plain_(v) {
+  if (v == null) return '';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (Object.prototype.toString.call(v) === '[object Array]') return v.map(plain_).filter(function (x) { return x; }).join(', ');
+  if (typeof v === 'object') {
+    if (typeof v.firstName === 'string' || typeof v.lastName === 'string') return [v.firstName, v.lastName].filter(function (x) { return x; }).join(' ');
+    if (typeof v.value === 'string') return v.optionValue ? v.value + ' ' + v.optionValue : v.value;
+    return JSON.stringify(v);
+  }
+  return '';
+}
+
+/** Every answer of an API booking as "Question: answer" lines (the API gives field slugs; they read as words). */
+function answersOf_(r) {
+  var out = [];
+  for (var k in r) {
+    if (!Object.prototype.hasOwnProperty.call(r, k)) continue;
+    var v = plain_(r[k]);
+    if (v) out.push((FIELD_LABELS[k] || k.replace(/-/g, ' ')) + ': ' + v);
+  }
+  return out.join('\n');
+}
+
+/** An error as "Name: message" on one line, at most 200 characters of message, any Cal.com key text hidden. */
+function errText_(err) {
+  var msg = String((err && err.message) || '').replace(/cal_[A-Za-z0-9_\-]+/g, 'cal_[hidden]').replace(/[\r\n]+/g, ' ').slice(0, 200);
+  return String((err && err.name) || 'Error') + ': ' + msg;
+}
+
+/** Run once from the editor when a run says a permission is missing: Google then asks for every scope this script uses. */
+function authorizeAll() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  console.log('all scopes granted');
+}
+
 function str_(v, max) {
   return String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, max || 200);
 }
@@ -277,6 +322,10 @@ function booking_(p, props) {
       name: str_(p.name, 120),
       phone: str_(p.phone, 40),
       markets: str_(p.markets, 300),
+      goal: str_(p.goal, 1000),
+      business_type: str_(p.business_type, 120),
+      services: str_(p.services, 300),
+      notes: str_(p.notes, 3000),
       answers: str_(p.answers, 3000),
       lead_id: str_(p.lead_id, 60),
     };
@@ -372,6 +421,20 @@ function applyBooking_(sh, ev, b, source) {
     sh.getRange(found.row, c['Meeting time (LA)']).setValue(meetingTime_(b.start_time));
     sh.getRange(found.row, c['Booking ID']).setValue(cell_(b.uid));
     sh.getRange(found.row, c['Booking updated at']).setValue(b.event_at);
+    // the booking's answers: a cell the form left empty is filled, the form's own value is never overwritten
+    var fill = function (label, value) {
+      if (c[label] && value && String(get(label) == null ? '' : get(label)) === '') sh.getRange(found.row, c[label]).setValue(cell_(value));
+    };
+    fill('Name', b.name);
+    fill('Email', b.email);
+    fill('Phone', b.phone);
+    fill('Business type', b.business_type);
+    fill('Needs help with', b.services);
+    fill('Markets', b.markets);
+    fill('Notes', b.notes);
+    // booking-only columns: always the latest answers (an event without answers keeps the stored ones)
+    if (c['Biggest challenge or goal'] && b.goal) sh.getRange(found.row, c['Biggest challenge or goal']).setValue(cell_(b.goal));
+    if (c['Booking answers'] && b.answers) sh.getRange(found.row, c['Booking answers']).setValue(cell_(b.answers));
     return done((nightly ? 'fixed (' : 'updated (') + found.by + ')', found.row, true);
   }
   var lead = {
@@ -380,8 +443,12 @@ function applyBooking_(sh, ev, b, source) {
     name: b.name,
     email: b.email,
     phone: b.phone,
+    business_type: b.business_type,
+    services: b.services,
     markets: b.markets,
-    notes: b.answers,
+    notes: b.notes,
+    goal: b.goal,
+    booking_answers: b.answers,
     page: 'cal.com booking page',
     source: 'Booked without form',
     mailed: '',
@@ -428,7 +495,7 @@ function nightlyCheck() {
       if (b) applyBooking_(sh, ev, b, 'nightly');
     }
   } catch (err) {
-    console.error('nightly failed: ' + (err && err.name));
+    console.error('nightly failed: ' + errText_(err));
   } finally {
     lock.releaseLock();
   }
@@ -445,6 +512,7 @@ function fromApi_(k) {
   } else return null;
   var a = (k.attendees && k.attendees[0]) || {};
   var meta = k.metadata || {};
+  var r = k.bookingFieldsResponses && typeof k.bookingFieldsResponses === 'object' ? k.bookingFieldsResponses : {};
   return {
     event: event,
     uid: str_(k.uid, 80),
@@ -454,9 +522,13 @@ function fromApi_(k) {
     event_type_id: str_(k.eventTypeId, 20),
     email: str_(a.email, 200),
     name: str_(a.name, 120),
-    phone: str_(a.phoneNumber, 40),
-    markets: '',
-    answers: '',
+    phone: str_(a.phoneNumber || plain_(r.attendeePhoneNumber), 40),
+    markets: str_(plain_(r[F_MARKETS]), 300),
+    goal: str_(plain_(r[F_GOAL]), 1000),
+    business_type: str_(plain_(r[F_BUSINESS]), 120),
+    services: str_(plain_(r[F_SERVICES]), 300),
+    notes: str_(plain_(r.notes), 3000),
+    answers: str_(answersOf_(r), 3000),
     lead_id: str_(meta.leadId, 60),
   };
 }

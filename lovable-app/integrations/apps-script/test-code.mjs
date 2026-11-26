@@ -39,10 +39,13 @@ function makeEnv({
   apiKey = null,
   fetchCode = 200,
   fetchBody = { status: "success", data: [] },
+  fetchThrows = null,
 } = {}) {
   const props = new Map(secret ? [["SHARED_SECRET", secret]] : []);
   if (apiKey) props.set("CALCOM_API_KEY", apiKey);
   const mails = [];
+  const logs = [];
+  const scopes = [];
   const fetches = [];
   const triggers = [];
   const sheets = [];
@@ -106,7 +109,10 @@ function makeEnv({
       );
   }
   const ctx = {
-    console: { log() {}, error() {} },
+    console: {
+      log: (m) => logs.push(["log", String(m)]),
+      error: (m) => logs.push(["error", String(m)]),
+    },
     PropertiesService: {
       getScriptProperties: () => ({
         getProperty: (k) => props.get(k) ?? null,
@@ -132,6 +138,7 @@ function makeEnv({
     UrlFetchApp: {
       fetch: (url, opts) => {
         fetches.push({ url, opts });
+        if (fetchThrows) throw new Error(fetchThrows);
         return {
           getResponseCode: () => fetchCode,
           getContentText: () => JSON.stringify(fetchBody),
@@ -139,6 +146,8 @@ function makeEnv({
       },
     },
     ScriptApp: {
+      AuthMode: { FULL: "FULL" },
+      requireAllScopes: (m) => scopes.push(m),
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: (t) => triggers.splice(triggers.indexOf(t), 1),
       newTrigger: (fn) => {
@@ -179,7 +188,21 @@ function makeEnv({
   const events = () => (ss.getSheetByName("booking-events") || { rows: [] }).rows;
   const col = (label) => rows[0].indexOf(label);
   const ev = (label) => events()[0].indexOf(label);
-  return { ctx, props, rows, mails, fetches, triggers, post, leadsSheet, events, col, ev };
+  return {
+    ctx,
+    props,
+    rows,
+    mails,
+    fetches,
+    triggers,
+    post,
+    leadsSheet,
+    events,
+    col,
+    ev,
+    logs,
+    scopes,
+  };
 }
 
 const good = {
@@ -252,34 +275,39 @@ t(
     assert.match(e.post(good).id, /^L-20261125-010203-[0-9a-f]{12}$/);
   },
 );
-t("a new lead row has the 4 booking columns and starts with Booked = No", () => {
+t("a new lead row has the booking columns and starts with Booked = No", () => {
   const e = makeEnv();
   e.post(good);
-  assert.deepEqual(e.rows[0].slice(-4), [
+  assert.deepEqual(e.rows[0].slice(-6), [
     "Booked",
     "Meeting time (LA)",
     "Booking ID",
     "Booking updated at",
+    "Biggest challenge or goal",
+    "Booking answers",
   ]);
   assert.equal(e.rows[1][e.col("Booked")], "No");
   assert.equal(e.rows[1][e.col("Booking ID")], "");
 });
 t("a lead post cannot set the booking columns", () => {
   const e = makeEnv();
-  e.post({ ...good, booked: "Yes", booking_id: "x" });
+  e.post({ ...good, booked: "Yes", booking_id: "x", goal: "x", booking_answers: "y" });
   assert.equal(e.rows[1][e.col("Booked")], "No");
   assert.equal(e.rows[1][e.col("Booking ID")], "");
+  assert.equal(e.rows[1][e.col("Biggest challenge or goal")], "");
+  assert.equal(e.rows[1][e.col("Booking answers")], "");
 });
 t("an existing sheet gets the 4 headers and every old row gets Booked = No", () => {
   const e = makeEnv({ oldRows: 2 });
   assert.deepEqual(e.post({ secret: "s3cret", action: "health" }), {
     ok: true,
     rows: 2,
-    version: 2,
-    columns: 27,
+    version: 3,
+    columns: 29,
   });
-  assert.equal(e.rows[0].length, 27);
+  assert.equal(e.rows[0].length, 29);
   assert.equal(e.rows[0][26], "Booking updated at");
+  assert.equal(e.rows[0][28], "Booking answers");
   assert.equal(e.rows[1][e.col("Booked")], "No");
   assert.equal(e.rows[2][e.col("Booked")], "No");
 });
@@ -332,8 +360,8 @@ t("health check counts rows without writing", () => {
   assert.deepEqual(e.post({ secret: "s3cret", action: "health" }), {
     ok: true,
     rows: 1,
-    version: 2,
-    columns: 27,
+    version: 3,
+    columns: 29,
   });
   assert.equal(e.rows.length, 2);
 });
@@ -422,7 +450,8 @@ t(
     assert.equal(row[e.col("Email")], "new@example.com");
     assert.equal(row[e.col("Phone")], "'+14155550100");
     assert.equal(row[e.col("Markets")], "Phoenix, AZ");
-    assert.equal(row[e.col("Notes")], "Goal: more listings");
+    assert.equal(row[e.col("Notes")], "");
+    assert.equal(row[e.col("Booking answers")], "Goal: more listings");
     assert.equal(row[e.col("Booked")], "Yes");
     assert.match(row[e.col("Lead ID")], /^L-20261125-010203-[0-9a-f]{12}$/);
     assert.equal(e.mails.length, 1);
@@ -631,9 +660,149 @@ t("setupBooking adds the columns, the log tab and exactly one daily trigger", ()
   const e = makeEnv({ oldRows: 1 });
   e.ctx.setupBooking();
   e.ctx.setupBooking();
-  assert.equal(e.rows[0].length, 27);
+  assert.equal(e.rows[0].length, 29);
   assert.equal(e.events()[0][0], "Received at");
   assert.equal(e.triggers.length, 1);
   assert.equal(e.triggers[0].fn, "nightlyCheck");
+});
+// Head 2026-11-26 15:11: the live nightly run failed with only "Exception"; the log must say why, never a key
+t(
+  "nightly check: a service error is logged with its message, cut to 200, any cal_ key text hidden",
+  () => {
+    const e = makeEnv({
+      apiKey: "k",
+      fetchThrows:
+        "Exception: no permission (cal_live_abc123XYZ) to call UrlFetchApp.fetch. Required: script.external_request" +
+        " x".repeat(200),
+    });
+    e.post(good);
+    e.ctx.nightlyCheck();
+    const err = e.logs.find(([k, m]) => k === "error" && m.startsWith("nightly failed: "));
+    assert.ok(err, "an error line");
+    assert.match(
+      err[1],
+      /^nightly failed: Error: Exception: no permission \(cal_\[hidden\]\) to call UrlFetchApp\.fetch/,
+    );
+    assert.ok(!err[1].includes("abc123XYZ"));
+    assert.ok(err[1].length <= "nightly failed: Error: ".length + 200, String(err[1].length));
+    assert.equal(e.rows[1][e.col("Booked")], "No");
+  },
+);
+t("authorizeAll asks Google for every scope this script uses, then says so", () => {
+  const e = makeEnv();
+  e.ctx.authorizeAll();
+  assert.deepEqual(e.scopes, ["FULL"]);
+  assert.ok(e.logs.some(([k, m]) => k === "log" && m === "all scopes granted"));
+});
+// Owner 2026-11-26 15:01: every booking stores all the person's answers, whether or not they sent the form first
+const answersAll = {
+  goal: "TEST goal: more listings",
+  business_type: "Investor, Wholesaler",
+  services: "Cold Calling, Marketing",
+  markets: "Phoenix, AZ",
+  notes: "TEST booking note",
+  answers:
+    "Name: Test Person\nPhone: +14155550199\nWhat is your biggest challenge or goal right now?: TEST goal: more listings",
+};
+t(
+  "booking on a form row: empty cells are filled, the form's own values are kept, goal and all answers stored",
+  () => {
+    const e = makeEnv();
+    const id = e.post({ ...good, business_type: "", services: "", notes: "" }).id;
+    e.post(booking({ lead_id: id, phone: "+14155550199", ...answersAll }));
+    const row = e.rows[1];
+    assert.equal(row[e.col("Phone")], "(555) 010-0142");
+    assert.equal(row[e.col("Markets")], "Texas");
+    assert.equal(row[e.col("Business type")], "Investor, Wholesaler");
+    assert.equal(row[e.col("Needs help with")], "Cold Calling, Marketing");
+    assert.equal(row[e.col("Notes")], "TEST booking note");
+    assert.equal(row[e.col("Biggest challenge or goal")], "TEST goal: more listings");
+    assert.equal(row[e.col("Booking answers")], answersAll.answers);
+    assert.equal(row[e.col("Booked")], "Yes");
+  },
+);
+t(
+  "booking without a form row: every answer lands in its own column; the lead who did not book stays No",
+  () => {
+    const e = makeEnv();
+    e.post(good);
+    e.post(booking({ email: "new@example.com", name: "TEST New", ...answersAll }));
+    const row = e.rows[2];
+    for (const [label, v] of [
+      ["Name", "TEST New"],
+      ["Email", "new@example.com"],
+      ["Business type", answersAll.business_type],
+      ["Needs help with", answersAll.services],
+      ["Markets", answersAll.markets],
+      ["Notes", answersAll.notes],
+      ["Biggest challenge or goal", answersAll.goal],
+      ["Booking answers", answersAll.answers],
+      ["Booked", "Yes"],
+      ["Booking ID", "bk_1"],
+      ["Source", "Booked without form"],
+    ])
+      assert.equal(row[e.col(label)], v, label);
+    assert.equal(e.rows[1][e.col("Booked")], "No");
+  },
+);
+t("a cancel that carries no answers keeps the stored answers", () => {
+  const e = makeEnv();
+  const id = e.post(good).id;
+  e.post(booking({ lead_id: id, ...answersAll }));
+  e.post(
+    booking({ lead_id: id, event: "BOOKING_CANCELLED", event_at: "2026-11-26T13:00:00.000Z" }),
+  );
+  assert.equal(e.rows[1][e.col("Booked")], "Cancelled");
+  assert.equal(e.rows[1][e.col("Biggest challenge or goal")], answersAll.goal);
+  assert.equal(e.rows[1][e.col("Booking answers")], answersAll.answers);
+});
+t("booking answers are stored as text, never run as a formula", () => {
+  const e = makeEnv();
+  const id = e.post(good).id;
+  e.post(booking({ lead_id: id, goal: '=HYPERLINK("x")', answers: "+1 call" }));
+  assert.equal(e.rows[1][e.col("Biggest challenge or goal")], '\'=HYPERLINK("x")');
+  assert.equal(e.rows[1][e.col("Booking answers")], "'+1 call");
+});
+t("nightly check: a missed booking with no form row gets all its answers from Cal.com", () => {
+  const e = makeEnv({
+    apiKey: "k",
+    fetchBody: {
+      status: "success",
+      data: [
+        calBooking({
+          attendees: [
+            { name: "TEST Night", email: "night@example.com", phoneNumber: "+15550100177" },
+          ],
+          bookingFieldsResponses: {
+            name: "TEST Night",
+            email: "night@example.com",
+            attendeePhoneNumber: "+15550100177",
+            "What-is-your-biggest-challenge-or-goal-right-now": "TEST grow",
+            "What-best-describes-your-real-estate-business": ["Investor"],
+            "Which-services-are-you-interested-in": ["Cold Calling", "Marketing"],
+            "Which-markets-or-states-do-you-operate-in": "Ohio",
+            notes: "TEST night note",
+          },
+        }),
+      ],
+    },
+  });
+  e.post(good);
+  e.ctx.nightlyCheck();
+  const row = e.rows[2];
+  assert.equal(row[e.col("Source")], "Booked without form");
+  assert.equal(row[e.col("Biggest challenge or goal")], "TEST grow");
+  assert.equal(row[e.col("Business type")], "Investor");
+  assert.equal(row[e.col("Needs help with")], "Cold Calling, Marketing");
+  assert.equal(row[e.col("Markets")], "Ohio");
+  assert.equal(row[e.col("Notes")], "TEST night note");
+  assert.match(
+    row[e.col("Booking answers")],
+    /^Name: TEST Night\nEmail: night@example.com\nPhone: \+15550100177\n/,
+  );
+  assert.match(
+    row[e.col("Booking answers")],
+    /What is your biggest challenge or goal right now: TEST grow/,
+  );
 });
 console.log(passed + " passed");

@@ -21,7 +21,19 @@ const LEAD_ID = /^L-\d{8}-\d{6}-[0-9a-f]{4,12}$/;
 const EVENT = /^[A-Z_]{1,40}$/;
 const UID = /^[A-Za-z0-9_-]{1,80}$/;
 const MARKETS_FIELD = "Which-markets-or-states-do-you-operate-in";
-const PERSON_FIELDS = new Set(["name", "email", "attendeePhoneNumber"]);
+const GOAL_FIELD = "What-is-your-biggest-challenge-or-goal-right-now";
+const BUSINESS_FIELD = "What-best-describes-your-real-estate-business";
+const SERVICES_FIELD = "Which-services-are-you-interested-in";
+/** Cal.com's own fields carry a translation key as their label; these are the words the sheet shows instead. */
+const LABELS = {
+  name: "Name",
+  email: "Email",
+  attendeePhoneNumber: "Phone",
+  notes: "Additional notes",
+  location: "Location",
+  guests: "Guests",
+  rescheduleReason: "Reschedule reason",
+};
 
 export async function onRequestPost({ request, env }) {
   const t0 = Date.now();
@@ -95,21 +107,11 @@ export function bookingFields(body) {
       ? p.attendees[0]
       : {};
   const r = p.responses && typeof p.responses === "object" ? p.responses : {};
-  const val = (k) => {
-    const v = r[k] && typeof r[k] === "object" ? r[k].value : undefined;
-    return v == null
-      ? ""
-      : typeof v === "string"
-        ? v
-        : Array.isArray(v)
-          ? v.join(", ")
-          : JSON.stringify(v);
-  };
+  const val = (k) => (r[k] && typeof r[k] === "object" ? plain(r[k].value) : "");
+  // every visible answer, word for word (the owner: gather the person's info whether or not they sent the form)
   const answers = Object.keys(r)
-    .filter(
-      (k) => !PERSON_FIELDS.has(k) && r[k] && typeof r[k] === "object" && !r[k].isHidden && val(k),
-    )
-    .map((k) => (typeof r[k].label === "string" && r[k].label ? r[k].label : k) + ": " + val(k))
+    .filter((k) => r[k] && typeof r[k] === "object" && !r[k].isHidden && val(k))
+    .map((k) => (LABELS[k] || (typeof r[k].label === "string" && r[k].label) || k) + ": " + val(k))
     .join("\n");
   const leadId =
     p.metadata && typeof p.metadata.leadId === "string" ? p.metadata.leadId.trim() : "";
@@ -124,6 +126,10 @@ export function bookingFields(body) {
     name: text(a.name || val("name"), 120),
     phone: text(a.phoneNumber || val("attendeePhoneNumber"), 40),
     markets: text(val(MARKETS_FIELD), 300),
+    goal: text(val(GOAL_FIELD), 1000),
+    business_type: text(val(BUSINESS_FIELD), 120),
+    services: text(val(SERVICES_FIELD), 300),
+    notes: text(val("notes"), 3000),
     answers: answers.slice(0, 3000),
     lead_id: LEAD_ID.test(leadId) ? leadId : "",
   };
@@ -149,6 +155,21 @@ function parse(raw) {
   } catch {
     return null;
   }
+}
+
+/** An answer as plain words: a list joined with commas, a split name joined, a location as its value. */
+function plain(v) {
+  if (v == null) return "";
+  if (typeof v === "string") return v;
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  if (Array.isArray(v)) return v.map(plain).filter(Boolean).join(", ");
+  if (typeof v === "object") {
+    if (typeof v.firstName === "string" || typeof v.lastName === "string")
+      return [v.firstName, v.lastName].filter(Boolean).join(" ");
+    if (typeof v.value === "string") return v.optionValue ? v.value + " " + v.optionValue : v.value;
+    return JSON.stringify(v);
+  }
+  return "";
 }
 
 function text(v, max) {

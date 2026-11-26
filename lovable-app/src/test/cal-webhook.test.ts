@@ -37,7 +37,20 @@ function delivery(over: Record<string, unknown> = {}, payloadOver: Record<string
           label: "Which markets or states do you operate in?",
           value: "Phoenix, AZ",
         },
-        notes: { label: "Additional notes", value: "TEST, please ignore" },
+        notes: { label: "additional_notes", value: "TEST, please ignore" },
+        "What-is-your-biggest-challenge-or-goal-right-now": {
+          label: "What is your biggest challenge or goal right now?",
+          value: "TEST goal: more listings",
+        },
+        "What-best-describes-your-real-estate-business": {
+          label: "What best describes your real estate business?",
+          value: ["Investor", "Wholesaler"],
+        },
+        "Which-services-are-you-interested-in": {
+          label: "Which services are you interested in?",
+          value: ["Cold Calling", "ISA & Lead Follow-Up"],
+        },
+        guests: { label: "additional_guests", value: [] },
         secretField: { label: "hidden", value: "x", isHidden: true },
       },
       metadata: { leadId: LEAD, videoCallUrl: "https://meet.example/abc" },
@@ -237,12 +250,42 @@ describe("cal-webhook: what reaches the sheet", () => {
     }
   });
 
-  it("markets and other answers go; name, email, phone and hidden fields are not repeated in answers", () => {
+  it("every booking answer goes in its own field, and answers lists all visible answers in plain words", () => {
     const f = bookingFields(delivery());
-    expect(f.markets).toBe("Phoenix, AZ");
+    expect(f).toMatchObject({
+      markets: "Phoenix, AZ",
+      goal: "TEST goal: more listings",
+      business_type: "Investor, Wholesaler",
+      services: "Cold Calling, ISA & Lead Follow-Up",
+      notes: "TEST, please ignore",
+    });
     expect(f.answers).toBe(
-      "Which markets or states do you operate in?: Phoenix, AZ\nAdditional notes: TEST, please ignore",
+      [
+        "Name: TEST Person",
+        "Email: test@example.com",
+        "Phone: +15550100142",
+        "Which markets or states do you operate in?: Phoenix, AZ",
+        "Additional notes: TEST, please ignore",
+        "What is your biggest challenge or goal right now?: TEST goal: more listings",
+        "What best describes your real estate business?: Investor, Wholesaler",
+        "Which services are you interested in?: Cold Calling, ISA & Lead Follow-Up",
+      ].join("\n"),
     );
+  });
+
+  it("a split name and a location object read as plain words", () => {
+    const f = bookingFields(
+      delivery(
+        {},
+        {
+          responses: {
+            name: { label: "your_name", value: { firstName: "TEST", lastName: "Person" } },
+            location: { label: "location", value: { value: "phone", optionValue: "+15550100142" } },
+          },
+        },
+      ),
+    );
+    expect(f.answers).toBe("Name: TEST Person\nLocation: phone +15550100142");
   });
 
   it("special characters arrive intact", () => {
