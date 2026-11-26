@@ -48,11 +48,12 @@ const graphOf = (head: HeadResult) => {
 const typesOf = (head: HeadResult) => graphOf(head).map((n) => n["@type"]);
 
 describe("page head: title, description, canonical, social tags", () => {
-  it("covers all ten pages", () => {
+  it("covers all eleven pages", () => {
     expect(pages.map((p) => p.path).sort()).toEqual(
       [
         "/",
         "/about",
+        "/founder",
         "/cookies",
         "/faq",
         "/get-started",
@@ -171,7 +172,17 @@ describe("JSON-LD", () => {
 });
 
 describe("crawl and AI files", () => {
-  const canonicals = pages.map((p) => p.head.links[0]!.href);
+  // Pages marked robots noindex (the founder placeholder) stay out of the sitemap and llms.txt.
+  const noindex = (p: (typeof pages)[number]) =>
+    String(metaOf(p.head, "robots")?.["content"] ?? "").includes("noindex");
+  const canonicals = pages.filter((p) => !noindex(p)).map((p) => p.head.links[0]!.href);
+
+  it("keeps /founder out of search: robots noindex, not in sitemap.xml or llms.txt; every other page indexable", () => {
+    expect(pages.filter(noindex).map((p) => p.path)).toEqual(["/founder"]);
+    expect(read("public/sitemap.xml")).not.toContain("/founder");
+    expect(read("public/llms.txt")).not.toContain("/founder");
+    expect(read("public/llms-full.txt")).not.toContain("/founder");
+  });
 
   it("lists every page in sitemap.xml and nothing else", () => {
     const locs = [...read("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

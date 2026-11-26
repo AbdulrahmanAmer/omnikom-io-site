@@ -11,11 +11,14 @@ export function PageHero({
   eyebrow,
   title,
   line,
+  book = true,
   className,
 }: {
   eyebrow: string;
   title: ReactNode;
-  line: ReactNode;
+  line?: ReactNode;
+  /** false on Get Started: the form is that page's job. */
+  book?: boolean;
   className?: string | undefined;
 }) {
   return (
@@ -24,8 +27,8 @@ export function PageHero({
       <div className="site-container page-hero-inner">
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
-        <p className="page-hero-line">{line}</p>
-        <BookButton variant="default" className="page-hero-book" />
+        {line ? <p className="page-hero-line">{line}</p> : null}
+        {book ? <BookButton variant="default" className="page-hero-book" /> : null}
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { solutions } from "@/lib/site-services";
 import { pageHead } from "@/lib/site-seo";
@@ -14,22 +15,19 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <SiteShell>
-      <section className="subpage-hero">
-        <div className="site-container subpage-hero-inner">
-          <p className="eyebrow">What we do</p>
-          <h1>The People Behind Your Next Deal.</h1>
-          <p className="subpage-hero-lead">
-            One managed partner. Four connected solutions. Built around your business.
-          </p>
-          <p>
-            From the first seller conversation to the final checklist, Omnikom runs the work behind
-            your deals, while your existing CRM stays the system of record.
-          </p>
-          <Button asChild size="lg">
-            <Link to="/get-started" search={{ interest: "production-team" }}>
-              Build My Production Team <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
+      <PageHero
+        eyebrow="What we do"
+        title="The People Behind Your Next Deal."
+        line="One managed partner. Four connected solutions. Built around your business."
+      />
+      <section className="page-intro-section">
+        <div className="site-container">
+          <div className="page-intro">
+            <p>
+              From the first seller conversation to the final checklist, Omnikom runs the work
+              behind your deals, while your existing CRM stays the system of record.
+            </p>
+          </div>
         </div>
       </section>
       <section className="page-section solutions-list-section">

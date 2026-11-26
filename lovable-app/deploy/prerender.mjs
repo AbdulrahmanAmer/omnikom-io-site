@@ -15,6 +15,7 @@ const pages = {
   "/privacy": "privacy.html",
   "/terms": "terms.html",
   "/cookies": "cookies.html",
+  "/founder": "founder.html",
   "/__omnikom-not-found__": "404.html",
 };
 const interests = [

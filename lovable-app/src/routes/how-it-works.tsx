@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
 
@@ -36,24 +37,28 @@ export const Route = createFileRoute("/how-it-works")({
 function HowItWorksPage() {
   return (
     <SiteShell>
-      <section className="subpage-hero how-hero">
-        <div className="site-container subpage-hero-inner">
-          <p className="eyebrow">How it works</p>
-          <h1>Built Around the Way You Already Work.</h1>
-          <p>We keep the setup practical and the responsibilities clear.</p>
-          <Button asChild size="lg">
-            <Link to="/get-started" search={{ interest: "production-team" }}>Build My Team <ArrowRight aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="How it works"
+        title="Built Around the Way You Already Work."
+        line="We keep the setup practical and the responsibilities clear."
+      />
       <section className="page-section how-steps-section">
         <div className="site-container">
-          <SectionHeading eyebrow="A clear path" title="From First Conversation to Ongoing Support." />
+          <SectionHeading
+            eyebrow="A clear path"
+            title="From First Conversation to Ongoing Support."
+          />
           <div className="how-steps-list">
             {steps.map((step, index) => (
               <article className="how-step" key={step.title}>
-                <div className="how-step-marker"><span>0{index + 1}</span><CheckCircle2 aria-hidden="true" /></div>
-                <div><h2>{step.title}</h2><p>{step.body}</p></div>
+                <div className="how-step-marker">
+                  <span>0{index + 1}</span>
+                  <CheckCircle2 aria-hidden="true" />
+                </div>
+                <div>
+                  <h2>{step.title}</h2>
+                  <p>{step.body}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -66,9 +71,19 @@ function HowItWorksPage() {
             <h2>Your Clients. Your CRM. Your Decisions.</h2>
           </div>
           <div className="control-copy">
-            <p>We agree on responsibilities, access, reporting, and handoffs. Your agents, brokers, and acquisition professionals retain customer relationships, negotiations, offers, and licensed activities. Omnikom manages the agreed operational execution.</p>
-            <p className="control-lead">Tell us how your business operates. We'll help design the team behind it.</p>
-            <Button asChild size="lg"><Link to="/get-started" search={{ interest: "production-team" }}>Build My Team <ArrowRight aria-hidden="true" /></Link></Button>
+            <p>
+              We agree on responsibilities, access, reporting, and handoffs. Your agents, brokers,
+              and acquisition professionals retain customer relationships, negotiations, offers, and
+              licensed activities. Omnikom manages the agreed operational execution.
+            </p>
+            <p className="control-lead">
+              Tell us how your business operates. We'll help design the team behind it.
+            </p>
+            <Button asChild size="lg">
+              <Link to="/get-started" search={{ interest: "production-team" }}>
+                Build My Team <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

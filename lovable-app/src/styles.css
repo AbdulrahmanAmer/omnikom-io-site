@@ -2652,14 +2652,17 @@ html {
     animation: none;
   }
 }
-.about-intro-section {
+.about-intro-section,
+.page-intro-section {
   padding: 3rem 0 0;
 }
-.about-intro {
+.about-intro,
+.page-intro {
   max-width: 46rem;
   text-align: left;
 }
-.about-intro p {
+.about-intro p,
+.page-intro p {
   margin: 0 0 0.85rem;
   font-size: 1.12rem;
   line-height: 1.6;
@@ -2735,7 +2738,8 @@ html {
   .page-hero-book {
     width: 100%;
   }
-  .about-intro-section {
+  .about-intro-section,
+  .page-intro-section {
     padding-top: 2.2rem;
   }
   .site-footer .footer-main {

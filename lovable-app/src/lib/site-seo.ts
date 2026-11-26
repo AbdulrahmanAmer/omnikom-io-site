@@ -19,6 +19,8 @@ export interface PageSeo {
   description: string;
   /** Breadcrumb label; the home page has none. */
   crumb?: string;
+  /** Kept out of search: robots noindex, and left out of sitemap.xml and llms.txt. */
+  noindex?: boolean;
 }
 
 /** Titles <= 60 characters, descriptions <= 155, main search term first, brand last. Evidence: doc/decisions/b-headline-proposals.md. */
@@ -56,6 +58,13 @@ export const PAGES: Record<string, PageSeo> = {
     description:
       "Omnikom runs prospecting, lead follow-up, marketing, and transaction support for real estate teams, with management and quality oversight.",
     crumb: "About",
+  },
+  "/founder": {
+    path: "/founder",
+    title: "Meet Our Founder | Omnikom",
+    description: "Our founder's story is coming soon. This page is being built. Check back soon.",
+    crumb: "Meet our founder",
+    noindex: true,
   },
   "/faq": {
     path: "/faq",
@@ -245,6 +254,7 @@ export function pageHead(path: string) {
     meta: [
       { title: page.title },
       { name: "description", content: page.description },
+      ...(page.noindex ? [{ name: "robots", content: "noindex" }] : []),
       { property: "og:title", content: page.title },
       { property: "og:description", content: page.description },
       { property: "og:type", content: "website" },

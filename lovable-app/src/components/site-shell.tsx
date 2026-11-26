@@ -99,6 +99,7 @@ export function SiteFooter() {
           <Link to="/get-started" search={{ interest: "production-team" }}>
             Get Started
           </Link>
+          <Link to="/founder">Meet our founder</Link>
           <a href="mailto:hello@omnikom.io">hello@omnikom.io</a>
         </nav>
       </div>

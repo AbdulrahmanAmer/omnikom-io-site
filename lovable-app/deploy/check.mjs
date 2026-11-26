@@ -14,6 +14,7 @@ const routes = {
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",
+  founder: "/founder",
 };
 async function settle(p) {
   const h = await p.evaluate(() => document.documentElement.scrollHeight);

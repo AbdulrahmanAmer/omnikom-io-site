@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { AssistantCard } from "@/components/assistant-card";
 import { GetStartedForm } from "@/components/get-started-form";
+import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
 
@@ -19,16 +20,12 @@ function GetStartedPage() {
 
   return (
     <SiteShell>
-      <section className="subpage-hero get-started-hero">
-        <div className="site-container subpage-hero-inner">
-          <p className="eyebrow">Get started</p>
-          <h1>Tell Us What Your Team Needs.</h1>
-          <p>
-            Whether you want one dedicated caller or a coordinated production operation, we'll help
-            you map out the right starting point.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Get started"
+        title="Tell Us What Your Team Needs."
+        line="Whether you want one dedicated caller or a coordinated production operation, we'll help you map out the right starting point."
+        book={false}
+      />
       <section className="page-section get-started-section">
         <div className="site-container get-started-grid">
           <div className="get-started-form-panel">

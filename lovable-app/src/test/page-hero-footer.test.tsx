@@ -75,9 +75,64 @@ describe("footer (Round 2 D)", () => {
       "About",
       "FAQ",
     ]);
-    expect(names(".footer-col-start")).toEqual(["Get Started", "hello@omnikom.io"]);
+    expect(names(".footer-col-start")).toEqual([
+      "Get Started",
+      "Meet our founder",
+      "hello@omnikom.io",
+    ]);
+    expect(document.querySelector(".footer-col-start a:nth-of-type(2)")?.getAttribute("href")).toBe(
+      "/founder",
+    );
     expect(names(".footer-legal")).toEqual(["Privacy Policy", "Terms", "Cookie Notice"]);
     expect(document.querySelector(".footer-main .footer-brand-block img")).toBeTruthy();
     expect(src("styles.css")).toContain('grid-template-areas: "explore brand start";');
+  });
+});
+
+describe("the rest of the inner pages (head 17:12)", () => {
+  const kept: Record<string, string[]> = {
+    "routes/faq.tsx": [
+      "Frequently asked questions",
+      "Questions? Answered.",
+      "Still have a question? Ask Omnikom Advisor or tell us what you need.",
+    ],
+    "routes/pricing.tsx": [
+      "Simple Ways to Work With Omnikom.",
+      "Start with dedicated prospecting or build a managed team around the work your business needs most.",
+    ],
+    "routes/solutions.tsx": [
+      "The People Behind Your Next Deal.",
+      "One managed partner. Four connected solutions. Built around your business.",
+      "From the first seller conversation to the final checklist, Omnikom runs the work behind your deals, while your existing CRM stays the system of record.",
+    ],
+    "routes/how-it-works.tsx": [
+      "Built Around the Way You Already Work.",
+      "We keep the setup practical and the responsibilities clear.",
+    ],
+    "routes/get-started.tsx": [
+      "Tell Us What Your Team Needs.",
+      "Whether you want one dedicated caller or a coordinated production operation, we'll help you map out the right starting point.",
+    ],
+    "routes/founder.tsx": [
+      "Meet our founder",
+      "Our founder's story is coming soon",
+      "This page is being built. Check back soon.",
+    ],
+  };
+  for (const [file, words] of Object.entries(kept))
+    it(`${file} uses the shared hero as its only h1 and keeps its words`, () => {
+      const s = flat(src(file));
+      expect(s).toContain("<PageHero");
+      expect(s).not.toMatch(/className="subpage-hero[" ]/);
+      expect(s).not.toMatch(/<h1|level=\{1\}/);
+      for (const w of words) expect(s).toContain(w);
+    });
+
+  it("Get Started's hero has no booking button (the form is that page's job); the others keep it", () => {
+    expect(flat(src("routes/get-started.tsx"))).toMatch(/<PageHero[^>]*book=\{false\}/);
+    for (const f of Object.keys(kept).filter((f) => !f.includes("get-started")))
+      expect(flat(src(f))).not.toContain("book={false}");
+    render(<PageHero eyebrow="Get started" title="A headline" line="One line." book={false} />);
+    expect(document.querySelectorAll(".page-hero a")).toHaveLength(0);
   });
 });

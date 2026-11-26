@@ -1092,6 +1092,78 @@ try {
     await ctx.close();
   }
 
+  // A13 (head 17:12). The shared hero on every inner page, the founder placeholder and its footer link.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const want = {
+      "/about": 1,
+      "/faq": 1,
+      "/pricing": 1,
+      "/solutions": 1,
+      "/how-it-works": 1,
+      "/get-started": 0,
+      "/founder": 1,
+    };
+    const seen = {};
+    for (const [p, books] of Object.entries(want)) {
+      const res = await page.goto(BASE + p, { waitUntil: "networkidle" });
+      const r = await page.evaluate(() => ({
+        h1: document.querySelectorAll("h1").length,
+        inHero: document.querySelectorAll(".page-hero h1").length,
+        books: document.querySelectorAll(".page-hero [data-book=wizard]").length,
+        robots: document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "",
+      }));
+      seen[p] = { s: res?.status(), ...r };
+      check(
+        "A13 " +
+          p +
+          ": one h1, in the shared hero, " +
+          books +
+          " booking button" +
+          (books ? "" : "s (the form is this page's job)"),
+        res?.status() === 200 && r.h1 === 1 && r.inHero === 1 && r.books === books,
+        JSON.stringify(seen[p]),
+      );
+    }
+    check(
+      "A13 /founder is robots noindex; the other pages are not",
+      seen["/founder"].robots.includes("noindex") &&
+        Object.entries(seen).every(([p, v]) => p === "/founder" || !v.robots.includes("noindex")),
+      JSON.stringify(Object.fromEntries(Object.entries(seen).map(([p, v]) => [p, v.robots]))),
+    );
+    const sm = await (await page.request.get(BASE + "/sitemap.xml")).text();
+    const llms = await (await page.request.get(BASE + "/llms.txt")).text();
+    const navFounder = await page.locator("header a[href='/founder']").count();
+    check(
+      "A13 /founder is not in the sitemap, llms.txt or the header nav",
+      sm.includes("<loc>") &&
+        !sm.includes("/founder") &&
+        llms.startsWith("# Omnikom") &&
+        !llms.includes("/founder") &&
+        navFounder === 0,
+      JSON.stringify({
+        sitemap: sm.includes("/founder"),
+        llms: llms.includes("/founder"),
+        navFounder,
+      }),
+    );
+    const start = await page.evaluate(() =>
+      [...document.querySelectorAll(".footer-col-start a")].map((a) => [
+        a.textContent.trim(),
+        a.getAttribute("href"),
+      ]),
+    );
+    check(
+      "A13 footer: 'Meet our founder' links to /founder, under Get Started",
+      start[0]?.[0] === "Get Started" &&
+        start[1]?.[0] === "Meet our founder" &&
+        start[1]?.[1] === "/founder",
+      JSON.stringify(start),
+    );
+    await ctx.close();
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";

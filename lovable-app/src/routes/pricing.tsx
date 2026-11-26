@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { AssistantCard } from "@/components/assistant-card";
+import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pricingFaqs } from "@/lib/site-faqs";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
@@ -23,16 +24,11 @@ export const Route = createFileRoute("/pricing")({
 function PricingPage() {
   return (
     <SiteShell>
-      <section className="subpage-hero pricing-hero">
-        <div className="site-container subpage-hero-inner">
-          <p className="eyebrow">Pricing</p>
-          <h1>Simple Ways to Work With Omnikom.</h1>
-          <p>
-            Start with dedicated prospecting or build a managed team around the work your business
-            needs most.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pricing"
+        title="Simple Ways to Work With Omnikom."
+        line="Start with dedicated prospecting or build a managed team around the work your business needs most."
+      />
       <section className="page-section pricing-section">
         <div className="site-container pricing-grid">
           <article className="pricing-card pricing-card-featured">
