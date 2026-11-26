@@ -21,7 +21,7 @@
  * CALCOM_API_KEY (for nightlyCheck; without it the nightly check does nothing).
  */
 
-var SCRIPT_VERSION = 4; // 4 = styled tabs, "Booking log" (2026-11-26); 3 = booking answers columns; 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
+var SCRIPT_VERSION = 5; // 5 = booking wizard: lead without a company, "update" action (2026-11-26); 4 = styled tabs, "Booking log" (2026-11-26); 3 = booking answers columns; 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
 var NOTIFY_TO_DEFAULT = 'hello@omnikom.io'; // owner 2026-11-25 06:36: lead notifications go to hello@omnikom.io (was dave@)
 var SHEET_NAME = 'Leads';
 var EVENTS_SHEET_NAME = 'Booking log';
@@ -97,6 +97,7 @@ function doPost(e) {
     return reply_({ ok: true, rows: Math.max(0, sh.getLastRow() - 1), version: SCRIPT_VERSION, columns: sh.getLastColumn() });
   }
   if (p.action === 'booking') return reply_(booking_(p, props));
+  if (p.action === 'update') return reply_(update_(p, props));
 
   var lead = {};
   for (var i = 0; i < COLUMNS.length; i++) {
@@ -105,7 +106,9 @@ function doPost(e) {
     var max = LIMITS[key] || 200;
     lead[key] = String(p[key] == null ? '' : p[key]).replace(/\u0000/g, '').trim().slice(0, max);
   }
-  if (!lead.name || !lead.email || !lead.company) return reply_({ ok: false, error: 'invalid' });
+  // the booking pop-up's step 1 asks only name, email and phone; the Get Started form also needs a company
+  var wizard = lead.source === 'booking-wizard';
+  if (!lead.name || !lead.email || (wizard ? !lead.phone : !lead.company)) return reply_({ ok: false, error: 'invalid' });
   if (!EMAIL_RE.test(lead.email)) return reply_({ ok: false, error: 'invalid' });
 
   var lock = LockService.getScriptLock();
@@ -145,6 +148,52 @@ function doPost(e) {
     console.error('mark failed: ' + (err && err.name));
   }
   return reply_({ ok: true, id: id, mailed: mailed });
+}
+
+/** Booking wizard step 2 (POST action=update, behind the shared secret): fills the EMPTY answer cells of the one row
+    with this Lead ID. It never overwrites a cell and never touches any other column. */
+var UPDATE_KEYS = ['business_type', 'services', 'markets', 'goal', 'notes'];
+var LEAD_ID_RE = /^L-\d{8}-\d{6}-[0-9a-f]{4,12}$/;
+function update_(p, props) {
+  var id = String(p.id || '');
+  if (!LEAD_ID_RE.test(id)) return { ok: false, error: 'invalid' };
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+  } catch (err) {
+    return { ok: false, error: 'busy' };
+  }
+  try {
+    var sh = sheet_(props);
+    var cols = columns_(sh);
+    var last = sh.getLastRow();
+    var row = 0;
+    if (last >= 2) {
+      var ids = sh.getRange(2, cols['Lead ID'], last - 1, 1).getValues();
+      for (var r = ids.length - 1; r >= 0; r--) if (String(ids[r][0]) === id) { row = r + 2; break; }
+    }
+    if (!row) return { ok: false, error: 'not-found' };
+    var filled = 0;
+    for (var i = 0; i < UPDATE_KEYS.length; i++) {
+      var key = UPDATE_KEYS[i];
+      var max = key === 'goal' ? 1000 : LIMITS[key] || 200;
+      var value = String(p[key] == null ? '' : p[key]).replace(/\u0000/g, '').trim().slice(0, max);
+      var label = '';
+      for (var c = 0; c < COLUMNS.length; c++) if (COLUMNS[c][0] === key) label = COLUMNS[c][1];
+      if (!value || !cols[label]) continue;
+      var cell = sh.getRange(row, cols[label]);
+      if (String(cell.getValue() == null ? '' : cell.getValue()) !== '') continue;
+      cell.setValue(value);
+      filled++;
+    }
+    SpreadsheetApp.flush();
+    return { ok: true, id: id, filled: filled };
+  } catch (err) {
+    console.error('update failed: ' + (err && err.name));
+    return { ok: false, error: 'store-failed' };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function doGet() {
@@ -615,9 +664,12 @@ function fromApi_(k) {
 function notify_(lead, props) {
   var to = props.getProperty('NOTIFY_TO') || NOTIFY_TO_DEFAULT;
   var oneLine = function (s) { return String(s || '').replace(/[\r\n]+/g, ' ').slice(0, 80); };
+  var wizard = lead.source === 'booking-wizard';
   var subject = 'New website lead: ' + oneLine(lead.name) + (lead.company ? ', ' + oneLine(lead.company) : '');
   var lines = [
-    'A new lead came in through the Get Started form on the Omnikom website.',
+    wizard
+      ? 'A new lead came in through the booking pop-up ("Book a 15-min call") on the Omnikom website. They are picking a time next; their business answers fill in the sheet row.'
+      : 'A new lead came in through the Get Started form on the Omnikom website.',
     '',
     'Name: ' + lead.name,
     'Email: ' + lead.email,

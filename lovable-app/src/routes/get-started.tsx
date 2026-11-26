@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { AssistantCard } from "@/components/assistant-card";
-import { BookButton } from "@/components/book-button";
 import { GetStartedForm } from "@/components/get-started-form";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
@@ -34,7 +33,6 @@ function GetStartedPage() {
         <div className="site-container get-started-grid">
           <div className="get-started-form-panel">
             <SectionHeading eyebrow="Let's build your team" title="A Few Details to Start." />
-            <BookButton className="form-book" />
             {interest ? <GetStartedForm interest={interest} /> : <GetStartedForm />}
           </div>
           <aside className="get-started-aside">

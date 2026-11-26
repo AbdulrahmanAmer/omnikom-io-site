@@ -2488,3 +2488,84 @@ html {
   font-weight: 650;
   text-decoration: underline;
 }
+
+/* Booking pop-up (Round 2 A): one wizard for every "Book a 15-min call" button; a full-screen sheet on a phone. */
+.booking-wizard {
+  max-width: 34rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  gap: 1.1rem;
+  align-content: start;
+}
+.booking-wizard[data-step="3"] {
+  max-width: min(64rem, calc(100vw - 2rem));
+}
+.wizard-head {
+  display: grid;
+  gap: 0.3rem;
+  padding-right: 2rem;
+}
+.wizard-step {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wizard-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.wizard-form {
+  display: grid;
+  gap: 1rem;
+}
+.wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.wizard-actions .wizard-next {
+  margin-left: auto;
+}
+.wizard-cal {
+  width: 100%;
+  min-height: 30rem;
+  overflow: auto;
+}
+.wizard-done {
+  display: grid;
+  gap: 0.75rem;
+}
+.wizard-done p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .booking-wizard {
+    inset: 0;
+    translate: none;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+  .booking-wizard[data-step="3"] {
+    max-width: none;
+  }
+  .wizard-actions {
+    flex-direction: column-reverse;
+  }
+  .wizard-actions > * {
+    width: 100%;
+  }
+  .wizard-actions .wizard-next {
+    margin-left: 0;
+  }
+}

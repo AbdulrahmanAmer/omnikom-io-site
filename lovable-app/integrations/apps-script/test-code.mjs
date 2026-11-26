@@ -371,7 +371,7 @@ t("an existing sheet gets the 4 headers and every old row gets Booked = No", () 
   assert.deepEqual(e.post({ secret: "s3cret", action: "health" }), {
     ok: true,
     rows: 2,
-    version: 4,
+    version: 5,
     columns: 29,
   });
   assert.equal(e.rows[0].length, 29);
@@ -429,7 +429,7 @@ t("health check counts rows without writing", () => {
   assert.deepEqual(e.post({ secret: "s3cret", action: "health" }), {
     ok: true,
     rows: 1,
-    version: 4,
+    version: 5,
     columns: 29,
   });
   assert.equal(e.rows.length, 2);
@@ -1008,4 +1008,95 @@ t(
     assert.equal(e.leadsSheet().fmt.tabColor, "#1e8e3e");
   },
 );
+const wizardLead = {
+  secret: "s3cret",
+  source: "booking-wizard",
+  name: "Test Wizard",
+  email: "wizard@example.com",
+  phone: "(555) 010-0143",
+  contact_consent: "yes",
+  consent_version: "2026-11-25",
+  consent_wording: "Yes, Omnikom may contact me (TEST wording)",
+  page: "/",
+};
+const cellOf = (e, r, label) => String(e.rows[r][e.col(label)] ?? "");
+t(
+  "booking wizard step 1: stored without a company, Booked = No, the team email says it came from the booking pop-up",
+  () => {
+    const e = makeEnv();
+    const r = e.post(wizardLead);
+    assert.equal(r.ok, true);
+    assert.match(r.id, /^L-\d{8}-\d{6}-[0-9a-f]{12}$/);
+    assert.equal(cellOf(e, 1, "Source"), "booking-wizard");
+    assert.equal(cellOf(e, 1, "Company"), "");
+    assert.equal(cellOf(e, 1, "Booked"), "No");
+    assert.equal(e.mails.length, 1);
+    assert.match(e.mails[0].body, /booking pop-up/);
+    assert.doesNotMatch(e.mails[0].body, /Get Started form/);
+  },
+);
+t("a form lead without a company is still refused; a wizard lead needs a phone", () => {
+  const e = makeEnv();
+  assert.equal(e.post({ ...good, company: "" }).error, "invalid");
+  assert.equal(e.post({ ...wizardLead, phone: "" }).error, "invalid");
+  assert.ok(e.rows.length <= 1); // a header at most, no lead row
+  assert.equal(e.mails.length, 0);
+});
+t("update: fills only the empty answer cells of the row with that lead id", () => {
+  const e = makeEnv();
+  e.post(good);
+  const id = e.post(wizardLead).id;
+  const r = e.post({
+    secret: "s3cret",
+    action: "update",
+    id,
+    business_type: "Investor or Acquisition Company",
+    services: "Cold Calling, Marketing",
+    markets: "Texas",
+    goal: "More listings",
+    name: "Changed",
+    email: "evil@example.com",
+    booked: "Yes",
+    source: "x",
+  });
+  assert.deepEqual(r, { ok: true, id, filled: 4 });
+  assert.equal(cellOf(e, 2, "Business type"), "Investor or Acquisition Company");
+  assert.equal(cellOf(e, 2, "Needs help with"), "Cold Calling, Marketing");
+  assert.equal(cellOf(e, 2, "Markets"), "Texas");
+  assert.equal(cellOf(e, 2, "Biggest challenge or goal"), "More listings");
+  assert.equal(cellOf(e, 2, "Name"), "Test Wizard");
+  assert.equal(cellOf(e, 2, "Email"), "wizard@example.com");
+  assert.equal(cellOf(e, 2, "Booked"), "No");
+  assert.equal(cellOf(e, 2, "Source"), "booking-wizard");
+  assert.equal(cellOf(e, 1, "Biggest challenge or goal"), "");
+  const again = e.post({
+    secret: "s3cret",
+    action: "update",
+    id,
+    markets: "Ohio",
+    notes: "Callers: One caller",
+  });
+  assert.deepEqual(again, { ok: true, id, filled: 1 });
+  assert.equal(cellOf(e, 2, "Markets"), "Texas");
+  assert.equal(cellOf(e, 2, "Notes"), "Callers: One caller");
+  assert.equal(e.mails.length, 2);
+});
+t("update: a bad id, an unknown id or a wrong secret writes nothing", () => {
+  const e = makeEnv();
+  const id = e.post(wizardLead).id;
+  const before = JSON.stringify(e.rows);
+  assert.deepEqual(e.post({ secret: "s3cret", action: "update", id: "L-1", markets: "x" }), {
+    ok: false,
+    error: "invalid",
+  });
+  assert.deepEqual(
+    e.post({ secret: "s3cret", action: "update", id: "L-20991231-000000-abcd", markets: "x" }),
+    { ok: false, error: "not-found" },
+  );
+  assert.equal(
+    e.post({ secret: "wrong", action: "update", id, markets: "x" }).error,
+    "unauthorized",
+  );
+  assert.equal(JSON.stringify(e.rows), before);
+});
 console.log(passed + " passed");

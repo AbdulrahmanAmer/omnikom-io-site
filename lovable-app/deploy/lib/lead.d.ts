@@ -22,9 +22,15 @@ export declare function onRequestPost(context: {
   request: Request;
   env: LeadEnv;
 }): Promise<Response>;
-export declare function validate(values: Record<string, unknown>): Lead;
+export declare function validate(
+  values: Record<string, unknown>,
+  options?: { wizard?: boolean },
+): Lead;
+export declare function validateAnswers(values: Record<string, unknown>): Record<string, string>;
+export declare function proofOf(secret: string, id: string): Promise<string>;
 export declare function payload(
   lead: Lead,
   values: Record<string, unknown>,
   request: Request,
+  source?: string,
 ): Record<string, string>;

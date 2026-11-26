@@ -8,7 +8,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { HANDOFF_KEY, takeHandoff } from "@/lib/advisor-script";
-import type { BookingPrefill } from "@/lib/booking";
+import type { WizardPrefill } from "@/lib/booking-wizard";
+import { TOKEN_WAIT_MS, loadTurnstile, turnstileSiteKey } from "@/lib/turnstile";
 import { UTM_KEY } from "@/lib/utm";
 import { CONSENT_TEXT, CONSENT_VERSION } from "../../deploy/lib/consent.js";
 
@@ -34,44 +35,6 @@ function selectionForInterest(interest?: string): ServiceValue[] {
   return [];
 }
 
-// Cloudflare Turnstile (spam check). Loaded only once someone starts filling in the form.
-const TURNSTILE_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__omkLeadTs";
-const SITE_KEY = "0x4AAAAAAGPCkVgN0Jhhe11K";
-const TEST_SITE_KEY = "1x00000000000000000000AA"; // Cloudflare's always-pass key, local testing only
-const TOKEN_WAIT_MS = 12_000;
-
-interface TurnstileApi {
-  render(el: HTMLElement, options: Record<string, unknown>): string;
-  reset(id?: string): void;
-  remove(id?: string): void;
-  getResponse(id?: string): string | undefined;
-}
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-    __omkLeadTs?: () => void;
-  }
-}
-
-let turnstileLoader: Promise<void> | undefined;
-function loadTurnstile(): Promise<void> {
-  if (window.turnstile) return Promise.resolve();
-  turnstileLoader ??= new Promise<void>((resolve, reject) => {
-    window.__omkLeadTs = () => resolve();
-    const script = document.createElement("script");
-    script.src = TURNSTILE_SRC;
-    script.async = true;
-    script.onerror = () => {
-      turnstileLoader = undefined;
-      script.remove();
-      reject(new Error("turnstile"));
-    };
-    document.head.appendChild(script);
-  });
-  return turnstileLoader;
-}
-
 const errorText: Record<string, string> = {
   invalid: "Some details are missing or not valid. Please check the form and try again.",
   verification: "We couldn't confirm this request came from a person. Please try again.",
@@ -94,7 +57,7 @@ export function GetStartedForm({ interest }: { interest?: string }) {
   const [consent, setConsent] = useState(false);
   const [serviceError, setServiceError] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
-  const [booking, setBooking] = useState<BookingPrefill>({});
+  const [booking, setBooking] = useState<WizardPrefill>({});
   const [error, setError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
@@ -154,9 +117,8 @@ export function GetStartedForm({ interest }: { interest?: string }) {
     loadTurnstile()
       .then(() => {
         if (widgetRef.current || !slotRef.current || !window.turnstile) return;
-        const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
         widgetRef.current = window.turnstile.render(slotRef.current, {
-          sitekey: local ? TEST_SITE_KEY : SITE_KEY,
+          sitekey: turnstileSiteKey(),
           appearance: "interaction-only",
           "response-field-name": "cf-turnstile-response",
           callback: (token: string) => {
@@ -258,6 +220,8 @@ export function GetStartedForm({ interest }: { interest?: string }) {
         email: field("email"),
         phone: field("phone"),
         markets: markets.trim(),
+        businessType,
+        services: selectedServices,
         leadId: typeof result.id === "string" ? result.id : undefined,
       });
       formRef.current?.reset();
@@ -293,7 +257,7 @@ export function GetStartedForm({ interest }: { interest?: string }) {
           the campaign scope, onboarding, and commercial terms before activation.
         </p>
         <div className="form-sent-actions">
-          <BookButton variant="default" label="Pick a time now" prefill={booking} />
+          <BookButton variant="default" label="Pick a time now" prefill={booking} step={3} />
           <Button type="button" variant="outline" onClick={() => setStatus("idle")}>
             Send another request
           </Button>

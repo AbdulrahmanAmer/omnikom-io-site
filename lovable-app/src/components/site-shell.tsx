@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { BookButton } from "@/components/book-button";
+import { BookingWizard } from "@/components/booking-wizard";
 import { Button } from "@/components/ui/button";
 import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
 import darkLogo from "@/assets/omnikom-logo-dark.png.asset.json";
@@ -120,6 +121,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
+      <BookingWizard />
     </>
   );
 }

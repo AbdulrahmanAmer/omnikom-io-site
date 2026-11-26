@@ -16,6 +16,7 @@ import { CONSENT_TEXTS } from "./consent.js";
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const SOURCE = "omnikom-lovable";
+const WIZARD_SOURCE = "booking-wizard"; // the "Book a 15-min call" pop-up, step 1: name, email, phone only
 const MAX_BODY_BYTES = 32 * 1024;
 const UPSTREAM_TIMEOUT_MS = 20000;
 const VERIFY_TIMEOUT_MS = 10000;
@@ -57,7 +58,13 @@ export async function onRequestPost({ request, env }) {
     rateLimit(request, env);
     const values = await readBody(request);
     if (String(values.website ?? "").trim()) throw new Fail(400, "rejected");
-    const lead = validate(values);
+    if (values.action === "update") {
+      log.action = "update";
+      return await update(values, env, log);
+    }
+    const wizard = values.source === WIZARD_SOURCE;
+    if (wizard) log.source = WIZARD_SOURCE;
+    const lead = validate(values, { wizard });
     if (!env.TURNSTILE_SECRET || !env.LOVABLE_LEAD_ENDPOINT || !env.LEAD_SHARED_SECRET) {
       log.missing = ["TURNSTILE_SECRET", "LOVABLE_LEAD_ENDPOINT", "LEAD_SHARED_SECRET"].filter(
         (k) => !env[k],
@@ -69,7 +76,7 @@ export async function onRequestPost({ request, env }) {
     if (!verify.ok) throw new Fail(403, "verification");
 
     const up = await forward(env, {
-      ...payload(lead, values, request),
+      ...payload(lead, values, request, wizard ? WIZARD_SOURCE : SOURCE),
       secret: env.LEAD_SHARED_SECRET,
     });
     Object.assign(log, {
@@ -80,8 +87,11 @@ export async function onRequestPost({ request, env }) {
     });
     if (!up.ok) throw new Fail(502, "upstream");
     Object.assign(log, { outcome: "ok", status: 200 });
+    // the pop-up's step 2 may fill this row's answers only with this proof (an HMAC the browser cannot make itself)
+    const reply = up.id ? { ok: true, id: up.id } : { ok: true };
+    if (wizard && up.id) reply.proof = await proofOf(env.LEAD_SHARED_SECRET, up.id);
     return wantsJson
-      ? json(up.id ? { ok: true, id: up.id } : { ok: true }, 200)
+      ? json(reply, 200)
       : page(
           200,
           "Thank you. Your request is in.",
@@ -158,7 +168,7 @@ async function readBody(request) {
   throw new Fail(415, "bad-request");
 }
 
-export function validate(values) {
+export function validate(values, { wizard = false } = {}) {
   const v = (k) =>
     String(values[k] ?? "")
       .replace(/\u0000/g, "")
@@ -169,7 +179,10 @@ export function validate(values) {
     lead[k] = v(k);
     if (lead[k].length > LIMITS[k]) errors[k] = "too-long";
   }
-  for (const k of ["name", "email", "phone", "company", "markets"])
+  if (wizard) for (const k of ["company", "markets", "notes"]) lead[k] = "";
+  for (const k of wizard
+    ? ["name", "email", "phone"]
+    : ["name", "email", "phone", "company", "markets"])
     if (!lead[k]) errors[k] = "required";
   if (lead.email && !errors.email && !EMAIL.test(lead.email)) errors.email = "email";
   const digits = lead.phone.replace(/\D/g, "").length;
@@ -178,10 +191,10 @@ export function validate(values) {
   // the one consent box (calls, texts, email); optional, so "no" is a valid answer
   lead.consent = /^(yes|true|on|1)$/i.test(v("consent"));
   lead.consentVersion = v("consent_version").slice(0, 20);
-  lead.businessType = v("businessType");
-  if (!BUSINESS_TYPES[lead.businessType]) errors.businessType = "required";
-  lead.services = [...new Set(values.services || [])].filter((s) => SERVICES[s]);
-  if (!lead.services.length) errors.services = "required";
+  lead.businessType = wizard ? "" : v("businessType");
+  lead.services = wizard ? [] : [...new Set(values.services || [])].filter((s) => SERVICES[s]);
+  if (!wizard && !BUSINESS_TYPES[lead.businessType]) errors.businessType = "required";
+  if (!wizard && !lead.services.length) errors.services = "required";
   if (Object.keys(errors).length) throw new Fail(400, "invalid", errors);
   return lead;
 }
@@ -216,7 +229,7 @@ function sameSite(value, request) {
   }
 }
 
-export function payload(lead, values, request) {
+export function payload(lead, values, request, source = SOURCE) {
   const page = sameSite(values.page, request) || sameSite(request.headers.get("referer"), request);
   const utmIn = new URLSearchParams(String(values.utm || ""));
   const utm = Object.fromEntries(
@@ -225,7 +238,7 @@ export function payload(lead, values, request) {
     ),
   );
   const out = {
-    source: SOURCE,
+    source,
     received_at: new Date().toISOString(),
     name: lead.name,
     email: lead.email,
@@ -246,7 +259,75 @@ export function payload(lead, values, request) {
     browser: (request.headers.get("user-agent") || "").slice(0, 300),
     ...utm,
   };
-  return Object.fromEntries(Object.entries(out).filter(([, x]) => x !== ""));
+  return Object.fromEntries(Object.entries(out).filter(([, x]) => x !== "" && x != null));
+}
+
+/** The booking pop-up's step 2: fills the empty answer cells of the row it created in step 1 (Apps Script action
+    "update"). No Turnstile here: the proof from step 1 (which passed Turnstile) is what lets it in. */
+async function update(values, env, log) {
+  if (!env.LOVABLE_LEAD_ENDPOINT || !env.LEAD_SHARED_SECRET) throw new Fail(503, "not-configured");
+  const id = String(values.id || "");
+  if (!LEAD_ID.test(id)) throw new Fail(400, "invalid");
+  const proof = String(values.proof || "");
+  if (!sameText(proof, await proofOf(env.LEAD_SHARED_SECRET, id))) throw new Fail(403, "proof");
+  const answers = validateAnswers(values);
+  const up = await forward(env, {
+    action: "update",
+    secret: env.LEAD_SHARED_SECRET,
+    id,
+    ...answers,
+  });
+  Object.assign(log, {
+    upstream_status: up.status,
+    upstream_ok: up.ok,
+    upstream_body: up.body,
+    lead_id: id,
+  });
+  if (!up.ok) throw new Fail(502, "upstream");
+  Object.assign(log, { outcome: "ok", status: 200 });
+  return json({ ok: true }, 200);
+}
+
+export function validateAnswers(values) {
+  const v = (k, max) =>
+    String(values[k] ?? "")
+      .replace(/\u0000/g, "")
+      .trim()
+      .slice(0, max);
+  const type = v("businessType", 40);
+  if (type && !BUSINESS_TYPES[type]) throw new Fail(400, "invalid", { businessType: "invalid" });
+  const services = [...new Set(values.services || [])].filter((s) => SERVICES[s]);
+  const out = {
+    business_type: type ? BUSINESS_TYPES[type] : "",
+    services: services.map((s) => SERVICES[s]).join(", "),
+    markets: v("markets", LIMITS.markets),
+    goal: v("goal", 1000),
+    notes: v("notes", LIMITS.notes),
+  };
+  const filled = Object.fromEntries(Object.entries(out).filter(([, x]) => x));
+  if (!Object.keys(filled).length) throw new Fail(400, "invalid");
+  return filled;
+}
+
+/** HMAC-SHA256(secret, "lead-update:" + id), hex. */
+export async function proofOf(secret, id) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode("lead-update:" + id));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sameText(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
 }
 
 /** The sheet's lead id (L-date-time-random). Anything else is not passed to the browser. */

@@ -1,23 +1,50 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+  RouterProvider,
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+} from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BookButton } from "@/components/book-button";
+import { BookingWizard } from "@/components/booking-wizard";
 import { BOOKING_URL, EMBED_SRC, bookingUrl, e164, resetBookingForTests } from "@/lib/booking";
+import { CAL_FIELD, calConfig, openBookingWizard, startOf } from "@/lib/booking-wizard";
 
 const src = (p: string) => readFileSync(path.resolve(__dirname, "..", p), "utf8");
-const calScripts = () =>
-  [...document.querySelectorAll("script")].filter((s) => s.src.includes("cal.com"));
+const scripts = (host: string) =>
+  [...document.querySelectorAll("script")].filter((s) => s.src.includes(host));
+const calScripts = () => scripts("cal.com");
+const ID = "L-20261126-140600-0a1b2c3d4e5f";
+/** The pop-up has links (Privacy Policy, Terms), so it renders inside a router. */
+async function withRouter(node: ReactNode) {
+  const root = createRootRoute({ component: () => <>{node}</> });
+  const router = createRouter({
+    routeTree: root,
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+  });
+  await router.load();
+  return render(<RouterProvider router={router} />);
+}
+
+// jsdom has no ResizeObserver; the pop-up's checkboxes (Radix) measure themselves with it
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof ResizeObserver;
 
 afterEach(() => {
   resetBookingForTests();
-  for (const s of calScripts()) s.remove();
+  for (const s of [...calScripts(), ...scripts("challenges.cloudflare.com")]) s.remove();
   vi.restoreAllMocks();
-  vi.useRealTimers();
 });
 
-describe("booking link", () => {
+describe("booking link (only the fallback when the calendar fails to load)", () => {
   it("is the plain Cal.com page when nothing is known", () => {
     expect(bookingUrl()).toBe("https://cal.com/dave-hany-palhwl/15min");
     expect(bookingUrl({ name: "  ", email: "" })).toBe(BOOKING_URL);
@@ -53,63 +80,115 @@ describe("booking link", () => {
   });
 });
 
-describe("Book button", () => {
-  it("is a real link to the booking page, opening in a new tab, with no Cal.com script before a click", () => {
-    render(<BookButton />);
-    const link = screen.getByRole("link", { name: /Book a 15-min call/ });
-    expect(link.getAttribute("href")).toBe(BOOKING_URL);
-    expect(link.getAttribute("target")).toBe("_blank");
-    expect(link.getAttribute("rel")).toContain("noopener");
-    expect(calScripts()).toHaveLength(0);
-  });
-
-  it("loads Cal.com's embed only on a click, and opens its popup when it loads", () => {
-    render(<BookButton prefill={{ name: "Ana", leadId: "L-1" }} />);
-    const link = screen.getByRole("link", { name: /Book a 15-min call/ });
-    const clicked = fireEvent.click(link);
-    expect(clicked).toBe(false); // default prevented: the popup opens instead of a tab
-    const scripts = calScripts();
-    expect(scripts.map((s) => s.src)).toEqual([EMBED_SRC]);
-    const cal = (window as unknown as { Cal: { q: unknown[][] } }).Cal;
-    expect(cal.q[0]).toEqual(["init", { origin: "https://app.cal.com" }]);
-    scripts[0]!.dispatchEvent(new Event("load"));
-    return Promise.resolve().then(() =>
-      Promise.resolve().then(() => {
-        expect(cal.q.at(-1)).toEqual([
-          "modal",
-          {
-            calLink: "dave-hany-palhwl/15min",
-            calOrigin: "https://app.cal.com",
-            config: { name: "Ana", "metadata[leadId]": "L-1" },
-          },
-        ]);
+describe("calendar prefill (step 3)", () => {
+  it("maps the answers to the event's own fields and carries the lead id", () => {
+    expect(
+      calConfig({
+        name: "Ana",
+        leadId: ID,
+        businessType: "investor",
+        services: ["isa-follow-up"],
+        goal: " More listings ",
       }),
-    );
+    ).toEqual({
+      name: "Ana",
+      "metadata[leadId]": ID,
+      [CAL_FIELD.business]: "Investor",
+      [CAL_FIELD.services]: "ISA & Lead Follow-Up",
+      [CAL_FIELD.goal]: "More listings",
+    });
   });
+  it("leaves several services and unknown choices for the visitor to pick in the calendar", () => {
+    const c = calConfig({ businessType: "spaceship", services: ["cold-calling", "marketing"] });
+    expect(c).toEqual({});
+  });
+  it("reads the booked time from either Cal.com success event", () => {
+    const at = "2026-12-01T17:00:00.000Z";
+    expect(startOf({ detail: { data: { startTime: at } } })).toBe(at);
+    expect(startOf({ detail: { data: { date: at } } })).toBe(at);
+    expect(startOf({ detail: { data: { booking: { startTime: at } } } })).toBe(at);
+    expect(startOf({ detail: { data: { startTime: "soon" } } })).toBeUndefined();
+    expect(startOf(undefined)).toBeUndefined();
+  });
+});
 
-  it("opens the same link in a new tab when the embed script fails", async () => {
-    const open = vi.spyOn(window, "open").mockReturnValue({ opener: {} } as unknown as Window);
-    render(<BookButton prefill={{ email: "a+b@example.com" }} />);
-    fireEvent.click(screen.getByRole("link", { name: /Book a 15-min call/ }));
-    calScripts()[0]!.dispatchEvent(new Event("error"));
-    await new Promise((r) => setTimeout(r, 0));
-    expect(open).toHaveBeenCalledWith(BOOKING_URL + "?email=a%2Bb%40example.com", "_blank");
+describe("Book button and the booking pop-up", () => {
+  it("never links to Cal.com: without JavaScript it is a link to the Get Started page", () => {
+    render(<BookButton />);
+    const link = screen.getByRole("link", { name: /Book a 15-min call/ });
+    expect(link.getAttribute("href")).toBe("/get-started");
+    expect(link.getAttribute("target")).toBeNull();
     expect(calScripts()).toHaveLength(0);
   });
 
-  it("opens the link in a new tab when the embed is too slow (3 s)", async () => {
-    vi.useFakeTimers();
-    const open = vi.spyOn(window, "open").mockReturnValue({ opener: {} } as unknown as Window);
+  it("with no pop-up on the page, a click simply follows the link", () => {
     render(<BookButton />);
-    fireEvent.click(screen.getByRole("link", { name: /Book a 15-min call/ }));
-    await vi.advanceTimersByTimeAsync(3001);
-    expect(open).toHaveBeenCalledWith(BOOKING_URL, "_blank");
+    expect(fireEvent.click(screen.getByRole("link", { name: /Book a 15-min call/ }))).toBe(true);
   });
 
-  it("leaves a Ctrl or middle click to the browser (new tab), with no script", () => {
-    render(<BookButton />);
+  it("opens the pop-up at step 1 (about you), with no Cal.com script", async () => {
+    await withRouter(
+      <>
+        <BookButton />
+        <BookingWizard />
+      </>,
+    );
+    expect(fireEvent.click(screen.getByRole("link", { name: /Book a 15-min call/ }))).toBe(false);
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(screen.getByText("Step 1 of 3")).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: /Full name/ })).toBeTruthy();
+    expect(screen.getByRole("checkbox", { name: /Omnikom may contact me/ })).toBeTruthy();
+    expect(calScripts()).toHaveLength(0);
+  });
+
+  it("leaves a Ctrl click to the browser", async () => {
+    await withRouter(
+      <>
+        <BookButton />
+        <BookingWizard />
+      </>,
+    );
     const link = screen.getByRole("link", { name: /Book a 15-min call/ });
     expect(fireEvent.click(link, { ctrlKey: true })).toBe(true);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("step 3 loads the calendar inline with the lead id, then shows the booked time", async () => {
+    await withRouter(<BookingWizard />);
+    act(() => {
+      openBookingWizard({ step: 3, prefill: { name: "Ana", email: "a@example.com", leadId: ID } });
+    });
+    expect(await screen.findByText("Step 3 of 3")).toBeTruthy();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const loaded = calScripts();
+    expect(loaded.map((s) => s.src)).toEqual([EMBED_SRC]);
+    await act(async () => {
+      loaded[0]!.dispatchEvent(new Event("load"));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const q = (window as unknown as { Cal: { q: unknown[][] } }).Cal.q;
+    const inline = q.find((x) => x[0] === "inline")?.[1] as
+      { calLink: string; config: Record<string, string>; elementOrSelector: unknown } | undefined;
+    expect(inline?.calLink).toBe("dave-hany-palhwl/15min");
+    expect(inline?.config).toEqual({ name: "Ana", email: "a@example.com", "metadata[leadId]": ID });
+    expect(inline?.elementOrSelector).toBeInstanceOf(HTMLElement);
+    const on = q.find(
+      (x) => x[0] === "on" && (x[1] as { action: string }).action === "bookingSuccessfulV2",
+    )?.[1] as { callback: (e: unknown) => void } | undefined;
+    act(() => on?.callback({ detail: { data: { startTime: "2026-12-01T17:00:00.000Z" } } }));
+    expect(screen.getByText("You're booked")).toBeTruthy();
+    expect(screen.getByText(/December 1/)).toBeTruthy();
+  });
+
+  it("step 3 without a saved lead id starts at step 1 instead", async () => {
+    await withRouter(<BookingWizard />);
+    act(() => {
+      openBookingWizard({ step: 3, prefill: { name: "Ana" } });
+    });
+    expect(screen.getByText("Step 1 of 3")).toBeTruthy();
     expect(calScripts()).toHaveLength(0);
   });
 });
@@ -128,6 +207,7 @@ describe("Book button placement", () => {
     const phoneMenu = header.slice(header.indexOf('aria-label="Mobile navigation"'));
     expect(desktop).toContain("<BookButton");
     expect(phoneMenu).toContain("<BookButton");
+    expect(shell.match(/<BookingWizard \/>/g)).toHaveLength(1);
   });
 
   it("is a full-width button in the home hero on a phone", () => {
@@ -137,10 +217,19 @@ describe("Book button placement", () => {
     expect(src("styles.css")).toMatch(/\.hero-book \{\s*display: none;/);
   });
 
-  it("sits on the contact page above the form", () => {
-    const page = src("routes/get-started.tsx");
-    const book = page.indexOf("<BookButton");
-    expect(book).toBeGreaterThan(-1);
-    expect(book).toBeLessThan(page.indexOf("<GetStartedForm"));
+  it("is not inside the Build My Team form; the thank-you offers the calendar step", () => {
+    expect(src("routes/get-started.tsx")).not.toContain("<BookButton");
+    expect(src("components/get-started-form.tsx")).toMatch(
+      /<BookButton[^>]*label="Pick a time now"[^>]*step=\{3\}/,
+    );
+  });
+
+  it("nothing but the pop-up's step 3 loads Cal.com", () => {
+    for (const f of [
+      "components/book-button.tsx",
+      "components/get-started-form.tsx",
+      "components/assistant-card.tsx",
+    ])
+      expect(src(f)).not.toMatch(/loadCal|cal\.com/);
   });
 });

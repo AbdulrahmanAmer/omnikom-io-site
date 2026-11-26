@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import type { UIMessage } from "ai";
 import { Button } from "@/components/ui/button";
 import { BookButton } from "@/components/book-button";
+import { servicesForInterest } from "@/lib/booking-wizard";
 import {
   Conversation,
   ConversationContent,
@@ -298,7 +299,15 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                         Request my team plan <ArrowRight aria-hidden="true" />
                       </Link>
                     </Button>
-                    <BookButton size="sm" prefill={{ markets: handoff.markets }} />
+                    <BookButton
+                      size="sm"
+                      prefill={{
+                        markets: handoff.markets,
+                        businessType: handoff.businessType,
+                        services: servicesForInterest(handoff.interest),
+                        notes: handoff.notes,
+                      }}
+                    />
                   </div>
                 )}
               </ConversationContent>

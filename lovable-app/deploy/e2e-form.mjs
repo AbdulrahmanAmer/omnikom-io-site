@@ -211,7 +211,13 @@ async function postRemovedAdvisorApi() {
     method: "POST",
     headers: { "content-type": "application/json", origin: BASE },
     body: JSON.stringify({
-      messages: [{ id: "q1", role: "user", parts: [{ type: "text", text: "How much does cold calling cost?" }] }],
+      messages: [
+        {
+          id: "q1",
+          role: "user",
+          parts: [{ type: "text", text: "How much does cold calling cost?" }],
+        },
+      ],
     }),
     signal: AbortSignal.timeout(40000),
   });
@@ -245,6 +251,31 @@ async function fillForm(
   if (ticked !== consent) await consentBox(page).click();
 }
 const submitBtn = (page) => page.getByRole("button", { name: /Request My Team Plan/ });
+// Cal.com's embed is stubbed in the test browser (no real calendar, no booking possible): the page's own queue
+// (window.Cal.q) then shows exactly what the calendar was given
+async function stubCal(page) {
+  await page.route("https://app.cal.com/embed/embed.js", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      body: "window.__calStub = true;",
+    }),
+  );
+}
+async function calInline(page) {
+  await page
+    .waitForFunction(() => window.Cal?.q?.some((x) => x[0] === "inline"), null, { timeout: 10000 })
+    .catch(() => {});
+  return page.evaluate(() => {
+    const x = window.Cal?.q?.find((c) => c[0] === "inline");
+    return x ? { calLink: x[1].calLink, config: x[1].config } : null;
+  });
+}
+const shownWithin = (locator, ms) =>
+  locator.waitFor({ timeout: ms }).then(
+    () => true,
+    () => false,
+  );
 
 // ------------------------------------------------------------------ run
 const { chromium } = await import(PW);
@@ -310,23 +341,30 @@ try {
       !!panel && panel.y >= 0 && panel.y + panel.height <= 600,
       JSON.stringify(panel),
     );
-    // the thank-you panel offers the booking, filled in and tied to the sheet row (link only: no Cal.com request here)
-    const book = page.locator(".form-sent a[data-book=cal]");
-    const bookHref = (await book.count()) ? new URL(await book.first().getAttribute("href")) : null;
-    const q = (k) => bookHref?.searchParams.get(k);
+    // the thank-you offers the calendar: the booking pop-up's step 3, carrying this lead's id (Round 2 B)
+    await stubCal(page);
+    const pick = page.locator(".form-sent [data-book=wizard]", { hasText: "Pick a time now" });
+    const pickShown = (await pick.count()) === 1;
+    let inline = null;
+    if (pickShown) {
+      await pick.click();
+      await page
+        .getByText("Step 3 of 3")
+        .waitFor({ timeout: 10000 })
+        .catch(() => {});
+      inline = await calInline(page);
+    }
     check(
-      'A1 the thank-you panel offers "Pick a time now" with the lead id, name, email and phone',
-      !!bookHref &&
-        bookHref.origin + bookHref.pathname === "https://cal.com/dave-hany-palhwl/15min" &&
-        (await book.first().innerText()).includes("Pick a time now") &&
-        q("metadata[leadId]") === "L-20261126-120000-0a1b2c3d4e5f" &&
-        q("name") === TEST.name &&
-        q("email") === TEST.email &&
-        /^\+\d{10,15}$/.test(q("attendeePhoneNumber") || ""),
-      bookHref
-        ? [...bookHref.searchParams.keys()].join(",") + " leadId=" + q("metadata[leadId]")
-        : "no link",
+      'A1 the thank-you offers "Pick a time now": the pop-up opens at step 3 with the lead id, name, email and phone',
+      pickShown &&
+        !!inline &&
+        inline.config["metadata[leadId]"] === "L-20261126-120000-0a1b2c3d4e5f" &&
+        inline.config.name === TEST.name &&
+        inline.config.email === TEST.email &&
+        /^\+\d{10,15}$/.test(inline.config.attendeePhoneNumber || ""),
+      inline ? Object.keys(inline.config).join(",") : pickShown ? "no calendar" : "no button",
     );
+    await page.keyboard.press("Escape");
     const hit = mock.hits[before];
     check(
       "A1 the mock sheet got exactly one row",
@@ -373,7 +411,8 @@ try {
     }
     // the function's log line can reach stdout after the panel is on screen (seen under full CPU load, 2026-11-25):
     // wait for it, up to 10 s. The check below still needs outcome "ok".
-    for (let i = 0; i < 40 && site.leads.length === 0; i++) await new Promise((r) => setTimeout(r, 250));
+    for (let i = 0; i < 40 && site.leads.length === 0; i++)
+      await new Promise((r) => setTimeout(r, 250));
     check(
       "A1 the function logged outcome ok",
       site.leads.at(-1)?.outcome === "ok",
@@ -511,7 +550,9 @@ try {
     const a = await postRemovedAdvisorApi();
     check(
       "A4 the removed Advisor API does not answer (no 2xx, no Advisor reply)",
-      (a.status < 200 || a.status >= 300) && !a.text.includes("text-delta") && !a.text.includes("$1,299"),
+      (a.status < 200 || a.status >= 300) &&
+        !a.text.includes("text-delta") &&
+        !a.text.includes("$1,299"),
       a.status + " " + a.text.replace(/\s+/g, " ").slice(0, 160),
     );
   }
@@ -579,19 +620,58 @@ try {
       );
       check("A6 guided flow ends with the 'Request my team plan' link", linkShown);
       if (linkShown) {
-        const chatHref = await page
-          .locator("[aria-label='Omnikom Advisor'] a[data-book=cal]")
-          .first()
-          .getAttribute("href", { timeout: 5000 })
-          .catch(() => null);
-        const chatUrl = chatHref ? new URL(chatHref) : null;
+        const chatBook = page.locator("[aria-label='Omnikom Advisor'] [data-book]").first();
+        const chatHref = await chatBook.getAttribute("href", { timeout: 5000 }).catch(() => null);
         check(
-          "A6 next to it, the chat offers the booking, prefilled with the market",
-          !!chatUrl &&
-            chatUrl.origin + chatUrl.pathname === "https://cal.com/dave-hany-palhwl/15min" &&
-            chatUrl.searchParams.get("Which-markets-or-states-do-you-operate-in") === "Texas",
-          chatHref ?? "no link",
+          "A6 next to it, the chat offers the booking pop-up (no Cal.com link)",
+          (await chatBook.getAttribute("data-book").catch(() => null)) === "wizard" &&
+            !!chatHref &&
+            !/cal\.com/.test(chatHref),
+          chatHref ?? "no button",
         );
+        if (chatHref) {
+          const keep = mock.mode;
+          mock.mode = "ok";
+          await chatBook.click();
+          const dlg = page.getByRole("dialog");
+          const opened = await dlg
+            .getByText("Step 1 of 3")
+            .waitFor({ timeout: 10000 })
+            .then(
+              () => true,
+              () => false,
+            );
+          if (opened) {
+            await dlg.locator("input[name=name]").fill(TEST.name);
+            await dlg.locator("input[name=email]").fill(TEST.email);
+            await dlg.locator("input[name=phone]").fill(TEST.phone);
+            await dlg.getByRole("button", { name: /^Next/ }).click();
+            await dlg
+              .getByText("Step 2 of 3")
+              .waitFor({ timeout: 30000 })
+              .catch(() => {});
+          }
+          const asked = opened
+            ? {
+                business: await dlg.locator("select[name=businessType]").count(),
+                markets: await dlg.locator("input[name=markets]").count(),
+                services: await dlg.getByRole("checkbox", { name: "Cold Calling" }).count(),
+                goal: await dlg.locator("textarea[name=goal]").count(),
+              }
+            : null;
+          check(
+            "A6 the pop-up from the chat skips what the chat already asked (business type, market, service)",
+            !!asked &&
+              asked.business === 0 &&
+              asked.markets === 0 &&
+              asked.services === 0 &&
+              asked.goal === 1,
+            JSON.stringify(asked),
+          );
+          await page.keyboard.press("Escape");
+          await dlg.waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+          mock.mode = keep;
+        }
         await link.click();
         await page.waitForURL(/\/get-started/, { timeout: 15000 });
         await page.waitForTimeout(1200);
@@ -626,7 +706,11 @@ try {
     await page.goto(BASE + "/pricing", { waitUntil: "networkidle" });
     const human = page.getByRole("link", { name: "Talk to our team" }).first();
     const before = await human.getAttribute("href");
-    check("A8 before any question, 'Talk to our team' goes to production-team", /interest=production-team/.test(before ?? ""), before);
+    check(
+      "A8 before any question, 'Talk to our team' goes to production-team",
+      /interest=production-team/.test(before ?? ""),
+      before,
+    );
     const input = page.getByLabel("Message Omnikom").first();
     await input.fill("How much does one cold caller cost?");
     await input.press("Enter");
@@ -641,17 +725,28 @@ try {
       );
     check("A8 the price answer arrives", priced);
     const after = await human.getAttribute("href");
-    check("A8 after a cold-calling question, 'Talk to our team' goes to cold-calling", /interest=cold-calling/.test(after ?? ""), after);
+    check(
+      "A8 after a cold-calling question, 'Talk to our team' goes to cold-calling",
+      /interest=cold-calling/.test(after ?? ""),
+      after,
+    );
     await input.fill("let's get started");
     await input.press("Enter");
     // the Advisor's own link: /pricing also has a page button with the same name (src/routes/pricing.tsx)
-    const go = page.locator("section[aria-label='Omnikom Advisor']").getByRole("link", { name: /Request my team plan/ }).first();
+    const go = page
+      .locator("section[aria-label='Omnikom Advisor']")
+      .getByRole("link", { name: /Request my team plan/ })
+      .first();
     const shown = await go.waitFor({ timeout: 15000 }).then(
       () => true,
       () => false,
     );
     const goHref = shown ? await go.getAttribute("href") : null;
-    check("A8 the go-ahead link goes to /get-started?interest=cold-calling", /interest=cold-calling/.test(goHref ?? ""), goHref);
+    check(
+      "A8 the go-ahead link goes to /get-started?interest=cold-calling",
+      /interest=cold-calling/.test(goHref ?? ""),
+      goHref,
+    );
     check("A8 no page errors", errs.length === 0, errs.join(" ; "));
     await page.close();
   }
@@ -729,6 +824,136 @@ try {
     await ctx.close();
   }
 
+  // A10. The booking pop-up (Round 2 A): details first, the row saved at step 1 before any calendar loads, the
+  // answers at step 2 on the same row, the calendar last with the lead id; on a phone it fills the screen.
+  {
+    mock.mode = "ok";
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const calRequests = [];
+    page.on("request", (req) => {
+      if (/(^|\.)cal\.com$/.test(new URL(req.url()).hostname)) calRequests.push(req.url());
+    });
+    await stubCal(page);
+    const calLinks = {};
+    for (const p of ["/", "/get-started", "/pricing", "/about"]) {
+      await page.goto(BASE + p, { waitUntil: "networkidle" });
+      calLinks[p] = await page.locator('a[href*="cal.com"]').count();
+    }
+    check(
+      "A10 no page links to Cal.com (only the pop-up's step 3 shows the calendar)",
+      Object.values(calLinks).every((n) => n === 0),
+      JSON.stringify(calLinks),
+    );
+    await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
+    check(
+      "A10 the Build My Team form has no book button",
+      (await page.locator(".get-started-form-panel [data-book]").count()) === 0,
+    );
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const before = mock.hits.length;
+    await page.locator(".site-header .header-book").click();
+    const dlg = page.getByRole("dialog");
+    const step1 = await shownWithin(dlg.getByText("Step 1 of 3"), 10000);
+    check("A10 the header button opens the pop-up at step 1", step1);
+    if (step1) {
+      await dlg.locator("input[name=name]").fill(TEST.name);
+      await dlg.locator("input[name=email]").fill(TEST.email);
+      await dlg.locator("input[name=phone]").fill(TEST.phone);
+      await dlg.getByRole("checkbox", { name: /Omnikom may contact me/ }).click();
+      await dlg.getByRole("button", { name: /^Next/ }).click();
+      const step2 = await shownWithin(dlg.getByText("Step 2 of 3"), 30000);
+      const first = mock.hits[before];
+      check(
+        "A10 step 1 saves the row (source booking-wizard, name, email, phone, consent) before any calendar loads",
+        step2 &&
+          mock.hits.length === before + 1 &&
+          first?.source === "booking-wizard" &&
+          first?.name === TEST.name &&
+          first?.email === TEST.email &&
+          first?.phone === TEST.phone &&
+          first?.contact_consent === "yes" &&
+          !first?.company &&
+          calRequests.length === 0,
+        JSON.stringify({
+          step2,
+          hits: mock.hits.length - before,
+          source: first?.source,
+          cal: calRequests.length,
+        }),
+      );
+      if (step2) {
+        await dlg.locator("select[name=businessType]").selectOption("investor");
+        await dlg.getByRole("checkbox", { name: "Cold Calling" }).click();
+        await dlg.locator("input[name=markets]").fill(TEST.markets);
+        await dlg.locator("textarea[name=goal]").fill("TEST goal, please ignore");
+        await dlg.getByRole("button", { name: /Next: pick a time/ }).click();
+        const step3 = await shownWithin(dlg.getByText("Step 3 of 3"), 30000);
+        const upd = mock.hits[before + 1];
+        check(
+          "A10 step 2 fills the same row by lead id (answers only, behind the shared secret)",
+          step3 &&
+            upd?.action === "update" &&
+            upd?.id === "L-20261126-120000-0a1b2c3d4e5f" &&
+            upd?.secret === SHARED &&
+            upd?.business_type === "Investor or Acquisition Company" &&
+            upd?.services === "Cold Calling" &&
+            upd?.markets === TEST.markets &&
+            upd?.goal === "TEST goal, please ignore" &&
+            !upd?.name,
+          JSON.stringify(
+            upd ? { ...upd, secret: upd.secret === SHARED ? "(shared)" : "(other)" } : null,
+          ),
+        );
+        const inline = step3 ? await calInline(page) : null;
+        check(
+          "A10 step 3 loads the calendar inline, prefilled, carrying the lead id",
+          !!inline &&
+            inline.calLink === "dave-hany-palhwl/15min" &&
+            inline.config["metadata[leadId]"] === "L-20261126-120000-0a1b2c3d4e5f" &&
+            inline.config.name === TEST.name &&
+            inline.config["What-best-describes-your-real-estate-business"] === "Investor" &&
+            inline.config["Which-markets-or-states-do-you-operate-in"] === TEST.markets &&
+            calRequests.length >= 1,
+          inline ? JSON.stringify(inline.config) : "no calendar",
+        );
+        await page.evaluate(() => {
+          for (const x of window.Cal?.q ?? [])
+            if (x[0] === "on" && x[1].action === "bookingSuccessfulV2")
+              x[1].callback({ detail: { data: { startTime: "2026-12-01T17:00:00.000Z" } } });
+        });
+        const done = await shownWithin(dlg.getByText(/Your call is booked for/), 5000);
+        check(
+          "A10 after the booking, the done screen shows the time",
+          done && /December 1/.test(await dlg.innerText()),
+        );
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator(".hero-book").first().click();
+    const phoneOpen = await shownWithin(dlg.getByText("Step 1 of 3"), 10000);
+    // measure after the pop-up's own open animation (it grows from 95%)
+    if (phoneOpen)
+      await dlg.evaluate((el) =>
+        Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+      );
+    const box = phoneOpen ? await dlg.boundingBox() : null;
+    const btn = phoneOpen ? await dlg.getByRole("button", { name: /^Next/ }).boundingBox() : null;
+    check(
+      "A10 on a phone the pop-up is a full-screen sheet with a full-width button",
+      !!box &&
+        box.x <= 0.5 &&
+        box.y <= 0.5 &&
+        box.width >= 389 &&
+        box.height >= 843 &&
+        !!btn &&
+        btn.width >= box.width - 40,
+      JSON.stringify({ box, btn }),
+    );
+    await ctx.close();
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";
@@ -771,7 +996,9 @@ try {
         h1.lead_id === LEAD_ID &&
         h1.email === "test+lovable@example.com" &&
         h1.business_type === "Investor",
-      r.status + " " + JSON.stringify({ v: h1.verified, l: h1.lead_id, e: h1.email, b: h1.business_type }),
+      r.status +
+        " " +
+        JSON.stringify({ v: h1.verified, l: h1.lead_id, e: h1.email, b: h1.business_type }),
     );
     n = mock.hits.length;
     r = await cal(calBody, { "x-cal-signature-256": sig(calBody, "wrong-secret") });

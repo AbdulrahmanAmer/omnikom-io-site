@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { onRequestPost, payload, validate } from "../../deploy/lib/lead.js";
+import { onRequestPost, payload, proofOf, validate } from "../../deploy/lib/lead.js";
 import { CONSENT_TEXT, CONSENT_VERSION } from "../../deploy/lib/consent.js";
 
 const ORIGIN = "https://lovable.omnikom-relaunch.pages.dev";
@@ -671,5 +671,110 @@ describe("lead id for the booking link (Cal.com metadata[leadId])", () => {
     ]) {
       expect((await answer(id)).body).toEqual({ ok: true });
     }
+  });
+});
+
+describe("booking wizard (source booking-wizard, then action update)", () => {
+  const WIZ = {
+    source: "booking-wizard",
+    name: "TEST Wizard",
+    email: "wizard@example.com",
+    phone: "(555) 010-0143",
+    consent: "yes",
+    consent_version: CONSENT_VERSION,
+    website: "",
+    page: "/pricing",
+    "cf-turnstile-response": "token-1",
+  };
+  const ID = "L-20261126-120000-0a1b2c3d4e5f";
+  it("step 1 stores a lead with only name, email and phone, still behind Turnstile, and returns the id with a proof", async () => {
+    const f = fakeFetch({ sheetText: JSON.stringify({ ok: true, id: ID, mailed: true }) });
+    const r = await send(WIZ);
+    expect(r.status).toBe(200);
+    const body = JSON.parse(r.text);
+    expect(body).toEqual({ ok: true, id: ID, proof: await proofOf(ENV.LEAD_SHARED_SECRET, ID) });
+    expect(body.proof).toMatch(/^[0-9a-f]{64}$/);
+    expect(f.calls.some((c) => c.url.includes("siteverify"))).toBe(true);
+    const sent = Object.fromEntries(f.sheetCalls()[0]!.body.entries());
+    expect(sent["source"]).toBe("booking-wizard");
+    expect(sent["name"]).toBe("TEST Wizard");
+    expect(sent["phone"]).toBe("(555) 010-0143");
+    expect(sent["contact_consent"]).toBe("yes");
+    for (const k of ["company", "business_type", "services", "markets", "notes"])
+      expect(sent).not.toHaveProperty(k);
+    expect(Object.values(sent)).not.toContain("undefined");
+  });
+  it("step 1 needs a phone and a real email, and a failed Turnstile check sends nothing", async () => {
+    let f = fakeFetch();
+    let r = await send({ ...WIZ, phone: "" });
+    expect(r.status).toBe(400);
+    expect(r.json.fields).toEqual({ phone: "required" });
+    r = await send({ ...WIZ, email: "nope" });
+    expect(r.json.fields).toEqual({ email: "email" });
+    expect(f.sheetCalls()).toHaveLength(0);
+    f = fakeFetch({ verifyOk: false });
+    r = await send(WIZ);
+    expect(r.status).toBe(403);
+    expect(f.sheetCalls()).toHaveLength(0);
+  });
+  it("the full form still needs its company, business type and services", async () => {
+    fakeFetch();
+    const r = await send({ ...WIZ, source: "omnikom-lovable" });
+    expect(r.status).toBe(400);
+    expect(Object.keys(r.json.fields ?? {}).sort()).toEqual([
+      "businessType",
+      "company",
+      "markets",
+      "services",
+    ]);
+  });
+  const UPD = async () => ({
+    action: "update",
+    id: ID,
+    proof: await proofOf(ENV.LEAD_SHARED_SECRET, ID),
+    businessType: "investor",
+    services: ["cold-calling", "bogus", "marketing"],
+    markets: "Texas",
+    goal: "More listings",
+    name: "Changed",
+  });
+  it("step 2 forwards the answers for that lead id, with the shared secret and no Turnstile", async () => {
+    const f = fakeFetch({ sheetText: JSON.stringify({ ok: true, id: ID, filled: 4 }) });
+    const r = await send(await UPD());
+    expect(r.status).toBe(200);
+    expect(JSON.parse(r.text)).toEqual({ ok: true });
+    expect(f.calls.some((c) => c.url.includes("siteverify"))).toBe(false);
+    const sent = Object.fromEntries(f.sheetCalls()[0]!.body.entries());
+    expect(sent).toEqual({
+      action: "update",
+      secret: ENV.LEAD_SHARED_SECRET,
+      id: ID,
+      business_type: "Investor or Acquisition Company",
+      services: "Cold Calling, Marketing",
+      markets: "Texas",
+      goal: "More listings",
+    });
+  });
+  it("step 2 is refused without the right proof, for a bad id, or with nothing to fill", async () => {
+    const f = fakeFetch();
+    const good = await UPD();
+    expect((await send({ ...good, proof: "" })).status).toBe(403);
+    expect((await send({ ...good, proof: await proofOf("other-secret", ID) })).json.error).toBe(
+      "proof",
+    );
+    const other = "L-20261126-120000-ffffffffffff";
+    expect((await send({ ...good, id: other })).status).toBe(403);
+    expect((await send({ ...good, id: "L-1" })).status).toBe(400);
+    expect((await send({ action: "update", id: ID, proof: good.proof })).status).toBe(400);
+    expect((await send({ ...good, businessType: "spaceship" })).json.fields).toEqual({
+      businessType: "invalid",
+    });
+    expect(f.sheetCalls()).toHaveLength(0);
+  });
+  it("step 2 says not sent when the sheet does not confirm", async () => {
+    fakeFetch({ sheetText: JSON.stringify({ ok: false, error: "not-found" }) });
+    const r = await send(await UPD());
+    expect(r.status).toBe(502);
+    expect(r.json).toEqual({ ok: false, error: "upstream" });
   });
 });

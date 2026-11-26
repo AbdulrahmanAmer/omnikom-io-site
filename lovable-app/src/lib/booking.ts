@@ -1,7 +1,7 @@
-/* Booking a 15-minute call with Omnikom (Cal.com, owner 2026-11-26; head brief OMNIKOM-IO-BOOKING).
-   Every booking button is a plain link to the Cal.com page, so it works with JavaScript off. A normal click loads
-   Cal.com's popup embed only then (no Cal.com request before a click) and opens the booking in a popup; if the embed
-   script fails or is slow, the same link opens in a new tab. The booking is always made by the visitor, never for them. */
+/* Booking a 15-minute call with Omnikom (Cal.com, owner 2026-11-26; head brief OMNIKOM-IO-BOOKING, Round 2).
+   Every booking button opens the booking pop-up (components/booking-wizard.tsx); Cal.com's embed loads only at its
+   step 3, inline. bookingUrl() is only the fallback link when that calendar fails to load. The booking is always made
+   by the visitor, never for them. */
 
 export const CAL_LINK = "dave-hany-palhwl/15min";
 export const BOOKING_URL = "https://cal.com/" + CAL_LINK;
@@ -11,12 +11,12 @@ const EMBED_TIMEOUT_MS = 3000;
 
 /** What we already know about the visitor; every field is optional. */
 export type BookingPrefill = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  /** the id the lead sheet gave this visitor's form row; Cal.com stores it as metadata[leadId] */
-  leadId?: string;
-  markets?: string;
+  name?: string | undefined;
+  email?: string | undefined;
+  phone?: string | undefined;
+  /** the id the lead sheet gave this visitor's row; Cal.com stores it as metadata[leadId] */
+  leadId?: string | undefined;
+  markets?: string | undefined;
 };
 
 /** The Cal.com field slugs of event 8069806 (read 2026-11-26 from the public event-types API). */
@@ -108,34 +108,4 @@ export function loadCal(): Promise<CalApi> {
 export function resetBookingForTests() {
   ready = undefined;
   delete (window as unknown as { Cal?: unknown }).Cal;
-}
-
-function openInNewTab(url: string) {
-  const tab = window.open(url, "_blank");
-  if (tab) tab.opener = null;
-  else window.location.assign(url);
-}
-
-/** A plain left click opens the popup; a new-tab click (Ctrl, Cmd, Shift, middle button) keeps the link's default. */
-export function onBookClick(
-  event: {
-    button: number;
-    metaKey: boolean;
-    ctrlKey: boolean;
-    shiftKey: boolean;
-    altKey: boolean;
-    defaultPrevented: boolean;
-    preventDefault(): void;
-  },
-  prefill?: BookingPrefill,
-) {
-  if (event.defaultPrevented || event.button !== 0) return;
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const url = bookingUrl(prefill);
-  const config = Object.fromEntries(prefillParams(prefill));
-  loadCal().then(
-    (cal) => cal("modal", { calLink: CAL_LINK, calOrigin: CAL_ORIGIN, config }),
-    () => openInNewTab(url),
-  );
 }
