@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
+import { BookButton } from "@/components/book-button";
 import { Button } from "@/components/ui/button";
 import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
 import darkLogo from "@/assets/omnikom-logo-dark.png.asset.json";
@@ -42,11 +43,14 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Button asChild className="header-cta">
-          <Link to="/get-started" search={{ interest: "production-team" }}>
-            Build My Team <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
+        <div className="header-actions">
+          <BookButton className="header-book" />
+          <Button asChild className="header-cta">
+            <Link to="/get-started" search={{ interest: "production-team" }}>
+              Build My Team <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
         <details className="mobile-nav">
           <summary aria-label="Open navigation menu">
             <span>Menu</span>
@@ -63,6 +67,7 @@ export function SiteHeader() {
                 Build My Team <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>
+            <BookButton className="mobile-menu-cta" />
           </nav>
         </details>
       </div>

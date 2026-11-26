@@ -245,6 +245,24 @@ html {
   white-space: nowrap;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header-book {
+  white-space: nowrap;
+}
+
+.hero-book {
+  display: none;
+}
+
+.form-book {
+  margin-bottom: 1.4rem;
+}
+
 .mobile-nav {
   display: none;
   position: relative;
@@ -2037,8 +2055,14 @@ html {
 
 @media (max-width: 900px) {
   .desktop-nav,
-  .site-header-inner > .header-cta {
+  .site-header-inner > .header-actions {
     display: none;
+  }
+
+  .hero-book {
+    display: inline-flex;
+    width: 100%;
+    margin: 1.25rem 0 0.9rem;
   }
 
   .mobile-nav {

@@ -3,6 +3,7 @@ import { ArrowRight, Check, ClipboardList, Headset, Megaphone, PhoneCall } from 
 
 import { Button } from "@/components/ui/button";
 import { AssistantCard } from "@/components/assistant-card";
+import { BookButton } from "@/components/book-button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
 import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
@@ -90,6 +91,7 @@ function HomePage() {
           <p className="centered-hero-subtitle">
             More seller conversations. Better follow-up. One team behind the deal.
           </p>
+          <BookButton variant="default" className="hero-book" />
           <div id="assistant" className="centered-hero-assistant">
             <AssistantCard variant="hero" />
           </div>
