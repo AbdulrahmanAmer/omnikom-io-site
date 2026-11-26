@@ -2609,7 +2609,9 @@ html {
 .page-hero h1 {
   max-width: 48rem;
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(2.1rem, 3.2vw + 0.6rem, 45px);
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -2747,4 +2749,11 @@ html {
     justify-self: center;
     text-align: center;
   }
+}
+
+/* head 17:03: footer text at least 14 px (the small uppercase labels and the copyright stay small) */
+.site-footer .footer-col a,
+.site-footer .footer-legal a,
+.footer-main .footer-brand-block > p {
+  font-size: max(14px, 0.9375rem);
 }

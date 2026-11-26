@@ -1039,6 +1039,59 @@ try {
     await ctx.close();
   }
 
+  // A12 (head 17:03). The inner hero headline has the home headline's weight and font, sized between the home
+  // hero and the section headlines; the footer links, the line under the logo and the legal links are 14 px or more.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const font = (loc) =>
+      loc.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { w: s.fontWeight, f: s.fontFamily, px: parseFloat(s.fontSize) };
+      });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const home = await font(page.locator(".home-hero h1").first());
+    await page.goto(BASE + "/about", { waitUntil: "networkidle" });
+    const hero = (await page.locator(".page-hero h1").count())
+      ? await font(page.locator(".page-hero h1").first())
+      : null;
+    const sect = await font(page.locator(".about-story-section h2").first());
+    check(
+      "A12 About hero headline: the home headline's weight and font, sized between the home hero and the section headlines",
+      !!hero &&
+        hero.w === home.w &&
+        hero.f === home.f &&
+        hero.px > Math.min(home.px, sect.px) &&
+        hero.px < Math.max(home.px, sect.px),
+      JSON.stringify({
+        hw: home.w,
+        hf: home.f,
+        hpx: home.px,
+        sw: sect.w,
+        spx: sect.px,
+        ew: hero?.w,
+        ef: hero?.f,
+        epx: hero?.px,
+      }),
+    );
+    const small = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll(
+          ".site-footer .footer-main a:not(.footer-wordmark), .site-footer .footer-main p:not(.footer-label), .footer-legal a",
+        ),
+      ]
+        .filter((e) => e.getClientRects().length)
+        .map((e) => [e.textContent.trim().slice(0, 24), parseFloat(getComputedStyle(e).fontSize)])
+        .filter(([, px]) => px < 14),
+    );
+    check(
+      "A12 footer links, the line under the logo and the legal links are 14 px or more",
+      small.length === 0,
+      JSON.stringify(small),
+    );
+    await ctx.close();
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";
