@@ -7,16 +7,30 @@
  *   {"ok":false,"error":"…"}                        nothing stored
  * The website tells the visitor "sent" only on ok:true.
  *
+ * Bookings: the Pages Function /api/cal-webhook checks Cal.com's signature, then POSTs action=booking here with the
+ * same shared secret. The lead row gets Booked (No / Yes / Rescheduled / Cancelled), the meeting time in Los Angeles
+ * time, the booking id and when it changed. Every webhook (signed or not) gets a line in the tab "booking-events".
+ * nightlyCheck() asks Cal.com for the event's bookings each night and corrects any row a webhook missed.
+ *
  * Setup (once, as amer@omnikom.io): run setup() from the editor and accept the permissions. It creates the Sheet
  * "Omnikom website leads" (or reuses SHEET_ID), and copies the shared secret from Secret.gs (kept out of git) into
  * Script Properties. Then deploy as a web app: Execute as "Me", access "Anyone".
+ * Bookings (once): run setupBooking() from the editor and accept the new permissions (talk to Cal.com, run nightly).
  *
- * Script Properties: SHARED_SECRET (required), SHEET_ID (set by setup), NOTIFY_TO (optional, overrides NOTIFY_TO_DEFAULT).
+ * Script Properties: SHARED_SECRET (required), SHEET_ID (set by setup), NOTIFY_TO (optional, overrides NOTIFY_TO_DEFAULT),
+ * CALCOM_API_KEY (for nightlyCheck; without it the nightly check does nothing).
  */
 
+var SCRIPT_VERSION = 2; // 2 = booking columns, booking-events, nightlyCheck (2026-11-26)
 var NOTIFY_TO_DEFAULT = 'hello@omnikom.io'; // owner 2026-11-25 06:36: lead notifications go to hello@omnikom.io (was dave@)
 var SHEET_NAME = 'Leads';
+var EVENTS_SHEET_NAME = 'booking-events';
 var SPREADSHEET_TITLE = 'Omnikom website leads';
+var CAL_EVENT_TYPE_ID = '8069806'; // cal.com/dave-hany-palhwl/15min
+var CAL_API = 'https://api.cal.com/v2/bookings';
+var NIGHTLY_DAYS = 14;
+var UNVERIFIED_PER_DAY = 50; // unsigned webhook lines kept per day, so nobody can fill the sheet
+var MEETING_TZ = 'America/Los_Angeles';
 var COLUMNS = [
   ['received_at', 'Received'],
   ['id', 'Lead ID'],
@@ -41,9 +55,16 @@ var COLUMNS = [
   ['browser', 'Browser'],
   ['source', 'Source'],
   ['mailed', 'Email sent'],
+  ['booked', 'Booked'],
+  ['meeting_time', 'Meeting time (LA)'],
+  ['booking_id', 'Booking ID'],
+  ['booking_updated', 'Booking updated at'],
 ];
+var BOOKING_KEYS = { booked: 1, meeting_time: 1, booking_id: 1, booking_updated: 1 };
+var EVENT_COLUMNS = ['Received at', 'Event', 'Booking UID', 'Verified', 'Matched row', 'Result', 'Source', 'Event time', 'Key'];
 var LIMITS = { name: 120, email: 200, phone: 40, company: 160, contact_consent: 10, consent_version: 20, consent_wording: 1000, business_type: 80, services: 300, markets: 300, notes: 3000, page: 500, referrer: 500, browser: 300, source: 40 };
 var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+var BOOKED = { BOOKING_CREATED: 'Yes', BOOKING_RESCHEDULED: 'Rescheduled', BOOKING_CANCELLED: 'Cancelled' };
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -54,12 +75,14 @@ function doPost(e) {
 
   if (p.action === 'health') {
     var sh = sheet_(props);
-    return reply_({ ok: true, rows: Math.max(0, sh.getLastRow() - 1) });
+    return reply_({ ok: true, rows: Math.max(0, sh.getLastRow() - 1), version: SCRIPT_VERSION, columns: sh.getLastColumn() });
   }
+  if (p.action === 'booking') return reply_(booking_(p, props));
 
   var lead = {};
   for (var i = 0; i < COLUMNS.length; i++) {
     var key = COLUMNS[i][0];
+    if (BOOKING_KEYS[key]) continue;
     var max = LIMITS[key] || 200;
     lead[key] = String(p[key] == null ? '' : p[key]).replace(/\u0000/g, '').trim().slice(0, max);
   }
@@ -72,15 +95,15 @@ function doPost(e) {
   } catch (err) {
     return reply_({ ok: false, error: 'busy' });
   }
-  var id, row, sheet;
+  var id, sheet, at;
   try {
     sheet = sheet_(props);
-    id = 'L-' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMdd-HHmmss') + '-' + Math.floor(Math.random() * 9000 + 1000);
+    id = newLeadId_();
     lead.id = id;
     lead.received_at = lead.received_at || new Date().toISOString();
     lead.mailed = 'pending';
-    row = COLUMNS.map(function (c) { return cell_(lead[c[0]]); });
-    sheet.appendRow(row);
+    lead.booked = 'No';
+    at = appendLead_(sheet, lead);
     SpreadsheetApp.flush();
   } catch (err) {
     console.error('store failed: ' + (err && err.name));
@@ -97,9 +120,8 @@ function doPost(e) {
     console.error('mail failed: ' + (err && err.name));
   }
   try {
-    var last = sheet.getLastRow();
-    var idCol = 2, mailedCol = COLUMNS.length;
-    if (sheet.getRange(last, idCol).getValue() === id) sheet.getRange(last, mailedCol).setValue(mailed ? 'yes' : 'FAILED');
+    var cols = columns_(sheet);
+    if (sheet.getRange(at, cols['Lead ID']).getValue() === id) sheet.getRange(at, cols['Email sent']).setValue(mailed ? 'yes' : 'FAILED');
   } catch (err) {
     console.error('mark failed: ' + (err && err.name));
   }
@@ -122,6 +144,20 @@ function setup() {
   console.log('Email quota left today: ' + MailApp.getRemainingDailyQuota());
 }
 
+/** Run once from the editor as amer@omnikom.io after this version is saved: booking columns, log tab, nightly check. */
+function setupBooking() {
+  var props = PropertiesService.getScriptProperties();
+  var sh = sheet_(props);
+  events_(sh.getParent());
+  var triggers = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < triggers.length; i++) {
+    if (triggers[i].getHandlerFunction() === 'nightlyCheck') ScriptApp.deleteTrigger(triggers[i]);
+  }
+  ScriptApp.newTrigger('nightlyCheck').timeBased().everyDays(1).atHour(3).create();
+  console.log('Booking columns and the booking-events tab are ready; nightlyCheck runs every night at about 3 am.');
+  console.log(props.getProperty('CALCOM_API_KEY') ? 'CALCOM_API_KEY is set.' : 'CALCOM_API_KEY is not set yet: the nightly check does nothing until it is.');
+}
+
 function sheet_(props) {
   var id = props.getProperty('SHEET_ID');
   var ss = null;
@@ -140,9 +176,292 @@ function sheet_(props) {
   if (sh.getLastRow() === 0) {
     sh.appendRow(COLUMNS.map(function (c) { return c[1]; }));
     sh.setFrozenRows(1);
+  } else {
+    migrate_(sh);
   }
   return sh;
 }
+
+/** An older sheet gets the missing headers at the end, and every old row gets Booked = No. */
+function migrate_(sh) {
+  var lastCol = sh.getLastColumn();
+  if (lastCol >= COLUMNS.length) return;
+  var header = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(String);
+  var missing = COLUMNS.filter(function (c) { return header.indexOf(c[1]) < 0; }).map(function (c) { return c[1]; });
+  if (!missing.length) return;
+  sh.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]);
+  var bookedAt = lastCol + 1 + missing.indexOf('Booked');
+  var rows = sh.getLastRow() - 1;
+  if (missing.indexOf('Booked') >= 0 && rows > 0) {
+    var fill = [];
+    for (var i = 0; i < rows; i++) fill.push(['No']);
+    sh.getRange(2, bookedAt, rows, 1).setValues(fill);
+  }
+}
+
+/** Header label -> 1-based column number, read from the sheet so a moved column still lands right. */
+function columns_(sh) {
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var out = {};
+  for (var i = 0; i < header.length; i++) out[String(header[i])] = i + 1;
+  return out;
+}
+
+function appendLead_(sh, lead) {
+  var cols = columns_(sh);
+  var width = sh.getLastColumn();
+  var row = [];
+  for (var i = 0; i < width; i++) row.push('');
+  for (var j = 0; j < COLUMNS.length; j++) {
+    var at = cols[COLUMNS[j][1]];
+    if (at) row[at - 1] = cell_(lead[COLUMNS[j][0]]);
+  }
+  sh.appendRow(row);
+  return sh.getLastRow();
+}
+
+function newLeadId_() {
+  // date for reading + 12 random hex characters (48 bits) so a booking link cannot be pointed at someone else's row
+  return 'L-' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMdd-HHmmss') + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+}
+
+// ---------------------------------------------------------------- bookings
+
+function events_(ss) {
+  var sh = ss.getSheetByName(EVENTS_SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(EVENTS_SHEET_NAME);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(EVENT_COLUMNS);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function logEvent_(ev, line) {
+  ev.appendRow([
+    new Date().toISOString(),
+    cell_(String(line.event || '').slice(0, 40)),
+    cell_(String(line.uid || '').slice(0, 80)),
+    line.verified,
+    line.row || '',
+    line.result,
+    line.source || 'webhook',
+    cell_(String(line.event_at || '').slice(0, 40)),
+    line.key || '',
+  ]);
+}
+
+function str_(v, max) {
+  return String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, max || 200);
+}
+
+/** One booking event from /api/cal-webhook (signature already checked there, verified=yes) or a rejected one (verified=no). */
+function booking_(p, props) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+  } catch (err) {
+    return { ok: false, error: 'busy' };
+  }
+  try {
+    var sh = sheet_(props);
+    var ev = events_(sh.getParent());
+    var b = {
+      event: str_(p.event, 40).toUpperCase(),
+      uid: str_(p.uid, 80),
+      from_uid: str_(p.from_uid, 80),
+      start_time: str_(p.start_time, 40),
+      event_at: str_(p.event_at, 40) || new Date().toISOString(),
+      event_type_id: str_(p.event_type_id, 20),
+      email: str_(p.email, 200),
+      name: str_(p.name, 120),
+      phone: str_(p.phone, 40),
+      markets: str_(p.markets, 300),
+      answers: str_(p.answers, 3000),
+      lead_id: str_(p.lead_id, 60),
+    };
+    if (p.verified !== 'yes') {
+      var day = 'UNVERIFIED_' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMdd');
+      var n = Number(props.getProperty(day) || 0) + 1;
+      props.setProperty(day, String(n));
+      if (n <= UNVERIFIED_PER_DAY) {
+        var reason = /^[a-z-]{1,30}$/.test(String(p.reason || '')) ? p.reason : 'bad-signature';
+        logEvent_(ev, { event: b.event, uid: b.uid, verified: 'no', result: 'rejected (' + reason + ')', event_at: '' });
+      }
+      return { ok: true, result: 'rejected' };
+    }
+    var out = applyBooking_(sh, ev, b, 'webhook');
+    return { ok: true, result: out.result, row: out.row || undefined };
+  } catch (err) {
+    console.error('booking failed: ' + (err && err.name));
+    return { ok: false, error: 'store-failed' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function keyOf_(b) {
+  return b.event + '|' + b.uid + '|' + b.start_time;
+}
+
+function seen_(ev, key) {
+  var last = ev.getLastRow();
+  if (last < 2) return false;
+  var keys = ev.getRange(2, EVENT_COLUMNS.indexOf('Key') + 1, last - 1, 1).getValues();
+  for (var i = 0; i < keys.length; i++) if (String(keys[i][0]) === key) return true;
+  return false;
+}
+
+function time_(v) {
+  var t = v instanceof Date ? v.getTime() : Date.parse(String(v || ''));
+  return isNaN(t) ? 0 : t;
+}
+
+/** Which lead row a booking belongs to: lead id, then booking id (this one or the one it replaced), then email. */
+function findRow_(sh, b) {
+  var cols = columns_(sh);
+  var last = sh.getLastRow();
+  if (last < 2) return null;
+  var data = sh.getRange(2, 1, last - 1, sh.getLastColumn()).getValues();
+  var get = function (r, label) { return String(data[r][cols[label] - 1] == null ? '' : data[r][cols[label] - 1]); };
+  var r;
+  if (b.lead_id) for (r = data.length - 1; r >= 0; r--) if (get(r, 'Lead ID') === b.lead_id) return { row: r + 2, by: 'lead id', data: data[r], cols: cols };
+  var ids = [b.uid, b.from_uid].filter(function (x) { return x; });
+  if (ids.length) for (r = data.length - 1; r >= 0; r--) if (ids.indexOf(get(r, 'Booking ID')) >= 0) return { row: r + 2, by: 'booking id', data: data[r], cols: cols };
+  var email = b.email.toLowerCase();
+  if (email) for (r = data.length - 1; r >= 0; r--) if (get(r, 'Email').trim().toLowerCase() === email) return { row: r + 2, by: 'email', data: data[r], cols: cols };
+  return null;
+}
+
+function meetingTime_(start) {
+  var t = time_(start);
+  return t ? Utilities.formatDate(new Date(t), MEETING_TZ, 'EEE MMM d, yyyy h:mm a z') : '';
+}
+
+/**
+ * Applies one booking event to the lead sheet and logs it. source: 'webhook' logs every event; 'nightly' logs only
+ * what it changed. Returns {result, row}.
+ */
+function applyBooking_(sh, ev, b, source) {
+  var nightly = source === 'nightly';
+  var key = keyOf_(b);
+  var line = { event: b.event, uid: b.uid, verified: nightly ? 'api' : 'yes', source: source, event_at: b.event_at, key: '' };
+  var done = function (result, row, applied) {
+    if (applied) line.key = key;
+    line.result = result;
+    line.row = row;
+    if (!nightly || applied) logEvent_(ev, line);
+    return { result: result, row: row };
+  };
+  if (b.event === 'PING') return done('ping');
+  if (b.event_type_id && b.event_type_id !== CAL_EVENT_TYPE_ID) return done('ignored (other event type)');
+  var status = BOOKED[b.event];
+  if (!status || !b.uid) return done('logged');
+  if (!nightly && seen_(ev, key)) return done('duplicate');
+
+  var found = findRow_(sh, b);
+  if (found) {
+    var get = function (label) { return found.cols[label] ? found.data[found.cols[label] - 1] : ''; };
+    var holds = String(get('Booking ID') || '');
+    var mine = holds === b.uid || (b.from_uid && holds === b.from_uid);
+    if (nightly && holds === b.uid && String(get('Booked')) === status) return done('unchanged', found.row);
+    if (holds && time_(get('Booking updated at')) > time_(b.event_at)) return done('stale (newer event already applied)', found.row);
+    if (status === 'Cancelled' && holds && !mine) return done('not applied (row holds another booking)', found.row);
+    var c = found.cols;
+    sh.getRange(found.row, c['Booked']).setValue(status);
+    sh.getRange(found.row, c['Meeting time (LA)']).setValue(meetingTime_(b.start_time));
+    sh.getRange(found.row, c['Booking ID']).setValue(cell_(b.uid));
+    sh.getRange(found.row, c['Booking updated at']).setValue(b.event_at);
+    return done((nightly ? 'fixed (' : 'updated (') + found.by + ')', found.row, true);
+  }
+  var lead = {
+    received_at: new Date().toISOString(),
+    id: newLeadId_(),
+    name: b.name,
+    email: b.email,
+    phone: b.phone,
+    markets: b.markets,
+    notes: b.answers,
+    page: 'cal.com booking page',
+    source: 'Booked without form',
+    mailed: '',
+    booked: status,
+    meeting_time: meetingTime_(b.start_time),
+    booking_id: b.uid,
+    booking_updated: b.event_at,
+  };
+  var at = appendLead_(sh, lead);
+  return done(nightly ? 'fixed (appended)' : 'appended', at, true);
+}
+
+/** Every night: the event's bookings from Cal.com (meetings from 14 days ago on), each checked against its row. */
+function nightlyCheck() {
+  var props = PropertiesService.getScriptProperties();
+  var apiKey = props.getProperty('CALCOM_API_KEY');
+  if (!apiKey) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var sh = sheet_(props);
+    var ev = events_(sh.getParent());
+    var after = new Date(Date.now() - NIGHTLY_DAYS * 86400000).toISOString();
+    var all = [];
+    for (var page = 0; page < 10; page++) {
+      var url = CAL_API + '?eventTypeId=' + CAL_EVENT_TYPE_ID + '&afterStart=' + encodeURIComponent(after) + '&take=100&skip=' + page * 100;
+      var res = UrlFetchApp.fetch(url, {
+        method: 'get',
+        headers: { Authorization: 'Bearer ' + apiKey, 'cal-api-version': '2024-08-13' },
+        muteHttpExceptions: true,
+      });
+      var code = res.getResponseCode();
+      if (code !== 200) {
+        logEvent_(ev, { event: 'NIGHTLY', verified: 'api', source: 'nightly', result: 'nightly failed: HTTP ' + code });
+        return;
+      }
+      var body = JSON.parse(res.getContentText());
+      var data = (body && body.data) || [];
+      all = all.concat(data);
+      if (!(body.pagination && body.pagination.hasNextPage) || data.length < 100) break;
+    }
+    for (var i = 0; i < all.length; i++) {
+      var b = fromApi_(all[i]);
+      if (b) applyBooking_(sh, ev, b, 'nightly');
+    }
+  } catch (err) {
+    console.error('nightly failed: ' + (err && err.name));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** A Cal.com API v2 booking as the same event shape the webhook sends; null when there is nothing to record. */
+function fromApi_(k) {
+  if (!k || !k.uid) return null;
+  var event;
+  if (k.status === 'accepted') event = k.rescheduledFromUid ? 'BOOKING_RESCHEDULED' : 'BOOKING_CREATED';
+  else if (k.status === 'cancelled' || k.status === 'rejected') {
+    if (k.rescheduledToUid) return null; // moved: the new booking carries it
+    event = 'BOOKING_CANCELLED';
+  } else return null;
+  var a = (k.attendees && k.attendees[0]) || {};
+  var meta = k.metadata || {};
+  return {
+    event: event,
+    uid: str_(k.uid, 80),
+    from_uid: str_(k.rescheduledFromUid, 80),
+    start_time: str_(k.start, 40),
+    event_at: str_(k.updatedAt || k.createdAt, 40),
+    event_type_id: str_(k.eventTypeId, 20),
+    email: str_(a.email, 200),
+    name: str_(a.name, 120),
+    phone: str_(a.phoneNumber, 40),
+    markets: '',
+    answers: '',
+    lead_id: str_(meta.leadId, 60),
+  };
+}
+
+// ---------------------------------------------------------------- email and helpers
 
 function notify_(lead, props) {
   var to = props.getProperty('NOTIFY_TO') || NOTIFY_TO_DEFAULT;
