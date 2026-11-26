@@ -76,14 +76,14 @@ const CAL_SERVICES: Record<string, string> = {
   "production-team": "Complete Production Team",
 };
 
-/** The calendar's prefill: name, email, phone, markets, the lead id, and the answers. A multi-select is prefilled
-    only with a single choice (how Cal.com reads several choices from a prefill is not proven). */
-export function calConfig(p: WizardPrefill = {}): Record<string, string> {
-  const out: Record<string, string> = Object.fromEntries(prefillParams(p));
+/** The calendar's prefill: name, email, phone, markets, the lead id, and the answers. Several services go as a list:
+    the embed repeats the param and Cal.com prefills each value of a multi-select (cal.com/help/bookings/prefill-fields). */
+export function calConfig(p: WizardPrefill = {}): Record<string, string | string[]> {
+  const out: Record<string, string | string[]> = Object.fromEntries(prefillParams(p));
   const business = p.businessType ? CAL_BUSINESS[p.businessType] : undefined;
   if (business) out[CAL_FIELD.business] = business;
   const services = (p.services ?? []).map((s) => CAL_SERVICES[s]).filter((s): s is string => !!s);
-  if (services.length === 1 && services[0]) out[CAL_FIELD.services] = services[0];
+  if (services.length) out[CAL_FIELD.services] = services.length === 1 ? services[0]! : services;
   const goal = p.goal?.trim();
   if (goal) out[CAL_FIELD.goal] = goal.slice(0, 500);
   return out;

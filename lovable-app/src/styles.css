@@ -172,6 +172,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/* A short page still fills the screen: the footer sits at the bottom, never the light page under it. */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+#main {
+  flex: 1 0 auto;
+}
+
 .site-container {
   width: min(100% - 2rem, 76rem);
   margin-inline: auto;

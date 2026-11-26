@@ -98,9 +98,12 @@ describe("calendar prefill (step 3)", () => {
       [CAL_FIELD.goal]: "More listings",
     });
   });
-  it("leaves several services and unknown choices for the visitor to pick in the calendar", () => {
-    const c = calConfig({ businessType: "spaceship", services: ["cold-calling", "marketing"] });
-    expect(c).toEqual({});
+  it("sends every picked service as a list (the embed repeats the param; Cal.com reads that as the multi-select)", () => {
+    const c = calConfig({
+      businessType: "spaceship",
+      services: ["cold-calling", "marketing", "not-sure"],
+    });
+    expect(c).toEqual({ [CAL_FIELD.services]: ["Cold Calling", "Marketing"] });
   });
   it("reads the booked time from either Cal.com success event", () => {
     const at = "2026-12-01T17:00:00.000Z";

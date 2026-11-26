@@ -1164,6 +1164,63 @@ try {
     await ctx.close();
   }
 
+  // A14 (head 17:52). Every service picked in the pop-up reaches the calendar's prefill. The embed turns a list into
+  // repeated query params and Cal.com reads repeated params as the multi-select's choices (embed.js, read 2026-11-26).
+  {
+    mock.mode = "ok";
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await stubCal(page);
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator(".site-header .header-book").click();
+    const dlg = page.getByRole("dialog");
+    let inline = null;
+    if (await shownWithin(dlg.getByText("Step 1 of 3"), 10000)) {
+      await dlg.locator("input[name=name]").fill(TEST.name);
+      await dlg.locator("input[name=email]").fill(TEST.email);
+      await dlg.locator("input[name=phone]").fill(TEST.phone);
+      await dlg.getByRole("checkbox", { name: /Omnikom may contact me/ }).click();
+      await dlg.getByRole("button", { name: /^Next/ }).click();
+      if (await shownWithin(dlg.getByText("Step 2 of 3"), 30000)) {
+        await dlg.locator("select[name=businessType]").selectOption("investor");
+        await dlg.getByRole("checkbox", { name: "Cold Calling" }).click();
+        await dlg.getByRole("checkbox", { name: "Marketing" }).click();
+        await dlg.locator("input[name=markets]").fill(TEST.markets);
+        await dlg.locator("textarea[name=goal]").fill("TEST goal, please ignore");
+        await dlg.getByRole("button", { name: /Next: pick a time/ }).click();
+        if (await shownWithin(dlg.getByText("Step 3 of 3"), 30000)) inline = await calInline(page);
+      }
+    }
+    const got = inline?.config?.["Which-services-are-you-interested-in"];
+    check(
+      "A14 two services picked in the pop-up both reach the calendar's prefill",
+      JSON.stringify(got) === JSON.stringify(["Cold Calling", "Marketing"]),
+      JSON.stringify(got ?? null),
+    );
+    await ctx.close();
+  }
+
+  // A15 (head 17:52). On a tall screen /founder fills it: the footer ends at the page bottom, no light strip under it.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1600 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/founder", { waitUntil: "networkidle" });
+    const m = await page.evaluate(() => {
+      const f = document.querySelector("footer.site-footer").getBoundingClientRect();
+      return {
+        footerBottom: Math.round(f.bottom + window.scrollY),
+        page: document.documentElement.scrollHeight,
+        screen: window.innerHeight,
+      };
+    });
+    check(
+      "A15 /founder at 1440x1600: the footer bottom is the page bottom and the page fills the screen",
+      Math.abs(m.footerBottom - Math.max(m.page, m.screen)) <= 1,
+      JSON.stringify(m),
+    );
+    await ctx.close();
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";
