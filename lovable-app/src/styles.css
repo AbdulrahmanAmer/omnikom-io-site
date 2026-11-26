@@ -2448,6 +2448,12 @@ html {
   color: var(--color-muted-foreground);
   line-height: 1.65;
 }
+
+.form-sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 .form-privacy {
   margin: 0.9rem 0 0;
   color: var(--color-muted-foreground);

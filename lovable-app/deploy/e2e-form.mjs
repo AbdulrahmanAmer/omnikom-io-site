@@ -80,7 +80,11 @@ const mockServer = createServer((req, res) => {
     if (mock.mode === "okfalse")
       return send(200, "application/json", '{"ok":false,"error":"store-failed"}');
     if (mock.mode === "html") return send(200, "text/html", "<html><body>Sign in</body></html>");
-    send(200, "application/json", '{"ok":true,"id":"L-TEST","mailed":true}');
+    send(
+      200,
+      "application/json",
+      '{"ok":true,"id":"L-20261126-120000-0a1b2c3d4e5f","mailed":true}',
+    );
   });
 });
 await new Promise((r) => mockServer.listen(0, "127.0.0.1", r));
@@ -303,6 +307,23 @@ try {
       !!panel && panel.y >= 0 && panel.y + panel.height <= 600,
       JSON.stringify(panel),
     );
+    // the thank-you panel offers the booking, filled in and tied to the sheet row (link only: no Cal.com request here)
+    const book = page.locator(".form-sent a[data-book=cal]");
+    const bookHref = (await book.count()) ? new URL(await book.first().getAttribute("href")) : null;
+    const q = (k) => bookHref?.searchParams.get(k);
+    check(
+      'A1 the thank-you panel offers "Pick a time now" with the lead id, name, email and phone',
+      !!bookHref &&
+        bookHref.origin + bookHref.pathname === "https://cal.com/dave-hany-palhwl/15min" &&
+        (await book.first().innerText()).includes("Pick a time now") &&
+        q("metadata[leadId]") === "L-20261126-120000-0a1b2c3d4e5f" &&
+        q("name") === TEST.name &&
+        q("email") === TEST.email &&
+        /^\+\d{10,15}$/.test(q("attendeePhoneNumber") || ""),
+      bookHref
+        ? [...bookHref.searchParams.keys()].join(",") + " leadId=" + q("metadata[leadId]")
+        : "no link",
+    );
     const hit = mock.hits[before];
     check(
       "A1 the mock sheet got exactly one row",
@@ -402,7 +423,7 @@ try {
     let r = await post(lead());
     check(
       "A3 direct JSON POST, sheet ok -> 200 ok:true",
-      r.status === 200 && r.data?.ok === true,
+      r.status === 200 && r.data?.ok === true && r.data?.id === "L-20261126-120000-0a1b2c3d4e5f",
       r.status + " " + r.text.slice(0, 120),
     );
     check("A3 ... and one row", mock.hits.length === n + 1);

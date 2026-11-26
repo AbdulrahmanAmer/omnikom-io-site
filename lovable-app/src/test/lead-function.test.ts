@@ -640,3 +640,36 @@ describe("edge cases found by the StrykerJS run", () => {
     expect(out["utm_medium"]).toBe("m");
   });
 });
+
+describe("lead id for the booking link (Cal.com metadata[leadId])", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const answer = async (id: unknown) => {
+    fakeFetch({ sheetText: JSON.stringify({ ok: true, id, mailed: true }) });
+    const r = await send(GOOD);
+    return { status: r.status, body: JSON.parse(r.text) };
+  };
+  it("passes the sheet's lead id to the browser", async () => {
+    expect(await answer("L-20261126-120000-0a1b2c3d4e5f")).toEqual({
+      status: 200,
+      body: { ok: true, id: "L-20261126-120000-0a1b2c3d4e5f" },
+    });
+  });
+  it("also passes an older lead id (4 digits at the end)", async () => {
+    expect((await answer("L-20261125-010203-1234")).body).toEqual({
+      ok: true,
+      id: "L-20261125-010203-1234",
+    });
+  });
+  it("drops anything that does not look like a lead id, and still says ok", async () => {
+    for (const id of [
+      "<script>",
+      "L-1",
+      "L-20261126-120000-ZZZZ",
+      "L-20261126-120000-0a1b2c3d4e5f\n",
+      42,
+      null,
+    ]) {
+      expect((await answer(id)).body).toEqual({ ok: true });
+    }
+  });
+});

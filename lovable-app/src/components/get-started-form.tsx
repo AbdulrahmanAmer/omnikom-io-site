@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
+import { BookButton } from "@/components/book-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { HANDOFF_KEY, takeHandoff } from "@/lib/advisor-script";
+import type { BookingPrefill } from "@/lib/booking";
 import { UTM_KEY } from "@/lib/utm";
 import { CONSENT_TEXT, CONSENT_VERSION } from "../../deploy/lib/consent.js";
 
@@ -92,6 +94,7 @@ export function GetStartedForm({ interest }: { interest?: string }) {
   const [consent, setConsent] = useState(false);
   const [serviceError, setServiceError] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  const [booking, setBooking] = useState<BookingPrefill>({});
   const [error, setError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
@@ -241,10 +244,22 @@ export function GetStartedForm({ interest }: { interest?: string }) {
           "cf-turnstile-response": token,
         }),
       });
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      const result = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        id?: string;
+      };
       if (!response.ok || result.ok !== true) {
         throw Object.assign(new Error(result.error || "server"), { code: result.error });
       }
+      // what the visitor typed, so "Pick a time now" opens Cal.com already filled in (and tied to this lead row)
+      setBooking({
+        name: field("name"),
+        email: field("email"),
+        phone: field("phone"),
+        markets: markets.trim(),
+        leadId: typeof result.id === "string" ? result.id : undefined,
+      });
       formRef.current?.reset();
       setBusinessType("");
       setMarkets("");
@@ -277,9 +292,12 @@ export function GetStartedForm({ interest }: { interest?: string }) {
           We'll review your market, goals and desired calling capacity, then contact you to discuss
           the campaign scope, onboarding, and commercial terms before activation.
         </p>
-        <Button type="button" variant="outline" onClick={() => setStatus("idle")}>
-          Send another request
-        </Button>
+        <div className="form-sent-actions">
+          <BookButton variant="default" label="Pick a time now" prefill={booking} />
+          <Button type="button" variant="outline" onClick={() => setStatus("idle")}>
+            Send another request
+          </Button>
+        </div>
       </div>
     );
   }

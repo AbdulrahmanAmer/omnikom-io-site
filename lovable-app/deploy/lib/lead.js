@@ -72,11 +72,16 @@ export async function onRequestPost({ request, env }) {
       ...payload(lead, values, request),
       secret: env.LEAD_SHARED_SECRET,
     });
-    Object.assign(log, { upstream_status: up.status, upstream_ok: up.ok, upstream_body: up.body });
+    Object.assign(log, {
+      upstream_status: up.status,
+      upstream_ok: up.ok,
+      upstream_body: up.body,
+      lead_id: up.id,
+    });
     if (!up.ok) throw new Fail(502, "upstream");
     Object.assign(log, { outcome: "ok", status: 200 });
     return wantsJson
-      ? json({ ok: true }, 200)
+      ? json(up.id ? { ok: true, id: up.id } : { ok: true }, 200)
       : page(
           200,
           "Thank you. Your request is in.",
@@ -244,6 +249,9 @@ export function payload(lead, values, request) {
   return Object.fromEntries(Object.entries(out).filter(([, x]) => x !== ""));
 }
 
+/** The sheet's lead id (L-date-time-random). Anything else is not passed to the browser. */
+const LEAD_ID = /^L-\d{8}-\d{6}-[0-9a-f]{4,12}$/;
+
 async function forward(env, data) {
   let status = 0;
   let text = "";
@@ -268,6 +276,7 @@ async function forward(env, data) {
   return {
     ok,
     status,
+    id: ok && typeof j.id === "string" && LEAD_ID.test(j.id) ? j.id : undefined,
     body: j
       ? JSON.stringify({ ok: j.ok, error: j.error, mailed: j.mailed }).slice(0, 160)
       : text.slice(0, 60),
