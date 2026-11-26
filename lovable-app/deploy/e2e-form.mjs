@@ -880,6 +880,7 @@ try {
           hits: mock.hits.length - before,
           source: first?.source,
           cal: calRequests.length,
+          shown: step2 ? undefined : (await dlg.innerText().catch(() => "")).slice(0, 240),
         }),
       );
       if (step2) {
@@ -1200,23 +1201,146 @@ try {
     await ctx.close();
   }
 
-  // A15 (head 17:52). On a tall screen /founder fills it: the footer ends at the page bottom, no light strip under it.
-  {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1600 } });
+  // A15 (head 17:52, 20:55). /founder fills the screen, desktop and phone: the footer ends at the page bottom, and the
+  // hero takes the free height with its words centred, so the page is hero + footer with no blank band between them.
+  for (const [w, h] of [
+    [1440, 1600],
+    [390, 844],
+  ]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
     await page.goto(BASE + "/founder", { waitUntil: "networkidle" });
     const m = await page.evaluate(() => {
-      const f = document.querySelector("footer.site-footer").getBoundingClientRect();
+      const footer = document.querySelector("footer.site-footer");
+      const f = footer.getBoundingClientRect();
+      const hero = document.querySelector(".page-hero").getBoundingClientRect();
+      const inner = document.querySelector(".page-hero-inner").getBoundingClientRect();
       return {
         footerBottom: Math.round(f.bottom + window.scrollY),
         page: document.documentElement.scrollHeight,
         screen: window.innerHeight,
+        band: Math.round(f.top - hero.bottom),
+        footerMargin: parseFloat(getComputedStyle(footer).marginTop),
+        above: Math.round(inner.top - hero.top),
+        below: Math.round(hero.bottom - inner.bottom),
       };
     });
     check(
-      "A15 /founder at 1440x1600: the footer bottom is the page bottom and the page fills the screen",
+      `A15 /founder at ${w}x${h}: the footer bottom is the page bottom and the page fills the screen`,
       Math.abs(m.footerBottom - Math.max(m.page, m.screen)) <= 1,
       JSON.stringify(m),
+    );
+    check(
+      `A15 /founder at ${w}x${h}: no blank band; the hero fills the free height with its words centred`,
+      Math.abs(m.band - m.footerMargin) <= 1 && Math.abs(m.above - m.below) <= 8,
+      JSON.stringify(m),
+    );
+    await ctx.close();
+  }
+
+  // A16 (head 18:46, F9). The home page does not load the Advisor's code with the page: its chunk is not preloaded and
+  // starts only after the load event (when the browser is idle), and the card itself is in the page's HTML. With the
+  // idle callback switched off the chunk waits, and a visitor who reaches for the card loads it and gets an answer.
+  {
+    const timing = (p) =>
+      p.evaluate(() => {
+        const nav = performance.getEntriesByType("navigation")[0];
+        const card = performance
+          .getEntriesByType("resource")
+          .find((r) => /\/assistant-card-[^/]*\.js$/.test(r.name));
+        return {
+          loadEnd: Math.round(nav.loadEventEnd),
+          cardStart: card ? Math.round(card.startTime) : null,
+        };
+      });
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const m = await timing(page);
+    const html = await (await page.request.get(BASE + "/")).text();
+    // The page's own HTML is what the browser preloads from; a link Vite adds when the late import runs is the load itself.
+    m.preload = (html.match(/<link[^>]*modulepreload[^>]*assistant-card[^>]*>/g) || []).length;
+    check(
+      "A16 home: the Advisor chunk is not preloaded and starts only after the load event; the card is in the HTML",
+      m.preload === 0 &&
+        m.cardStart !== null &&
+        m.cardStart >= m.loadEnd &&
+        html.includes('aria-label="Message Omnikom'),
+      JSON.stringify(m),
+    );
+    const quiet = await ctx.newPage();
+    await quiet.addInitScript(() => {
+      window.requestIdleCallback = () => 0;
+    });
+    await quiet.goto(BASE + "/", { waitUntil: "networkidle" });
+    const idleOff = await timing(quiet);
+    const input = quiet.getByLabel("Message Omnikom").first();
+    const chunk = quiet
+      .waitForResponse((r) => /\/assistant-card-[^/]*\.js$/.test(r.url()), { timeout: 10000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    await input.click();
+    const loaded = await chunk;
+    await quiet.waitForTimeout(800);
+    await input.fill("How much does it cost?");
+    await input.press("Enter");
+    const answered = await quiet
+      .locator("[aria-label='Omnikom Advisor']")
+      .getByText(/\$1,299/)
+      .first()
+      .waitFor({ timeout: 30000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    check(
+      "A16 with no idle time the chunk waits; a click on the card loads it and the Advisor answers",
+      idleOff.cardStart === null && loaded && answered,
+      JSON.stringify({ idleOffStart: idleOff.cardStart, loaded, answered }),
+    );
+    await ctx.close();
+  }
+
+  // A17 (F9). The Advisor's code now loads late, so waking up must not take the visitor's focus: someone already typing
+  // in the booking pop-up keeps typing there when the card arrives.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await stubCal(page);
+    await page.addInitScript(() => {
+      window.__idleQueue = [];
+      window.requestIdleCallback = (cb) => window.__idleQueue.push(cb);
+      window.cancelIdleCallback = () => {};
+    });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator(".site-header .header-book").click();
+    const name = page.getByRole("dialog").locator("input[name=name]");
+    await name.click();
+    await page.keyboard.type("Ann");
+    const chunk = page
+      .waitForResponse((r) => /\/assistant-card-[^/]*\.js$/.test(r.url()), { timeout: 15000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    await page.evaluate(() =>
+      window.__idleQueue
+        .splice(0)
+        .forEach((cb) => cb({ didTimeout: false, timeRemaining: () => 50 })),
+    );
+    const loaded = await chunk;
+    await page.waitForTimeout(1500);
+    await page.keyboard.type("a Test");
+    const value = await name.inputValue();
+    const active = await page.evaluate(
+      () => document.activeElement?.getAttribute("name") ?? document.activeElement?.tagName,
+    );
+    check(
+      "A17 the Advisor waking up late does not take focus from the booking pop-up",
+      loaded && value === "Anna Test" && active === "name",
+      JSON.stringify({ loaded, value, active }),
     );
     await ctx.close();
   }

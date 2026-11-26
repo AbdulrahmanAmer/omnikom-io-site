@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ClipboardList, Headset, Megaphone, PhoneCall } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { AssistantCard } from "@/components/assistant-card";
+import { LazyAssistantCard } from "@/components/assistant-card-lazy";
 import { BookButton } from "@/components/book-button";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
@@ -93,7 +93,7 @@ function HomePage() {
           </p>
           <BookButton variant="default" className="hero-book" />
           <div id="assistant" className="centered-hero-assistant">
-            <AssistantCard variant="hero" />
+            <LazyAssistantCard variant="hero" />
           </div>
           <div className="hero-service-strip" aria-label="Managed services">
             {services.map(({ title, icon: Icon, hash }) => (
@@ -161,10 +161,7 @@ function HomePage() {
 
       <section className="page-section service-section">
         <div className="site-container">
-          <SectionHeading
-            eyebrow="What we do"
-            title="The People Behind Your Next Deal."
-          />
+          <SectionHeading eyebrow="What we do" title="The People Behind Your Next Deal." />
           <div className="service-grid">
             {services.map((service, index) => {
               const Icon = service.icon;
@@ -203,10 +200,12 @@ function HomePage() {
             </p>
             <ul className="check-list">
               <li>
-                <Check aria-hidden="true" /> Property-owner prospecting and documented seller interest.
+                <Check aria-hidden="true" /> Property-owner prospecting and documented seller
+                interest.
               </li>
               <li>
-                <Check aria-hidden="true" /> ISA qualification, nurture, and appointment coordination.
+                <Check aria-hidden="true" /> ISA qualification, nurture, and appointment
+                coordination.
               </li>
               <li>
                 <Check aria-hidden="true" /> Approved listing, content, and campaign execution.
@@ -224,9 +223,7 @@ function HomePage() {
           </div>
           <aside className="production-callout">
             <span className="callout-number">01</span>
-            <p>
-              Tell us how your business operates. We'll help design the team behind it.
-            </p>
+            <p>Tell us how your business operates. We'll help design the team behind it.</p>
             <p className="microcopy">Service mix and capacity are agreed before launch.</p>
             <Button asChild size="lg" className="callout-cta">
               <Link to="/get-started" search={{ interest: "production-team" }}>
@@ -283,13 +280,17 @@ function HomePage() {
             <article className="process-step">
               <span>01</span>
               <h3>Tell Us Where You're Growing</h3>
-              <p>Share your markets, team structure, bottlenecks, and the work you want off your plate.</p>
+              <p>
+                Share your markets, team structure, bottlenecks, and the work you want off your
+                plate.
+              </p>
             </article>
             <article className="process-step">
               <span>02</span>
               <h3>We Define the Right Support</h3>
               <p>
-                Together, we set responsibilities, coverage, workflows, and handoffs into your existing CRM.
+                Together, we set responsibilities, coverage, workflows, and handoffs into your
+                existing CRM.
               </p>
             </article>
             <article className="process-step">
@@ -308,7 +309,6 @@ function HomePage() {
           </Button>
         </div>
       </section>
-
     </SiteShell>
   );
 }

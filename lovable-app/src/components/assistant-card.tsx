@@ -95,7 +95,12 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
     if (panelOpen) void loadEngine();
   }, [panelOpen]);
   useEffect(() => {
-    if (panelOpen && !busy) inputRef.current?.focus({ preventScroll: true });
+    if (!panelOpen || busy) return;
+    // The card's code can arrive after the visitor has started elsewhere (head F9): never take their focus.
+    const active = document.activeElement;
+    const wrap = inputRef.current?.closest(".assistant-wrap");
+    if (active && active !== document.body && !wrap?.contains(active)) return;
+    inputRef.current?.focus({ preventScroll: true });
   }, [panelOpen, busy]);
 
   function appendScript(text: string) {

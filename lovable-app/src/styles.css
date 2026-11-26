@@ -182,6 +182,16 @@ body {
 #main {
   flex: 1 0 auto;
 }
+/* A page that is only its hero (the founder page) is hero + footer: the hero takes the free height, its words centred. */
+#main:has(> .page-hero:only-child) {
+  display: flex;
+  flex-direction: column;
+}
+#main > .page-hero:only-child {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: center;
+}
 
 .site-container {
   width: min(100% - 2rem, 76rem);
