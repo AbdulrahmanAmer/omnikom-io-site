@@ -290,12 +290,6 @@ function errText_(err) {
   return String((err && err.name) || 'Error') + ': ' + msg;
 }
 
-/** Run once from the editor when a run says a permission is missing: Google then asks for every scope this script uses. */
-function authorizeAll() {
-  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
-  console.log('all scopes granted');
-}
-
 function str_(v, max) {
   return String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, max || 200);
 }

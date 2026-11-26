@@ -45,7 +45,6 @@ function makeEnv({
   if (apiKey) props.set("CALCOM_API_KEY", apiKey);
   const mails = [];
   const logs = [];
-  const scopes = [];
   const fetches = [];
   const triggers = [];
   const sheets = [];
@@ -146,8 +145,6 @@ function makeEnv({
       },
     },
     ScriptApp: {
-      AuthMode: { FULL: "FULL" },
-      requireAllScopes: (m) => scopes.push(m),
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: (t) => triggers.splice(triggers.indexOf(t), 1),
       newTrigger: (fn) => {
@@ -201,7 +198,6 @@ function makeEnv({
     col,
     ev,
     logs,
-    scopes,
   };
 }
 
@@ -688,12 +684,6 @@ t(
     assert.equal(e.rows[1][e.col("Booked")], "No");
   },
 );
-t("authorizeAll asks Google for every scope this script uses, then says so", () => {
-  const e = makeEnv();
-  e.ctx.authorizeAll();
-  assert.deepEqual(e.scopes, ["FULL"]);
-  assert.ok(e.logs.some(([k, m]) => k === "log" && m === "all scopes granted"));
-});
 // Owner 2026-11-26 15:01: every booking stores all the person's answers, whether or not they sent the form first
 const answersAll = {
   goal: "TEST goal: more listings",
