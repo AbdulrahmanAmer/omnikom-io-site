@@ -1,0 +1,115 @@
+diff --git a/lovable-app/deploy/e2e-form.mjs b/lovable-app/deploy/e2e-form.mjs
+index e427186..f9b92ee 100644
+--- a/lovable-app/deploy/e2e-form.mjs
++++ b/lovable-app/deploy/e2e-form.mjs
+@@ -579,6 +579,19 @@ try {
+       );
+       check("A6 guided flow ends with the 'Request my team plan' link", linkShown);
+       if (linkShown) {
++        const chatHref = await page
++          .locator("[aria-label='Omnikom Advisor'] a[data-book=cal]")
++          .first()
++          .getAttribute("href", { timeout: 5000 })
++          .catch(() => null);
++        const chatUrl = chatHref ? new URL(chatHref) : null;
++        check(
++          "A6 next to it, the chat offers the booking, prefilled with the market",
++          !!chatUrl &&
++            chatUrl.origin + chatUrl.pathname === "https://cal.com/dave-hany-palhwl/15min" &&
++            chatUrl.searchParams.get("Which-markets-or-states-do-you-operate-in") === "Texas",
++          chatHref ?? "no link",
++        );
+         await link.click();
+         await page.waitForURL(/\/get-started/, { timeout: 15000 });
+         await page.waitForTimeout(1200);
+diff --git a/lovable-app/src/components/assistant-card.tsx b/lovable-app/src/components/assistant-card.tsx
+index 30ee22c..9748ba4 100644
+--- a/lovable-app/src/components/assistant-card.tsx
++++ b/lovable-app/src/components/assistant-card.tsx
+@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle, RotateCcw, X } from "lucide-react";
+ import { Link } from "@tanstack/react-router";
+ import type { UIMessage } from "ai";
+ import { Button } from "@/components/ui/button";
++import { BookButton } from "@/components/book-button";
+ import {
+   Conversation,
+   ConversationContent,
+@@ -99,7 +100,8 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
+   function appendScript(text: string) {
+     const reply = getScriptedReply(text, { ...progress, knownInterest });
+     const flow = reply.progress.flow;
+-    const flowInterest = flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
++    const flowInterest =
++      flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
+     if (flowInterest) setKnownInterest(flowInterest);
+     setMessages((current) => [
+       ...current,
+@@ -286,15 +288,18 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
+                   ))}
+                 {typing && <Shimmer>One moment…</Shimmer>}
+                 {handoff && (
+-                  <Button asChild variant="outline" size="sm">
+-                    <Link
+-                      to="/get-started"
+-                      search={{ interest: handoff.interest }}
+-                      onClick={() => saveHandoff(handoff)}
+-                    >
+-                      Request my team plan <ArrowRight aria-hidden="true" />
+-                    </Link>
+-                  </Button>
++                  <div className="assistant-handoff">
++                    <Button asChild variant="outline" size="sm">
++                      <Link
++                        to="/get-started"
++                        search={{ interest: handoff.interest }}
++                        onClick={() => saveHandoff(handoff)}
++                      >
++                        Request my team plan <ArrowRight aria-hidden="true" />
++                      </Link>
++                    </Button>
++                    <BookButton size="sm" prefill={{ markets: handoff.markets }} />
++                  </div>
+                 )}
+               </ConversationContent>
+               <ConversationScrollButton aria-label="Scroll to latest message" />
+diff --git a/lovable-app/src/components/book-button.tsx b/lovable-app/src/components/book-button.tsx
+index c53e797..3d07105 100644
+--- a/lovable-app/src/components/book-button.tsx
++++ b/lovable-app/src/components/book-button.tsx
+@@ -9,16 +9,18 @@ export const BOOK_LABEL = "Book a 15-min call";
+ export function BookButton({
+   className,
+   variant = "outline",
++  size,
+   prefill,
+   label = BOOK_LABEL,
+ }: {
+   className?: string;
+   variant?: "default" | "outline";
++  size?: "default" | "sm";
+   prefill?: BookingPrefill;
+   label?: string;
+ }) {
+   return (
+-    <Button asChild variant={variant} className={className}>
++    <Button asChild variant={variant} size={size} className={className}>
+       <a
+         href={bookingUrl(prefill)}
+         target="_blank"
+diff --git a/lovable-app/src/styles.css b/lovable-app/src/styles.css
+index b6f3e65..476e0fc 100644
+--- a/lovable-app/src/styles.css
++++ b/lovable-app/src/styles.css
+@@ -2449,6 +2449,12 @@ html {
+   line-height: 1.65;
+ }
+ 
++.assistant-handoff {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem;
++}
++
+ .form-sent-actions {
+   display: flex;
+   flex-wrap: wrap;
