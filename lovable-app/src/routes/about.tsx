@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Handshake, Settings2, UsersRound } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, Handshake, Settings2, UsersRound } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
 
@@ -36,23 +36,21 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <SiteShell>
-      <section className="subpage-hero about-hero">
-        <div className="site-container subpage-hero-inner">
-          <p className="eyebrow">About Omnikom</p>
-          <h1>Built for the Work That Keeps Real Estate Moving.</h1>
-          <p>
-            Real estate businesses don't need more disconnected tools or people to supervise. They
-            need dependable execution behind the opportunities they create.
-          </p>
-          <p className="about-hero-emphasis">Omnikom was built around that need.</p>
-          <p className="subpage-hero-lead">
-            Start with one function or connect several. Let's build around the way you produce.
-          </p>
-          <Button asChild size="lg">
-            <Link to="/get-started" search={{ interest: "production-team" }}>
-              Build My Team <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
+      <PageHero
+        className="about-hero"
+        eyebrow="About Omnikom"
+        title="Built for the Work That Keeps Real Estate Moving."
+        line="Start with one function or connect several. Let's build around the way you produce."
+      />
+      <section className="about-intro-section">
+        <div className="site-container">
+          <div className="about-intro">
+            <p>
+              Real estate businesses don't need more disconnected tools or people to supervise. They
+              need dependable execution behind the opportunities they create.
+            </p>
+            <p className="about-intro-emphasis">Omnikom was built around that need.</p>
+          </div>
         </div>
       </section>
       <section className="page-section about-story-section">

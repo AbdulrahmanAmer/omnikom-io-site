@@ -86,28 +86,28 @@ export function SiteFooter() {
           </Link>
           <p>Real estate production support, managed around the way you work.</p>
         </div>
-        <div className="footer-links">
-          <div>
-            <p className="footer-label">Explore</p>
-            <Link to="/solutions">Solutions</Link>
-            <Link to="/how-it-works">How It Works</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/about">About</Link>
-            <Link to="/faq">FAQ</Link>
-          </div>
-          <div>
-            <p className="footer-label">Start a conversation</p>
-            <Link to="/get-started" search={{ interest: "production-team" }}>
-              Get Started
-            </Link>
-            <a href="mailto:hello@omnikom.io">hello@omnikom.io</a>
-            <Link to="/privacy">Privacy Policy</Link>
-            <Link to="/terms">Terms</Link>
-            <Link to="/cookies">Cookie Notice</Link>
-          </div>
-        </div>
+        <nav className="footer-links footer-col footer-col-explore" aria-label="Explore">
+          <p className="footer-label">Explore</p>
+          <Link to="/solutions">Solutions</Link>
+          <Link to="/how-it-works">How It Works</Link>
+          <Link to="/pricing">Pricing</Link>
+          <Link to="/about">About</Link>
+          <Link to="/faq">FAQ</Link>
+        </nav>
+        <nav className="footer-links footer-col footer-col-start" aria-label="Start a conversation">
+          <p className="footer-label">Start a conversation</p>
+          <Link to="/get-started" search={{ interest: "production-team" }}>
+            Get Started
+          </Link>
+          <a href="mailto:hello@omnikom.io">hello@omnikom.io</a>
+        </nav>
       </div>
       <div className="site-container footer-bottom">
+        <nav className="footer-legal" aria-label="Legal">
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/cookies">Cookie Notice</Link>
+        </nav>
         <span>© {new Date().getFullYear()} Omnikom</span>
       </div>
     </footer>

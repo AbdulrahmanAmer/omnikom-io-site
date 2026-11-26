@@ -2569,3 +2569,182 @@ html {
     margin-left: 0;
   }
 }
+
+/* Round 2 C: inner-page hero (About first). The home hero's photo, quieter, lighter and shorter. */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  margin: 0 1rem;
+  padding: 3.4rem 1rem 3.2rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  text-align: center;
+}
+.page-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: saturate(0.55);
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--color-background) 90%, transparent);
+}
+.page-hero-inner {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+.page-hero-inner > .eyebrow {
+  margin: 0;
+}
+.page-hero h1 {
+  max-width: 48rem;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.page-hero-line {
+  max-width: 38rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--color-foreground) 74%, transparent);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+.page-hero-book {
+  margin-top: 0.45rem;
+}
+@keyframes page-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-hero-inner > * {
+  animation: page-hero-in 0.5s ease-out both;
+}
+.page-hero-inner > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.page-hero-inner > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.page-hero-inner > :nth-child(4) {
+  animation-delay: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-inner > * {
+    animation: none;
+  }
+}
+.about-intro-section {
+  padding: 3rem 0 0;
+}
+.about-intro {
+  max-width: 46rem;
+  text-align: left;
+}
+.about-intro p {
+  margin: 0 0 0.85rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+.about-intro .about-intro-emphasis {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Round 2 D: footer. Desktop: links | logo and line | links, legal links one centered row. Phone: all centered. */
+.site-footer .footer-main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "explore brand start";
+  align-items: start;
+  gap: 3rem;
+}
+.footer-main .footer-brand-block {
+  grid-area: brand;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 330px;
+  text-align: center;
+}
+.footer-main .footer-brand-block > p {
+  margin: 0;
+}
+.footer-main .footer-col {
+  display: grid;
+  justify-content: normal;
+  align-content: start;
+  gap: 0.55rem;
+}
+.footer-main .footer-col-explore {
+  grid-area: explore;
+  justify-self: start;
+  text-align: left;
+}
+.footer-main .footer-col-start {
+  grid-area: start;
+  justify-self: end;
+  text-align: right;
+}
+.site-footer .footer-bottom {
+  display: grid;
+  justify-content: normal;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.5rem;
+}
+.footer-legal a {
+  color: color-mix(in oklab, var(--color-background) 78%, transparent);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.footer-legal a:hover {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .page-hero {
+    margin: 0 0.6rem;
+    padding: 2.4rem 0.75rem 2.2rem;
+  }
+  .page-hero-book {
+    width: 100%;
+  }
+  .about-intro-section {
+    padding-top: 2.2rem;
+  }
+  .site-footer .footer-main {
+    grid-template-columns: 1fr;
+    grid-template-areas: "brand" "explore" "start";
+    justify-items: center;
+    gap: 2rem;
+  }
+  .footer-main .footer-col-explore,
+  .footer-main .footer-col-start {
+    justify-self: center;
+    text-align: center;
+  }
+}

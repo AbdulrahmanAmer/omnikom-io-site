@@ -954,6 +954,91 @@ try {
     await ctx.close();
   }
 
+  // A11. Inner-page hero (Round 2 C, About sample) and the footer (Round 2 D), measured in the browser
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const homeH = (await page.locator(".home-hero").first().boundingBox())?.height ?? 0;
+    await page.goto(BASE + "/about", { waitUntil: "networkidle" });
+    const mid = await page.evaluate(() => document.documentElement.clientWidth / 2);
+    const hero = page.locator(".page-hero");
+    const hb = (await hero.count()) ? await hero.boundingBox() : null;
+    const h1 = hb ? await hero.locator("h1").boundingBox() : null;
+    const info = hb
+      ? await hero.evaluate((el) => ({
+          ps: el.querySelectorAll(".page-hero-inner > p").length,
+          books: el.querySelectorAll("[data-book=wizard]").length,
+          links: el.querySelectorAll("a").length,
+          align: getComputedStyle(el.querySelector("h1")).textAlign,
+        }))
+      : null;
+    check(
+      "A11 About: one centered hero (headline, one line, one booking button), shorter than the home hero",
+      !!hb &&
+        !!h1 &&
+        Math.abs(h1.x + h1.width / 2 - mid) < 4 &&
+        info.ps === 2 &&
+        info.books === 1 &&
+        info.links === 1 &&
+        info.align === "center" &&
+        hb.height < homeH,
+      JSON.stringify({ heroH: hb?.height, homeH, ...info }),
+    );
+    const bodyAlign = await page
+      .locator(".about-intro p")
+      .first()
+      .evaluate((el) => getComputedStyle(el).textAlign, null, { timeout: 3000 })
+      .catch(() => null);
+    check(
+      "A11 About: the body text stays left-aligned",
+      bodyAlign === "left" || bodyAlign === "start",
+      String(bodyAlign),
+    );
+    const box = async (sel) =>
+      (await page.locator(sel).count()) ? page.locator(sel).first().boundingBox() : null;
+    const [ex, br, st, lg] = [
+      await box(".footer-col-explore"),
+      await box(".site-footer .footer-brand-block"),
+      await box(".footer-col-start"),
+      await box(".footer-legal"),
+    ];
+    check(
+      "A11 footer on desktop: links left, logo and line in the middle, links right, legal links one centered row",
+      !!ex &&
+        !!br &&
+        !!st &&
+        !!lg &&
+        ex.x + ex.width <= br.x &&
+        br.x + br.width <= st.x &&
+        Math.abs(br.x + br.width / 2 - mid) < 4 &&
+        Math.abs(lg.x + lg.width / 2 - mid) < 4 &&
+        lg.height < 40,
+      JSON.stringify({ ex, br, st, lg }),
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE + "/about", { waitUntil: "networkidle" });
+    const pmid = await page.evaluate(() => document.documentElement.clientWidth / 2);
+    const centers = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll(
+          ".site-footer .footer-main a, .site-footer .footer-main p, .site-footer .footer-bottom > *",
+        ),
+      ]
+        .filter((e) => e.getClientRects().length)
+        .map((e) => {
+          const r = e.getBoundingClientRect();
+          return Math.round(r.x + r.width / 2);
+        }),
+    );
+    check(
+      "A11 footer on a phone: everything centered",
+      centers.length > 8 && centers.every((c) => Math.abs(c - pmid) <= 3),
+      JSON.stringify({ pmid, centers }),
+    );
+    await ctx.close();
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";
