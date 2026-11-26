@@ -579,6 +579,19 @@ try {
       );
       check("A6 guided flow ends with the 'Request my team plan' link", linkShown);
       if (linkShown) {
+        const chatHref = await page
+          .locator("[aria-label='Omnikom Advisor'] a[data-book=cal]")
+          .first()
+          .getAttribute("href", { timeout: 5000 })
+          .catch(() => null);
+        const chatUrl = chatHref ? new URL(chatHref) : null;
+        check(
+          "A6 next to it, the chat offers the booking, prefilled with the market",
+          !!chatUrl &&
+            chatUrl.origin + chatUrl.pathname === "https://cal.com/dave-hany-palhwl/15min" &&
+            chatUrl.searchParams.get("Which-markets-or-states-do-you-operate-in") === "Texas",
+          chatHref ?? "no link",
+        );
         await link.click();
         await page.waitForURL(/\/get-started/, { timeout: 15000 });
         await page.waitForTimeout(1200);
@@ -708,7 +721,10 @@ try {
     const cookiePage = await page.locator("main, body").first().innerText();
     check(
       "A7 /cookies renders the notice",
-      /Cookie Notice/.test(cookiePage) && /Google Fonts/.test(cookiePage),
+      /Cookie Notice/.test(cookiePage) &&
+        /Google Fonts/.test(cookiePage) &&
+        /Cal\.com/.test(cookiePage) &&
+        /__cf_bm/.test(cookiePage),
     );
     await ctx.close();
   }

@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle, RotateCcw, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { UIMessage } from "ai";
 import { Button } from "@/components/ui/button";
+import { BookButton } from "@/components/book-button";
 import {
   Conversation,
   ConversationContent,
@@ -99,7 +100,8 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
   function appendScript(text: string) {
     const reply = getScriptedReply(text, { ...progress, knownInterest });
     const flow = reply.progress.flow;
-    const flowInterest = flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
+    const flowInterest =
+      flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
     if (flowInterest) setKnownInterest(flowInterest);
     setMessages((current) => [
       ...current,
@@ -286,15 +288,18 @@ export function AssistantCard({ variant = "panel" }: { variant?: "panel" | "hero
                   ))}
                 {typing && <Shimmer>One moment…</Shimmer>}
                 {handoff && (
-                  <Button asChild variant="outline" size="sm">
-                    <Link
-                      to="/get-started"
-                      search={{ interest: handoff.interest }}
-                      onClick={() => saveHandoff(handoff)}
-                    >
-                      Request my team plan <ArrowRight aria-hidden="true" />
-                    </Link>
-                  </Button>
+                  <div className="assistant-handoff">
+                    <Button asChild variant="outline" size="sm">
+                      <Link
+                        to="/get-started"
+                        search={{ interest: handoff.interest }}
+                        onClick={() => saveHandoff(handoff)}
+                      >
+                        Request my team plan <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </Button>
+                    <BookButton size="sm" prefill={{ markets: handoff.markets }} />
+                  </div>
                 )}
               </ConversationContent>
               <ConversationScrollButton aria-label="Scroll to latest message" />

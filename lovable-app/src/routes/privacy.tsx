@@ -5,6 +5,8 @@ import { pageHead } from "@/lib/site-seo";
 
 // Adapted from the relaunch site's drafted policy (doc/claims-register.md C-28..C-42) to what this site collects.
 // A draft for the owner and a lawyer to review; the three details at the end are still to be filled in.
+// Booking (2026-11-26): the fields are event 8069806's booking fields (read from the Cal.com API v2 that day); the email and
+// request number are the prefill sent by src/lib/booking.ts; the webhook copies them to the lead sheet (deploy/lib/cal-webhook.js).
 const sections: LegalSection[] = [
   {
     heading: "Who This Policy Covers",
@@ -18,6 +20,7 @@ const sections: LegalSection[] = [
     body: [
       "What you give us. When you use the Get Started form we receive your name, work email, phone number, company or team name, the kind of real estate business you run, the services you are interested in, your markets, and anything you write in the notes box. If you tick the box that lets us call, text and email you, we also keep the exact words you agreed to, their version and the time.",
       "Information sent by your browser. When you submit the form we also receive the page you were on, any campaign tags in the link you came from, your browser type, the referring page, and the time of the request. We also receive your network address, which is used to protect the form from abuse and is not stored with your request.",
+      "When you book a call. Our booking calendar is provided by Cal.com. When you book, you give your name, your phone number, your biggest challenge or goal, the kind of real estate business you run, the services you are interested in, your markets, any notes, and the time you pick; if you came from the Get Started form, your email and request number are passed along so we can match the booking to your request. Cal.com sends us these details, and any later change or cancellation, and we keep them with your request.",
       "Questions to Omnikom Advisor. The Advisor answers inside your browser from the information on this site. What you type is not sent to us or to anyone else and is not saved. If you choose to continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) fill in the form for you, and they reach us only if you send the form.",
     ],
   },
@@ -30,7 +33,7 @@ const sections: LegalSection[] = [
   {
     heading: "Who We Share It With",
     body: [
-      "We share information only with service providers that help us run the website and the form, such as website hosting and security (including the spam check on the form), and our email and spreadsheet tools that store and deliver your request. We may also share it when the law requires.",
+      "We share information only with service providers that help us run the website and the form, such as website hosting and security (including the spam check on the form), our booking calendar (Cal.com) for the calls you book, and our email and spreadsheet tools that store and deliver your request. We may also share it when the law requires.",
       "We do not sell personal information.",
     ],
   },
@@ -43,7 +46,7 @@ const sections: LegalSection[] = [
   {
     heading: "Cookies and Similar Technology",
     body: [
-      "Our website sets no cookies of its own and uses no advertising trackers. It keeps campaign tags and your Advisor answers in your browser tab for the length of your visit. The spam check on the form, provided by Cloudflare, may use what it needs to tell people from automated traffic. Cloudflare Web Analytics counts page views and visitors without cookies. Our Cookie Notice lists each of these.",
+      "Our website sets no cookies of its own and uses no advertising trackers. It keeps campaign tags and your Advisor answers in your browser tab for the length of your visit. The spam check on the form, provided by Cloudflare, may use what it needs to tell people from automated traffic. Cloudflare Web Analytics counts page views and visitors without cookies. The booking calendar loads from Cal.com only when you click a booking button, and Cal.com may then set a strictly necessary security cookie. Our Cookie Notice lists each of these.",
     ],
   },
   {

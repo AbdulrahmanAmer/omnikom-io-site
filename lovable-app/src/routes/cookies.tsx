@@ -10,6 +10,9 @@ import { pageHead } from "@/lib/site-seo";
 // (read 2026-11-25). Cloudflare Web Analytics (added by the omnikom.io zone, not by this build): "does not use any client-side
 // state, such as cookies or localStorage, to collect usage metrics" https://www.cloudflare.com/web-analytics/ ; "does not collect or
 // use your visitors' personal data" https://developers.cloudflare.com/web-analytics/about/ (both read 2026-11-25).
+// Cal.com (2026-11-26, measured in a real browser for the booking button): no Cal.com request before a click; after the popup
+// opens the only cookie is __cf_bm on .cal.com. The 30-minute life is from the Cloudflare Cookie Policy cited above. Cal.com's own
+// privacy policy (https://cal.com/privacy) was not re-read for this line: the lawyer should check it.
 const sections: LegalSection[] = [
   {
     heading: "The Short Version",
@@ -32,13 +35,14 @@ const sections: LegalSection[] = [
       "Google Fonts. The site's typefaces load from Google's servers, so Google receives your network address, the page address and your browser's standard details. Google says its Fonts service does not set cookies.",
       "Cloudflare. Cloudflare hosts the website and runs the spam check on the Get Started form, which loads once you start filling in the form. To tell people from automated traffic, Cloudflare may set strictly necessary cookies, as described in its Cookie Policy and its Turnstile Privacy Addendum.",
       "Cloudflare Web Analytics. To count page views and visitors, the site loads a script from Cloudflare, which says Web Analytics uses no cookies or local storage to collect these counts and does not collect or use visitors' personal data.",
+      'Cal.com. The booking calendar behind the "Book a 15-min call" and "Pick a time now" buttons comes from Cal.com, and nothing from Cal.com loads until you click one. Once the calendar opens, Cal.com receives your network address, your browser\'s standard details and what you enter, and Cloudflare, which protects Cal.com, may set a strictly necessary cookie named __cf_bm on cal.com to tell people from automated traffic. Cloudflare\'s Cookie Policy says it expires after 30 minutes.',
       "Omnikom Advisor. The Advisor answers inside your browser. It loads nothing from outside services, and what you type is not sent anywhere.",
     ],
   },
   {
     heading: "Your Choices",
     body: [
-      "You can block or delete cookies and site data in your browser settings. If you block Cloudflare's cookies, the spam check may not work, and then the Get Started form cannot be sent.",
+      "You can block or delete cookies and site data in your browser settings. If you block Cloudflare's cookies, the spam check may not work, and then the Get Started form cannot be sent; the booking calendar may not open either, and you can still reach us through the form or by email.",
       "The website does not track you across other sites, so it does not change anything when your browser sends a Do Not Track signal.",
     ],
   },

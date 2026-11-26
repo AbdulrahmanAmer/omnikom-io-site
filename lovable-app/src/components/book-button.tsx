@@ -9,16 +9,18 @@ export const BOOK_LABEL = "Book a 15-min call";
 export function BookButton({
   className,
   variant = "outline",
+  size,
   prefill,
   label = BOOK_LABEL,
 }: {
   className?: string;
   variant?: "default" | "outline";
+  size?: "default" | "sm";
   prefill?: BookingPrefill;
   label?: string;
 }) {
   return (
-    <Button asChild variant={variant} className={className}>
+    <Button asChild variant={variant} size={size} className={className}>
       <a
         href={bookingUrl(prefill)}
         target="_blank"
