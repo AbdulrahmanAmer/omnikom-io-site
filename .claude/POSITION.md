@@ -900,3 +900,26 @@ NEXT: re-run their gates myself (tsc, CI=true tests, eval scorer, build + assemb
   Live home bytes at load: total 2,992,654 B / JS 166,035 B / 13 requests (live before: 3,192,937 / 295,079 / 15). After idle: 3,122,048 B; assistant-card-DLqT1IRy.js 60,074 B starts 2,321 ms.
   Live Advisor click: answered ($1,299), 0 page errors; only POST = Cloudflare /cdn-cgi/challenge-platform; no booking or lead submitted.
   NEXT: F10 (images AVIF/WebP + sizes, lazy below fold, LCP preload), test first; then HOLD for the search round.
+
+
+## 2026-11-26 22:25 F9 LIVE DEFECT found (FAILED, UNFIXED on production e7122044) + F10 state
+- FAILED (live): home hero Advisor drops input made before its lazy code loads. Probe C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/f9-probe.mjs + f9-probe2.mjs on https://e7122044.omnikom-live.pages.dev/ (idle held off):
+  "S2 idle off, type, wait 3s, Enter":{"answered":false,"navsAfter":0,"url":"/","value":"","chunkMsAfterT0":[206]}
+  "S3 idle off, type+Enter at once":{"answered":false,"navsAfter":0,"url":"/","value":"","chunkMsAfterT0":[269]}
+  "S4 idle off, click chip 'Explore pricing'":{"answered":false,"textGrew":0,"navsAfter":0,"chunkMsAfterT0":[248]}; after load (S1/S4b) answered true.
+  Cause: SSR card stays dehydrated until the chunk loads; React 19 does not replay discrete events into a suspended boundary; the controlled textarea resets to "" on hydration.
+- Reported to head 22:25 (fix forward plan; rollback e8e33949 offered).
+- NEXT: A19 test first (3 cases) red on r3e; fix = capture text / Enter / chip in assistant-card-lazy.tsx and replay in AssistantCard layout effect; A18 desktop check -> loading="lazy" attribute (Chrome lazy threshold ~3000 px loads footer logo); one heavy chain; preview; captures; report.
+- F10 UNCOMMITTED in WT: deploy/make-images.py, public/img/* (10 files), hero-photo.tsx, index.tsx, page-hero.tsx, site-shell.tsx, e2e A18. Built in SP/r3e: hero 2,866,115 B -> 135-145 kB at load; A18 390/preload/founder PASS, A18 1440 FAIL (test flaw above).
+
+
+## 2026-11-27 00:07 A19 (F9 live defect fix) on preview 70cd985d, commit 951d93f; F10 set aside
+- Preview https://70cd985d.omnikom-live.pages.dev (alias https://a19.omnikom-live.pages.dev), build C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/r4a/public = c4697fe + A19 only (head ruling 23:27: A19 alone, before F10). Production still e7122044, rollback e8e33949.
+- Fix: inline <head> script on / (window.__omkEarly) keeps typed text / Enter / hero chip click from first paint; AssistantCard takeEarly in useLayoutEffect restores text, sends on Enter, replays chip; footer label "Getting ready…" until the card's code runs (interim wording, owner's list).
+- e2e under heavy lock: red on r3d (live build) 5 FAIL (head script at -1; typed {"ok":false,...after value ""}; Enter; chip; slow phone chip {"ok":false}); green on r4a "all passed" incl. A19 slow phone (CPU x4, 150 ms, 200 kB/s) {"typed text stays":{"ok":true},"Enter sends":{"ok":true},"a chip click answers":{"ok":true}} and "A19 0 CSP violations" {"cspHeader":null,"violations":0}. No CSP header on live or preview (curl -sI).
+  Watched-fail: first run the slow "typed text stays" sub-check passed on the old build (measured nothing); tightened to wait for the chunk + 2.5 s; recheck red on old desktop typed {"ok":false}, green on r4a.
+  Note: on the old build under slow phone, typed+Enter landed because typing finished after hydration; only the chip (clicked at first paint) failed there.
+- Unit full: Test Files 19 passed (19) / Tests 615 passed (615). Heights r3d vs r4a: all same. Render-gate preview: pass true, 11/11 routes ok, console errors 0, uncaught 0.
+- Captures: C:/Users/DELL/.claude/state/omnikom-round2-captures/r4a-card-waking-1440x900.png, r4a-card-ready-1440x900.png, r4a-card-waking-390x844.png, r4a-card-ready-390x844.png, r4a-home-1440x900.png, r4a-home-390x844.png.
+- F10 saved aside (verified identical) in C:/Users/DELL/AppData/Local/Temp/claude/13ab118317c9d844/301a29ca-7276-4be3-802b-bee8706a1633/scratchpad/f10-save (deploy/e2e-form.mjs with A18 but WITHOUT A19, make-images.py, public/img/*, hero-photo.tsx, page-hero.tsx, site-shell.tsx, routes/index.tsx WITHOUT the A19 head script). On restore: merge, never copy over.
+- NEXT: head intake on 70cd985d -> live (M299) + live check; then F10 with the loading="lazy" check.
