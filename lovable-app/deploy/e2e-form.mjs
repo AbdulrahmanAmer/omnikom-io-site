@@ -1367,6 +1367,10 @@ try {
       window.cancelIdleCallback = () => {};
     });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    // Wait for the load event, and for the card to have asked for an idle turn, before the queue is flushed: flushing
+    // earlier flushed an empty queue and the chunk never loaded (the same race A16 had; "networkidle" can come first).
+    await page.waitForFunction(() => performance.getEntriesByType("navigation")[0]?.loadEventEnd > 0);
+    await page.waitForFunction(() => window.__idleQueue.length > 0, null, { timeout: 10000 }).catch(() => {});
     await page.locator(".site-header .header-book").click();
     const name = page.getByRole("dialog").locator("input[name=name]");
     await name.click();
