@@ -143,8 +143,8 @@ describe("Advisor engine", () => {
     expect(last.text).toMatch(/confirmed with you/);
   });
 
-  it("ships with the unapproved claims switched off", () => {
-    expect(CLAIMS).toEqual({ clientLogos: false, recordsAllowance: false, seatTotals: false });
+  it("ships with the unapproved claims switched off (client logos approved by the owner, 2026-11-27)", () => {
+    expect(CLAIMS).toEqual({ clientLogos: true, recordsAllowance: false, seatTotals: false });
   });
 
   it("uses no server call: the engine is plain synchronous code", () => {
