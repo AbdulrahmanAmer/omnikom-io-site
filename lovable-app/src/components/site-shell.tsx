@@ -5,8 +5,6 @@ import { Link } from "@tanstack/react-router";
 import { BookButton } from "@/components/book-button";
 import { BookingWizard } from "@/components/booking-wizard";
 import { Button } from "@/components/ui/button";
-import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
-import darkLogo from "@/assets/omnikom-logo-dark.png.asset.json";
 import { rememberUtm } from "@/lib/utm";
 
 const navigation = [
@@ -24,14 +22,17 @@ export function SiteHeader() {
         <Link to="/" className="site-wordmark" aria-label="Omnikom home">
           <img
             className="brand-logo brand-logo-light"
-            src={lightLogo.url}
+            src="/img/omnikom-logo-light-356.webp"
+            srcSet="/img/omnikom-logo-light-356.webp 2x, /img/omnikom-logo-light-534.webp 3x"
             alt="Omnikom"
             width={838}
             height={203}
           />
           <img
             className="brand-logo brand-logo-dark"
-            src={darkLogo.url}
+            src="/img/omnikom-logo-dark-356.webp"
+            srcSet="/img/omnikom-logo-dark-356.webp 2x, /img/omnikom-logo-dark-534.webp 3x"
+            loading="lazy"
             alt="Omnikom"
             width={838}
             height={203}
@@ -82,7 +83,15 @@ export function SiteFooter() {
       <div className="site-container footer-main">
         <div className="footer-brand-block">
           <Link to="/" className="site-wordmark footer-wordmark" aria-label="Omnikom home">
-            <img className="brand-logo" src={darkLogo.url} alt="Omnikom" width={838} height={203} />
+            <img
+              className="brand-logo"
+              src="/img/omnikom-logo-dark-356.webp"
+              srcSet="/img/omnikom-logo-dark-356.webp 2x, /img/omnikom-logo-dark-534.webp 3x"
+              alt="Omnikom"
+              width={838}
+              height={203}
+              loading="lazy"
+            />
           </Link>
           <p>Real estate production support, managed around the way you work.</p>
         </div>

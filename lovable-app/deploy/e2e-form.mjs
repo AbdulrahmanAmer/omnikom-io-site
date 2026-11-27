@@ -1541,6 +1541,79 @@ try {
     );
   }
 
+  // A18 (head F10). Home images: the hero photo is AVIF or WebP, preloaded from the page's HTML with its sizes; the
+  // images loaded with the page stay under 300 kB; nothing below the first screen (or hidden) loads with the page.
+  {
+    const html = await (await browser.newContext()).request.get(BASE + "/").then((r) => r.text());
+    for (const [w, h] of [
+      [1440, 900],
+      [390, 844],
+    ]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      await page.waitForTimeout(500);
+      const m = await page.evaluate(() => {
+        const imgs = performance
+          .getEntriesByType("resource")
+          .filter((r) => /\.(png|jpe?g|webp|avif)(\?|$)/.test(r.name));
+        const hero = document.querySelector(".home-hero-photo");
+        const below = [...document.images].filter(
+          (i) => i.getBoundingClientRect().top + window.scrollY > window.innerHeight,
+        );
+        // hidden (display: none, e.g. the dark logo on a light header): Chrome fetches lazy images near the screen, so the
+        // check is the loading="lazy" attribute, not whether the file was fetched (head 23:27).
+        const hidden = [...document.images].filter((i) => {
+          const r = i.getBoundingClientRect();
+          return r.width === 0 && r.height === 0;
+        });
+        return {
+          imageBytes: imgs.reduce((a, r) => a + (r.transferSize || r.encodedBodySize), 0),
+          images: imgs.map((r) => r.name.split("/").pop()),
+          hero: hero?.currentSrc.split("/").pop(),
+          heroLazy: hero?.loading === "lazy",
+          belowNotLazy: below.filter((i) => i.loading !== "lazy").map((i) => i.className),
+          hiddenNotLazy: hidden.filter((i) => i.loading !== "lazy").map((i) => i.className),
+        };
+      });
+      check(
+        `A18 home ${w}x${h}: the hero is AVIF or WebP, images at load under 300 kB, everything below the screen or hidden is loading="lazy"`,
+        /\.(avif|webp)$/.test(m.hero ?? "") &&
+          !m.heroLazy &&
+          m.imageBytes < 300000 &&
+          m.belowNotLazy.length === 0 &&
+          m.hiddenNotLazy.length === 0,
+        JSON.stringify(m),
+      );
+      await ctx.close();
+    }
+    const pre = (html.match(/<link[^>]*rel="preload"[^>]*>/gi) || []).filter((l) =>
+      /as="image"/i.test(l),
+    );
+    check(
+      "A18 home HTML preloads the hero as AVIF with its sizes at high priority, and not the hidden dark logo",
+      pre.some(
+        (l) =>
+          /imagesrcset="[^"]*neighborhood[^"]*\.avif/i.test(l) &&
+          /imagesizes=/i.test(l) &&
+          /fetchpriority="high"/i.test(l),
+      ) && !pre.some((l) => /logo-dark/i.test(l)),
+      JSON.stringify(pre.map((l) => l.slice(0, 200))),
+    );
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/founder", { waitUntil: "load" });
+    const founderHero = await page.evaluate(() =>
+      document.querySelector(".page-hero-photo")?.currentSrc.split("/").pop(),
+    );
+    check(
+      "A18 /founder: the page hero photo is AVIF or WebP",
+      /\.(avif|webp)$/.test(founderHero ?? ""),
+      JSON.stringify({ founderHero }),
+    );
+    await ctx.close();
+  }
+
   // A9. Cal.com webhook in the Workers runtime: only a correctly signed booking reaches the sheet as verified
   {
     mock.mode = "ok";

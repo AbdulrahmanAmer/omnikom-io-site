@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
 import { BookButton } from "@/components/book-button";
+import { HeroPhoto } from "@/components/hero-photo";
 
 /**
  * The inner pages' hero (Round 2 C): the home hero's photo, quieter, lighter and shorter, with a centered
@@ -23,7 +23,7 @@ export function PageHero({
 }) {
   return (
     <section className={className ? `page-hero ${className}` : "page-hero"}>
-      <img className="page-hero-photo" src={neighborhood.url} alt="" />
+      <HeroPhoto className="page-hero-photo" />
       <div className="site-container page-hero-inner">
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
