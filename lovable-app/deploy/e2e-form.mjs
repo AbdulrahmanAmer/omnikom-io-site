@@ -1093,7 +1093,7 @@ try {
     await ctx.close();
   }
 
-  // A13 (head 17:12). The shared hero on every inner page, the founder placeholder and its footer link.
+  // A13 (head 17:12). The shared hero on every inner page, the founder page's hero and its footer link.
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
@@ -1106,13 +1106,16 @@ try {
       "/get-started": 0,
       "/founder": 1,
     };
+    // The founder page has its own hero (portrait, name, line); the others share PageHero.
     const seen = {};
     for (const [p, books] of Object.entries(want)) {
       const res = await page.goto(BASE + p, { waitUntil: "networkidle" });
       const r = await page.evaluate(() => ({
         h1: document.querySelectorAll("h1").length,
-        inHero: document.querySelectorAll(".page-hero h1").length,
-        books: document.querySelectorAll(".page-hero [data-book=wizard]").length,
+        inHero: document.querySelectorAll(".page-hero h1, .founder-hero h1").length,
+        books: document.querySelectorAll(
+          ".page-hero [data-book=wizard], .founder-hero [data-book=wizard]",
+        ).length,
         robots: document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "",
       }));
       seen[p] = { s: res?.status(), ...r };
@@ -1128,20 +1131,18 @@ try {
       );
     }
     check(
-      "A13 /founder is robots noindex; the other pages are not",
-      seen["/founder"].robots.includes("noindex") &&
-        Object.entries(seen).every(([p, v]) => p === "/founder" || !v.robots.includes("noindex")),
+      "A13 no page is robots noindex (the founder page is live and indexable)",
+      Object.values(seen).every((v) => !v.robots.includes("noindex")),
       JSON.stringify(Object.fromEntries(Object.entries(seen).map(([p, v]) => [p, v.robots]))),
     );
     const sm = await (await page.request.get(BASE + "/sitemap.xml")).text();
     const llms = await (await page.request.get(BASE + "/llms.txt")).text();
     const navFounder = await page.locator("header a[href='/founder']").count();
     check(
-      "A13 /founder is not in the sitemap, llms.txt or the header nav",
-      sm.includes("<loc>") &&
-        !sm.includes("/founder") &&
+      "A13 /founder is in the sitemap and llms.txt, not in the header nav",
+      sm.includes("<loc>https://omnikom.io/founder</loc>") &&
         llms.startsWith("# Omnikom") &&
-        !llms.includes("/founder") &&
+        llms.includes("](https://omnikom.io/founder)") &&
         navFounder === 0,
       JSON.stringify({
         sitemap: sm.includes("/founder"),
@@ -1201,40 +1202,76 @@ try {
     await ctx.close();
   }
 
-  // A15 (head 17:52, 20:55). /founder fills the screen, desktop and phone: the footer ends at the page bottom, and the
-  // hero takes the free height with its words centred, so the page is hero + footer with no blank band between them.
+  // A15 (head 17:52, 20:55; rewritten for the built founder page 2026-11-28). /founder fits desktop and phone: no sideways
+  // scroll, the footer ends at the page bottom, the portrait is the real picture at its real shape (modern format, at most
+  // 430 px, no layout shift), the name is in the first screen; on the phone the headers are centred, the buttons full width.
   for (const [w, h] of [
-    [1440, 1600],
+    [1440, 900],
     [390, 844],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
     await page.goto(BASE + "/founder", { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
     const m = await page.evaluate(() => {
-      const footer = document.querySelector("footer.site-footer");
-      const f = footer.getBoundingClientRect();
-      const hero = document.querySelector(".page-hero").getBoundingClientRect();
-      const inner = document.querySelector(".page-hero-inner").getBoundingClientRect();
+      const footer = document.querySelector("footer.site-footer").getBoundingClientRect();
+      const img = document.querySelector(".founder-portrait img");
+      const r = img.getBoundingClientRect();
+      const h1 = document.querySelector(".founder-hero h1").getBoundingClientRect();
+      const acts = [...document.querySelectorAll(".founder-hero .founder-actions a")].map((a) =>
+        Math.round(a.getBoundingClientRect().width),
+      );
+      const box = document.querySelector(".founder-hero .site-container").getBoundingClientRect();
       return {
-        footerBottom: Math.round(f.bottom + window.scrollY),
+        overflowX: document.documentElement.scrollWidth - window.innerWidth,
+        footerBottom: Math.round(footer.bottom + window.scrollY),
         page: document.documentElement.scrollHeight,
         screen: window.innerHeight,
-        band: Math.round(f.top - hero.bottom),
-        footerMargin: parseFloat(getComputedStyle(footer).marginTop),
-        above: Math.round(inner.top - hero.top),
-        below: Math.round(hero.bottom - inner.bottom),
+        imgW: Math.round(r.width),
+        ratio: Math.round((r.height / r.width) * 1000) / 1000,
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.currentSrc.replace(/^.*\//, ""),
+        attrs: img.getAttribute("width") + "x" + img.getAttribute("height"),
+        h1Top: Math.round(h1.top),
+        h1Align: getComputedStyle(document.querySelector(".founder-hero h1")).textAlign,
+        acts,
+        boxW: Math.round(box.width),
+        cls: Math.round(window.__cls * 10000) / 10000,
       };
     });
     check(
-      `A15 /founder at ${w}x${h}: the footer bottom is the page bottom and the page fills the screen`,
-      Math.abs(m.footerBottom - Math.max(m.page, m.screen)) <= 1,
+      `A15 /founder at ${w}x${h}: no sideways scroll; the footer bottom is the page bottom`,
+      m.overflowX <= 0 && Math.abs(m.footerBottom - Math.max(m.page, m.screen)) <= 1,
       JSON.stringify(m),
     );
     check(
-      `A15 /founder at ${w}x${h}: no blank band; the hero fills the free height with its words centred`,
-      Math.abs(m.band - m.footerMargin) <= 1 && Math.abs(m.above - m.below) <= 8,
+      `A15 /founder at ${w}x${h}: the portrait loads as AVIF at 2:3, at most 430 px wide, with its width and height set`,
+      m.loaded &&
+        m.src.endsWith(".avif") &&
+        m.imgW <= 430 &&
+        Math.abs(m.ratio - 1.498) < 0.02 &&
+        m.attrs === "430x644",
       JSON.stringify(m),
     );
+    check(
+      `A15 /founder at ${w}x${h}: the name is in the first screen and the page does not shift (CLS under 0.02)`,
+      m.h1Top > 0 && m.h1Top < h && m.cls < 0.02,
+      JSON.stringify(m),
+    );
+    if (w === 390)
+      check(
+        "A15 /founder on the phone: the name is centred and the hero buttons are full width",
+        m.h1Align === "center" &&
+          m.acts.length === 2 &&
+          m.acts.every((a) => Math.abs(a - m.boxW) <= 2),
+        JSON.stringify(m),
+      );
     await ctx.close();
   }
 

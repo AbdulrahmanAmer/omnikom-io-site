@@ -71,7 +71,8 @@ describe("page head: title, description, canonical, social tags", () => {
     for (const t of titles) {
       expect(t.length).toBeGreaterThan(0);
       expect(t.length).toBeLessThanOrEqual(60);
-      expect(t.endsWith("| Omnikom")).toBe(true);
+      // Every title ends in the brand; the founder's is the copy's own SEO title ("... | Founder & CEO of Omnikom").
+      expect(t.endsWith("| Omnikom") || t.endsWith("| Founder & CEO of Omnikom")).toBe(true);
     }
     expect(new Set(titles).size).toBe(titles.length);
   });
@@ -147,6 +148,23 @@ describe("JSON-LD", () => {
     }
   });
 
+  it("has the Person node (name, title, employer, bio, portrait) on /founder only, linked as the page's main entity", () => {
+    for (const p of pages)
+      expect(typesOf(p.head).includes("Person"), p.path).toBe(p.path === "/founder");
+    const founder = pages.find((p) => p.path === "/founder")!;
+    const graph = graphOf(founder.head);
+    const person = graph.find((n) => n["@type"] === "Person")!;
+    const page = graph.find((n) => n["@type"] === "WebPage")!;
+    expect(page["mainEntity"]).toEqual({ "@id": person["@id"] });
+    expect(person["name"]).toBe("Ahmed (Dave) Hany Abdelrahman");
+    expect(person["jobTitle"]).toBe("Founder & CEO");
+    expect(person["worksFor"]).toMatchObject({ name: "Omnikom", url: "https://omnikom.io" });
+    expect(String(person["description"])).toMatch(
+      /^Ahmed \(Dave\) Hany Abdelrahman is the Founder & CEO of Omnikom/,
+    );
+    expect(person["image"]).toMatch(/^https:\/\/omnikom\.io\/img\/dave-portrait-854\.jpg$/);
+  });
+
   it("has FAQPage on /faq only, built from exactly the visible FAQs", () => {
     for (const p of pages)
       expect(typesOf(p.head).includes("FAQPage"), p.path).toBe(p.path === "/faq");
@@ -172,16 +190,17 @@ describe("JSON-LD", () => {
 });
 
 describe("crawl and AI files", () => {
-  // Pages marked robots noindex (the founder placeholder) stay out of the sitemap and llms.txt.
+  // A page marked robots noindex would stay out of the sitemap and llms.txt (none is, since the founder page went live).
   const noindex = (p: (typeof pages)[number]) =>
     String(metaOf(p.head, "robots")?.["content"] ?? "").includes("noindex");
   const canonicals = pages.filter((p) => !noindex(p)).map((p) => p.head.links[0]!.href);
 
-  it("keeps /founder out of search: robots noindex, not in sitemap.xml or llms.txt; every other page indexable", () => {
-    expect(pages.filter(noindex).map((p) => p.path)).toEqual(["/founder"]);
-    expect(read("public/sitemap.xml")).not.toContain("/founder");
-    expect(read("public/llms.txt")).not.toContain("/founder");
-    expect(read("public/llms-full.txt")).not.toContain("/founder");
+  it("indexes /founder (the founder page is written): no robots noindex on any page; /founder is in sitemap.xml, llms.txt and llms-full.txt, not in the header nav", () => {
+    expect(pages.filter(noindex).map((p) => p.path)).toEqual([]);
+    expect(read("public/sitemap.xml")).toContain("<loc>https://omnikom.io/founder</loc>");
+    expect(read("public/llms.txt")).toContain("](https://omnikom.io/founder)");
+    expect(read("public/llms-full.txt")).toContain("## Founder (https://omnikom.io/founder)");
+    expect(read("src/components/site-shell.tsx")).not.toMatch(/\{ label: "[^"]*", to: "\/founder"/);
   });
 
   it("lists every page in sitemap.xml and nothing else", () => {

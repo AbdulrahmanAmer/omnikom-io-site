@@ -2782,3 +2782,611 @@ body {
 .footer-main .footer-brand-block > p {
   font-size: max(14px, 0.9375rem);
 }
+
+/* Founder page (owner order 2026-11-27). The site's own tokens only. One hero (portrait, name, line), then one idea per
+   section, each laid out differently: split, ruled list, narrow column, venture rows, two-by-two, two columns, dark
+   grid, letter, three columns, dark close. Motion: opacity and transform on the hero words only, none for reduced motion. */
+.founder-section {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+.founder-tint {
+  background: var(--color-secondary);
+}
+.founder-section h2 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  font-weight: 620;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.founder-section h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem);
+  font-weight: 650;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.founder-prose p,
+.founder-intro,
+.founder-list-lead,
+.founder-after > p,
+.founder-steps p,
+.founder-services p,
+.founder-principles p {
+  margin: 0 0 1.1rem;
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: color-mix(in oklab, var(--color-foreground) 82%, transparent);
+  text-wrap: pretty;
+}
+.founder-prose p:last-child {
+  margin-bottom: 0;
+}
+.founder-prose strong,
+.founder-intro strong,
+.founder-after strong,
+.founder-steps strong,
+.founder-points strong {
+  color: var(--color-foreground);
+  font-weight: 760;
+}
+.founder-prose .founder-lead {
+  font-size: 1.28rem;
+  line-height: 1.55;
+  color: var(--color-foreground);
+}
+.founder-prose .founder-statement {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--brand-ink);
+}
+.founder-head {
+  margin-bottom: 2.4rem;
+}
+.founder-head > h2 {
+  margin-bottom: 1.2rem;
+}
+.founder-head-centered {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.founder-head-centered > h2 {
+  max-width: 28ch;
+}
+.founder-head-centered .founder-intro {
+  text-align: left;
+}
+.founder-intro:last-child,
+.founder-head > .founder-prose p:last-child {
+  margin-bottom: 0;
+}
+.founder-list-lead {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+/* Hero: words left, portrait right (at most 430 px); on a phone name, line, portrait, words, buttons in that order. */
+.founder-hero {
+  padding: clamp(2.2rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5.5rem);
+}
+.founder-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26.875rem);
+  grid-template-areas:
+    "head figure"
+    "body figure";
+  column-gap: clamp(2.5rem, 7vw, 6.5rem);
+  align-items: center;
+}
+.founder-hero-head {
+  grid-area: head;
+  align-self: end;
+  padding-bottom: 1.4rem;
+}
+.founder-hero-body {
+  grid-area: body;
+  align-self: start;
+}
+.founder-portrait {
+  grid-area: figure;
+  margin: 0;
+  width: 100%;
+  max-width: 26.875rem;
+  justify-self: end;
+}
+.founder-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 430 / 644;
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+}
+.founder-hero h1 {
+  margin: 0;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.6rem);
+  font-weight: 750;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.founder-hero-head .eyebrow {
+  margin-bottom: 1rem;
+}
+.founder-hero-line {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1rem + 1.1vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--brand-ink);
+}
+.founder-hero-body > p {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--color-foreground) 82%, transparent);
+}
+.founder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.6rem 0 1.5rem;
+}
+.founder-actions > a {
+  height: 2.6rem;
+  padding-inline: 1.4rem;
+  font-size: 0.95rem;
+}
+.founder-hero .founder-hero-tags {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-muted-foreground);
+}
+@keyframes founder-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.founder-hero-head > *,
+.founder-hero-body > * {
+  animation: founder-in 0.5s ease-out both;
+}
+.founder-hero-head > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.founder-hero-head > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.founder-hero-body > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.founder-hero-body > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.founder-hero-body > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+/* Story: heading beside the column. */
+.founder-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.founder-split > h2 {
+  max-width: 14ch;
+}
+
+/* Experience: a ruled list, the place or role left and what it was right; then the closing words and the quote. */
+.founder-head > .founder-intro {
+  margin-top: 0;
+}
+.founder-roles {
+  margin: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.founder-role {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.4rem clamp(1.5rem, 5vw, 4rem);
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.founder-role dt {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.founder-role dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--color-foreground) 82%, transparent);
+}
+.founder-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  margin-top: 2.8rem;
+}
+.founder-after > p {
+  margin: 0;
+}
+.founder-quote {
+  margin: 0;
+}
+.founder-quote blockquote {
+  margin: 0;
+}
+.founder-quote blockquote p {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 1.95rem);
+  font-weight: 620;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.founder-quote figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+/* Journey and letter: one narrow centred column, the words left. */
+.founder-narrow {
+  max-width: 46rem;
+}
+.founder-narrow > h2,
+.founder-letter > h2 {
+  max-width: none;
+  margin-bottom: 1.8rem;
+  text-align: center;
+}
+.founder-narrow .founder-statement {
+  margin-top: 0.6rem;
+}
+
+/* Ventures: one row each, the name left, the words right; ruled, no boxes. */
+.founder-ventures {
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  counter-reset: venture;
+}
+.founder-venture {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  padding: 2.6rem 0;
+  border-top: 1px solid var(--color-border);
+  counter-increment: venture;
+}
+.founder-venture > h3::before {
+  content: "0" counter(venture);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 820;
+  letter-spacing: 0.04em;
+  color: var(--brand-ink);
+}
+.founder-points {
+  margin: 0 0 1.3rem;
+  padding: 0;
+  list-style: none;
+}
+.founder-points li {
+  max-width: 68ch;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--color-foreground) 82%, transparent);
+}
+.founder-points li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+.founder-prose .founder-link {
+  margin-top: 1.4rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+.founder-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.founder-link a svg {
+  width: 1rem;
+  height: 1rem;
+}
+.founder-thread {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  background: var(--color-accent);
+}
+.founder-thread-inner {
+  max-width: 46rem;
+}
+.founder-thread-inner > h3 {
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+.founder-thread-inner > p {
+  margin: 0 0 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.founder-thread-inner > p:last-child {
+  margin-bottom: 0;
+}
+.founder-thread-inner > .founder-statement {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 650;
+  line-height: 1.38;
+}
+
+/* Why real estate: the four jobs in a two-by-two with a rule above each. */
+.founder-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 6vw, 5rem);
+  margin-top: 1rem;
+}
+.founder-services p {
+  max-width: none;
+  margin: 0;
+  padding: 1.3rem 0 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+.founder-services strong {
+  color: var(--brand-ink);
+  font-family: var(--font-display);
+  font-weight: 750;
+}
+
+/* Shaped him: two columns of text. */
+.founder-columns {
+  columns: 2 22rem;
+  column-gap: clamp(2rem, 6vw, 5rem);
+}
+.founder-columns p {
+  break-inside: avoid;
+}
+
+/* Dark sections: the leadership grid and the close. */
+.founder-dark {
+  background: var(--surface-deep);
+  color: var(--surface-deep-foreground);
+}
+.founder-dark h2 {
+  color: var(--surface-deep-foreground);
+}
+.founder-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1rem;
+}
+.founder-principles p {
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid color-mix(in oklab, var(--surface-deep-foreground) 24%, transparent);
+  color: color-mix(in oklab, var(--surface-deep-foreground) 80%, transparent);
+}
+.founder-principles strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--primary);
+}
+
+/* The letter. */
+.founder-letter {
+  max-width: 42rem;
+}
+.founder-letter .founder-prose p {
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+.founder-letter .founder-prose .founder-lead {
+  font-size: 1.15rem;
+}
+.founder-signature {
+  display: grid;
+  gap: 0.15rem;
+  margin: 2.2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--color-border);
+}
+.founder-signature strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+.founder-signature em {
+  font-style: normal;
+  color: var(--color-muted-foreground);
+}
+
+/* What working with Omnikom means: three columns of words, then the aim set large. */
+.founder-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+}
+.founder-steps p {
+  max-width: none;
+  margin: 0;
+  padding: 1.4rem 0 0.6rem;
+  border-top: 1px solid var(--color-border);
+}
+.founder-aim {
+  max-width: 40rem;
+  margin: 2.6rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 620;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.founder-section .founder-aim {
+  color: var(--color-foreground);
+  max-width: 40rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.35;
+}
+
+/* Close. */
+.founder-final-inner {
+  display: grid;
+  justify-items: center;
+  max-width: 46rem;
+  text-align: center;
+}
+.founder-final h2 {
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.9rem);
+}
+.founder-final-inner > p {
+  margin: 1.2rem 0 0;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--surface-deep-foreground) 82%, transparent);
+  text-align: left;
+}
+.founder-final .founder-actions {
+  justify-content: center;
+  margin: 1.8rem 0 1.6rem;
+}
+.founder-final .founder-actions > a:first-child {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.founder-final .founder-actions > a:last-child {
+  border-color: color-mix(in oklab, var(--surface-deep-foreground) 40%, transparent);
+  background: transparent;
+  color: var(--surface-deep-foreground);
+}
+.founder-final .founder-actions > a:last-child:hover {
+  background: color-mix(in oklab, var(--surface-deep-foreground) 12%, transparent);
+  color: var(--surface-deep-foreground);
+}
+.founder-final .founder-final-line {
+  margin: 0;
+  font-style: italic;
+  text-align: center;
+  color: color-mix(in oklab, var(--surface-deep-foreground) 70%, transparent);
+}
+
+@media (max-width: 900px) {
+  .founder-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "figure"
+      "body";
+    row-gap: 1.6rem;
+  }
+  .founder-hero-head,
+  .founder-hero-body {
+    align-self: auto;
+  }
+  .founder-hero-head {
+    padding-bottom: 0;
+  }
+  .founder-portrait {
+    justify-self: center;
+    max-width: 20rem;
+  }
+  .founder-split,
+  .founder-after,
+  .founder-venture,
+  .founder-role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .founder-split > h2 {
+    max-width: none;
+  }
+  .founder-services,
+  .founder-principles,
+  .founder-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .founder-columns {
+    columns: 1;
+  }
+}
+@media (max-width: 640px) {
+  .founder-hero-head,
+  .founder-section > .site-container > .founder-head > h2,
+  .founder-split > h2,
+  .founder-venture > h3,
+  .founder-narrow > h2,
+  .founder-letter > h2,
+  .founder-final-inner,
+  .founder-thread-inner > h3 {
+    text-align: center;
+  }
+  .founder-section h2,
+  .founder-hero h1 {
+    margin-inline: auto;
+  }
+  .founder-venture > h3::before {
+    margin-inline: auto;
+  }
+  .founder-actions {
+    flex-direction: column;
+  }
+  .founder-actions > a {
+    width: 100%;
+  }
+  .founder-hero .founder-hero-tags {
+    text-align: left;
+  }
+  .founder-quote {
+    text-align: center;
+  }
+  .founder-quote blockquote p {
+    margin-inline: auto;
+  }
+  .founder-aim {
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .founder-hero-head > *,
+  .founder-hero-body > * {
+    animation: none;
+  }
+}

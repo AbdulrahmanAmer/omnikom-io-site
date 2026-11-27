@@ -113,11 +113,6 @@ describe("the rest of the inner pages (head 17:12)", () => {
       "Tell Us What Your Team Needs.",
       "Whether you want one dedicated caller or a coordinated production operation, we'll help you map out the right starting point.",
     ],
-    "routes/founder.tsx": [
-      "Meet our founder",
-      "Our founder's story is coming soon",
-      "This page is being built. Check back soon.",
-    ],
   };
   for (const [file, words] of Object.entries(kept))
     it(`${file} uses the shared hero as its only h1 and keeps its words`, () => {
