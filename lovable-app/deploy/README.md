@@ -4,6 +4,13 @@ The app is the CEO's Lovable codebase. Its Cloudflare Worker build is over the 3
 links serve the app's own server-rendered HTML as static pages on Cloudflare Pages (project `omnikom-relaunch`, branches
 `lovable` / `lovable-review` only), with small Pages Functions for the parts that need a server.
 
+## Deploying: one script, nothing else
+`node deploy/deploy.mjs <out>/public --branch <name>` (production: `--branch main --production`, only on the head's go) runs wrangler from
+`lovable-app/deploy` without `CLOUDFLARE_API_TOKEN`, refuses a deploy that would carry no Pages Functions
+(`functions/api/lead.js` missing: the 405 fault of deploy afdbd964), and after every deploy POSTs an empty JSON body to
+`<deployment url>/api/lead`, failing unless the answer is HTTP 400. `node deploy/deploy.mjs --probe <url>` runs the probe alone.
+Tests: `src/test/deploy-guard.test.ts`.
+
 ## Build and check (all of it before any deploy)
 1. `bun install --ignore-scripts` (bunfig.toml: no package younger than 7 days), then `bun run build`.
 2. `node deploy/assemble.mjs <out>`: runs the built worker on port 8850, saves every page with `deploy/prerender.mjs`
