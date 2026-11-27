@@ -4,9 +4,9 @@ import { ArrowRight, Check, ClipboardList, Headset, Megaphone, PhoneCall } from 
 import { Button } from "@/components/ui/button";
 import { LazyAssistantCard, earlyInputScript } from "@/components/assistant-card-lazy";
 import { BookButton } from "@/components/book-button";
+import { HeroPhoto } from "@/components/hero-photo";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
-import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
 import ckLogo from "@/assets/logo-ck-capital.png.asset.json";
 import compassLogo from "@/assets/logo-compass.png.asset.json";
 import elev8Logo from "@/assets/logo-elev8.png.asset.json";
@@ -75,11 +75,10 @@ function HomePage() {
   return (
     <SiteShell>
       <section className="home-hero home-hero-centered">
-        <img
+        <HeroPhoto
           className="home-hero-photo"
-          src={neighborhood.url}
           alt="Modern homes and green landscaping in a residential neighborhood"
-          fetchPriority="high"
+          sizes="(max-width: 640px) 1340px, 100vw"
         />
         <div className="site-container centered-hero-content">
           <p className="eyebrow">Built for producing real estate teams</p>
