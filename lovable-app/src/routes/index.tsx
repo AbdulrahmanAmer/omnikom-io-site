@@ -7,24 +7,18 @@ import { BookButton } from "@/components/book-button";
 import { HeroPhoto } from "@/components/hero-photo";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
-import ckLogo from "@/assets/logo-ck-capital.png.asset.json";
-import compassLogo from "@/assets/logo-compass.png.asset.json";
-import elev8Logo from "@/assets/logo-elev8.png.asset.json";
-import expLogo from "@/assets/logo-exp-realty.png.asset.json";
-import interoLogo from "@/assets/logo-intero.png.asset.json";
-import sacLogo from "@/assets/logo-sac-platinum.png.asset.json";
-import valleyLogo from "@/assets/logo-valley-to-valley.png.asset.json";
 import { CLAIMS } from "@/lib/claims";
 
-// White silhouettes on transparent, sized so each mark carries similar visual weight.
+// White silhouettes on transparent, sized so each mark carries similar visual weight. The files are lossless WebP at 3x
+// the shown height, made from the original PNGs by deploy/make-images.py (head F10).
 const trustedLogos = [
-  { name: "Compass", url: compassLogo.url, height: 22 },
-  { name: "eXp Realty", url: expLogo.url, height: 34 },
-  { name: "CK Capital", url: ckLogo.url, height: 26 },
-  { name: "Valley to Valley Realty", url: valleyLogo.url, height: 34 },
-  { name: "Intero Real Estate Services", url: interoLogo.url, height: 26 },
-  { name: "Sac Platinum Realty", url: sacLogo.url, height: 26 },
-  { name: "Elev8 Real Estate", url: elev8Logo.url, height: 30 },
+  { name: "Compass", url: "/img/partner-compass.webp", height: 22 },
+  { name: "eXp Realty", url: "/img/partner-exp-realty.webp", height: 34 },
+  { name: "CK Capital", url: "/img/partner-ck-capital.webp", height: 26 },
+  { name: "Valley to Valley Realty", url: "/img/partner-valley-to-valley.webp", height: 34 },
+  { name: "Intero Real Estate Services", url: "/img/partner-intero.webp", height: 26 },
+  { name: "Sac Platinum Realty", url: "/img/partner-sac-platinum.webp", height: 26 },
+  { name: "Elev8 Real Estate", url: "/img/partner-elev8.webp", height: 30 },
 ];
 
 const services = [
