@@ -1296,7 +1296,17 @@ try {
       });
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    // Sample only after the load event has finished (sampling before it read loadEnd 0 and decided nothing): go to
+    // "load", give the idle-started chunk up to 10 s to arrive (a timeout is not an error here), settle, then read.
+    const cardArrived = page
+      .waitForResponse((r) => /\/assistant-card-[^/]*\.js$/.test(r.url()), { timeout: 10000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await cardArrived;
+    await page.waitForLoadState("networkidle");
     const m = await timing(page);
     const html = await (await page.request.get(BASE + "/")).text();
     // The page's own HTML is what the browser preloads from; a link Vite adds when the late import runs is the load itself.
@@ -1304,6 +1314,7 @@ try {
     check(
       "A16 home: the Advisor chunk is not preloaded and starts only after the load event; the card is in the HTML",
       m.preload === 0 &&
+        m.loadEnd > 0 &&
         m.cardStart !== null &&
         m.cardStart >= m.loadEnd &&
         html.includes('aria-label="Message Omnikom'),
