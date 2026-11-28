@@ -14,7 +14,7 @@ const spy = vi.hoisted(() => ({
   observe: vi.fn(),
   mark: vi.fn(),
 }));
-vi.mock("@/lib/advisor-report/report", () => ({
+vi.mock("@/lib/advisor/report", () => ({
   advisorReport: () => ({ session: "t", observe: spy.observe, mark: spy.mark }),
 }));
 

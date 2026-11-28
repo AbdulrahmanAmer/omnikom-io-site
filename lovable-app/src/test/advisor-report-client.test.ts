@@ -20,28 +20,31 @@ beforeEach(() => {
 });
 afterEach(() => setGpc(false));
 
-describe("advisorReport", () => {
+import { REPORT_ON } from "@/lib/advisor/report";
+
+// These run only while the report switch (REPORT_ON in report.ts) is true; advisor-report-off.test.ts holds the off state.
+describe.skipIf(!REPORT_ON)("advisorReport", () => {
   it("gives one collector per tab", async () => {
-    const { advisorReport } = await import("@/lib/advisor-report/report");
+    const { advisorReport } = await import("@/lib/advisor/report");
     expect(advisorReport()).toBe(advisorReport());
   });
 
   it("sends one beacon to /api/advisor-report when the tab is hidden", async () => {
     setGpc(false);
-    const { advisorReport } = await import("@/lib/advisor-report/report");
+    const { advisorReport } = await import("@/lib/advisor/report");
     advisorReport().observe({ band: "answer", intents: ["price.basic"] }, "How much does it cost?");
     hide();
     expect(beacon).toHaveBeenCalledTimes(1);
     expect(beacon.mock.calls[0]?.[0]).toBe("/api/advisor-report");
     const body = JSON.parse(String(beacon.mock.calls[0]?.[1]));
     expect(body.pack).toBe("omnikom-io");
-    expect(body.packVersion).toMatch(/^site-[0-9a-f]{7}$/);
+    expect(body.packVersion).toMatch(/^c3-[0-9a-f]{8}$/);
     expect(body.packVersion.length).toBeLessThanOrEqual(32);
   });
 
   it("sends nothing when Global Privacy Control is on", async () => {
     setGpc(true);
-    const { advisorReport } = await import("@/lib/advisor-report/report");
+    const { advisorReport } = await import("@/lib/advisor/report");
     advisorReport().observe({ band: "fallback" }, "my number is 555 010 0142");
     advisorReport().mark("planShown");
     hide();
@@ -50,7 +53,7 @@ describe("advisorReport", () => {
   });
 
   it("keeps the session id in sessionStorage", async () => {
-    const { advisorReport } = await import("@/lib/advisor-report/report");
+    const { advisorReport } = await import("@/lib/advisor/report");
     const id = advisorReport().session;
     expect(JSON.parse(sessionStorage.getItem("omnikom-advisor-session") ?? "{}").id).toBe(id);
   });

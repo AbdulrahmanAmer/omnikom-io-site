@@ -23,17 +23,9 @@ import {
   PromptInputSubmit,
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
-import {
-  faqChoices,
-  getScriptedReply,
-  interestOf,
-  saveHandoff,
-  type AdvisorHandoff,
-  type AssistantProgress,
-} from "@/lib/advisor-script";
-import { enquiryChoices, routeToScript } from "@/lib/helper-routing";
-import type { AdvisorState, Engine } from "@/lib/advisor-engine";
-import { advisorReport } from "@/lib/advisor-report/report";
+import { interestOf, saveHandoff, type AdvisorHandoff } from "@/lib/advisor-script";
+import type { AdvisorEntry, AdvisorState, FlowProgress } from "@/lib/advisor/entry";
+import { advisorReport } from "@/lib/advisor/report";
 import logo from "@/assets/omnikom-logo-light.png.asset.json";
 
 const opening: UIMessage = {
@@ -53,13 +45,17 @@ let qualifiedMarked = false;
 /** A short, length-based pause so the reply reads like someone typing it. */
 const typingDelay = (text: string) => Math.min(900, 350 + text.length * 4);
 
-let enginePromise: Promise<{ engine: Engine; initialState: () => AdvisorState }> | undefined;
-/** The engine is its own chunk: it loads on the first Advisor open or question, not with the page. */
+/** The three first buttons, shown before the engine has loaded; advisor-card-engine.test.ts holds them equal to the pack's faqChoices. */
+const faqChoices = [
+  "What does cold calling cost?",
+  "What is included?",
+  "What services do you offer?",
+];
+
+let enginePromise: Promise<AdvisorEntry> | undefined;
+/** The engine and the pack are their own chunk (the pinned copies of code/main): they load on the first Advisor open or question. */
 function loadEngine() {
-  enginePromise ??= import("@/lib/advisor-engine").then((mod) => ({
-    engine: mod.getEngine(),
-    initialState: mod.initialState,
-  }));
+  enginePromise ??= import("@/lib/advisor/entry").then((mod) => mod.advisor);
   return enginePromise;
 }
 
@@ -80,7 +76,7 @@ export function AssistantCard({
   const [failed, setFailed] = useState(false);
   const [messages, setMessages] = useState<UIMessage[]>([opening]);
   const [quickReplies, setQuickReplies] = useState(faqChoices);
-  const [progress, setProgress] = useState<AssistantProgress>({ flow: "idle", step: 0 });
+  const [progress, setProgress] = useState<FlowProgress>({ flow: "idle", step: 0 });
   const [enquiryMode, setEnquiryMode] = useState(false);
   const [handoff, setHandoff] = useState<AdvisorHandoff | undefined>();
   /** The service the visitor named so far; every Get Started link follows it, production-team only when none is known (head CP4). */
@@ -139,8 +135,9 @@ export function AssistantCard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function appendScript(text: string) {
-    const reply = getScriptedReply(text, { ...progress, knownInterest });
+  function appendScript(advisor: AdvisorEntry, text: string) {
+    const { engine, initialState } = advisor;
+    const reply = advisor.flow.scripted(text, { ...progress, knownInterest });
     const flow = reply.progress.flow;
     const flowInterest =
       flow === "cold-calling" || flow === "production-team" ? interestOf(flow) : undefined;
@@ -151,10 +148,8 @@ export function AssistantCard({
       { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: reply.text }] },
     ]);
     setEnquiryMode(true);
-    void loadEngine().then(({ engine, initialState }) => {
-      const seen = engine.observe(engineState.current ?? initialState(), text);
-      engineState.current = flowInterest ? { ...seen, interest: flowInterest } : seen;
-    });
+    const seen = engine.observe(engineState.current ?? initialState(), text);
+    engineState.current = flowInterest ? { ...seen, interest: flowInterest } : seen;
     setProgress(reply.progress);
     setQuickReplies(reply.quickReplies);
     setChipsFromScript(true);
@@ -166,14 +161,14 @@ export function AssistantCard({
     );
   }
 
-  async function answerWithEngine(text: string) {
+  async function answerWithEngine(advisor: AdvisorEntry, text: string) {
     const turn = ++turnRef.current;
     chipsBeforeRef.current = quickReplies;
     setTyping(true);
     setQuickReplies([]);
     setHandoff(undefined);
     try {
-      const { engine, initialState } = await loadEngine();
+      const { engine, initialState } = advisor;
       const { state, reply } = engine.respond(engineState.current ?? initialState(), text);
       if (turn !== turnRef.current) return;
       setMessages((current) => [
@@ -220,10 +215,11 @@ export function AssistantCard({
     if (!text || busy) return;
     setFailed(false);
     setDraft("");
-    if (routeToScript(text, progress, quickReplies, chipsFromScript)) {
-      appendScript(text);
+    const advisor = await loadEngine();
+    if (advisor.flow.route(text, progress, quickReplies, chipsFromScript)) {
+      appendScript(advisor, text);
     } else {
-      await answerWithEngine(text);
+      await answerWithEngine(advisor, text);
     }
     inputRef.current?.focus({ preventScroll: true });
   }
@@ -233,7 +229,6 @@ export function AssistantCard({
     setEnquiryMode(true);
     setProgress({ flow: "idle", step: 0 });
     setHandoff(undefined);
-    setQuickReplies(enquiryChoices);
     setChipsFromScript(true);
     setMessages((current) => [
       ...current,
@@ -243,6 +238,7 @@ export function AssistantCard({
         parts: [{ type: "text", text: "Let's plan your team. What would you like help with?" }],
       },
     ]);
+    void loadEngine().then((advisor) => setQuickReplies([...advisor.flow.enquiry]));
     inputRef.current?.focus({ preventScroll: true });
   }
 

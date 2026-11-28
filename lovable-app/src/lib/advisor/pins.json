@@ -1,0 +1,23 @@
+{
+  "source": "code/main 106a9cae:factory/advisor/",
+  "note": "A pin swap = run copy-pins.mjs <commit> (head-of-operations/drafts/hive/WEBSITES/jobs/C3-SWAP/logs/), which copies the files byte for byte and rewrites source and sha256 here. Nothing else. Never edit a copy.",
+  "files": {
+    "engine/engine.mjs": "a233368cb78f831880d6d3358c3ea4511939c5509b1bea8c620864be406c8cd7",
+    "engine/flows.mjs": "a2210b96dafb89a483db438201554d140ee1d8a4c3ec410a4bea2420e5ffa0e6",
+    "engine/index.mjs": "a8af6b5185f78771eb25d984d488bc7224f54e6617293eabc1e5ef79fdad5e31",
+    "engine/matcher.mjs": "e15e3f4744ac7ec9faf8c8f47f1487394bc6851062a1cff9f15f791e9c13c442",
+    "engine/routing.mjs": "675ddaa45af798f514ab0c31f5a7e9f6f0943a7a0f536633c59dd786398dff04",
+    "engine/script.mjs": "d5597c29c3b01d755d7856618dd1109750a934cd0ee79dd5664c6c37c31fb396",
+    "engine/slots.mjs": "28a789f3e424ad37b8a71d01643f0160f38167da87cf85d8df20f3c951deca2c",
+    "engine/split.mjs": "7b86a6d511fdb9e823554c816a14323d0d70dd5f3c6c5ea56797e32816d5138b",
+    "engine/text.mjs": "25014c7020ca896313a6a97cd70b28ba36dac969ee2d6962f566095ba09514d0",
+    "engine/typed-slots.mjs": "3cf5276a8b1c5ecdf9c3952791ba7d4caef0195df588aad27a735e42c22c4651",
+    "packs/base-en/base.json": "2cc65ede4ebf846307dfe1c7715069df0fd8934fbb285244ebecaaa6128dbb46",
+    "packs/omnikom-io/additions.mjs": "3272e8dea87484000db2ca48e079654afa110954b69cb6d37f80fbe0f5f07d0f",
+    "packs/omnikom-io/pack.json": "605aadd12865f541b595b6c15651797a931f216009d5b33b26c819ecee4c0ada",
+    "report/collect.mjs": "0881477d375c2e758adeb4df144c478f3d007a06f2cc9d2bc0c3b658b45e44e6",
+    "report/endpoint.mjs": "b86d8b29289313251ce3ab4dda2d71821da47c5b819c44b94979404b9a257d54",
+    "report/policy.mjs": "8fc38e58b76be023717c1a38ff53deea0989427730b7e21ff202c5ce4faf5f71",
+    "report/redact.mjs": "6bf41bc0dc5e1fe7e2e90b5cd044ed3b77c3fd0df2a67b891dac5ad905666031"
+  }
+}

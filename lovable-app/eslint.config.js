@@ -13,10 +13,9 @@ export default tseslint.config(
       "dist",
       ".output",
       ".vinxi",
-      "src/lib/advisor-report/policy.mjs",
-      "src/lib/advisor-report/redact.mjs",
-      "src/lib/advisor-report/collect.mjs",
-      "src/lib/advisor-report/endpoint.mjs",
+      "src/lib/advisor/engine/*.mjs",
+      "src/lib/advisor/report/*.mjs",
+      "src/lib/advisor/packs/**",
     ],
   },
   {

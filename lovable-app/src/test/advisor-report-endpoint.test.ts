@@ -1,5 +1,6 @@
 // @vitest-environment node
-// /api/advisor-report through the deployed Pages Function file, with a fake KV (HANDOVER-omnikom-io-report.md section 7).
+// /api/advisor-report through the deployed Pages Function file, with a fake KV, with the report switched on in the environment
+// (ADVISOR_REPORT_ON=1). The report is off without it: advisor-report-off.test.ts.
 import { describe, expect, it } from "vitest";
 
 // @ts-expect-error TS7016: the Pages Function is plain JS without a declaration file (wrangler would route a .d.ts in functions/)
@@ -47,7 +48,7 @@ describe("/api/advisor-report", () => {
     const kv = fakeKv();
     const res = await onRequest({
       request: post(),
-      env: { ADVISOR_REPORTS: kv, REPORT_SALT: "test-salt" },
+      env: { ADVISOR_REPORTS: kv, REPORT_SALT: "test-salt", ADVISOR_REPORT_ON: "1" },
     });
     expect(res.status).toBe(204);
     const key = "r:" + new Date().toISOString().slice(0, 10) + ":" + SESSION;
@@ -57,7 +58,7 @@ describe("/api/advisor-report", () => {
     const kv = fakeKv();
     const res = await onRequest({
       request: post({ "sec-gpc": "1" }),
-      env: { ADVISOR_REPORTS: kv, REPORT_SALT: "test-salt" },
+      env: { ADVISOR_REPORTS: kv, REPORT_SALT: "test-salt", ADVISOR_REPORT_ON: "1" },
     });
     expect(res.status).toBe(204);
     expect(kv.store.size).toBe(0);
@@ -65,12 +66,12 @@ describe("/api/advisor-report", () => {
   it("GET: 405", async () => {
     const res = await onRequest({
       request: new Request("http://127.0.0.1/api/advisor-report"),
-      env: { ADVISOR_REPORTS: fakeKv(), REPORT_SALT: "test-salt" },
+      env: { ADVISOR_REPORTS: fakeKv(), REPORT_SALT: "test-salt", ADVISOR_REPORT_ON: "1" },
     });
     expect(res.status).toBe(405);
   });
   it("without the binding: 503", async () => {
-    const res = await onRequest({ request: post(), env: {} });
+    const res = await onRequest({ request: post(), env: { ADVISOR_REPORT_ON: "1" } });
     expect(res.status).toBe(503);
   });
 });
