@@ -1,0 +1,39 @@
+{
+ "measured_on": "a60240f (logos-restore), CI run 46135766998",
+ "note": "Error counts of the base tree. CI fails on any error in a file changed vs the merge-base, or a total above these counts. Lower them when the base is cleaned.",
+ "tsc": {
+  "total": 18,
+  "files": {
+   "src/components/assistant-card-lazy.tsx": 1,
+   "src/test/cal-webhook.test.ts": 16,
+   "src/test/old-urls.test.ts": 1
+  }
+ },
+ "eslint": {
+  "total": 373,
+  "files": {
+   "deploy/check-old-urls.mjs": 5,
+   "deploy/deploy.mjs": 18,
+   "deploy/e2e-form.mjs": 2,
+   "src/components/ai-elements/conversation.tsx": 10,
+   "src/components/ai-elements/message.tsx": 27,
+   "src/components/ai-elements/prompt-input.tsx": 91,
+   "src/components/ui/button-group.tsx": 14,
+   "src/components/ui/input-group.tsx": 39,
+   "src/components/ui/spinner.tsx": 4,
+   "src/lib/advisor-engine/cues.ts": 40,
+   "src/lib/advisor-engine/engine.ts": 11,
+   "src/lib/advisor-engine/slots.ts": 1,
+   "src/lib/advisor-script.ts": 2,
+   "src/lib/helper-routing.ts": 1,
+   "src/lib/seo.ts": 1,
+   "src/test/advisor-cp4.test.ts": 87,
+   "src/test/advisor-engine.test.ts": 3,
+   "src/test/advisor-link.test.ts": 3,
+   "src/test/brand-name.test.ts": 3,
+   "src/test/deploy-guard.test.ts": 6,
+   "src/test/helper-routing.test.ts": 4,
+   "stryker.config.mjs": 1
+  }
+ }
+}

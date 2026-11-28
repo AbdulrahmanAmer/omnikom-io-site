@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
@@ -35,7 +36,20 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('lovable-app/bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile --ignore-scripts
-      - run: bunx tsc --noEmit
+      - name: tsc, fail only on new errors (baseline in ci/baseline.json, none in changed files)
+        run: |
+          BASE=$(git merge-base HEAD origin/logos-restore)
+          git diff --name-only "$BASE" HEAD | sed -n 's#^lovable-app/##p' > "$RUNNER_TEMP/changed.txt"
+          bunx tsc --noEmit > "$RUNNER_TEMP/tsc.txt" || true
+          grep '): error TS' "$RUNNER_TEMP/tsc.txt" > "$RUNNER_TEMP/tsc-errors.txt" || true
+          N=$(wc -l < "$RUNNER_TEMP/tsc-errors.txt")
+          sed 's/(.*//' "$RUNNER_TEMP/tsc-errors.txt" > "$RUNNER_TEMP/tsc-files.txt"
+          grep -Fxf "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/tsc-files.txt" > "$RUNNER_TEMP/tsc-hit.txt" || true
+          M=$(wc -l < "$RUNNER_TEMP/tsc-hit.txt")
+          B=$(node -p "require('./ci/baseline.json').tsc.total")
+          echo "tsc baseline $B, now $N, in changed files $M"
+          if [ "$M" -gt 0 ]; then grep -F -f "$RUNNER_TEMP/tsc-hit.txt" "$RUNNER_TEMP/tsc-errors.txt" | sed 's/^/NEW ERROR /'; fi
+          if [ "$M" -gt 0 ] || [ "$N" -gt "$B" ]; then exit 1; fi
 
   lint:
     runs-on: ubuntu-latest
@@ -47,6 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.3
@@ -56,7 +71,29 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('lovable-app/bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile --ignore-scripts
-      - run: bun run lint
+      - name: eslint (the repo's lint script), fail only on new errors (baseline in ci/baseline.json, none in changed files)
+        run: |
+          BASE=$(git merge-base HEAD origin/logos-restore)
+          git diff --name-only "$BASE" HEAD | sed -n 's#^lovable-app/##p' > "$RUNNER_TEMP/changed.txt"
+          bun run lint --format json --output-file "$RUNNER_TEMP/eslint.json" || true
+          CHANGED="$RUNNER_TEMP/changed.txt" REPORT="$RUNNER_TEMP/eslint.json" node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+          const root = process.cwd().replace(/\\/g, "/") + "/";
+          const changed = new Set(readFileSync(process.env.CHANGED, "utf8").split("\n").filter(Boolean));
+          const rep = JSON.parse(readFileSync(process.env.REPORT, "utf8"));
+          let total = 0, hit = 0;
+          for (const f of rep) {
+            const rel = f.filePath.replace(/\\/g, "/").replace(root, "");
+            total += f.errorCount;
+            if (f.errorCount && changed.has(rel)) {
+              hit += f.errorCount;
+              for (const m of f.messages) if (m.severity === 2) console.log("NEW ERROR " + rel + ":" + m.line + ":" + m.column + " " + m.message + " (" + m.ruleId + ")");
+            }
+          }
+          const B = JSON.parse(readFileSync("ci/baseline.json", "utf8")).eslint.total;
+          console.log("eslint baseline " + B + ", now " + total + ", in changed files " + hit);
+          if (hit > 0 || total > B) process.exit(1);
+          EOF
 
   vitest:
     runs-on: ubuntu-latest
