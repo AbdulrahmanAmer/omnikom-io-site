@@ -3371,6 +3371,10 @@ body {
   .founder-actions > a {
     width: 100%;
   }
+  .founder-final .founder-actions {
+    justify-self: stretch;
+    width: 100%;
+  }
   .founder-hero .founder-hero-tags {
     text-align: left;
   }

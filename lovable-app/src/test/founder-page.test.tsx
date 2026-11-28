@@ -165,4 +165,15 @@ describe("founder page metadata and styles", () => {
     const founderCss = css.slice(css.indexOf("/* Founder page"));
     expect(founderCss).not.toMatch(/gradient|box-shadow|filter: blur/);
   });
+
+  it("on a phone the closing buttons take the full width of the text column (look r2, defect 1)", () => {
+    const css = src("styles.css");
+    const phone = css.slice(
+      css.indexOf("@media (max-width: 640px) {", css.indexOf("/* Close. */")),
+    );
+    const block = phone.match(/\.founder-final \.founder-actions \{([^}]*)\}/)?.[1] ?? "";
+    expect(block).toMatch(/justify-self:\s*stretch/);
+    expect(block).toMatch(/width:\s*100%/);
+    expect(phone).toMatch(/\.founder-actions > a \{\s*width: 100%;/);
+  });
 });
