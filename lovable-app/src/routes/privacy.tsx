@@ -25,6 +25,12 @@ const sections: LegalSection[] = [
     ],
   },
   {
+    heading: "Our chat assistant",
+    body: [
+      "The chat assistant on this site is automated and runs in your browser. It does not ask for your email or phone number; please do not type personal details into it. When a chat ends, your browser sends us a short report: counts of how the chat went and the questions it could not answer. Email addresses, phone numbers, long runs of digits and the name you gave are removed in your browser before the report is sent. We keep these reports for 30 days and use them only to improve the assistant's answers. If your browser sends a Global Privacy Control signal, no report is sent.",
+    ],
+  },
+  {
     heading: "How We Use Information",
     body: [
       "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. Advisor questions stay in your browser and are used only to answer you.",
