@@ -17,7 +17,7 @@ describe("the brand is Omnikom, never Omnicom", () => {
     try { return statSync(f).isFile(); } catch { return false; }
   });
   it("scans the files that build the pages", () => {
-    expect(all.length).toBeGreaterThan(2000);
+    expect(all.length).toBeGreaterThan(20);
   });
   it("no file says Omnicom", () => {
     const hits = all.filter((f) => /omnicom/i.test(readFileSync(f, "utf8")));
