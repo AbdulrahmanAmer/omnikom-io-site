@@ -36,7 +36,7 @@ const sections: LegalSection[] = [
       "Cloudflare. Cloudflare hosts the website and runs the spam check on the Get Started form, which loads once you start filling in the form. To tell people from automated traffic, Cloudflare may set strictly necessary cookies, as described in its Cookie Policy and its Turnstile Privacy Addendum.",
       "Cloudflare Web Analytics. To count page views and visitors, the site loads a script from Cloudflare, which says Web Analytics uses no cookies or local storage to collect these counts and does not collect or use visitors' personal data.",
       'Cal.com. The booking calendar behind the "Book a 15-min call" and "Pick a time now" buttons comes from Cal.com, and nothing from Cal.com loads until you click one. Once the calendar opens, Cal.com receives your network address, your browser\'s standard details and what you enter, and Cloudflare, which protects Cal.com, may set a strictly necessary cookie named __cf_bm on cal.com to tell people from automated traffic. Cloudflare\'s Cookie Policy says it expires after 30 minutes.',
-      "Omnikom Advisor. The Advisor answers inside your browser. It loads nothing from outside services, and what you type is not sent anywhere.",
+      'Omnikom Advisor. The Advisor answers inside your browser and loads nothing from outside services. What you type is not saved in full; when a chat ends, your browser sends us only the short report described under "Our chat assistant" in our Privacy Policy, and none if your browser sends a Global Privacy Control signal.',
     ],
   },
   {
