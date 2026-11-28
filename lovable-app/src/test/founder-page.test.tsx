@@ -40,6 +40,7 @@ describe("founder page copy (sections 1-11 as written)", () => {
     const result = checkCopy(copy, htmlText(container.innerHTML));
     expect(result.units).toBeGreaterThan(100);
     expect(result.missing).toEqual([]);
+    expect(htmlText(container.innerHTML)).not.toMatch(/founder page should/i);
     expect(result.forbidden).toEqual({
       "DO NOT PUBLISH": 0,
       "Research / verification": 0,
@@ -67,6 +68,8 @@ describe("founder page copy (sections 1-11 as written)", () => {
   it("the copy fixture is the publishable part only", () => {
     expect(copy).not.toContain("DO NOT PUBLISH");
     expect(copy).not.toContain("Research / verification");
+    // a developer instruction about "the founder page" is not reader text (look round 1)
+    expect(copy).not.toMatch(/the founder page should/i);
     expect(copy.startsWith("## 1. HERO")).toBe(true);
     expect(copyUnits(copy)[0]).toBe("MEET THE FOUNDER");
   });

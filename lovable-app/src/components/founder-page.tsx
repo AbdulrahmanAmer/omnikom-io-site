@@ -417,8 +417,8 @@ export function FounderPage() {
                 </p>
                 <p>
                   These are technology directions and operating capabilities at different stages of
-                  development; the founder page should not imply that every platform is a separately
-                  launched product or included in every Omnikom engagement.
+                  development; not every platform is a separately launched product or included in
+                  every Omnikom engagement.
                 </p>
               </div>
             </article>
