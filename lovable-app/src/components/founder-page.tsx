@@ -415,11 +415,6 @@ export function FounderPage() {
                   produces results. It is to make trained people more effective, reduce repetitive
                   work, and help information move reliably between the parts of a business.
                 </p>
-                <p>
-                  These are technology directions and operating capabilities at different stages of
-                  development; not every platform is a separately launched product or included in
-                  every Omnikom engagement.
-                </p>
               </div>
             </article>
           </div>

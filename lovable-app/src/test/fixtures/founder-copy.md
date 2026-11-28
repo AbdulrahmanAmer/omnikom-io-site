@@ -136,8 +136,6 @@ Within the Omnikom ecosystem, this includes:
 
 The philosophy is not to replace the customer's CRM or pretend that software alone produces results. It is to make trained people more effective, reduce repetitive work, and help information move reliably between the parts of a business.
 
-These are technology directions and operating capabilities at different stages of development; not every platform is a separately launched product or included in every Omnikom engagement.
-
 ### The Thread That Connects Them.
 
 Data helps businesses understand who they can reach. Outreach creates conversations. Marketing brings context and visibility. AI can improve coordination. Hospitality turns careful planning into memorable experiences.
