@@ -6,7 +6,19 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/.wrangler/**", "dist", ".output", ".vinxi"] },
+  // pinned copies of code/main factory/advisor/report, checked by sha256 in pins.json
+  {
+    ignores: [
+      "**/.wrangler/**",
+      "dist",
+      ".output",
+      ".vinxi",
+      "src/lib/advisor-report/policy.mjs",
+      "src/lib/advisor-report/redact.mjs",
+      "src/lib/advisor-report/collect.mjs",
+      "src/lib/advisor-report/endpoint.mjs",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

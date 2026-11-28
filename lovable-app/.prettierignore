@@ -6,3 +6,8 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+# pinned copies of code/main factory/advisor/report, checked by sha256 in pins.json
+src/lib/advisor-report/policy.mjs
+src/lib/advisor-report/redact.mjs
+src/lib/advisor-report/collect.mjs
+src/lib/advisor-report/endpoint.mjs
