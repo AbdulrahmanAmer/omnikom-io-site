@@ -3429,4 +3429,9 @@ body {
     display: flex;
     justify-content: center;
   }
+
+  /* the get-started form sits on a bordered card: its header stays left */
+  main .get-started-form-panel :is(.eyebrow, h2) {
+    text-align: start;
+  }
 }

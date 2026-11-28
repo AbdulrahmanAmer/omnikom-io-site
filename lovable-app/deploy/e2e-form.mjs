@@ -1339,6 +1339,8 @@ try {
           // list item, step or legal clause; a plain row or aside on the page background is a section (J4 look round 1)
           const box = h.closest("article, aside");
           if (!vis(h) || !outside(h)) continue;
+          // the get-started form card is a bordered surface: its header stays left (checked below as cardHeads)
+          if (h.closest(".get-started-form-panel")) continue;
           if (
             box &&
             (filled(cs(box)) ||
@@ -1403,6 +1405,19 @@ try {
                 : (align === "center" || align === "-webkit-center") && centredBox,
           });
         }
+        // headers on a bordered card surface stay left (owner: "cards ... stay left"): the get-started form card
+        const cardHeads = [];
+        for (const el of document.querySelectorAll(
+          "main .get-started-form-panel :is(.eyebrow, h1, h2, h3)",
+        )) {
+          if (!vis(el)) continue;
+          const align = cs(el).textAlign;
+          cardHeads.push({
+            text: txt(el),
+            align,
+            ok: align === "start" || align === "left",
+          });
+        }
         const ctas = [];
         for (const el of document.querySelectorAll("main a, main button")) {
           if (!vis(el) || !outside(el)) continue;
@@ -1421,7 +1436,7 @@ try {
             ok: !!col && Math.abs(x0 - col.x0) <= 2 && Math.abs(x1 - col.x1) <= 2,
           });
         }
-        return { heads, ctas };
+        return { heads, ctas, cardHeads };
       });
       const badH = m.heads.filter((x) => !x.ok);
       const badC = m.ctas.filter((x) => !x.ok);
@@ -1432,6 +1447,14 @@ try {
         m.heads.length > 0 && badH.length === 0,
         JSON.stringify(badH.length ? badH : { headers: m.heads.length }),
       );
+      if (route === "/get-started") {
+        const badK = m.cardHeads.filter((x) => !x.ok);
+        check(
+          "A21 /get-started at 390: the form card's eyebrow and header stay left (a card, not a section)",
+          m.cardHeads.length >= 2 && badK.length === 0,
+          JSON.stringify(badK.length ? badK : { cardHeads: m.cardHeads.length }),
+        );
+      }
       check(
         "A21 " + route + " at 390: every content button spans its text column (x0/x1 within 2 px)",
         badC.length === 0,
