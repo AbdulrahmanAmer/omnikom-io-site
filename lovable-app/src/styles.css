@@ -30,8 +30,8 @@
  */
 
 @theme inline {
-  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-sans: "Nunito Sans", system-ui, sans-serif;
+  --font-display: "Nunito", ui-rounded, Arial, "Liberation Sans", system-ui, sans-serif;
+  --font-sans: "Nunito Sans", Arial, "Liberation Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -2630,7 +2630,7 @@ body {
 .page-hero h1 {
   max-width: 48rem;
   margin: 0;
-  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-family: "Nunito Sans", Arial, "Liberation Sans", system-ui, sans-serif;
   font-weight: 750;
   font-size: clamp(2.1rem, 3.2vw + 0.6rem, 45px);
   line-height: 1.08;
@@ -2912,7 +2912,7 @@ body {
 }
 .founder-hero h1 {
   margin: 0;
-  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-family: "Nunito Sans", Arial, "Liberation Sans", system-ui, sans-serif;
   font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.6rem);
   font-weight: 750;
   line-height: 1.06;
