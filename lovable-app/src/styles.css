@@ -3405,7 +3405,9 @@ body {
   main .legal-cta > p,
   main .subpage-hero-inner > p,
   main .production-copy > p.production-lead,
-  main .control-lead {
+  main .control-lead,
+  main .solution-copy > :is(.eyebrow, h2),
+  main .aside-assistant-heading > * {
     text-align: center;
   }
 

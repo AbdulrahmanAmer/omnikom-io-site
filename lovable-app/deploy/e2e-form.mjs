@@ -1335,7 +1335,16 @@ try {
         };
         const heads = [];
         for (const h of document.querySelectorAll("main h1, main h2")) {
-          if (!vis(h) || !outside(h) || h.closest("article, aside")) continue;
+          // a heading inside an article/aside stays left only when that block is a card (a filled surface) or a
+          // list item, step or legal clause; a plain row or aside on the page background is a section (J4 look round 1)
+          const box = h.closest("article, aside");
+          if (!vis(h) || !outside(h)) continue;
+          if (
+            box &&
+            (filled(cs(box)) ||
+              box.matches(".legal-block, .how-step, .process-step, .service-card, .pricing-card"))
+          )
+            continue;
           const parts = [["heading", h]];
           const prev = h.previousElementSibling;
           if (prev && prev.classList.contains("eyebrow") && vis(prev))
@@ -1346,7 +1355,7 @@ try {
             next.tagName === "P" &&
             vis(next) &&
             (/lead|line|subtitle/.test(next.className) ||
-              h.parentElement.matches(".section-heading, .legal-cta"))
+              h.parentElement.matches(".section-heading, .legal-cta, .aside-assistant-heading"))
           )
             parts.push(["sub-line", next]);
           for (const [role, el] of parts) {
