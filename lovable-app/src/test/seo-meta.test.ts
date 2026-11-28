@@ -71,8 +71,8 @@ describe("page head: title, description, canonical, social tags", () => {
     for (const t of titles) {
       expect(t.length).toBeGreaterThan(0);
       expect(t.length).toBeLessThanOrEqual(60);
-      // Every title ends in the brand; the founder's is the copy's own SEO title ("... | Founder & CEO of Omnikom").
-      expect(t.endsWith("| Omnikom") || t.endsWith("| Founder & CEO of Omnikom")).toBe(true);
+      // Every title ends in the brand; the founder's is Dave's own SEO title ("... | Founder of Omnikom", M337).
+      expect(t.endsWith("| Omnikom") || t.endsWith("| Founder of Omnikom")).toBe(true);
     }
     expect(new Set(titles).size).toBe(titles.length);
   });
@@ -159,8 +159,9 @@ describe("JSON-LD", () => {
     expect(person["name"]).toBe("Ahmed (Dave) Hany Abdelrahman");
     expect(person["jobTitle"]).toBe("Founder & CEO");
     expect(person["worksFor"]).toMatchObject({ name: "Omnikom", url: "https://omnikom.io" });
+    // M337: the published paragraph of Dave's copy that introduces him (the old short bio is gone)
     expect(String(person["description"])).toMatch(
-      /^Ahmed \(Dave\) Hany Abdelrahman is the Founder & CEO of Omnikom/,
+      /^Ahmed \(Dave\) Hany Abdelrahman is an entrepreneur whose career bridges international sales, technology, and company building\. As founder of Omnikom, /,
     );
     expect(person["image"]).toMatch(/^https:\/\/omnikom\.io\/img\/dave-portrait-854\.jpg$/);
   });

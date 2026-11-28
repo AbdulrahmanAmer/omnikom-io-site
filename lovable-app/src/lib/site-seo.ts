@@ -11,9 +11,9 @@ import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
  */
 export const SITE_URL = "https://omnikom.io";
 export const CONTACT_EMAIL = "hello@omnikom.io";
-/** Founder page copy, section 12 (the short bio), word for word. */
+/** The founder's Person description (M337): the paragraph of Dave's published copy that introduces him, word for word. */
 export const FOUNDER_BIO =
-  "Ahmed (Dave) Hany Abdelrahman is the Founder & CEO of Omnikom, where he builds managed real estate production teams combining prospecting, ISA follow-up, marketing, transaction support, and connected workflows. His background spans international sales leadership, advertising technology, entrepreneurship, and AI-enabled operations. His wider work includes OmniSkipX data infrastructure, Matter of Place real estate media, and The World of ESTATES hospitality and experience initiatives.";
+  "Ahmed (Dave) Hany Abdelrahman is an entrepreneur whose career bridges international sales, technology, and company building. As founder of Omnikom, he brings those disciplines together to help producing real estate teams, brokerages, and investors operate with greater focus and consistency.";
 const BRAND = "Omnikom";
 
 export interface PageSeo {
@@ -64,9 +64,9 @@ export const PAGES: Record<string, PageSeo> = {
   },
   "/founder": {
     path: "/founder",
-    title: "Ahmed (Dave) Hany Abdelrahman | Founder & CEO of Omnikom",
+    title: "Ahmed (Dave) Hany Abdelrahman | Founder of Omnikom",
     description:
-      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom. Explore his background in sales leadership, technology, and managed real estate operations.",
+      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom, and discover the experience and philosophy behind its managed real estate production teams.",
     crumb: "Meet our founder",
   },
   "/faq": {
@@ -200,8 +200,8 @@ function pricingNode(): Node {
 
 const FOUNDER_ID = SITE_URL + "/founder#person";
 
-/** The founder's Person node (copy section 12): name, title, employer, the short bio and the portrait. No sameAs: the
- *  copy's only links are his ventures' sites, which are not profiles of him. */
+/** The founder's Person node: name, title, employer, the paragraph that introduces him and the portrait. No sameAs: no
+ *  profile link is approved. */
 function founderNode(): Node {
   return {
     "@type": "Person",

@@ -12,16 +12,19 @@ import { describe, expect, it } from "vitest";
 import { FounderPage } from "@/components/founder-page";
 import { pageGraph } from "@/lib/site-seo";
 import {
-  ALLOWED_EXTERNAL,
+  OLD_SECTIONS,
   checkCopy,
   copyMeta,
   copyUnits,
   externalLinks,
+  hiddenSentences,
   htmlText,
+  ventureLinks,
 } from "../../deploy/lib/founder-copy.js";
 
 const src = (p: string) => readFileSync(path.resolve(__dirname, "..", p), "utf8");
-// Sections 1-12 of the head's copy file (the editorial QA part is not in it). One source for this test, the CLI check and the page.
+// Dave's copy file, byte for byte (M337): its "CUSTOMER-FACING COPY" part is the page, its "SEO" part the title and meta.
+// One source for this test, the CLI check and the page.
 const copy = src("test/fixtures/founder-copy.md");
 
 async function renderPage() {
@@ -34,44 +37,61 @@ async function renderPage() {
   return render(<RouterProvider router={router} />);
 }
 
-describe("founder page copy (sections 1-11 as written)", () => {
-  it("carries every line of the copy file word for word, and nothing marked do-not-publish", async () => {
+describe("founder page copy (Dave's customer-facing copy, word for word)", () => {
+  it("carries every line of the customer-facing copy word for word, nothing of the file's other parts, and none of the old sections", async () => {
     const { container } = await renderPage();
     const result = checkCopy(copy, htmlText(container.innerHTML));
-    expect(result.units).toBeGreaterThan(100);
+    expect(result.units).toBe(15);
     expect(result.missing).toEqual([]);
-    expect(htmlText(container.innerHTML)).not.toMatch(/founder page should/i);
     expect(result.forbidden).toEqual({
+      "DEVELOPER INSTRUCTIONS": 0,
+      "EDITORIAL RATIONALE": 0,
+      "OPTIONAL SHORT VERSION": 0,
+      "Approved direction": 0,
+      "NOT FOR PUBLIC DISPLAY": 0,
+      "CUSTOMER-FACING COPY": 0,
       "DO NOT PUBLISH": 0,
-      "Research / verification": 0,
-      "EDITORIAL / DEVELOPER QA": 0,
     });
+    expect(result.leaked).toEqual([]);
+    expect(Object.values(result.oldSections).every((n) => n === 0)).toBe(true);
   });
 
-  it("the check is not vacuous: one altered word, or the old placeholder, turns it red", async () => {
+  it("the check is not vacuous: one altered word, a leaked instruction or label, or an old section turns it red", async () => {
     const { container } = await renderPage();
     const text = htmlText(container.innerHTML);
-    const unit = "Omnikom was built to bring those moving parts together.";
+    const unit = "Why Omnikom";
     expect(text).toContain(unit);
-    const altered = checkCopy(
-      copy,
-      text.replace(unit, "Omnikom was made to bring those moving parts together."),
-    );
+    const altered = checkCopy(copy, text.replace(unit, "Why Omnicom"));
     expect(altered.missing.map((m) => m.unit)).toEqual([unit]);
-    const curly = checkCopy(copy, text.replace("“A good operation", '"A good operation'));
-    expect(curly.missing).toHaveLength(1);
-    const placeholder = checkCopy(copy, "Meet our founder Our founder's story is coming soon");
-    expect(placeholder.missing.length).toBeGreaterThan(100);
-    expect(checkCopy(copy, text + " DO NOT PUBLISH").forbidden["DO NOT PUBLISH"]).toBe(1);
+    const dash = "transactions—not managing";
+    expect(text).toContain(dash);
+    expect(checkCopy(copy, text.replace(dash, "transactions - not managing")).missing).toHaveLength(
+      1,
+    );
+    expect(checkCopy(copy, text + " Keep Omnikom front and center.").leaked).toEqual([
+      "Keep Omnikom front and center.",
+    ]);
+    expect(
+      checkCopy(copy, text + " OPTIONAL SHORT VERSION").forbidden["OPTIONAL SHORT VERSION"],
+    ).toBe(1);
+    expect(checkCopy(copy, text + " SLO Wellness").oldSections["SLO Wellness"]).toBe(1);
+    const old = checkCopy(copy, "An Operator First. An Entrepreneur by Design. Meet our founder");
+    expect(old.missing.length).toBeGreaterThan(10);
   });
 
-  it("the copy fixture is the publishable part only", () => {
-    expect(copy).not.toContain("DO NOT PUBLISH");
-    expect(copy).not.toContain("Research / verification");
-    // a developer instruction about "the founder page" is not reader text (look round 1)
-    expect(copy).not.toMatch(/the founder page should/i);
-    expect(copy.startsWith("## 1. HERO")).toBe(true);
-    expect(copyUnits(copy)[0]).toBe("MEET THE FOUNDER");
+  it("the copy fixture is Dave's file: the published part runs from the eyebrow to the two CTAs, the rest is hidden", () => {
+    const units = copyUnits(copy);
+    expect(units[0]).toBe("MEET THE FOUNDER");
+    expect(units.slice(-2)).toEqual(["Build My Team", "Book a Conversation"]);
+    for (const u of units)
+      expect(u).not.toMatch(/DEVELOPER|EDITORIAL|OPTIONAL SHORT|Approved direction/);
+    const hidden = hiddenSentences(copy);
+    expect(hidden).toContain("Do not create a venture navigation tab.");
+    expect(hidden).toContain(
+      "His wider ventures span prospecting data, real estate media, AI infrastructure, and curated hospitality.",
+    );
+    for (const u of units) expect(hidden).not.toContain(u);
+    expect(OLD_SECTIONS.length).toBeGreaterThan(5);
   });
 });
 
@@ -101,26 +121,26 @@ describe("founder page structure", () => {
   it("sends the CTAs to the site's existing targets: Get Started for the team, the booking pop-up for the call", async () => {
     const { container } = await renderPage();
     const team = [...container.querySelectorAll("main .founder-actions a:not([data-book])")];
-    expect(team).toHaveLength(2);
+    expect(team.map((a) => a.textContent?.trim())).toEqual(["Build My Team", "Build My Team"]);
     for (const a of team)
       expect(a.getAttribute("href")).toBe("/get-started?interest=production-team");
     const calls = [...container.querySelectorAll("main .founder-actions a[data-book=wizard]")];
     expect(calls.map((a) => a.textContent?.trim())).toEqual([
       "Book a Conversation",
-      "Book a Growth & Strategy Call",
+      "Book a Conversation",
     ]);
     for (const a of calls) expect(a.getAttribute("href")).toBe("/get-started");
     expect(container.querySelector("main form")).toBeNull();
   });
 
-  it("links out only to OmniSkipX and Matter of Place, in a new tab with rel noopener", async () => {
+  it("names the ventures as plain text: no outbound link and no link on a venture name (no destination is approved)", async () => {
     const { container } = await renderPage();
-    const links = externalLinks(container.innerHTML);
-    expect(links.sort()).toEqual([...ALLOWED_EXTERNAL].sort());
-    for (const a of container.querySelectorAll("main a[href^='https://']")) {
-      expect(a.getAttribute("target")).toBe("_blank");
-      expect(a.getAttribute("rel")).toBe("noopener");
-    }
+    expect(externalLinks(container.innerHTML)).toEqual([]);
+    expect(ventureLinks(container.innerHTML)).toEqual([]);
+    const strong = [...container.querySelectorAll("main strong")].map((s) => s.textContent);
+    for (const v of ["OmniSkipX", "Matter of Place", "The World of ESTATES", "OmniSuite", "MARY"])
+      expect(strong).toContain(v);
+    expect(ventureLinks('<a href="/x"><strong>OmniSkipX</strong></a>')).toEqual(["OmniSkipX"]);
   });
 
   it("shows no price, no client result and no logo strip", async () => {
@@ -132,11 +152,15 @@ describe("founder page structure", () => {
 });
 
 describe("founder page metadata and styles", () => {
-  it("title, description and the Person node are copy section 12", () => {
+  it("title and description are the SEO part word for word; the Person node's description is the paragraph that introduces Dave", () => {
     const meta = copyMeta(copy);
     const head = src("lib/site-seo.ts");
-    expect(head).toContain(meta.title);
-    expect(head).toContain(meta.description);
+    expect(meta.title).toBe("Ahmed (Dave) Hany Abdelrahman | Founder of Omnikom");
+    expect(meta.description).toBe(
+      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom, and discover the experience and philosophy behind its managed real estate production teams.",
+    );
+    expect(head).toContain(JSON.stringify(meta.title));
+    expect(head).toContain(JSON.stringify(meta.description));
     const person = pageGraph("/founder").find((n) => n["@type"] === "Person") as Record<
       string,
       unknown

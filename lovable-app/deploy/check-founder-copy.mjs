@@ -1,17 +1,14 @@
 // usage: node deploy/check-founder-copy.mjs <founder.html> [--copy <copy.md>]
-// The built founder page must carry every line of copy sections 1-11 word for word (straight and curly quotes and dashes
-// as in the file), its <title> and meta description must be section 12's, its Person JSON-LD description the short bio,
-// "DO NOT PUBLISH" and "Research / verification" must occur 0 times, and its only outbound links are OmniSkipX and
-// Matter of Place. Default copy: src/test/fixtures/founder-copy.md (sections 1-12 of the head's copy file, no QA part).
+// M337 (Dave's refined copy, 2026-11-28). The built founder page must carry every line of the copy file's "CUSTOMER-FACING
+// COPY" part word for word; its <title> and meta description must be the "SEO" part's, word for word; its Person JSON-LD
+// description is the published paragraph that introduces Dave. None of the file's other parts may reach the page: the
+// labels "DEVELOPER INSTRUCTIONS", "EDITORIAL RATIONALE", "OPTIONAL SHORT VERSION", "Approved direction" (and the rest
+// in lib/founder-copy.js) occur 0 times, and no sentence of those parts occurs. The old page's sections occur 0 times.
+// The venture names are plain text: the page has no outbound link and no link whose text names a venture.
+// Default copy: src/test/fixtures/founder-copy.md (Dave's file, byte for byte).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import {
-  ALLOWED_EXTERNAL,
-  checkCopy,
-  copyMeta,
-  externalLinks,
-  htmlText,
-} from "./lib/founder-copy.js";
+import { checkCopy, copyMeta, externalLinks, htmlText, ventureLinks } from "./lib/founder-copy.js";
 
 const args = process.argv.slice(2);
 const copyAt = args.includes("--copy")
@@ -31,7 +28,7 @@ const failures = [];
 
 console.log("copy: " + copyAt);
 console.log("html: " + htmlAt);
-console.log("lines of copy sections 1-11: " + r.units + " (" + r.sentences + " sentences)");
+console.log("lines of the customer-facing copy: " + r.units + " (" + r.sentences + " sentences)");
 console.log("lines missing from the page: " + r.missing.length);
 for (const m of r.missing) {
   console.log("  MISSING: " + m.unit.slice(0, 110) + (m.unit.length > 110 ? "..." : ""));
@@ -42,6 +39,13 @@ for (const [k, n] of Object.entries(r.forbidden)) {
   console.log('"' + k + '" occurs ' + n + " times");
   if (n !== 0) failures.push(k);
 }
+const old = Object.entries(r.oldSections).filter(([, n]) => n !== 0);
+console.log("old sections still on the page: " + old.length);
+for (const [k, n] of old) console.log("  OLD: " + k + " (" + n + ")");
+if (old.length) failures.push("old sections");
+console.log("sentences of the non-public parts on the page: " + r.leaked.length);
+for (const s of r.leaked) console.log("  LEAKED: " + s.slice(0, 110));
+if (r.leaked.length) failures.push("non-public text");
 
 const title = htmlText((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) ?? [])[1] ?? "");
 const desc = htmlText(
@@ -63,9 +67,13 @@ const same = (label, got, want) => {
   console.log(label + ": " + (ok ? "ok" : "DIFFERENT\n  got:  " + got + "\n  want: " + want));
   if (!ok) failures.push(label);
 };
-same("title = suggested SEO title", title, meta.title);
-same("meta description = suggested meta description", desc, meta.description);
-same("Person description = short bio", person?.description ?? "(no Person node)", meta.bio);
+same("title = SEO title", title, meta.title);
+same("meta description = SEO meta description", desc, meta.description);
+same(
+  "Person description = the paragraph that introduces Dave",
+  person?.description ?? "(no Person node)",
+  meta.bio,
+);
 same("Person name", person?.name ?? "(none)", "Ahmed (Dave) Hany Abdelrahman");
 same("Person jobTitle", person?.jobTitle ?? "(none)", "Founder & CEO");
 same(
@@ -79,9 +87,10 @@ console.log(
 
 const out = [...new Set(externalLinks(html))];
 console.log("outbound links: " + JSON.stringify(out));
-const extra = out.filter((h) => !ALLOWED_EXTERNAL.includes(h));
-if (extra.length)
-  failures.push("outbound links outside OmniSkipX and Matter of Place: " + extra.join(" "));
+if (out.length) failures.push("outbound links: " + out.join(" "));
+const vl = ventureLinks(html);
+console.log("links naming a venture: " + JSON.stringify(vl));
+if (vl.length) failures.push("venture links");
 
 console.log(
   failures.length
