@@ -1369,8 +1369,12 @@ try {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     // Wait for the load event, and for the card to have asked for an idle turn, before the queue is flushed: flushing
     // earlier flushed an empty queue and the chunk never loaded (the same race A16 had; "networkidle" can come first).
-    await page.waitForFunction(() => performance.getEntriesByType("navigation")[0]?.loadEventEnd > 0);
-    await page.waitForFunction(() => window.__idleQueue.length > 0, null, { timeout: 10000 }).catch(() => {});
+    await page.waitForFunction(
+      () => performance.getEntriesByType("navigation")[0]?.loadEventEnd > 0,
+    );
+    await page
+      .waitForFunction(() => window.__idleQueue.length > 0, null, { timeout: 10000 })
+      .catch(() => {});
     await page.locator(".site-header .header-book").click();
     const name = page.getByRole("dialog").locator("input[name=name]");
     await name.click();
@@ -1722,13 +1726,17 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(BASE + "/founder", { waitUntil: "load" });
-    const founderHero = await page.evaluate(() =>
-      document.querySelector(".page-hero-photo")?.currentSrc.split("/").pop(),
+    // The founder page has no .page-hero-photo (its hero is the portrait): every image it loads must be AVIF or WebP.
+    const founderImgs = await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .filter((r) => /\.(png|jpe?g|webp|avif)(\?|$)/.test(r.name))
+        .map((r) => r.name.split("/").pop()),
     );
     check(
-      "A18 /founder: the page hero photo is AVIF or WebP",
-      /\.(avif|webp)$/.test(founderHero ?? ""),
-      JSON.stringify({ founderHero }),
+      "A18 /founder: every image loaded with the page (logo, portrait) is AVIF or WebP",
+      founderImgs.length > 0 && founderImgs.every((n) => /\.(avif|webp)$/.test(n)),
+      JSON.stringify({ founderImgs }),
     );
     await ctx.close();
   }
