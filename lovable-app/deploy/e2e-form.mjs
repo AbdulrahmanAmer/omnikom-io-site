@@ -763,6 +763,10 @@ try {
       if (u.protocol === "http:" || u.protocol === "https:") hosts.add(u.host); // not data: or blob:
     });
     await page.goto(BASE + "/?utm_source=e2e-scan", { waitUntil: "networkidle" });
+    // the tags are written when the page hydrates, which can come after "networkidle" on a loaded machine
+    await page
+      .waitForFunction(() => sessionStorage.getItem("omnikom-utm"), null, { timeout: 15000 })
+      .catch(() => {});
     await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
     await page.focus("input[name=name]");
     await page.waitForTimeout(6000);
