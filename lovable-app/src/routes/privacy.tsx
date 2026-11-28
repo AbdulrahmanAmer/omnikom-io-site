@@ -33,7 +33,7 @@ const sections: LegalSection[] = [
   {
     heading: "How We Use Information",
     body: [
-      "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. Advisor questions stay in your browser and are used only to answer you.",
+      "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. Advisor questions are answered in your browser; the short chat report described under \"Our chat assistant\" is used only to improve the assistant's answers.",
     ],
   },
   {
