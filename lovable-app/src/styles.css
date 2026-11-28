@@ -3394,3 +3394,37 @@ body {
     animation: none;
   }
 }
+
+/* J4 (owner site rules 2026-11-28: "phone: centre headers, body left, buttons full width"). On the phone the hero and
+   section headers (outside cards), their eyebrow and their sub-line are centred; body text, cards and lists stay left;
+   content buttons in the page fill their text column. Desktop is unchanged. Checked by e2e A21. */
+@media (max-width: 767px) {
+  main :is(h1, h2):not(article *, aside *, form *),
+  main .eyebrow:is(:has(+ h1), :has(+ h2)):not(article *, aside *, form *),
+  main .section-heading > p,
+  main .legal-cta > p,
+  main .subpage-hero-inner > p,
+  main .production-copy > p.production-lead,
+  main .control-lead {
+    text-align: center;
+  }
+
+  main a:is(.bg-primary, .border-input):not(form *, [role="dialog"] *, .assistant-wrap *) {
+    width: 100%;
+  }
+
+  .faq-closing-inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .faq-closing-inner > .final-cta-actions {
+    align-self: stretch;
+    justify-items: center;
+  }
+
+  .pricing-assistant-layout .inline-action {
+    display: flex;
+    justify-content: center;
+  }
+}

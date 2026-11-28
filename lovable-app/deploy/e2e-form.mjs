@@ -1279,6 +1279,170 @@ try {
     await ctx.close();
   }
 
+  // A21 (J4, owner site rules 2026-11-28: "phone: centre headers, body left, buttons full width"). On every route at 390x844:
+  // every hero h1 and section h2 (outside cards: article, aside), its eyebrow and its sub-line are centred, text and box;
+  // every content button in main (outside the header, the footer, forms, dialogs and the Advisor card) spans its text
+  // column (the content box of its container or card) to within 2 px on each side.
+  {
+    const ROUTES = [
+      "/",
+      "/about",
+      "/how-it-works",
+      "/solutions",
+      "/pricing",
+      "/faq",
+      "/founder",
+      "/get-started",
+      "/privacy",
+      "/terms",
+      "/cookies",
+    ];
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    for (const route of ROUTES) {
+      await page.goto(BASE + route, { waitUntil: "load" });
+      await page.waitForTimeout(600);
+      const m = await page.evaluate(() => {
+        const cs = (el) => getComputedStyle(el);
+        const vis = (el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && cs(el).visibility !== "hidden";
+        };
+        const outside = (el) =>
+          !el.closest(
+            "header, nav, footer, form, [role=dialog], .assistant-wrap, [aria-label='Omnikom Advisor']",
+          );
+        const txt = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+        const filled = (s) =>
+          (s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent") ||
+          (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none");
+        // the text column: content box of the nearest site container or filled panel (a card)
+        const column = (el) => {
+          for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            const s = cs(p);
+            if (p.classList.contains("site-container") || filled(s)) {
+              const r = p.getBoundingClientRect();
+              return {
+                x0: Math.round(r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft)),
+                x1: Math.round(
+                  r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight),
+                ),
+                by: String(p.className).split(" ")[0],
+              };
+            }
+          }
+          return null;
+        };
+        const heads = [];
+        for (const h of document.querySelectorAll("main h1, main h2")) {
+          if (!vis(h) || !outside(h) || h.closest("article, aside")) continue;
+          const parts = [["heading", h]];
+          const prev = h.previousElementSibling;
+          if (prev && prev.classList.contains("eyebrow") && vis(prev))
+            parts.push(["eyebrow", prev]);
+          const next = h.nextElementSibling;
+          if (
+            next &&
+            next.tagName === "P" &&
+            vis(next) &&
+            (/lead|line|subtitle/.test(next.className) ||
+              h.parentElement.matches(".section-heading, .legal-cta"))
+          )
+            parts.push(["sub-line", next]);
+          for (const [role, el] of parts) {
+            const r = el.getBoundingClientRect();
+            const col = column(el);
+            const align = cs(el).textAlign;
+            const off = col ? Math.round((r.left - col.x0 - (col.x1 - r.right)) / 2) : null;
+            heads.push({
+              role,
+              text: txt(el),
+              align,
+              off,
+              ok:
+                (align === "center" || align === "-webkit-center") &&
+                off !== null &&
+                Math.abs(off) <= 2,
+            });
+          }
+        }
+        // the closing panel (the last section of the page): its lead line and its text links are centred too
+        const sections = [...document.querySelectorAll("main > section")];
+        const closing = sections[sections.length - 1];
+        for (const el of closing ? closing.querySelectorAll("p[class*='lead'], a") : []) {
+          if (
+            !vis(el) ||
+            !outside(el) ||
+            el.closest("article, aside") ||
+            el.parentElement.closest("p, li")
+          )
+            continue;
+          if (el.tagName === "A" && filled(cs(el))) continue;
+          const r = el.getBoundingClientRect();
+          const col = column(el);
+          const align = cs(el).textAlign;
+          const off = col ? Math.round((r.left - col.x0 - (col.x1 - r.right)) / 2) : null;
+          const centredBox = off !== null && Math.abs(off) <= 2;
+          heads.push({
+            role: el.tagName === "A" ? "closing link" : "closing lead",
+            text: txt(el),
+            align,
+            off,
+            ok:
+              el.tagName === "A"
+                ? centredBox
+                : (align === "center" || align === "-webkit-center") && centredBox,
+          });
+        }
+        const ctas = [];
+        for (const el of document.querySelectorAll("main a, main button")) {
+          if (!vis(el) || !outside(el)) continue;
+          const s = cs(el);
+          const r = el.getBoundingClientRect();
+          if (!filled(s) || parseFloat(s.borderTopLeftRadius) <= 0 || r.height < 32 || r.width < 64)
+            continue;
+          const col = column(el);
+          const x0 = Math.round(r.left),
+            x1 = Math.round(r.right);
+          ctas.push({
+            text: txt(el),
+            x0,
+            x1,
+            col,
+            ok: !!col && Math.abs(x0 - col.x0) <= 2 && Math.abs(x1 - col.x1) <= 2,
+          });
+        }
+        return { heads, ctas };
+      });
+      const badH = m.heads.filter((x) => !x.ok);
+      const badC = m.ctas.filter((x) => !x.ok);
+      check(
+        "A21 " +
+          route +
+          " at 390: hero and section headers, their eyebrows and sub-lines are centred",
+        m.heads.length > 0 && badH.length === 0,
+        JSON.stringify(badH.length ? badH : { headers: m.heads.length }),
+      );
+      check(
+        "A21 " + route + " at 390: every content button spans its text column (x0/x1 within 2 px)",
+        badC.length === 0,
+        JSON.stringify(
+          m.ctas.map(
+            (c) =>
+              c.text +
+              " " +
+              c.x0 +
+              "-" +
+              c.x1 +
+              " col " +
+              (c.col ? c.col.x0 + "-" + c.col.x1 : "none"),
+          ),
+        ),
+      );
+    }
+    await ctx.close();
+  }
+
   // A16 (head 18:46, F9). The home page does not load the Advisor's code with the page: its chunk is not preloaded and
   // starts only after the load event (when the browser is idle), and the card itself is in the page's HTML. With the
   // idle callback switched off the chunk waits, and a visitor who reaches for the card loads it and gets an answer.
