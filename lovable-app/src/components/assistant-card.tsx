@@ -33,6 +33,7 @@ import {
 } from "@/lib/advisor-script";
 import { enquiryChoices, routeToScript } from "@/lib/helper-routing";
 import type { AdvisorState, Engine } from "@/lib/advisor-engine";
+import { advisorReport } from "@/lib/advisor-report/report";
 import logo from "@/assets/omnikom-logo-light.png.asset.json";
 
 const opening: UIMessage = {
@@ -47,6 +48,8 @@ const opening: UIMessage = {
 };
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+/** The Advisor report counts "qualified" once per tab: the first time the visitor's service becomes known. */
+let qualifiedMarked = false;
 /** A short, length-based pause so the reply reads like someone typing it. */
 const typingDelay = (text: string) => Math.min(900, 350 + text.length * 4);
 
@@ -105,6 +108,11 @@ export function AssistantCard({
     if (panelOpen) void loadEngine();
   }, [panelOpen]);
   useEffect(() => {
+    if (!knownInterest || qualifiedMarked) return;
+    qualifiedMarked = true;
+    advisorReport().mark("qualified");
+  }, [knownInterest]);
+  useEffect(() => {
     if (!panelOpen || busy) return;
     // The card's code can arrive after the visitor has started elsewhere (head F9): never take their focus.
     const active = document.activeElement;
@@ -150,6 +158,7 @@ export function AssistantCard({
     setProgress(reply.progress);
     setQuickReplies(reply.quickReplies);
     setChipsFromScript(true);
+    if (reply.showContactLink) advisorReport().mark("planShown");
     setHandoff(
       reply.showContactLink
         ? (reply.handoff ?? { interest: flowInterest ?? knownInterest ?? "production-team" })
@@ -175,6 +184,7 @@ export function AssistantCard({
       // Stop was pressed while the answer was being typed: show no answer
       if (turn !== turnRef.current) return;
       engineState.current = state;
+      advisorReport().observe(reply, text);
       setKnownInterest((known) => state.interest ?? known);
       setMessages((current) => [
         ...current,
@@ -184,6 +194,7 @@ export function AssistantCard({
       setChipsFromScript(false);
       // an engine answer ends any team planning, so later lines are not stored as planning answers (head H6.2)
       setProgress({ flow: "idle", step: 0 });
+      if (reply.showContactLink) advisorReport().mark("planShown");
       setHandoff(
         reply.showContactLink
           ? (reply.handoff ?? { interest: state.interest ?? knownInterest ?? "production-team" })
@@ -327,7 +338,10 @@ export function AssistantCard({
                       <Link
                         to="/get-started"
                         search={{ interest: handoff.interest }}
-                        onClick={() => saveHandoff(handoff)}
+                        onClick={() => {
+                          saveHandoff(handoff);
+                          advisorReport().mark("handoffOpened");
+                        }}
                       >
                         Request my team plan <ArrowRight aria-hidden="true" />
                       </Link>
