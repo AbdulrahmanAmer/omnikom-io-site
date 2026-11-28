@@ -1627,14 +1627,17 @@ try {
         JSON.stringify(strip && { label: strip.label, visible: strip.visible }),
       );
       check(
-        "A20 " + label + " home: the seven partner logos, in order and sizes, each one loads as an image",
+        "A20 " +
+          label +
+          " home: the seven partner logos, in order and sizes, each one loads as an image",
         first.length === WANT.length &&
           first.every((l, n) => l.alt === WANT[n][0] && l.h === WANT[n][1] && !l.hidden && l.ok),
         JSON.stringify(first),
       );
       check(
         "A20 " + label + " home: the loop copy repeats the seven, hidden from screen readers",
-        again.length === WANT.length && again.every((l, n) => l.alt === "" && l.hidden && l.h === WANT[n][1] && l.ok),
+        again.length === WANT.length &&
+          again.every((l, n) => l.alt === "" && l.hidden && l.h === WANT[n][1] && l.ok),
         JSON.stringify(again),
       );
     }
