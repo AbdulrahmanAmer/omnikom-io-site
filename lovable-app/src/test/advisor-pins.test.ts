@@ -20,8 +20,8 @@ function walk(dir: string, base = ""): string[] {
 }
 
 describe("advisor copies match their pins", () => {
-  it("pins the 17 files and names its source commit", () => {
-    expect(Object.keys(pins.files)).toHaveLength(17);
+  it("pins the 18 files and names its source commit", () => {
+    expect(Object.keys(pins.files)).toHaveLength(18);
     expect(pins.source).toMatch(/^code\/main [0-9a-f]{7,40}:factory\/advisor\/$/);
   });
   for (const [name, sha] of Object.entries(pins.files)) {
@@ -36,6 +36,17 @@ describe("advisor copies match their pins", () => {
     );
     expect(unpinned).toEqual([]);
     expect(existsSync(join(__dirname, "..", "lib", "advisor-report", "pins.json"))).toBe(false);
+  });
+  it("every relative import of a pinned .mjs is itself pinned", () => {
+    const missing: string[] = [];
+    for (const name of Object.keys(pins.files).filter((f) => f.endsWith(".mjs"))) {
+      const src = readFileSync(join(DIR, name), "utf8");
+      for (const m of src.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g)) {
+        const target = join(name, "..", m[1]).replace(/\\/g, "/");
+        if (!(target in pins.files)) missing.push(name + " imports " + target);
+      }
+    }
+    expect(missing).toEqual([]);
   });
   it("the Pages Function wraps the pinned endpoint", () => {
     const fn = readFileSync(

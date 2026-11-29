@@ -21,19 +21,19 @@ const sections: LegalSection[] = [
       "What you give us. When you use the Get Started form we receive your name, work email, phone number, company or team name, the kind of real estate business you run, the services you are interested in, your markets, and anything you write in the notes box. If you tick the box that lets us call, text and email you, we also keep the exact words you agreed to, their version and the time.",
       "Information sent by your browser. When you submit the form we also receive the page you were on, any campaign tags in the link you came from, your browser type, the referring page, and the time of the request. We also receive your network address, which is used to protect the form from abuse and is not stored with your request.",
       "When you book a call. Our booking calendar is provided by Cal.com. When you book, you give your name, your phone number, your biggest challenge or goal, the kind of real estate business you run, the services you are interested in, your markets, any notes, and the time you pick; if you came from the Get Started form, your email and request number are passed along so we can match the booking to your request. Cal.com sends us these details, and any later change or cancellation, and we keep them with your request.",
-      'Questions to Omnikom Advisor. The Advisor answers inside your browser from the information on this site. What you type is not saved in full and is not sent to anyone else; when a chat ends, your browser sends us only the short report described under "Our chat assistant" below. If you choose to continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) fill in the form for you, and they reach us only if you send the form.',
+      "Questions to Omnikom Advisor. The Advisor answers from the information on this site. The chat runs in your browser, and the conversation is not saved. Nothing about it is sent to us. Our team only gets your details if you fill in the Get Started form. If you choose to continue from the Advisor to the Get Started form, the details you gave it (such as your business type, markets or number of callers) fill in the form for you, and they reach us only if you send the form.",
     ],
   },
   {
     heading: "Our chat assistant",
     body: [
-      "The chat assistant on this site is automated and runs in your browser. It does not ask for your email or phone number; please do not type personal details into it. When a chat ends, your browser sends us a short report: counts of how the chat went and the questions it could not answer. Email addresses, phone numbers, long runs of digits and the name you gave are removed in your browser before the report is sent. We keep these reports for 30 days and use them only to improve the assistant's answers. If your browser sends a Global Privacy Control signal, no report is sent.",
+      "The chat assistant on this site is automated and runs in your browser. It does not ask for your email or phone number; please do not type personal details into it.",
     ],
   },
   {
     heading: "How We Use Information",
     body: [
-      "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. Advisor questions are answered in your browser; the short chat report described under \"Our chat assistant\" is used only to improve the assistant's answers.",
+      "We use what you send to answer your request, discuss scope, onboarding and commercial terms, and follow up with you about it. If you ticked that box, we may also call, text or email you about Omnikom's services, including with automated technology. You can reply STOP to stop texts, use the unsubscribe link in any email, or tell us any other way. Advisor questions are answered in your browser.",
     ],
   },
   {

@@ -45,7 +45,7 @@ describe("the card answers with the pinned engine and pack", () => {
       fireEvent.click(screen.getByLabelText("Send message"));
       expect(
         await screen.findByText(
-          /This chat is answered in your browser, and what you type is not saved in full\. When a chat ends, your browser sends us a short chat report/,
+          /The chat runs in your browser, and the conversation is not saved\. Nothing about it is sent to us\. Our team only gets your details if you fill in the Get Started form\./,
           {},
           { timeout: 30000 },
         ),

@@ -8,7 +8,7 @@ const IDLE_MS = 30 * 60 * 1000;
 export const REPORT_ON = false as boolean;
 // pack must be "omnikom-io" (the endpoint drops any other); version: at most 32 characters naming the pinned engine build.
 // c3-<short sha of the code/main commit in pins.json>; change it with the pin swap.
-const PACK = { meta: { pack: "omnikom-io", version: "c3-106a9cae", report: REPORT_ON } };
+const PACK = { meta: { pack: "omnikom-io", version: "c3-1e695d54", report: REPORT_ON } };
 
 /** A random id per tab, kept in sessionStorage; a new one after 30 minutes away. */
 function sessionId(): string {
