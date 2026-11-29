@@ -1473,6 +1473,123 @@ try {
       );
     }
     await ctx.close();
+
+    // A21 at 720 (J4 fix round, look rounds 4 and 4b): the phone rules end at 640 px. At 641-767 the site's own tablet
+    // layout (narrow left-anchored boxes, two-column rows, auto-width buttons side by side) is as it was before J4, so
+    // (a) text that is centred sits in a box centred on its column, (b) a header, its eyebrow and its sub-line share one
+    // alignment, (c) no content button is stretched wider than its own text needs.
+    {
+      const ctx720 = await browser.newContext({ viewport: { width: 720, height: 1280 } });
+      const page720 = await ctx720.newPage();
+      for (const route of ROUTES) {
+        await page720.goto(BASE + route, { waitUntil: "load" });
+        await page720.waitForTimeout(600);
+        const m = await page720.evaluate(() => {
+          const cs = (el) => getComputedStyle(el);
+          const vis = (el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && cs(el).visibility !== "hidden";
+          };
+          const outside = (el) =>
+            !el.closest(
+              "header, nav, footer, form, [role=dialog], .assistant-wrap, [aria-label='Omnikom Advisor']",
+            );
+          const txt = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+          const filled = (s) =>
+            (s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent") ||
+            (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none");
+          const centred = (a) => a === "center" || a === "-webkit-center";
+          const column = (el) => {
+            for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+              const s = cs(p);
+              if (p.classList.contains("site-container") || filled(s)) {
+                const r = p.getBoundingClientRect();
+                return {
+                  x0: r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft),
+                  x1: r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight),
+                };
+              }
+            }
+            return null;
+          };
+          const groups = [];
+          for (const h of document.querySelectorAll("main h1, main h2")) {
+            const box = h.closest("article, aside");
+            if (!vis(h) || !outside(h) || h.closest(".get-started-form-panel")) continue;
+            if (
+              box &&
+              (filled(cs(box)) ||
+                box.matches(".legal-block, .how-step, .process-step, .service-card, .pricing-card"))
+            )
+              continue;
+            const parts = [h];
+            const prev = h.previousElementSibling;
+            if (prev && prev.classList.contains("eyebrow") && vis(prev)) parts.push(prev);
+            const next = h.nextElementSibling;
+            if (
+              next &&
+              next.tagName === "P" &&
+              vis(next) &&
+              (/lead|line|subtitle/.test(next.className) ||
+                h.parentElement.matches(".section-heading, .legal-cta, .aside-assistant-heading"))
+            )
+              parts.push(next);
+            groups.push(
+              parts.map((el) => {
+                const r = el.getBoundingClientRect();
+                const col = column(el);
+                const align = cs(el).textAlign;
+                return {
+                  text: txt(el),
+                  c: centred(align),
+                  off: col ? Math.round((r.left - col.x0 - (col.x1 - r.right)) / 2) : 0,
+                };
+              }),
+            );
+          }
+          const offBox = groups.flat().filter((x) => x.c && Math.abs(x.off) > 2);
+          const mixed = groups.filter((g) => g.some((x) => x.c) && g.some((x) => !x.c));
+          const stretched = [];
+          for (const el of document.querySelectorAll("main a")) {
+            if (!vis(el) || !outside(el)) continue;
+            const s = cs(el);
+            // the site's own tablet rules already fill the pricing cards and the home hero button (the same at 720 before J4)
+            if (el.closest(".pricing-card") || el.matches(".hero-book")) continue;
+            const w = el.getBoundingClientRect().width;
+            if (!filled(s) || parseFloat(s.borderTopLeftRadius) <= 0 || w < 64) continue;
+            const keep = el.style.width;
+            el.style.width = "max-content";
+            const natural = el.getBoundingClientRect().width;
+            el.style.width = keep;
+            if (w > natural + 2)
+              stretched.push(txt(el) + " " + Math.round(w) + " vs " + Math.round(natural));
+          }
+          return {
+            n: groups.length,
+            offBox,
+            mixed: mixed.map((g) => g.map((x) => x.text + (x.c ? " C" : " L"))),
+            stretched,
+          };
+        });
+        check(
+          "A21 " +
+            route +
+            " at 720: centred text sits in a centred box, a header and its sub-line share one alignment",
+          m.n > 0 && m.offBox.length === 0 && m.mixed.length === 0,
+          JSON.stringify(
+            m.offBox.length || m.mixed.length
+              ? { offBox: m.offBox, mixed: m.mixed }
+              : { headers: m.n },
+          ),
+        );
+        check(
+          "A21 " + route + " at 720: no content button is wider than its own text needs",
+          m.stretched.length === 0,
+          JSON.stringify(m.stretched),
+        );
+      }
+      await ctx720.close();
+    }
   }
 
   // A16 (head 18:46, F9). The home page does not load the Advisor's code with the page: its chunk is not preloaded and

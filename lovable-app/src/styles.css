@@ -3061,8 +3061,10 @@ body {
 
 /* J4 (owner site rules 2026-11-28: "phone: centre headers, body left, buttons full width"). On the phone the hero and
    section headers (outside cards), their eyebrow and their sub-line are centred; body text, cards and lists stay left;
-   content buttons in the page fill their text column. Desktop is unchanged. Checked by e2e A21. */
-@media (max-width: 767px) {
+   content buttons in the page fill their text column. Desktop is unchanged. Checked by e2e A21. Ends at 640 px, where
+   the site's own one-column, footer and founder rules end: from 641 px the tablet layout is as it was before J4
+   (look rounds 4 and 4b, e2e A21 at 720). */
+@media (max-width: 640px) {
   main :is(h1, h2):not(article *, aside *, form *),
   main .eyebrow:is(:has(+ h1), :has(+ h2)):not(article *, aside *, form *),
   main .section-heading > p,
