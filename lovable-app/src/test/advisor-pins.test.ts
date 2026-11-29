@@ -42,7 +42,9 @@ describe("advisor copies match their pins", () => {
     for (const name of Object.keys(pins.files).filter((f) => f.endsWith(".mjs"))) {
       const src = readFileSync(join(DIR, name), "utf8");
       for (const m of src.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g)) {
-        const target = join(name, "..", m[1]).replace(/\\/g, "/");
+        const rel = m[1];
+        if (rel === undefined) continue;
+        const target = join(name, "..", rel).replace(/\\/g, "/");
         if (!(target in pins.files)) missing.push(name + " imports " + target);
       }
     }
