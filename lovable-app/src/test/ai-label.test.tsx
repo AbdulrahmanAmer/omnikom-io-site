@@ -53,8 +53,8 @@ describe("the chat label reads as a disclosure, not a footnote", () => {
   it("is 14px (0.875rem) in the primary text colour, with no other rule on it", () => {
     const css = readFileSync(join(process.cwd(), "src/styles.css"), "utf8");
     const rules = [...css.matchAll(/([^{}]*assistant-mode[^{}]*)\{([^}]*)\}/g)];
-    expect(rules.map((r) => r[1].trim())).toEqual([".assistant-mode"]);
-    const body = rules[0][2];
+    expect(rules.map((r) => r[1]?.trim())).toEqual([".assistant-mode"]);
+    const body = rules[0]?.[2] ?? "";
     expect(body).toMatch(/font-size:\s*0\.875rem;/);
     expect(body).toMatch(/color:\s*var\(--color-foreground\);/);
   });
