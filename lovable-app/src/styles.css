@@ -843,8 +843,8 @@ body {
   text-underline-offset: 2px;
 }
 .assistant-mode {
-  color: var(--color-muted-foreground);
-  font-size: 0.7rem;
+  color: var(--color-foreground);
+  font-size: 0.875rem;
 }
 .assistant-brand {
   width: 90px;
