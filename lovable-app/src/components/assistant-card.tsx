@@ -395,8 +395,11 @@ export function AssistantCard({
               aria-label="Message Omnikom"
             />
             <PromptInputFooter className="justify-between">
-              <span className="assistant-mode">
-                {!ready ? "Getting ready…" : enquiryMode ? "Team planning" : "Pricing & services"}
+              <span
+                className="assistant-mode"
+                data-mode={!ready ? "loading" : enquiryMode ? "enquiry" : "pricing"}
+              >
+                Omnikom Advisor · automated assistant
               </span>
               <PromptInputSubmit
                 status={typing ? "streaming" : "ready"}

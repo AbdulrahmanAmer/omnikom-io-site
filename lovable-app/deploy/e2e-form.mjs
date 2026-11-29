@@ -1746,14 +1746,18 @@ try {
         );
     const mode = (page) =>
       page.evaluate(
-        () => document.querySelector(".assistant-wrap .assistant-mode")?.textContent ?? null,
+        () =>
+          document.querySelector(".assistant-wrap .assistant-mode")?.getAttribute("data-mode") ??
+          null,
       );
     const woke = (page, timeout) =>
       page
         .waitForFunction(
           () => {
-            const t = document.querySelector(".assistant-wrap .assistant-mode")?.textContent;
-            return t && t !== "Getting ready…";
+            const t = document
+              .querySelector(".assistant-wrap .assistant-mode")
+              ?.getAttribute("data-mode");
+            return t && t !== "loading";
           },
           null,
           { timeout },
@@ -1840,7 +1844,7 @@ try {
       check(
         `A19 before the Advisor's code arrives: ${label}; the card said it was getting ready and kept the typing`,
         ok &&
-          before.mode === "Getting ready…" &&
+          before.mode === "loading" &&
           before.value === (label === "a chip click answers" ? "" : QUESTION),
         JSON.stringify({
           ok,
