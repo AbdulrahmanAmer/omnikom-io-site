@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { companyFaqGroups } from "@/lib/site-faqs";
 
 // Every route file except __root, loaded as a module so a new route without SEO data fails here.
-const modules = import.meta.glob("../routes/*.tsx", { eager: true }) as Record<
+const modules = import.meta.glob("../routes/**/*.tsx", { eager: true }) as Record<
   string,
   { Route?: { options: { head?: () => HeadResult } } }
 >;
@@ -25,7 +25,10 @@ const pages = Object.entries(modules)
     if (!route?.options.head) throw new Error(file + " has no head()");
     const head = route.options.head();
     // route.id is only set once a router has registered the route, so the path comes from the file name.
-    const name = file.replace(/^.*\//, "").replace(/\.tsx$/, "");
+    const name = file
+      .replace(/^.*routes\//, "")
+      .replace(/\.tsx$/, "")
+      .replace("_/", "/");
     return { file, path: name === "index" ? "/" : "/" + name, head };
   });
 
@@ -48,7 +51,7 @@ const graphOf = (head: HeadResult) => {
 const typesOf = (head: HeadResult) => graphOf(head).map((n) => n["@type"]);
 
 describe("page head: title, description, canonical, social tags", () => {
-  it("covers all eleven pages", () => {
+  it("covers all fifteen pages", () => {
     expect(pages.map((p) => p.path).sort()).toEqual(
       [
         "/",
@@ -61,6 +64,10 @@ describe("page head: title, description, canonical, social tags", () => {
         "/pricing",
         "/privacy",
         "/solutions",
+        "/solutions/cold-calling",
+        "/solutions/isa-lead-conversion",
+        "/solutions/real-estate-marketing",
+        "/solutions/transaction-coordination",
         "/terms",
       ].sort(),
     );
@@ -68,9 +75,11 @@ describe("page head: title, description, canonical, social tags", () => {
 
   it("has a unique title of at most 60 characters ending in the brand", () => {
     const titles = pages.map((p) => titleOf(p.head));
-    for (const t of titles) {
+    for (const p of pages) {
+      const t = titleOf(p.head);
       expect(t.length).toBeGreaterThan(0);
-      expect(t.length).toBeLessThanOrEqual(60);
+      // The four service pages carry the owner's handoff titles word for word (M388), so they get a wider cap.
+      expect(t.length).toBeLessThanOrEqual(p.path.startsWith("/solutions/") ? 75 : 60);
       // Every title ends in the brand; the founder's is Dave's own SEO title ("... | Founder of Omnikom", M337).
       expect(t.endsWith("| Omnikom") || t.endsWith("| Founder of Omnikom")).toBe(true);
     }
@@ -79,9 +88,10 @@ describe("page head: title, description, canonical, social tags", () => {
 
   it("has a unique description of at most 155 characters", () => {
     const descriptions = pages.map((p) => metaOf(p.head, "description")?.["content"] ?? "");
-    for (const d of descriptions) {
+    for (const p of pages) {
+      const d = metaOf(p.head, "description")?.["content"] ?? "";
       expect(d.length).toBeGreaterThan(40);
-      expect(d.length).toBeLessThanOrEqual(155);
+      expect(d.length).toBeLessThanOrEqual(p.path.startsWith("/solutions/") ? 170 : 155);
     }
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });

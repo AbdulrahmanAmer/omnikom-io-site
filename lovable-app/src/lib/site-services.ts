@@ -20,6 +20,7 @@ export const solutions = [
       "Off-market seller prospecting, campaign preparation, contact organization, and documented lead handoff into your existing CRM where supported. Your team handles consultations, offers, negotiations, and licensed work; seller leads and closings are not guaranteed.",
     cta: "Start With Cold Calling",
     interest: "cold-calling",
+    page: "/solutions/cold-calling" as const,
   },
   {
     id: "isa",
@@ -38,6 +39,7 @@ export const solutions = [
       "New-inquiry response, seller and buyer nurture, permitted database reactivation, qualification, appointment coordination, and CRM updates. Consent and opt-out requirements apply; licensed representation, pricing advice, negotiations, and commitments remain with your authorized professionals.",
     cta: "Add ISA Support",
     interest: "isa",
+    page: "/solutions/isa-lead-conversion" as const,
   },
   {
     id: "marketing",
@@ -56,6 +58,7 @@ export const solutions = [
       "Listing materials, content calendars, approved social posts, permissioned email campaigns, and inquiry handoffs to your CRM and follow-up team. Ad spend, paid media, advanced video, photography, new websites, large-scale SEO, and software fees are not automatically included.",
     cta: "Explore Marketing Support",
     interest: "marketing",
+    page: "/solutions/real-estate-marketing" as const,
   },
   {
     id: "transaction-support",
@@ -74,5 +77,6 @@ export const solutions = [
       "Transaction intake, milestone reminders, document and signature follow-up, authorized stakeholder updates, brokerage review preparation, and file wrap-up. Legal interpretation, contract advice, negotiations, and licensed activities stay with authorized professionals; unlimited files are not assumed.",
     cta: "Explore Transaction Support",
     interest: "transaction",
+    page: "/solutions/transaction-coordination" as const,
   },
 ];

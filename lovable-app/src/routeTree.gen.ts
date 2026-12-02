@@ -20,6 +20,10 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as SolutionsColdCallingRouteImport } from './routes/solutions_/cold-calling'
+import { Route as SolutionsIsaLeadConversionRouteImport } from './routes/solutions_/isa-lead-conversion'
+import { Route as SolutionsRealEstateMarketingRouteImport } from './routes/solutions_/real-estate-marketing'
+import { Route as SolutionsTransactionCoordinationRouteImport } from './routes/solutions_/transaction-coordination'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +80,29 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolutionsColdCallingRoute = SolutionsColdCallingRouteImport.update({
+  id: '/solutions_/cold-calling',
+  path: '/solutions/cold-calling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsIsaLeadConversionRoute =
+  SolutionsIsaLeadConversionRouteImport.update({
+    id: '/solutions_/isa-lead-conversion',
+    path: '/solutions/isa-lead-conversion',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SolutionsRealEstateMarketingRoute =
+  SolutionsRealEstateMarketingRouteImport.update({
+    id: '/solutions_/real-estate-marketing',
+    path: '/solutions/real-estate-marketing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SolutionsTransactionCoordinationRoute =
+  SolutionsTransactionCoordinationRouteImport.update({
+    id: '/solutions_/transaction-coordination',
+    path: '/solutions/transaction-coordination',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +116,10 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
+  '/solutions/cold-calling': typeof SolutionsColdCallingRoute
+  '/solutions/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
+  '/solutions/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
+  '/solutions/transaction-coordination': typeof SolutionsTransactionCoordinationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +133,10 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
+  '/solutions/cold-calling': typeof SolutionsColdCallingRoute
+  '/solutions/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
+  '/solutions/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
+  '/solutions/transaction-coordination': typeof SolutionsTransactionCoordinationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +151,10 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
+  '/solutions_/cold-calling': typeof SolutionsColdCallingRoute
+  '/solutions_/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
+  '/solutions_/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
+  '/solutions_/transaction-coordination': typeof SolutionsTransactionCoordinationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +170,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/solutions'
     | '/terms'
+    | '/solutions/cold-calling'
+    | '/solutions/isa-lead-conversion'
+    | '/solutions/real-estate-marketing'
+    | '/solutions/transaction-coordination'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +187,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/solutions'
     | '/terms'
+    | '/solutions/cold-calling'
+    | '/solutions/isa-lead-conversion'
+    | '/solutions/real-estate-marketing'
+    | '/solutions/transaction-coordination'
   id:
     | '__root__'
     | '/'
@@ -157,6 +204,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/solutions'
     | '/terms'
+    | '/solutions_/cold-calling'
+    | '/solutions_/isa-lead-conversion'
+    | '/solutions_/real-estate-marketing'
+    | '/solutions_/transaction-coordination'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +222,10 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SolutionsRoute: typeof SolutionsRoute
   TermsRoute: typeof TermsRoute
+  SolutionsColdCallingRoute: typeof SolutionsColdCallingRoute
+  SolutionsIsaLeadConversionRoute: typeof SolutionsIsaLeadConversionRoute
+  SolutionsRealEstateMarketingRoute: typeof SolutionsRealEstateMarketingRoute
+  SolutionsTransactionCoordinationRoute: typeof SolutionsTransactionCoordinationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +307,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solutions_/cold-calling': {
+      id: '/solutions_/cold-calling'
+      path: '/solutions/cold-calling'
+      fullPath: '/solutions/cold-calling'
+      preLoaderRoute: typeof SolutionsColdCallingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions_/isa-lead-conversion': {
+      id: '/solutions_/isa-lead-conversion'
+      path: '/solutions/isa-lead-conversion'
+      fullPath: '/solutions/isa-lead-conversion'
+      preLoaderRoute: typeof SolutionsIsaLeadConversionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions_/real-estate-marketing': {
+      id: '/solutions_/real-estate-marketing'
+      path: '/solutions/real-estate-marketing'
+      fullPath: '/solutions/real-estate-marketing'
+      preLoaderRoute: typeof SolutionsRealEstateMarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions_/transaction-coordination': {
+      id: '/solutions_/transaction-coordination'
+      path: '/solutions/transaction-coordination'
+      fullPath: '/solutions/transaction-coordination'
+      preLoaderRoute: typeof SolutionsTransactionCoordinationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +350,10 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SolutionsRoute: SolutionsRoute,
   TermsRoute: TermsRoute,
+  SolutionsColdCallingRoute: SolutionsColdCallingRoute,
+  SolutionsIsaLeadConversionRoute: SolutionsIsaLeadConversionRoute,
+  SolutionsRealEstateMarketingRoute: SolutionsRealEstateMarketingRoute,
+  SolutionsTransactionCoordinationRoute: SolutionsTransactionCoordinationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

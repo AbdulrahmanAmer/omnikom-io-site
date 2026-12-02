@@ -57,7 +57,7 @@ function SolutionsPage() {
                     ))}
                   </ul>
                   <Button asChild variant="outline">
-                    <Link to="/get-started" search={{ interest: solution.interest }}>
+                    <Link to={solution.page}>
                       {solution.cta} <ArrowRight aria-hidden="true" />
                     </Link>
                   </Button>

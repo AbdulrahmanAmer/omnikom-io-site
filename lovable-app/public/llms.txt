@@ -17,10 +17,10 @@ Dedicated cold calling starts at $1,299 per month for one dedicated caller. Mana
 
 ## Services
 
-- [Cold Calling & Seller Prospecting](https://omnikom.io/solutions#cold-calling): Dedicated, real estate-trained callers start seller conversations in your markets and hand useful next steps to your team.
-- [ISA & Lead Conversion](https://omnikom.io/solutions#isa): ISAs respond to inquiries, reactivate past leads, qualify interest, and coordinate appointments, with notes kept in your CRM.
-- [Real Estate Marketing](https://omnikom.io/solutions#marketing): Marketing specialists turn your listings and market expertise into consistent, approved campaigns using your brand and tools.
-- [Transaction Coordination](https://omnikom.io/solutions#transaction-support): Broker-supervised administration keeps active files organized, on schedule, and moving toward close.
+- [Cold Calling & Seller Prospecting](https://omnikom.io/solutions/cold-calling): Dedicated, real estate-trained callers start seller conversations in your markets and hand useful next steps to your team.
+- [ISA & Lead Conversion](https://omnikom.io/solutions/isa-lead-conversion): ISAs respond to inquiries, reactivate past leads, qualify interest, and coordinate appointments, with notes kept in your CRM.
+- [Real Estate Marketing](https://omnikom.io/solutions/real-estate-marketing): Marketing specialists turn your listings and market expertise into consistent, approved campaigns using your brand and tools.
+- [Transaction Coordination](https://omnikom.io/solutions/transaction-coordination): Broker-supervised administration keeps active files organized, on schedule, and moving toward close.
 
 ## Optional
 

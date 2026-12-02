@@ -1,5 +1,6 @@
 import { companyFaqGroups } from "@/lib/site-faqs";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
+import { serviceSeo } from "@/lib/service-pages";
 import { solutions } from "@/lib/site-services";
 import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
 import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
@@ -41,6 +42,7 @@ export const PAGES: Record<string, PageSeo> = {
       "Managed real estate cold calling, ISA lead follow-up, marketing, and transaction coordination, run beside your CRM and your team.",
     crumb: "Solutions",
   },
+  ...Object.fromEntries(Object.entries(serviceSeo).map(([path, seo]) => [path, { path, ...seo }])),
   "/how-it-works": {
     path: "/how-it-works",
     title: "How Managed Real Estate Production Teams Work | Omnikom",
@@ -237,9 +239,19 @@ function breadcrumb(page: PageSeo): Node {
     "@id": canonicalUrl(page.path) + "#breadcrumb",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+      ...(page.path.startsWith("/solutions/")
+        ? [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Solutions",
+              item: canonicalUrl("/solutions"),
+            },
+          ]
+        : []),
       {
         "@type": "ListItem",
-        position: 2,
+        position: page.path.startsWith("/solutions/") ? 3 : 2,
         name: page.crumb ?? page.title,
         item: canonicalUrl(page.path),
       },
@@ -248,11 +260,31 @@ function breadcrumb(page: PageSeo): Node {
 }
 
 /** The JSON-LD @graph of one page. */
+// One Service per service page (handoff 26.2), named like the matching Solutions card; no Offer.
+function servicePageNode(page: PageSeo): Node[] {
+  const s = solutions.find((x) => x.page === page.path);
+  if (!s) return [];
+  const url = canonicalUrl(page.path);
+  return [
+    {
+      "@type": "Service",
+      "@id": url + "#service",
+      name: s.name,
+      description: page.description,
+      url,
+      serviceType: s.name,
+      provider: { "@id": ORG_ID },
+      areaServed: { "@type": "Country", name: "United States" },
+    },
+  ];
+}
+
 export function pageGraph(path: string): Node[] {
   const page = PAGES[path];
   if (!page) throw new Error("no SEO entry for " + path);
   const nodes: Node[] = [organization(), website(), webPage(page)];
   if (path === "/solutions") nodes.push(...serviceNodes());
+  if (path.startsWith("/solutions/")) nodes.push(...servicePageNode(page));
   if (path === "/faq") nodes.push(faqNode());
   if (path === "/pricing") nodes.push(pricingNode());
   if (path === "/founder") nodes.push(founderNode());

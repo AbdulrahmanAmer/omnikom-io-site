@@ -3101,3 +3101,150 @@ body {
     text-align: start;
   }
 }
+
+/* Service pages (/solutions/<slug>): one template, src/components/service-page.tsx */
+.svc-hero .page-hero-inner {
+  gap: 1rem;
+}
+.svc-lead {
+  font-weight: 600;
+}
+.svc-intro {
+  max-width: 38rem;
+  text-align: left;
+}
+.svc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.svc-section-action {
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+}
+.svc-trust {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.9rem;
+}
+.svc-section h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+}
+.svc-subhead {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.svc-prose {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+}
+.svc-prose p {
+  margin: 0;
+}
+.svc-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.5rem;
+}
+.svc-item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.svc-item h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: left;
+}
+.svc-item p {
+  margin: 0;
+}
+.svc-faq {
+  max-width: 46rem;
+  margin-top: 1rem;
+}
+.svc-closing-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+.svc-closing-line {
+  max-width: 40rem;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .svc-items {
+    grid-template-columns: 1fr;
+  }
+  .svc-actions,
+  .svc-section-action {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .svc-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+  .svc-subhead,
+  .svc-trust {
+    text-align: center;
+  }
+  .svc-closing-inner {
+    align-items: stretch;
+  }
+  .svc-closing-line {
+    text-align: center;
+    max-width: none;
+  }
+}
+
+.svc-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted-foreground);
+  font-size: 0.9rem;
+}
+.svc-crumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+}
+.svc-crumbs a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.svc-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-block: 1.5rem;
+}
+.svc-related p {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.9rem;
+}
+.svc-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.svc-related a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

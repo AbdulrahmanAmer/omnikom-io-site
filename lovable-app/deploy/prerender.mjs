@@ -7,6 +7,10 @@ cpSync(pub, out, { recursive: true });
 const pages = {
   "/": "index.html",
   "/solutions": "solutions.html",
+  "/solutions/cold-calling": "solutions-cold-calling.html",
+  "/solutions/isa-lead-conversion": "solutions-isa-lead-conversion.html",
+  "/solutions/real-estate-marketing": "solutions-real-estate-marketing.html",
+  "/solutions/transaction-coordination": "solutions-transaction-coordination.html",
   "/how-it-works": "how-it-works.html",
   "/pricing": "pricing.html",
   "/about": "about.html",

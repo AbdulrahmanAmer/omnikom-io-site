@@ -30,6 +30,7 @@ const services = [
       "Dedicated outbound callers, property-owner prospecting, and structured lead handoff bring new seller opportunities into view.",
     icon: PhoneCall,
     hash: "cold-calling",
+    page: "/solutions/cold-calling" as const,
   },
   {
     title: "ISA & Lead Conversion",
@@ -39,6 +40,7 @@ const services = [
       "Lead follow-up, qualification, appointment coordination, and CRM updates keep interested prospects from getting lost between touchpoints.",
     icon: Headset,
     hash: "isa",
+    page: "/solutions/isa-lead-conversion" as const,
   },
   {
     title: "Real Estate Marketing",
@@ -48,6 +50,7 @@ const services = [
       "Marketing specialists execute approved listing campaigns, content, outreach, and consistent brand communications within your agreed scope.",
     icon: Megaphone,
     hash: "marketing",
+    page: "/solutions/real-estate-marketing" as const,
   },
   {
     title: "Transaction Coordination",
@@ -57,6 +60,7 @@ const services = [
       "Broker-supervised administration, document follow-up, deadline tracking, and stakeholder updates keep active transactions organized.",
     icon: ClipboardList,
     hash: "transaction-support",
+    page: "/solutions/transaction-coordination" as const,
   },
 ];
 
@@ -89,8 +93,8 @@ function HomePage() {
             <LazyAssistantCard variant="hero" />
           </div>
           <div className="hero-service-strip" aria-label="Managed services">
-            {services.map(({ title, icon: Icon, hash }) => (
-              <Link to="/solutions" hash={hash} key={title}>
+            {services.map(({ title, icon: Icon, page }) => (
+              <Link to={page} key={title}>
                 <Icon aria-hidden="true" />
                 {title}
               </Link>
@@ -167,7 +171,7 @@ function HomePage() {
                   <h3>{service.title}</h3>
                   <p className="service-card-title">{service.line}</p>
                   <p className="service-card-copy">{service.description}</p>
-                  <Link to="/solutions" hash={service.hash} className="card-link">
+                  <Link to={service.page} className="card-link">
                     Explore {service.linkLabel} <ArrowRight aria-hidden="true" />
                   </Link>
                 </article>
