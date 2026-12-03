@@ -172,9 +172,16 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
         crumb!.querySelector('li[aria-current="page"]')?.textContent,
       ];
       const ld = pageGraph(p).find((n) => n["@type"] === "BreadcrumbList") as {
-        itemListElement: { name: string }[];
+        itemListElement: { name: string; item: string }[];
       };
       expect(names, p).toEqual(ld.itemListElement.map((i) => i.name));
+      // P16: the item URLs, not only the names.
+      expect(
+        ld.itemListElement.map((i) => i.item),
+        p + " breadcrumb item URLs",
+      ).toEqual(["https://omnikom.io/", "https://omnikom.io/solutions", "https://omnikom.io" + p]);
+      const canon = (pageHead(p).links as { rel: string; href: string }[]).find((l) => l.rel === "canonical");
+      expect(ld.itemListElement.at(-1)!.item, p + " last crumb = canonical").toBe(canon!.href);
       const rel = document.querySelector('nav[aria-label="Related"]');
       expect(rel, p).not.toBeNull();
       expect(
