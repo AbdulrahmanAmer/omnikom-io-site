@@ -137,6 +137,20 @@ export function GetStartedForm({ interest }: { interest?: string }) {
       });
   }
 
+  // Start the widget when the form is on screen, so the token is usually ready before the first submit
+  // (measured on live: 4 to 8 s from the first start to the token).
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form || typeof IntersectionObserver === "undefined") return;
+    const watcher = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watcher.disconnect();
+      startTurnstile();
+    });
+    watcher.observe(form);
+    return () => watcher.disconnect();
+  }, [status]);
+
   function tokenOf(id: string) {
     try {
       return window.turnstile?.getResponse(id) ?? "";
@@ -253,8 +267,8 @@ export function GetStartedForm({ interest }: { interest?: string }) {
       <div ref={sentRef} tabIndex={-1} className="inquiry-form form-sent" role="status">
         <h3>Thank you. Your request is in.</h3>
         <p>
-          We'll review your market, goals and desired calling capacity, then contact you to discuss
-          the campaign scope, onboarding, and commercial terms before activation.
+          We'll review your market, goals and desired capacity, then contact you to discuss the
+          campaign scope, onboarding, and commercial terms before activation.
         </p>
         <div className="form-sent-actions">
           <BookButton variant="default" label="Pick a time now" prefill={booking} step={3} />

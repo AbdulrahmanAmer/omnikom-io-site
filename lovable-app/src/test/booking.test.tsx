@@ -221,7 +221,8 @@ describe("Book button placement", () => {
   });
 
   it("is not inside the Build My Team form; the thank-you offers the calendar step", () => {
-    expect(src("routes/get-started.tsx")).not.toContain("<BookButton");
+    // the md's "Prefer to pick a time?" button sits beside the steps, outside .get-started-form-panel (p2b2-pages.test.tsx)
+    expect(src("components/get-started-form.tsx")).not.toMatch(/<BookButton[^>]*Book a Growth/);
     expect(src("components/get-started-form.tsx")).toMatch(
       /<BookButton[^>]*label="Pick a time now"[^>]*step=\{3\}/,
     );

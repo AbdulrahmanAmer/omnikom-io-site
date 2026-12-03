@@ -959,8 +959,7 @@ body {
 .calling-layout h2,
 .audience-layout h2,
 .final-cta-inner h2,
-.control-inner h2,
-.aside-assistant-heading h2 {
+.control-inner h2 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 2.85rem;
@@ -2084,8 +2083,7 @@ body {
   font-size: 0.79rem;
 }
 
-.form-note,
-.aside-note {
+.form-note {
   padding: 0.9rem 1rem;
   border-left: 3px solid var(--color-primary);
   background: var(--color-secondary);
@@ -2115,32 +2113,43 @@ body {
   gap: 1.5rem;
 }
 
-.aside-note p {
-  margin: 0.3rem 0 0;
+.get-started-aside h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 620;
+  line-height: 1.2;
 }
 
-.aside-note-label {
-  font-size: 0.7rem;
-  font-weight: 830;
-  text-transform: uppercase;
-}
-
-.aside-assistant-heading h2 {
-  font-size: 2rem;
-}
-
-.aside-assistant-heading p:last-child {
+.get-started-steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--color-muted-foreground);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
-.aside-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--color-muted-foreground);
-  font-size: 0.8rem;
-  text-decoration: none;
+.get-started-steps strong {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+
+.get-started-pick {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.get-started-pick p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.page-hero-more {
+  display: block;
+  margin-top: 0.75rem;
 }
 
 .about-story-section {
@@ -3231,8 +3240,7 @@ body {
   main .subpage-hero-inner > p,
   main .production-copy > p.production-lead,
   main .control-lead,
-  main .solution-copy > :is(.eyebrow, h2, p.solution-tagline),
-  main .aside-assistant-heading > * {
+  main .solution-copy > :is(.eyebrow, h2, p.solution-tagline) {
     text-align: center;
   }
 
@@ -3265,6 +3273,13 @@ body {
   /* the get-started form sits on a bordered card: its header stays left */
   main .get-started-form-panel :is(.eyebrow, h2) {
     text-align: start;
+  }
+  /* its submit button spans the card's column; the "What Happens Next?" header is a section header, so it is centred */
+  .get-started-form-panel .form-submit {
+    width: 100%;
+  }
+  .get-started-aside h3 {
+    text-align: center;
   }
 }
 

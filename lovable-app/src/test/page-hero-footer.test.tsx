@@ -88,11 +88,7 @@ describe("footer (Round 2 D)", () => {
 
 describe("the rest of the inner pages (head 17:12)", () => {
   const kept: Record<string, string[]> = {
-    "routes/faq.tsx": [
-      "Frequently asked questions",
-      "Questions? Answered.",
-      "Still have a question? Ask Omnikom Advisor or tell us what you need.",
-    ],
+    "routes/faq.tsx": ["Questions? Answered."],
     "routes/pricing.tsx": [
       "The Right Team. A Clear Monthly Scope.",
       "Start with dedicated seller prospecting or build a coordinated team around several real estate operations.",
@@ -102,10 +98,7 @@ describe("the rest of the inner pages (head 17:12)", () => {
       "Built Around the Way You Already Work.",
       "Clear responsibilities from the first conversation. Dependable execution after launch.",
     ],
-    "routes/get-started.tsx": [
-      "Tell Us What Your Team Needs.",
-      "Whether you want one dedicated caller or a coordinated production operation, we'll help you map out the right starting point.",
-    ],
+    "routes/get-started.tsx": ["Tell Us What Your Team Needs."],
   };
   for (const [file, words] of Object.entries(kept))
     it(`${file} uses the shared hero as its only h1 and keeps its words`, () => {
@@ -117,7 +110,7 @@ describe("the rest of the inner pages (head 17:12)", () => {
     });
 
   it("Get Started's hero has no booking button (the form is that page's job); the others keep it", () => {
-    expect(flat(src("routes/get-started.tsx"))).toMatch(/<PageHero[^>]*book=\{false\}/);
+    expect(flat(src("routes/get-started.tsx"))).toMatch(/<PageHero[\s\S]*?book=\{false\}/);
     // /solutions, /how-it-works and /pricing are built from the handoff md, which has no booking button in their heroes
     // (home-solutions-copy.test.tsx, p2b-pages.test.tsx)
     for (const f of Object.keys(kept).filter(
@@ -125,7 +118,8 @@ describe("the rest of the inner pages (head 17:12)", () => {
         !f.includes("get-started") &&
         !f.includes("solutions") &&
         !f.includes("how-it-works") &&
-        !f.includes("pricing"),
+        !f.includes("pricing") &&
+        !f.includes("faq"),
     ))
       expect(flat(src(f))).not.toContain("book={false}");
     render(<PageHero eyebrow="Get started" title="A headline" line="One line." book={false} />);

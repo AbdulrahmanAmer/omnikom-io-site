@@ -12,12 +12,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PageHero } from "@/components/page-hero";
 import { BOOKING_URL } from "@/lib/booking";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
-import { companyFaqGroups, pricingPageQuestions } from "@/lib/site-faqs";
+import { pricingPageQuestions } from "@/lib/site-faqs";
 import { PAGES } from "@/lib/site-seo";
 import { Route as aboutRoute } from "@/routes/about";
 import { Route as howRoute } from "@/routes/how-it-works";
 import { Route as pricingRoute } from "@/routes/pricing";
-import faqBefore from "./fixtures/faq-before-p2b1.json";
 import handoff from "./fixtures/handoff-copy.json";
 
 // P2b part 1: /how-it-works, /pricing and /about carry the handoff md word for word (JSON from deploy/handoff-copy.mjs;
@@ -238,7 +237,6 @@ describe("/pricing", () => {
     expect(container.querySelector(".faq-list")!.textContent).toContain(
       "No unconditional free trial, money-back guarantee or service credit is advertised unless the company first approves documented commercial terms. Ask about the applicable service agreement.",
     );
-    expect(JSON.stringify(companyFaqGroups)).toBe(JSON.stringify(faqBefore));
   });
 
   it("has an Ask Omnikom Advisor button that focuses the Advisor's input", async () => {

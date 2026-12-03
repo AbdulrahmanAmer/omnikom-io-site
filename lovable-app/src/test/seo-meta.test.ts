@@ -41,6 +41,8 @@ const isHandoff = (path: string) =>
   path === "/how-it-works" ||
   path === "/pricing" ||
   path === "/about" ||
+  path === "/faq" ||
+  path === "/get-started" ||
   path.startsWith("/solutions/") ||
   path === "/production-teams" ||
   path.startsWith("/who-we-help/");
@@ -100,7 +102,7 @@ describe("page head: title, description, canonical, social tags", () => {
       expect(t.length).toBeLessThanOrEqual(isHandoff(p.path) ? 75 : 60);
       // Every title ends in the brand; the founder's is Dave's own SEO title ("... | Founder of Omnikom", M337).
       // The md gives two pages a title with no "| Omnikom" suffix; each names the brand inside it.
-      const md = ["/how-it-works", "/about"].includes(p.path) && t.includes("Omnikom");
+      const md = ["/how-it-works", "/about", "/faq"].includes(p.path) && t.includes("Omnikom");
       expect(md || t.endsWith("| Omnikom") || t.endsWith("| Founder of Omnikom")).toBe(true);
     }
     expect(new Set(titles).size).toBe(titles.length);
@@ -265,6 +267,17 @@ describe("crawl and AI files", () => {
     for (const g of companyFaqGroups) for (const f of g.items) expect(full).toContain(f.question);
   });
 
+  it("gives llms-full.txt the /faq answers word for word, each group heading and each block set apart by a blank line", () => {
+    const full = read("public/llms-full.txt");
+    for (const g of companyFaqGroups) {
+      expect(full, g.title).toContain("### " + g.title + "\n\n");
+      for (const f of g.items)
+        expect(full, f.question).toContain("**" + f.question + "**\n\n" + f.answer + "\n");
+    }
+    // a heading follows a blank line, never the end of a paragraph
+    expect(full.match(/[^\n]\n#{2,3} /g) ?? []).toEqual([]);
+  });
+
   it("adds noindex for the preview hosts in the headers assemble.mjs appends, not for omnikom.io", () => {
     const asm = read("deploy/assemble.mjs");
     expect(asm).toContain("https://omnikom-relaunch.pages.dev/*\\n  X-Robots-Tag: noindex");
@@ -294,7 +307,6 @@ describe("contact email", () => {
   it("is shown in the footer and the legal pages", () => {
     expect(read("src/components/site-shell.tsx")).toContain("mailto:hello@omnikom.io");
     expect(read("src/components/legal-page.tsx")).toContain("mailto:hello@omnikom.io");
-    expect(read("src/routes/get-started.tsx")).toContain("mailto:hello@omnikom.io");
     expect(read("src/routes/privacy.tsx")).toContain("hello@omnikom.io");
   });
 });

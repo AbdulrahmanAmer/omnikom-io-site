@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { BookButton } from "@/components/book-button";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { companyFaqGroups } from "@/lib/site-faqs";
@@ -21,11 +21,20 @@ export const Route = createFileRoute("/faq")({
 function FaqPage() {
   return (
     <SiteShell>
-      <PageHero eyebrow="Frequently asked questions" title="Questions? Answered." />
+      <PageHero
+        title="Questions? Answered."
+        line={
+          <strong>
+            Straightforward details about our services, responsibilities and what to expect when
+            working together.
+          </strong>
+        }
+        book={false}
+      />
       {companyFaqGroups.map((group) => (
         <section className="page-section faq-section" id={group.id} key={group.id}>
           <div className="site-container faq-layout">
-            <SectionHeading eyebrow="FAQ" title={group.title} />
+            <SectionHeading title={group.title} />
             <Accordion type="single" collapsible className="faq-list">
               {group.items.map((faq, index) => (
                 <AccordionItem value={`${group.id}-${index}`} key={faq.question}>
@@ -39,18 +48,12 @@ function FaqPage() {
       ))}
       <section className="page-section faq-closing">
         <div className="site-container faq-closing-inner">
-          <p className="subpage-hero-lead">
-            Still have a question? Ask Omnikom Advisor or tell us what you need.
-          </p>
+          <SectionHeading title="Still Have Questions?" />
           <div className="final-cta-actions">
-            <Button asChild size="lg">
-              <Link to="/get-started" search={{ interest: "production-team" }}>
-                Build My Team <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
             <Link to="/" hash="assistant" className="final-text-link">
               Ask Omnikom Advisor <ArrowRight aria-hidden="true" />
             </Link>
+            <BookButton variant="default" label="Book a Growth & Strategy Call" />
           </div>
         </div>
       </section>

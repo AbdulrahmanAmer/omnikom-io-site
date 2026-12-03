@@ -4,7 +4,8 @@ export const TURNSTILE_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__omkLeadTs";
 export const SITE_KEY = "0x4AAAAAAGPCkVgN0Jhhe11K";
 export const TEST_SITE_KEY = "1x00000000000000000000AA"; // Cloudflare's always-pass key, local testing only
-export const TOKEN_WAIT_MS = 12_000;
+// Measured on live (2026-12-03): 4.4 to 7.7 s from the first start to the token; 12 s left no margin on a slow session.
+export const TOKEN_WAIT_MS = 30_000;
 
 export interface TurnstileApi {
   render(el: HTMLElement, options: Record<string, unknown>): string;

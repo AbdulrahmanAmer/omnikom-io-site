@@ -1,22 +1,6 @@
-export const pricingFaqs = [
-  {
-    question: "What is included in dedicated cold calling?",
-    answer:
-      "The standard service includes a dedicated full-time real estate caller, agreed market and campaign setup, calling technology and scripts, training, supervision, quality reviews, documented conversations, CRM handoff, and reporting. The monthly record allowance and scope are defined by the agreement.",
-  },
-  {
-    question: "Does each data record represent a callable homeowner?",
-    answer:
-      "No. A data record does not necessarily represent a unique, reachable, or legally callable homeowner. List eligibility, criteria, and lawful use are agreed before service.",
-  },
-  {
-    question: "How is a Managed Production Team priced?",
-    answer:
-      "The proposal defines roles, schedules, specialist support, campaigns, markets, workflow responsibilities, and CRM and reporting requirements. There is no flat Production Team price.",
-  },
-];
+import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
 
-/** The six questions of /pricing, word for word from the handoff md (P2b). Only /pricing shows them; /faq keeps pricingFaqs. */
+/** The six questions of /pricing, word for word from the handoff md (P2b). Only /pricing shows them. */
 export const pricingPageQuestions = [
   {
     question: "How many callers should we start with?",
@@ -50,98 +34,185 @@ export const pricingPageQuestions = [
 
 export type FaqGroup = { id: string; title: string; items: { question: string; answer: string }[] };
 
+/** The six groups of /faq, word for word from the handoff md (P2b part 2); the price comes from pricing.ts. */
 export const companyFaqGroups: FaqGroup[] = [
   {
-    id: "general",
+    id: "about-omnikom",
     title: "About Omnikom",
     items: [
       {
         question: "What does Omnikom do?",
         answer:
-          "Omnikom provides fully managed real estate production support: Cold Calling & Seller Prospecting, ISA & Lead Conversion, Real Estate Marketing, and Transaction Coordination. Start with one function or connect them in a managed Production Team around your existing business.",
+          "Omnikom provides managed production support for U.S. real estate businesses through dedicated cold calling, ISA follow-up, marketing execution and broker-supervised administrative transaction coordination. Clients can select one solution or combine roles in a Production Team.",
       },
       {
-        question: "Who do you work with?",
+        question: "Who is Omnikom built for?",
         answer:
-          "Producing agents, established teams, brokerages, real estate investors, wholesalers, and acquisition companies that want consistent execution without managing every support function internally.",
+          "Producing real estate agents and teams, brokerages, investors, wholesalers and acquisition companies with a defined market and people available to act on opportunities.",
       },
       {
-        question: "Is Omnikom a staffing agency or a software platform?",
+        question: "Is Omnikom a VA agency or a CRM platform?",
         answer:
-          "Omnikom is a managed real estate production-support partner. We combine people, workflows, and technology to deliver scoped services, including team oversight, coaching, quality checks, and coordination. We do not ask you to replace your CRM.",
+          "Omnikom is a managed service partner. We combine specialist people, operating processes, oversight and appropriate technology. Your CRM remains yours and acts as the system of record.",
       },
       {
-        question: "Can you support different U.S. markets?",
+        question: "Are your services available across the United States?",
         answer:
-          "We can design schedules for Eastern, Central, Mountain, and Pacific markets, subject to campaign setup, available data, and applicable rules. Exact hours and coverage are agreed in the engagement; this is not a promise of 24/7 service or automatic territory exclusivity.",
+          "We can plan support across Eastern, Central, Mountain and Pacific time zones, subject to workforce availability, lawful contact practices, state rules, approved data and agreement terms. This does not imply 24/7 coverage or blanket territory exclusivity.",
       },
     ],
   },
   {
-    id: "services",
-    title: "Services",
+    id: "cold-calling",
+    title: "Cold Calling",
     items: [
       {
-        question: "Can we start with one service?",
+        question: "What is included in dedicated cold calling?",
         answer:
-          "Yes. Start with your most important operational need and expand into additional functions when it makes sense. Some clients start with prospecting; others need a coordinated Production Team.",
+          "A dedicated caller working an agreed schedule, market and campaign setup, appropriate calling tools, scripts, training, quality supervision, prospecting data workflows, documented seller conversations, CRM handoff and reporting within the contract.",
       },
       {
-        question: "What does ISA & Lead Conversion cover?",
-        answer:
-          "ISAs support inquiry response, permitted database reactivation, nurture, qualification, appointment coordination, and CRM notes. Cold callers initiate new property-owner conversations; ISAs develop incoming or existing interest. Approved calling, text, and email depend on agreed scope, consent, opt-outs, and applicable rules. Licensed professionals handle representation and closing activities.",
+        question: "How much does one caller cost?",
+        answer: `The current published starting price is from $${CALLER_MONTHLY_PRICE_USD.toLocaleString("en-US")}/month for one dedicated caller. Your agreement states the exact scope, hours, allowances and any additional requirements.`,
       },
       {
-        question: "What does Real Estate Marketing include?",
+        question: "How many owner records are included?",
         answer:
-          "Scoped listing materials, content calendars, approved social and email campaigns, branded assets, and lead-flow coordination using your brand and tools. Your team approves facts, strategy, and brokerage compliance. Paid media, ad spend, advanced video, photography, new websites, large-scale SEO, and software fees are not automatically included.",
+          "The record allowance and eligibility conditions are set out in the service agreement. Records may be duplicated, incomplete, unreachable or unsuitable for lawful contact. Do not assume every record is an available seller.",
       },
       {
-        question: "What does Transaction Coordination cover?",
+        question: "Does Omnikom guarantee leads, appointments or deals?",
         answer:
-          "Broker-supervised administration: file setup, document follow-up, milestone reminders, authorized stakeholder updates, and brokerage review preparation. Responsibilities and file capacity depend on state rules, transaction type, brokerage procedures, and the proposal. Legal advice, contract interpretation, negotiations, and licensed or restricted work remain with authorized professionals.",
+          "No fixed volume of qualified sellers, appointments, listings or closings is guaranteed. We manage and report on agreed operational work and qualification standards.",
       },
       {
-        question: "Will our Production Team be dedicated or shared?",
+        question: "Can your callers work expired listings, FSBOs or absentee owners?",
         answer:
-          "The structure depends on the role and workload. Recurring high-volume functions may use dedicated staff, while specialist work can use agreed shared capacity. Your proposal defines the assignments, schedules, and capacity for your business.",
+          "Potential campaign types depend on lawful data sources, applicable permissions, brokerage rules, target definitions and the agreed program. We review eligibility before launch.",
+      },
+      {
+        question: "Can we use our existing prospecting lists?",
+        answer:
+          "Potentially, subject to source rights, lawful use, suppression rules, quality and the campaign agreement.",
+      },
+      {
+        question: "Can Omnikom work exclusively in our county?",
+        answer:
+          "Exclusive territory arrangements are not included by default and require a separate written agreement and capacity assessment.",
+      },
+    ],
+  },
+  {
+    id: "isa-lead-conversion",
+    title: "ISA & Lead Conversion",
+    items: [
+      {
+        question: "What's the difference between an ISA and a cold caller?",
+        answer:
+          "Cold callers initiate new property-owner conversations; ISAs help work assigned existing leads or interested contacts through permitted follow-up, qualification and next-step coordination.",
+      },
+      {
+        question: "Can ISAs work old leads from our CRM?",
+        answer:
+          "Only if the data, consent, communication channels and applicable rules permit the planned outreach. A historical CRM entry is not automatically unlimited consent.",
+      },
+      {
+        question: "Will an ISA book appointments?",
+        answer:
+          "Basic appointment coordination can be part of the agreed scope through the client's approved calendar. The agent or acquisition manager conducts the licensed or substantive sales conversation.",
+      },
+      {
+        question: "Can follow-up happen by SMS and email?",
+        answer:
+          "Only where included in the engagement and compliant with applicable consent, opt-out and messaging rules.",
+      },
+    ],
+  },
+  {
+    id: "marketing",
+    title: "Marketing",
+    items: [
+      {
+        question: "Does marketing include website development?",
+        answer:
+          "Not by default. Routine marketing support centers on approved listing materials, social/email content, campaigns, assets and inquiry routing. Website projects, advanced SEO and major creative production require explicit scope.",
+      },
+      {
+        question: "Does Omnikom pay for ad spend?",
+        answer:
+          "Not unless expressly agreed. Third-party media, software and creative expenses should be identified in the proposal.",
+      },
+      {
+        question: "Who approves listing claims and ads?",
+        answer:
+          "The client's authorized agents, brokers or marketing approvers. Omnikom coordinates agreed drafting and execution but does not take over broker supervision.",
+      },
+    ],
+  },
+  {
+    id: "transaction-coordination",
+    title: "Transaction Coordination",
+    items: [
+      {
+        question: "Can your coordinators draft contracts or negotiate?",
+        answer:
+          "Not as independent unlicensed transaction coordinators. Restricted legal, brokerage and negotiation activities remain with appropriately licensed or authorized parties.",
+      },
+      {
+        question: "Can you support different states and brokerages?",
+        answer:
+          "Yes where permitted and appropriately scoped, recognizing that workflows, documents and unlicensed-assistant rules differ by state and brokerage.",
+      },
+      {
+        question: "Are files unlimited?",
+        answer:
+          "No. File capacity, transaction types, working hours and responsibilities are specified in the proposal.",
       },
     ],
   },
   {
     id: "working-together",
-    title: "Working together",
+    title: "Working Together",
     items: [
       {
-        question: "Do you replace our CRM?",
+        question: "Will you replace our CRM?",
         answer:
-          "No. Your existing CRM remains your system of record, and your customer records remain yours. We agree on supported integrations, permissions, and handoffs before launch and work with your approved communication, calendar, and transaction tools.",
+          "No. Your approved CRM remains the system of record. We agree on integrations, authorized access and handoff methods before launch.",
       },
       {
-        question: "How do you work with our current team?",
+        question: "What information do you need to get started?",
         answer:
-          "We agree on responsibilities, workflows, access, reporting, and handoffs. Omnikom manages the agreed operations, QA, coaching, and coordination; your agents, brokers, and acquisition professionals retain strategy, approvals, customer relationships, negotiations, and licensed responsibilities.",
+          "Your business type, markets, team capacity, current CRM, goals, campaign or task scope, desired start date and people responsible for approvals and follow-up.",
       },
       {
-        question: "How does setup work?",
+        question: "Is every worker dedicated?",
         answer:
-          "Share your markets, team structure, and bottlenecks. Together, we define responsibilities, coverage, workflows, and CRM handoffs, then coordinate training and launch. We review activity, quality, and next priorities as your business changes. See How It Works for details.",
+          "Not always. High-volume recurring work may be dedicated; specialist work may use defined shared capacity. Your agreement identifies the difference.",
       },
       {
-        question: "How will we know what the team is doing?",
+        question: "How will we know the work is getting done?",
         answer:
-          "You receive documented conversations, CRM-connected handoffs, and activity reporting agreed before launch.",
+          "The engagement defines reporting. Depending on the service, that can include call activity and opportunity handoff, ISA tasks, marketing deliverables and transaction milestone completion.",
       },
       {
-        question: "Do you guarantee seller leads, appointments, or closed transactions?",
+        question: "Can we start small and expand?",
         answer:
-          "No. Results depend on market conditions, contact quality, outreach permissions, seller interest, your team's follow-up, and other factors. We focus on organized execution, useful conversations, clear qualification, and transparent reporting, not fixed lead quotas or guaranteed deals.",
+          "Yes, subject to role availability and agreed capacity. Many businesses begin with a critical function and add support once their workflows are established.",
+      },
+      {
+        question: "Do you offer a money-back guarantee?",
+        answer: "Ask about the applicable agreement and service standards.",
+      },
+      {
+        question: "Who owns the leads and customer relationships?",
+        answer:
+          "Ownership and data rights are governed by the agreement. Client-originated contacts and client relationships remain under the client's authority; Omnikom processes only what is authorized to deliver the service.",
+      },
+      {
+        question: "Is this the same as hiring licensed real estate agents?",
+        answer:
+          "No. Our support roles are not presented as a substitute for licensed representation or broker supervision; restricted activities remain with appropriately authorized professionals.",
       },
     ],
-  },
-  {
-    id: "pricing",
-    title: "Pricing",
-    items: pricingFaqs,
   },
 ];

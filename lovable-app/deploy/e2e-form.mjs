@@ -296,7 +296,8 @@ try {
     const errs = [];
     watch(page, errs);
     await page.goto(BASE + "/get-started?utm_source=e2e-test&utm_campaign=b-form", {
-      waitUntil: "networkidle",
+      // "load", not "networkidle": the Turnstile widget now starts when the form is in view and keeps the network busy
+      waitUntil: "load",
     });
     const before = mock.hits.length;
     mock.mode = "ok";
@@ -767,7 +768,7 @@ try {
     await page
       .waitForFunction(() => sessionStorage.getItem("omnikom-utm"), null, { timeout: 15000 })
       .catch(() => {});
-    await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/get-started", { waitUntil: "load" });
     await page.focus("input[name=name]");
     await page.waitForTimeout(6000);
     for (const p of ["/pricing", "/privacy", "/cookies"])
@@ -841,7 +842,7 @@ try {
     await stubCal(page);
     const calLinks = {};
     for (const p of ["/", "/get-started", "/pricing", "/about"]) {
-      await page.goto(BASE + p, { waitUntil: "networkidle" });
+      await page.goto(BASE + p, { waitUntil: "load" });
       calLinks[p] = await page.locator('a[href*="cal.com"]').count();
     }
     check(
@@ -849,7 +850,7 @@ try {
       Object.values(calLinks).every((n) => n === 0),
       JSON.stringify(calLinks),
     );
-    await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/get-started", { waitUntil: "load" });
     check(
       "A10 the Build My Team form has no book button",
       (await page.locator(".get-started-form-panel [data-book]").count()) === 0,
@@ -1105,7 +1106,8 @@ try {
     const want = {
       // md 913-1080 gives /about, /pricing and /how-it-works a hero with no button (P2b part 1)
       "/about": 0,
-      "/faq": 1,
+      // md 1257-1259 gives /faq a hero with no button (P2b part 2); its Book call sits in the closing panel
+      "/faq": 0,
       "/pricing": 0,
       // md 209-281 gives the /solutions hero no button: its Book call sits in the closing panel (P2a part 2)
       "/solutions": 0,
@@ -1116,7 +1118,8 @@ try {
     // The founder page has its own hero (portrait, name, line); the others share PageHero.
     const seen = {};
     for (const [p, books] of Object.entries(want)) {
-      const res = await page.goto(BASE + p, { waitUntil: "networkidle" });
+      // "load": on /get-started the Turnstile widget starts in view and keeps the network busy
+      const res = await page.goto(BASE + p, { waitUntil: "load" });
       const r = await page.evaluate(() => ({
         h1: document.querySelectorAll("h1").length,
         inHero: document.querySelectorAll(".page-hero h1, .founder-hero h1").length,
@@ -1453,9 +1456,33 @@ try {
       if (route === "/get-started") {
         const badK = m.cardHeads.filter((x) => !x.ok);
         check(
-          "A21 /get-started at 390: the form card's eyebrow and header stay left (a card, not a section)",
-          m.cardHeads.length >= 2 && badK.length === 0,
+          "A21 /get-started at 390: the form card's header stays left (a card, not a section; the md has no eyebrow, P2b)",
+          m.cardHeads.length >= 1 && badK.length === 0,
           JSON.stringify(badK.length ? badK : { cardHeads: m.cardHeads.length }),
+        );
+        // the submit button spans the form's column, and "What Happens Next?" (a section header) is centred (P2b part 2)
+        const sub = await page.evaluate(() => {
+          const b = document.querySelector(".get-started-form-panel .form-submit");
+          const f = b?.closest("form");
+          const h = document.querySelector(".get-started-aside h3");
+          if (!b || !f || !h) return null;
+          const rb = b.getBoundingClientRect();
+          const rf = f.getBoundingClientRect();
+          return {
+            x0: Math.round(rb.left),
+            x1: Math.round(rb.right),
+            f0: Math.round(rf.left),
+            f1: Math.round(rf.right),
+            h: getComputedStyle(h).textAlign,
+          };
+        });
+        check(
+          "A21 /get-started at 390: the submit button spans the form's column and the What Happens Next header is centred",
+          !!sub &&
+            Math.abs(sub.x0 - sub.f0) <= 2 &&
+            Math.abs(sub.x1 - sub.f1) <= 2 &&
+            sub.h === "center",
+          JSON.stringify(sub),
         );
       }
       check(
@@ -2129,7 +2156,7 @@ try {
       r.status + " " + r.text.slice(0, 120),
     );
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(BASE + "/get-started", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/get-started", { waitUntil: "load" });
     await fillForm(page);
     // a laptop screen (browser bars take height): the visitor scrolls until the button shows at the bottom, then presses it
     await page.setViewportSize({ width: 1440, height: 600 });

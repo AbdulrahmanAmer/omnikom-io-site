@@ -100,10 +100,12 @@ describe("handoff-copy extractor", () => {
     expect(() => one("## S\n\nKept sentence.", [cut])).toThrow(/cut not found on md line 9/);
   });
 
-  it("lists the two head cuts (md 353, md 433) and not md 393", () => {
+  it("lists the head cuts (md 353, 433, 1352, 1392) and not md 393", () => {
     expect(CUTS.map((c) => [c.mdLine, c.reason])).toEqual([
       [353, "md 1896"],
       [433, "md 1896"],
+      [1352, "md 1896"],
+      [1392, "md 1896"],
     ]);
     expect(CUTS.some((c) => /Do not assume/.test(c.text))).toBe(false);
   });
@@ -136,15 +138,22 @@ describe("handoff-copy extractor", () => {
     expect(() => one("## Other\n\nKept.", [], [d])).toThrow(/deferred line md 7/);
   });
 
-  it("defers only the proof teaser (md 189-197), and no Advisor prompt", () => {
+  it("defers only the proof teaser (md 189-197) and the editor notes of /get-started (md 1380, 1394-1398), and no Advisor prompt", () => {
     const lines = DEFERRED.map((d) => d.mdLine);
-    expect(lines).toEqual(expect.arrayContaining([189, 191, 193, 195, 197]));
     for (const n of [124, 126, 127, 128, 129]) expect(lines).not.toContain(n);
-    expect(lines).toEqual([189, 191, 193, 195, 197]);
-    expect(DEFERRED.every((d) => /P3/.test(d.reason))).toBe(true);
+    expect(lines).toEqual([189, 191, 193, 195, 197, 1380, 1394, 1396, 1398]);
+    expect(DEFERRED.filter((d) => d.mdLine < 1000).every((d) => /P3/.test(d.reason))).toBe(true);
+    expect(DEFERRED.filter((d) => d.mdLine > 1000).every((d) => /md 1896/.test(d.reason))).toBe(
+      true,
+    );
   });
 
-  it("this phase lists the nine P1 pages, the home page, /solutions, and /how-it-works, /pricing and /about", () => {
+  it("reads **Submit CTA:** and **Alternative CTA:** lines as their text without the label", () => {
+    const p = one("**Submit CTA:** Send it\n\n**Alternative CTA:** Prefer a time? **Book it**");
+    expect(p.blocks).toEqual(["Send it", "Prefer a time? Book it"]);
+  });
+
+  it("this phase lists the nine P1 pages, the home page, /solutions, /how-it-works, /pricing, /about, /faq and /get-started", () => {
     expect(PHASE_PATHS).toEqual([
       "/solutions/cold-calling",
       "/solutions/isa-lead-conversion",
@@ -160,6 +169,8 @@ describe("handoff-copy extractor", () => {
       "/how-it-works",
       "/pricing",
       "/about",
+      "/faq",
+      "/get-started",
     ]);
   });
 });

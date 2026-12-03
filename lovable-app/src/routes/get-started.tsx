@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 
-import { AssistantCard } from "@/components/assistant-card";
+import { BookButton } from "@/components/book-button";
 import { GetStartedForm } from "@/components/get-started-form";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
@@ -15,50 +14,59 @@ export const Route = createFileRoute("/get-started")({
   component: GetStartedPage,
 });
 
+const nextSteps = [
+  {
+    title: "1. We review your request.",
+    text: "Your market, business type and chosen services give us an initial picture of your operation.",
+  },
+  {
+    title: "2. We speak about the right scope.",
+    text: "We'll ask about your current staffing, CRM, target market, workflows and desired capacity.",
+  },
+  {
+    title: "3. You receive a clear proposal.",
+    text: "If there's a fit, the proposed services, roles, schedules, responsibilities and terms will be documented before work starts.",
+  },
+];
+
 function GetStartedPage() {
   const { interest } = Route.useSearch();
 
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Get started"
         title="Tell Us What Your Team Needs."
-        line="Whether you want one dedicated caller or a coordinated production operation, we'll help you map out the right starting point."
+        line={
+          <>
+            <strong>One useful conversation can clarify a lot.</strong>
+            <span className="page-hero-more">
+              Whether you're ready for a dedicated cold caller or exploring a complete managed
+              production operation, tell us a little about your business. We'll review your needs
+              and discuss a practical starting scope.
+            </span>
+          </>
+        }
         book={false}
       />
       <section className="page-section get-started-section">
         <div className="site-container get-started-grid">
           <div className="get-started-form-panel">
-            <SectionHeading eyebrow="Let's build your team" title="A Few Details to Start." />
+            <SectionHeading title="Let's Build Your Team." />
             {interest ? <GetStartedForm interest={interest} /> : <GetStartedForm />}
           </div>
           <aside className="get-started-aside">
-            <div className="aside-note">
-              <span className="aside-note-label">What happens next</span>
-              <p>
-                We'll review your market, goals and desired calling capacity, then contact you to
-                discuss the campaign scope, onboarding, and commercial terms before activation.
-              </p>
-              <p>
-                Prefer email? Write to{" "}
-                <a className="underline underline-offset-2" href="mailto:hello@omnikom.io">
-                  hello@omnikom.io
-                </a>
-                .
-              </p>
+            <h3>What Happens Next?</h3>
+            <ol className="get-started-steps">
+              {nextSteps.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong> {step.text}
+                </li>
+              ))}
+            </ol>
+            <div className="get-started-pick">
+              <p>Prefer to pick a time?</p>
+              <BookButton variant="default" label="Book a Growth & Strategy Call" />
             </div>
-            <div className="aside-assistant-heading">
-              <p className="eyebrow">Prefer to talk it through?</p>
-              <h2>Ask Omnikom Advisor.</h2>
-              <p>
-                Ask about pricing and services, or answer a few questions and the Advisor fills in
-                the form for you.
-              </p>
-            </div>
-            <AssistantCard />
-            <a href="#main" className="aside-back-link">
-              Back to the form <ArrowRight aria-hidden="true" />
-            </a>
           </aside>
         </div>
       </section>

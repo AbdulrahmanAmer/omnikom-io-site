@@ -18,6 +18,8 @@ export const PHASE_PATHS = [
   "/how-it-works",
   "/pricing",
   "/about",
+  "/faq",
+  "/get-started",
 ];
 
 // Editor notes: a bracketed note that starts with a capital-letter marker. Each marker below is one kind seen in the md
@@ -55,6 +57,12 @@ export const DEFERRED = [
   { mdLine: 193, startsWith: "See how Omnikom structures the work", reason: P3 },
   { mdLine: 195, startsWith: "**CTA:** See Our Work", reason: P3 },
   { mdLine: 197, startsWith: "**Publishing note:**", reason: P3 },
+  // Phase P2b part 2: the editor notes of /get-started (head 2026-12-03, by md 1896): the field list for the developer,
+  // the Advisor instruction and the consent note with its heading are not page copy.
+  { mdLine: 1380, startsWith: "**Keep the existing fields:**", reason: "md 1896" },
+  { mdLine: 1394, startsWith: "**For the AI Advisor:**", reason: "md 1896" },
+  { mdLine: 1396, startsWith: "### Consent and privacy", reason: "md 1896" },
+  { mdLine: 1398, startsWith: "Preserve the consent checkbox", reason: "md 1896" },
 ];
 
 // Head ruling 2026-12-03, by md 1896 ("The document's editorial notes, evidence gates and internal implementation
@@ -64,11 +72,19 @@ export const DEFERRED = [
 export const CUTS = [
   { mdLine: 353, text: " Keep those categories distinct.", replaceWith: "", reason: "md 1896" },
   { mdLine: 433, text: "; do not imply 24/7 response.", replaceWith: ".", reason: "md 1896" },
+  {
+    mdLine: 1352,
+    text: "Do not publish an unconditional guarantee unless it is formally approved and the full conditions are documented in current commercial terms. ",
+    replaceWith: "",
+    reason: "md 1896",
+  },
+  { mdLine: 1392, text: " (use verified Cal.com URL only)", replaceWith: "", reason: "md 1896" },
 ];
 
 const SECTION = /^# \d+\. .*`(\/[^`]*)`\s*$/;
 const ANY_SECTION = /^# \d+\. /;
-const LABEL = /^\*\*(Primary CTA|Secondary CTA|Secondary|Trust line|Final CTA):\*\*\s*(.+)$/;
+const LABEL =
+  /^\*\*(Primary CTA|Secondary CTA|Secondary|Trust line|Final CTA|Submit CTA|Alternative CTA):\*\*\s*(.+)$/;
 
 export function stripEmphasis(text) {
   return text

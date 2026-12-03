@@ -73,16 +73,16 @@ export const PAGES: Record<string, PageSeo> = {
   },
   "/faq": {
     path: "/faq",
-    title: "Real Estate Cold Calling & ISA Support FAQ | Omnikom",
+    title: "Omnikom FAQ | Cold Calling, ISA, Marketing & Transactions",
     description:
-      "Answers about managed cold calling, ISA follow-up, marketing, transaction support, pricing, and how Omnikom works with your team and CRM.",
+      "Answers about Omnikom's managed real estate cold calling, ISA follow-up, marketing support, transaction coordination, pricing, CRM and onboarding.",
     crumb: "FAQ",
   },
   "/get-started": {
     path: "/get-started",
-    title: "Hire a Real Estate Cold Caller or Production Team | Omnikom",
+    title: "Build Your Real Estate Production Team | Omnikom",
     description:
-      "Tell Omnikom whether you need a dedicated caller or a coordinated production team, and we will help you map out the right starting point.",
+      "Tell Omnikom what your real estate business needs. Request dedicated cold callers, ISA follow-up, marketing or transaction support.",
     crumb: "Get Started",
   },
   "/privacy": {
