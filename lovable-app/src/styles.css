@@ -277,6 +277,10 @@ body {
   white-space: nowrap;
 }
 
+.site-header .site-wordmark {
+  min-height: 44px;
+}
+
 .brand-logo {
   display: block;
   width: 178px;
@@ -381,7 +385,7 @@ body {
 
 .mobile-nav summary {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.65rem;
@@ -494,7 +498,7 @@ body {
   content: "";
 }
 
-.nav-menu:hover .nav-menu-panel,
+.nav-menu:not([data-dismissed="true"]):hover .nav-menu-panel,
 .nav-menu[data-open="true"] .nav-menu-panel {
   opacity: 1;
   transform: translateY(0);
@@ -516,6 +520,7 @@ body {
 }
 
 .mobile-menu-cta {
+  min-height: 44px;
   margin-top: 0.3rem;
 }
 

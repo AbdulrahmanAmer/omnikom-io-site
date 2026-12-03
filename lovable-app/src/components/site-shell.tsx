@@ -49,7 +49,20 @@ function NavMenu({
   items: { label: string; to: string; fold?: boolean }[];
 }) {
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  // A pointer-only visitor has no focus in the menu, so Escape is heard on the document while the pointer is over it.
+  useEffect(() => {
+    if (!hover) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      setDismissed(true);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [hover]);
   const onBlur = (e: FocusEvent<HTMLDivElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
   };
@@ -57,11 +70,21 @@ function NavMenu({
     <div
       className="nav-menu"
       data-open={open}
-      onMouseLeave={() => setOpen(false)}
+      data-dismissed={dismissed}
+      onMouseEnter={() => {
+        setHover(true);
+        setDismissed(false);
+      }}
+      onMouseLeave={() => {
+        setHover(false);
+        setOpen(false);
+        setDismissed(false);
+      }}
       onBlur={onBlur}
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
         setOpen(false);
+        setDismissed(true);
         button.current?.focus();
       }}
     >
@@ -70,7 +93,10 @@ function NavMenu({
         type="button"
         className="nav-link nav-menu-button"
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setDismissed(false);
+          setOpen((v) => !v);
+        }}
       >
         {label} <ChevronDown aria-hidden="true" />
       </button>

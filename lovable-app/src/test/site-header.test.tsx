@@ -125,4 +125,39 @@ describe("site header", () => {
     expect(css).not.toMatch(/\.nav-menu:focus-within \.nav-menu-panel/);
     expect(css).toMatch(/\.nav-menu\[data-open="true"\] \.nav-menu-panel/);
   });
+
+  it("keeps a hover-opened menu shut after Escape until the pointer leaves, and opens it again on click", async () => {
+    await withRouter(createElement(SiteHeader));
+    const menu = document.querySelector("nav.desktop-nav .nav-menu")!;
+    const button = menu.querySelector("button")!;
+    fireEvent.mouseEnter(menu);
+    expect(menu.getAttribute("data-dismissed")).toBe("false");
+    // focus is not in the menu: Escape still dismisses what the pointer opened
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(menu.getAttribute("data-dismissed")).toBe("true");
+    fireEvent.mouseLeave(menu);
+    expect(menu.getAttribute("data-dismissed")).toBe("false");
+    fireEvent.mouseEnter(menu);
+    fireEvent.keyDown(button, { key: "Escape" });
+    expect(menu.getAttribute("data-dismissed")).toBe("true");
+    fireEvent.click(button);
+    expect(menu.getAttribute("data-dismissed")).toBe("false");
+    expect(menu.getAttribute("data-open")).toBe("true");
+  });
+
+  it("opens a menu on hover only while it is not dismissed", () => {
+    const css = readFileSync(path.resolve(__dirname, "..", "styles.css"), "utf8");
+    expect(css).toMatch(/\.nav-menu:not\(\[data-dismissed="true"\]\):hover \.nav-menu-panel/);
+    expect(css).not.toMatch(/\.nav-menu:hover \.nav-menu-panel/);
+  });
+
+  it("gives the logo link, the Menu button and both phone-menu buttons a 44 px minimum height", () => {
+    const flat = readFileSync(path.resolve(__dirname, "..", "styles.css"), "utf8").replace(
+      /\s+/g,
+      " ",
+    );
+    expect(flat).toMatch(/\.mobile-nav summary \{[^}]*min-height: 44px/);
+    expect(flat).toMatch(/\.mobile-menu-cta \{[^}]*min-height: 44px/);
+    expect(flat).toMatch(/\.site-header \.site-wordmark \{[^}]*min-height: 44px/);
+  });
 });

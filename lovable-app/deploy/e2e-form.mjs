@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONSENT_TEXT, CONSENT_VERSION } from "./lib/consent.js";
+import { measureTapTargets } from "./tap-targets.mjs";
 
 const DEPLOY = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -1315,6 +1316,34 @@ try {
         spaced.shown === "visible",
       JSON.stringify({ opened, firstLink, closed, spaced }),
     );
+    // Escape closes a menu the pointer opened, and it stays closed while the pointer rests on it
+    const panelShown = () =>
+      page.evaluate(
+        () => getComputedStyle(document.querySelector(".desktop-nav .nav-menu-panel")).visibility,
+      );
+    const solBtn = page.locator(".desktop-nav .nav-menu button").first();
+    await page.mouse.move(700, 600);
+    await solBtn.hover();
+    await page.waitForTimeout(400);
+    const hovered = await panelShown();
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(400);
+    const afterEsc = await panelShown();
+    await page.waitForTimeout(600);
+    const stillShut = await panelShown();
+    await page.mouse.move(700, 600);
+    await page.waitForTimeout(300);
+    await solBtn.hover();
+    await page.waitForTimeout(400);
+    const reopened = await panelShown();
+    check(
+      "A22 a menu opened by hover closes on Escape and stays closed while the pointer rests; it opens again after the pointer leaves and returns",
+      hovered === "visible" &&
+        afterEsc === "hidden" &&
+        stillShut === "hidden" &&
+        reopened === "visible",
+      JSON.stringify({ hovered, afterEsc, stillShut, reopened }),
+    );
     // every header link (desktop and phone menu) answers 200
     const hrefs = await page.evaluate(() => [
       ...new Set(
@@ -1362,6 +1391,15 @@ try {
       JSON.stringify(seen),
     );
     await pctx.close();
+    // phone tap targets: 44 by 44 px for every link, button and summary in the header and the open menu
+    const taps = await measureTapTargets(browser, BASE);
+    check(
+      "A23 phone header and open menu: every link, button and summary is at least 44 by 44 px at 390 (" +
+        taps.count +
+        " checked)",
+      taps.count >= 17 && taps.small.length === 0,
+      JSON.stringify(taps.small),
+    );
   }
 
   // A14 (head 17:52). Every service picked in the pop-up reaches the calendar's prefill. The embed turns a list into
