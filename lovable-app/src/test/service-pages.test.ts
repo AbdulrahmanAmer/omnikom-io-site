@@ -94,8 +94,10 @@ const newH1: Record<(typeof newPaths)[number], string> = {
   "/who-we-help/wholesalers": "Spend More Time Evaluating Deals. Less Time Managing Outreach.",
   "/who-we-help/investors": "Keep Your Acquisitions Team Focused on the Right Conversations.",
 };
-// The home page and /solutions are in the same JSON since P2a part 2; their own test is home-solutions-copy.test.tsx.
-const fixture = handoff.pages.filter((p) => p.path !== "/" && p.path !== "/solutions");
+// The home page and /solutions are in the same JSON since P2a part 2 (their own test is home-solutions-copy.test.tsx);
+// /how-it-works, /pricing and /about since P2b part 1 (p2b-pages.test.tsx).
+const OTHER_TESTS = ["/", "/solutions", "/how-it-works", "/pricing", "/about"];
+const fixture = handoff.pages.filter((p) => !OTHER_TESTS.includes(p.path));
 // Normalisation, the same on both sides: typographic quotes become straight quotes and every run of whitespace is removed
 // (the page puts a heading and its text in separate elements, so a space between them is layout, not copy).
 const norm = (x: string) =>

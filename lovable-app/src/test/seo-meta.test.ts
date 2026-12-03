@@ -38,6 +38,9 @@ const pages = Object.entries(modules)
 const isHandoff = (path: string) =>
   path === "/" ||
   path === "/solutions" ||
+  path === "/how-it-works" ||
+  path === "/pricing" ||
+  path === "/about" ||
   path.startsWith("/solutions/") ||
   path === "/production-teams" ||
   path.startsWith("/who-we-help/");
@@ -96,7 +99,9 @@ describe("page head: title, description, canonical, social tags", () => {
       // The handoff pages carry the owner's handoff titles word for word (M388), so they get a wider cap.
       expect(t.length).toBeLessThanOrEqual(isHandoff(p.path) ? 75 : 60);
       // Every title ends in the brand; the founder's is Dave's own SEO title ("... | Founder of Omnikom", M337).
-      expect(t.endsWith("| Omnikom") || t.endsWith("| Founder of Omnikom")).toBe(true);
+      // The md gives two pages a title with no "| Omnikom" suffix; each names the brand inside it.
+      const md = ["/how-it-works", "/about"].includes(p.path) && t.includes("Omnikom");
+      expect(md || t.endsWith("| Omnikom") || t.endsWith("| Founder of Omnikom")).toBe(true);
     }
     expect(new Set(titles).size).toBe(titles.length);
   });

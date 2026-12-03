@@ -45,23 +45,23 @@ export const PAGES: Record<string, PageSeo> = {
   ...Object.fromEntries(Object.entries(serviceSeo).map(([path, seo]) => [path, { path, ...seo }])),
   "/how-it-works": {
     path: "/how-it-works",
-    title: "How Managed Real Estate Production Teams Work | Omnikom",
+    title: "How Omnikom's Managed Real Estate Teams Work",
     description:
-      "See how Omnikom learns your workflow, sets responsibilities and scope, connects your CRM, and manages the work with you in five steps.",
+      "From discovery and team design to onboarding, CRM handoffs, quality assurance and reporting, see how Omnikom supports your real estate operation.",
     crumb: "How It Works",
   },
   "/pricing": {
     path: "/pricing",
-    title: "Real Estate Cold Calling Pricing: $1,299/Caller | Omnikom",
+    title: "Real Estate Cold Calling Pricing & Managed Team Quotes | Omnikom",
     description:
-      "A dedicated real estate cold caller starts at $1,299 a month. Managed Production Teams are priced from a proposal built around your roles and markets.",
+      "Dedicated real estate cold calling starts from $1,299/month. Get tailored proposals for ISA follow-up, marketing, transaction support and Production Teams.",
     crumb: "Pricing",
   },
   "/about": {
     path: "/about",
-    title: "About Our Managed Real Estate Production Teams | Omnikom",
+    title: "About Omnikom | Managed Real Estate Production Support",
     description:
-      "Omnikom runs prospecting, lead follow-up, marketing, and transaction support for real estate teams, with management and quality oversight.",
+      "Discover why Omnikom brings together experienced people, operational management and connected workflows for producing real estate teams and companies.",
     crumb: "About",
   },
   "/founder": {

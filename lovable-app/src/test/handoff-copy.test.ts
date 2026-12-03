@@ -32,6 +32,11 @@ describe("handoff-copy extractor", () => {
     expect(p.blocks).toEqual(["The H1"]);
   });
 
+  it("drops the '## Final CTA' and '### Final CTA' labels (field labels, not page copy; md 1031)", () => {
+    const p = one("## Final CTA\n\n### Not Sure?\n\nA closing line.\n\n### Final CTA\n\nMore.");
+    expect(p.blocks).toEqual(["Not Sure?", "A closing line.", "More."]);
+  });
+
   it("removes a bracketed editor note, also when it follows the text, and keeps the text", () => {
     const p = one(
       "A kept sentence. **[VERIFY BEFORE PUBLICATION: not copy.]**\n\n**[OPTIONAL, ONLY IF CONTRACTUALLY TRUE: “Up to 1 record.”]**\n\nAfter.",
@@ -139,7 +144,7 @@ describe("handoff-copy extractor", () => {
     expect(DEFERRED.every((d) => /P3/.test(d.reason))).toBe(true);
   });
 
-  it("this phase lists the nine P1 pages and then the home page and /solutions", () => {
+  it("this phase lists the nine P1 pages, the home page, /solutions, and /how-it-works, /pricing and /about", () => {
     expect(PHASE_PATHS).toEqual([
       "/solutions/cold-calling",
       "/solutions/isa-lead-conversion",
@@ -152,6 +157,9 @@ describe("handoff-copy extractor", () => {
       "/who-we-help/investors",
       "/",
       "/solutions",
+      "/how-it-works",
+      "/pricing",
+      "/about",
     ]);
   });
 });

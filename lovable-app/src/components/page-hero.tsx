@@ -14,7 +14,8 @@ export function PageHero({
   book = true,
   className,
 }: {
-  eyebrow: string;
+  /** Only where the page copy has one; the handoff md gives none to /how-it-works and /about. */
+  eyebrow?: string | undefined;
   title: ReactNode;
   line?: ReactNode;
   /** false on Get Started: the form is that page's job. */
@@ -25,7 +26,7 @@ export function PageHero({
     <section className={className ? `page-hero ${className}` : "page-hero"}>
       <HeroPhoto className="page-hero-photo" />
       <div className="site-container page-hero-inner">
-        <p className="eyebrow">{eyebrow}</p>
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h1>{title}</h1>
         {line ? <p className="page-hero-line">{line}</p> : null}
         {book ? <BookButton variant="default" className="page-hero-book" /> : null}

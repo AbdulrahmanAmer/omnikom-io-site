@@ -15,6 +15,9 @@ export const PHASE_PATHS = [
   "/who-we-help/investors",
   "/",
   "/solutions",
+  "/how-it-works",
+  "/pricing",
+  "/about",
 ];
 
 // Editor notes: a bracketed note that starts with a capital-letter marker. Each marker below is one kind seen in the md
@@ -37,7 +40,7 @@ const NOTE = /\*{0,2}\[([A-Z][A-Z0-9 ,/-]{2,}[A-Z0-9])(?=[:\]])[^\]]*\]\*{0,2}/g
 //  - "###" labels of the home page (md lines 108, 122, 131, 141, 159, 169, 179): editor labels, the copy follows
 const SKIPPED = [
   /^---+$/,
-  /^### (Eyebrow|Final CTA)$/,
+  /^#{2,3} (Eyebrow|Final CTA)$/,
   /^### (Hero label|AI Advisor prompt cards .*|The underlying problem|Four services .*|Unified offer|How it works \(three steps\)|Pricing teaser)$/,
   /^\|/,
   /^\*\*Final developer note:\*\*/,

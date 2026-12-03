@@ -16,6 +16,38 @@ export const pricingFaqs = [
   },
 ];
 
+/** The six questions of /pricing, word for word from the handoff md (P2b). Only /pricing shows them; /faq keeps pricingFaqs. */
+export const pricingPageQuestions = [
+  {
+    question: "How many callers should we start with?",
+    answer:
+      "It depends on your territory, eligible data volume, acquisition criteria, staffing budget and ability to follow up. More callers aren't always better if the market or client team can't absorb the activity.",
+  },
+  {
+    question: "What does fully managed mean?",
+    answer:
+      "Omnikom coordinates agreed service-team hiring, training, tools, coaching, performance checks and reporting. It does not mean unlimited output or ownership of your sales process.",
+  },
+  {
+    question: "Do you offer a free trial or refund guarantee?",
+    answer:
+      "No unconditional free trial, money-back guarantee or service credit is advertised unless the company first approves documented commercial terms. Ask about the applicable service agreement.",
+  },
+  {
+    question: "Are ad spend and outside software costs included?",
+    answer:
+      "Not automatically. Your proposal identifies any third-party spend, subscriptions or items supplied by the client.",
+  },
+  {
+    question: "Can we add services later?",
+    answer: "Yes, subject to an agreed expansion scope and staffing capacity.",
+  },
+  {
+    question: "Will you replace our CRM?",
+    answer: "No. Supported integration or handoff is agreed during onboarding.",
+  },
+];
+
 export type FaqGroup = { id: string; title: string; items: { question: string; answer: string }[] };
 
 export const companyFaqGroups: FaqGroup[] = [

@@ -43,10 +43,7 @@ describe("inner-page hero (Round 2 C, About first)", () => {
     expect(about).not.toContain("subpage-hero");
     for (const words of [
       "Built for the Work That Keeps Real Estate Moving.",
-      "Real estate businesses don't need more disconnected tools or people to supervise.",
-      "They need dependable execution behind the opportunities they create.",
-      "Omnikom was built around that need.",
-      "Start with one function or connect several. Let's build around the way you produce.",
+      "One focused partner for the responsibilities behind a productive real estate business.",
     ])
       expect(about).toContain(words);
   });
@@ -97,13 +94,13 @@ describe("the rest of the inner pages (head 17:12)", () => {
       "Still have a question? Ask Omnikom Advisor or tell us what you need.",
     ],
     "routes/pricing.tsx": [
-      "Simple Ways to Work With Omnikom.",
-      "Start with dedicated prospecting or build a managed team around the work your business needs most.",
+      "The Right Team. A Clear Monthly Scope.",
+      "Start with dedicated seller prospecting or build a coordinated team around several real estate operations.",
     ],
     "routes/solutions.tsx": ["The People Behind Your Next Deal."],
     "routes/how-it-works.tsx": [
       "Built Around the Way You Already Work.",
-      "We keep the setup practical and the responsibilities clear.",
+      "Clear responsibilities from the first conversation. Dependable execution after launch.",
     ],
     "routes/get-started.tsx": [
       "Tell Us What Your Team Needs.",
@@ -121,9 +118,14 @@ describe("the rest of the inner pages (head 17:12)", () => {
 
   it("Get Started's hero has no booking button (the form is that page's job); the others keep it", () => {
     expect(flat(src("routes/get-started.tsx"))).toMatch(/<PageHero[^>]*book=\{false\}/);
-    // /solutions is built from the handoff md, which has no booking button in its hero (home-solutions-copy.test.tsx)
+    // /solutions, /how-it-works and /pricing are built from the handoff md, which has no booking button in their heroes
+    // (home-solutions-copy.test.tsx, p2b-pages.test.tsx)
     for (const f of Object.keys(kept).filter(
-      (f) => !f.includes("get-started") && !f.includes("solutions"),
+      (f) =>
+        !f.includes("get-started") &&
+        !f.includes("solutions") &&
+        !f.includes("how-it-works") &&
+        !f.includes("pricing"),
     ))
       expect(flat(src(f))).not.toContain("book={false}");
     render(<PageHero eyebrow="Get started" title="A headline" line="One line." book={false} />);
