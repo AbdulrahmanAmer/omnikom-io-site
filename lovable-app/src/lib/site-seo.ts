@@ -1,6 +1,7 @@
 import { companyFaqGroups } from "@/lib/site-faqs";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
-import { serviceSeo } from "@/lib/service-pages";
+import { INSIGHTS_DATE, insightSeo } from "@/lib/insights";
+import { crumbParent, serviceSeo } from "@/lib/service-pages";
 import { solutions } from "@/lib/site-services";
 import neighborhood from "@/assets/omnikom-neighborhood.png.asset.json";
 import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
@@ -42,7 +43,9 @@ export const PAGES: Record<string, PageSeo> = {
       "Explore Omnikom's four connected real estate solutions. Dedicated seller prospecting, ISA follow-up, marketing execution and transaction coordination.",
     crumb: "Solutions",
   },
-  ...Object.fromEntries(Object.entries(serviceSeo).map(([path, seo]) => [path, { path, ...seo }])),
+  ...Object.fromEntries(
+    Object.entries({ ...serviceSeo, ...insightSeo }).map(([path, seo]) => [path, { path, ...seo }]),
+  ),
   "/how-it-works": {
     path: "/how-it-works",
     title: "How Omnikom's Managed Real Estate Teams Work",
@@ -234,28 +237,41 @@ function webPage(page: PageSeo): Node {
 }
 
 function breadcrumb(page: PageSeo): Node {
+  const parent = crumbParent(page.path);
   return {
     "@type": "BreadcrumbList",
     "@id": canonicalUrl(page.path) + "#breadcrumb",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
-      ...(page.path.startsWith("/solutions/")
-        ? [
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Solutions",
-              item: canonicalUrl("/solutions"),
-            },
-          ]
+      ...(parent?.to
+        ? [{ "@type": "ListItem", position: 2, name: parent.label, item: canonicalUrl(parent.to) }]
         : []),
       {
         "@type": "ListItem",
-        position: page.path.startsWith("/solutions/") ? 3 : 2,
+        position: parent?.to ? 3 : 2,
         name: page.crumb ?? page.title,
         item: canonicalUrl(page.path),
       },
     ],
+  };
+}
+
+// One Article per insights guide (brief I): Omnikom as author and publisher.
+function articleNode(page: PageSeo): Node {
+  const url = canonicalUrl(page.path);
+  const org = { "@type": "Organization", "@id": ORG_ID, name: BRAND };
+  return {
+    "@type": "Article",
+    "@id": url + "#article",
+    headline: page.crumb,
+    description: page.description,
+    url,
+    mainEntityOfPage: { "@id": url },
+    author: org,
+    publisher: org,
+    datePublished: INSIGHTS_DATE,
+    dateModified: INSIGHTS_DATE,
+    inLanguage: "en-US",
   };
 }
 
@@ -288,6 +304,7 @@ export function pageGraph(path: string): Node[] {
   if (path === "/faq") nodes.push(faqNode());
   if (path === "/pricing") nodes.push(pricingNode());
   if (path === "/founder") nodes.push(founderNode());
+  if (path.startsWith("/insights/")) nodes.push(articleNode(page));
   if (path !== "/") nodes.push(breadcrumb(page));
   return nodes;
 }

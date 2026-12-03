@@ -11,6 +11,8 @@ export type ServiceCta = {
   book?: boolean;
   /** an in-page anchor */
   anchor?: string;
+  /** a page of this site */
+  to?: string;
 };
 
 export interface ServiceSection {
@@ -37,12 +39,17 @@ export interface ServicePageData {
   sections: ServiceSection[];
   /** the closing panel; the who-we-help pages end on a section CTA instead */
   closing?: { h2: string; paras?: string[]; primary: ServiceCta; secondary?: ServiceCta };
+  /** links under a plain Related heading at the end (an insights guide); otherwise serviceRelated */
+  related?: { label: string; to: string }[];
+  /** the guides the insights hub lists */
+  guides?: { label: string; to: string }[];
 }
 
 /** The visible parent crumb between Home and the page: Solutions is a page (a link); Who We Help has no page (plain text). */
 export function crumbParent(path: string): { label: string; to?: string } | null {
   if (path.startsWith("/solutions/")) return { label: "Solutions", to: "/solutions" };
   if (path.startsWith("/who-we-help/")) return { label: "Who We Help" };
+  if (path.startsWith("/insights/")) return { label: "Insights", to: "/insights" };
   return null;
 }
 

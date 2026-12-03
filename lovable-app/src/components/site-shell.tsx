@@ -166,6 +166,7 @@ export function SiteFooter() {
           <Link to="/pricing">Pricing</Link>
           <Link to="/about">About</Link>
           <Link to="/faq">FAQ</Link>
+          <Link to="/insights">Insights</Link>
         </nav>
         <nav className="footer-links footer-col footer-col-start" aria-label="Start a conversation">
           <p className="footer-label">Start a conversation</p>

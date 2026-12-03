@@ -44,6 +44,8 @@ const isHandoff = (path: string) =>
   path === "/faq" ||
   path === "/get-started" ||
   path === "/founder" ||
+  path === "/insights" ||
+  path.startsWith("/insights/") ||
   path.startsWith("/solutions/") ||
   path === "/production-teams" ||
   path.startsWith("/who-we-help/");
@@ -67,7 +69,7 @@ const graphOf = (head: HeadResult) => {
 const typesOf = (head: HeadResult) => graphOf(head).map((n) => n["@type"]);
 
 describe("page head: title, description, canonical, social tags", () => {
-  it("covers all twenty pages", () => {
+  it("covers all twenty-five pages", () => {
     expect(pages.map((p) => p.path).sort()).toEqual(
       [
         "/",
@@ -90,6 +92,11 @@ describe("page head: title, description, canonical, social tags", () => {
         "/solutions/real-estate-marketing",
         "/solutions/transaction-coordination",
         "/terms",
+        "/insights",
+        "/insights/real-estate-cold-calling-team",
+        "/insights/isa-vs-cold-caller",
+        "/insights/real-estate-transaction-coordinator",
+        "/insights/real-estate-team-marketing-support",
       ].sort(),
     );
   });

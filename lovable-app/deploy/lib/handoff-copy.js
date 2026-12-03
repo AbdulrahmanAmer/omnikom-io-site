@@ -21,6 +21,11 @@ export const PHASE_PATHS = [
   "/faq",
   "/get-started",
   "/founder",
+  "/insights",
+  "/insights/real-estate-cold-calling-team",
+  "/insights/isa-vs-cold-caller",
+  "/insights/real-estate-transaction-coordinator",
+  "/insights/real-estate-team-marketing-support",
 ];
 
 // Editor notes: a bracketed note that starts with a capital-letter marker. Each marker below is one kind seen in the md

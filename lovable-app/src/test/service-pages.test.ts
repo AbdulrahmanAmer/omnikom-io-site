@@ -96,7 +96,7 @@ const newH1: Record<(typeof newPaths)[number], string> = {
 };
 // The home page and /solutions are in the same JSON since P2a part 2 (their own test is home-solutions-copy.test.tsx);
 // /how-it-works, /pricing and /about since P2b part 1 (p2b-pages.test.tsx), /faq and /get-started since P2b part 2
-// (p2b2-pages.test.tsx), /founder since M388 (founder-page.test.tsx).
+// (p2b2-pages.test.tsx), /founder since M388 (founder-page.test.tsx), /insights and its guides since brief I (insights.test.tsx).
 const OTHER_TESTS = [
   "/",
   "/solutions",
@@ -106,6 +106,11 @@ const OTHER_TESTS = [
   "/faq",
   "/get-started",
   "/founder",
+  "/insights",
+  "/insights/real-estate-cold-calling-team",
+  "/insights/isa-vs-cold-caller",
+  "/insights/real-estate-transaction-coordinator",
+  "/insights/real-estate-team-marketing-support",
 ];
 const fixture = handoff.pages.filter((p) => !OTHER_TESTS.includes(p.path));
 // Normalisation, the same on both sides: typographic quotes become straight quotes and every run of whitespace is removed
@@ -326,7 +331,8 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
       expect(sitemap).toContain("<loc>https://omnikom.io" + p + "</loc>");
       expect(pre).toContain('"' + p + '": "' + p.slice(1) + '.html"');
     }
-    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(20);
+    // 25 since brief I added /insights and its four guides
+    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(25);
     const llms = src("public/llms.txt");
     for (const p of newPaths) expect(llms, p).toContain("](https://omnikom.io" + p + ")");
   });

@@ -25,6 +25,13 @@ const pages = {
   "/terms": "terms.html",
   "/cookies": "cookies.html",
   "/founder": "founder.html",
+  "/insights": "insights.html",
+  "/insights/real-estate-cold-calling-team": "insights/real-estate-cold-calling-team.html",
+  "/insights/isa-vs-cold-caller": "insights/isa-vs-cold-caller.html",
+  "/insights/real-estate-transaction-coordinator":
+    "insights/real-estate-transaction-coordinator.html",
+  "/insights/real-estate-team-marketing-support":
+    "insights/real-estate-team-marketing-support.html",
   "/__omnikom-not-found__": "404.html",
 };
 const interests = [

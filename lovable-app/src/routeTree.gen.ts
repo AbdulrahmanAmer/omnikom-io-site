@@ -16,11 +16,16 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FounderRouteImport } from './routes/founder'
 import { Route as GetStartedRouteImport } from './routes/get-started'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductionTeamsRouteImport } from './routes/production-teams'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as InsightsIsaVsColdCallerRouteImport } from './routes/insights_/isa-vs-cold-caller'
+import { Route as InsightsRealEstateColdCallingTeamRouteImport } from './routes/insights_/real-estate-cold-calling-team'
+import { Route as InsightsRealEstateTeamMarketingSupportRouteImport } from './routes/insights_/real-estate-team-marketing-support'
+import { Route as InsightsRealEstateTransactionCoordinatorRouteImport } from './routes/insights_/real-estate-transaction-coordinator'
 import { Route as SolutionsColdCallingRouteImport } from './routes/solutions_/cold-calling'
 import { Route as SolutionsIsaLeadConversionRouteImport } from './routes/solutions_/isa-lead-conversion'
 import { Route as SolutionsRealEstateMarketingRouteImport } from './routes/solutions_/real-estate-marketing'
@@ -65,6 +70,11 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -90,6 +100,29 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsIsaVsColdCallerRoute = InsightsIsaVsColdCallerRouteImport.update({
+  id: '/insights_/isa-vs-cold-caller',
+  path: '/insights/isa-vs-cold-caller',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRealEstateColdCallingTeamRoute =
+  InsightsRealEstateColdCallingTeamRouteImport.update({
+    id: '/insights_/real-estate-cold-calling-team',
+    path: '/insights/real-estate-cold-calling-team',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsRealEstateTeamMarketingSupportRoute =
+  InsightsRealEstateTeamMarketingSupportRouteImport.update({
+    id: '/insights_/real-estate-team-marketing-support',
+    path: '/insights/real-estate-team-marketing-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsRealEstateTransactionCoordinatorRoute =
+  InsightsRealEstateTransactionCoordinatorRouteImport.update({
+    id: '/insights_/real-estate-transaction-coordinator',
+    path: '/insights/real-estate-transaction-coordinator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SolutionsColdCallingRoute = SolutionsColdCallingRouteImport.update({
   id: '/solutions_/cold-calling',
   path: '/solutions/cold-calling',
@@ -143,11 +176,16 @@ export interface FileRoutesByFullPath {
   '/founder': typeof FounderRoute
   '/get-started': typeof GetStartedRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/insights': typeof InsightsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/production-teams': typeof ProductionTeamsRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
+  '/insights/isa-vs-cold-caller': typeof InsightsIsaVsColdCallerRoute
+  '/insights/real-estate-cold-calling-team': typeof InsightsRealEstateColdCallingTeamRoute
+  '/insights/real-estate-team-marketing-support': typeof InsightsRealEstateTeamMarketingSupportRoute
+  '/insights/real-estate-transaction-coordinator': typeof InsightsRealEstateTransactionCoordinatorRoute
   '/solutions/cold-calling': typeof SolutionsColdCallingRoute
   '/solutions/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
   '/solutions/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
@@ -165,11 +203,16 @@ export interface FileRoutesByTo {
   '/founder': typeof FounderRoute
   '/get-started': typeof GetStartedRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/insights': typeof InsightsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/production-teams': typeof ProductionTeamsRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
+  '/insights/isa-vs-cold-caller': typeof InsightsIsaVsColdCallerRoute
+  '/insights/real-estate-cold-calling-team': typeof InsightsRealEstateColdCallingTeamRoute
+  '/insights/real-estate-team-marketing-support': typeof InsightsRealEstateTeamMarketingSupportRoute
+  '/insights/real-estate-transaction-coordinator': typeof InsightsRealEstateTransactionCoordinatorRoute
   '/solutions/cold-calling': typeof SolutionsColdCallingRoute
   '/solutions/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
   '/solutions/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
@@ -188,11 +231,16 @@ export interface FileRoutesById {
   '/founder': typeof FounderRoute
   '/get-started': typeof GetStartedRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/insights': typeof InsightsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/production-teams': typeof ProductionTeamsRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
+  '/insights_/isa-vs-cold-caller': typeof InsightsIsaVsColdCallerRoute
+  '/insights_/real-estate-cold-calling-team': typeof InsightsRealEstateColdCallingTeamRoute
+  '/insights_/real-estate-team-marketing-support': typeof InsightsRealEstateTeamMarketingSupportRoute
+  '/insights_/real-estate-transaction-coordinator': typeof InsightsRealEstateTransactionCoordinatorRoute
   '/solutions_/cold-calling': typeof SolutionsColdCallingRoute
   '/solutions_/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
   '/solutions_/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
@@ -212,11 +260,16 @@ export interface FileRouteTypes {
     | '/founder'
     | '/get-started'
     | '/how-it-works'
+    | '/insights'
     | '/pricing'
     | '/privacy'
     | '/production-teams'
     | '/solutions'
     | '/terms'
+    | '/insights/isa-vs-cold-caller'
+    | '/insights/real-estate-cold-calling-team'
+    | '/insights/real-estate-team-marketing-support'
+    | '/insights/real-estate-transaction-coordinator'
     | '/solutions/cold-calling'
     | '/solutions/isa-lead-conversion'
     | '/solutions/real-estate-marketing'
@@ -234,11 +287,16 @@ export interface FileRouteTypes {
     | '/founder'
     | '/get-started'
     | '/how-it-works'
+    | '/insights'
     | '/pricing'
     | '/privacy'
     | '/production-teams'
     | '/solutions'
     | '/terms'
+    | '/insights/isa-vs-cold-caller'
+    | '/insights/real-estate-cold-calling-team'
+    | '/insights/real-estate-team-marketing-support'
+    | '/insights/real-estate-transaction-coordinator'
     | '/solutions/cold-calling'
     | '/solutions/isa-lead-conversion'
     | '/solutions/real-estate-marketing'
@@ -256,11 +314,16 @@ export interface FileRouteTypes {
     | '/founder'
     | '/get-started'
     | '/how-it-works'
+    | '/insights'
     | '/pricing'
     | '/privacy'
     | '/production-teams'
     | '/solutions'
     | '/terms'
+    | '/insights_/isa-vs-cold-caller'
+    | '/insights_/real-estate-cold-calling-team'
+    | '/insights_/real-estate-team-marketing-support'
+    | '/insights_/real-estate-transaction-coordinator'
     | '/solutions_/cold-calling'
     | '/solutions_/isa-lead-conversion'
     | '/solutions_/real-estate-marketing'
@@ -279,11 +342,16 @@ export interface RootRouteChildren {
   FounderRoute: typeof FounderRoute
   GetStartedRoute: typeof GetStartedRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  InsightsRoute: typeof InsightsRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductionTeamsRoute: typeof ProductionTeamsRoute
   SolutionsRoute: typeof SolutionsRoute
   TermsRoute: typeof TermsRoute
+  InsightsIsaVsColdCallerRoute: typeof InsightsIsaVsColdCallerRoute
+  InsightsRealEstateColdCallingTeamRoute: typeof InsightsRealEstateColdCallingTeamRoute
+  InsightsRealEstateTeamMarketingSupportRoute: typeof InsightsRealEstateTeamMarketingSupportRoute
+  InsightsRealEstateTransactionCoordinatorRoute: typeof InsightsRealEstateTransactionCoordinatorRoute
   SolutionsColdCallingRoute: typeof SolutionsColdCallingRoute
   SolutionsIsaLeadConversionRoute: typeof SolutionsIsaLeadConversionRoute
   SolutionsRealEstateMarketingRoute: typeof SolutionsRealEstateMarketingRoute
@@ -345,6 +413,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -378,6 +453,34 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/isa-vs-cold-caller': {
+      id: '/insights_/isa-vs-cold-caller'
+      path: '/insights/isa-vs-cold-caller'
+      fullPath: '/insights/isa-vs-cold-caller'
+      preLoaderRoute: typeof InsightsIsaVsColdCallerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/real-estate-cold-calling-team': {
+      id: '/insights_/real-estate-cold-calling-team'
+      path: '/insights/real-estate-cold-calling-team'
+      fullPath: '/insights/real-estate-cold-calling-team'
+      preLoaderRoute: typeof InsightsRealEstateColdCallingTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/real-estate-team-marketing-support': {
+      id: '/insights_/real-estate-team-marketing-support'
+      path: '/insights/real-estate-team-marketing-support'
+      fullPath: '/insights/real-estate-team-marketing-support'
+      preLoaderRoute: typeof InsightsRealEstateTeamMarketingSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/real-estate-transaction-coordinator': {
+      id: '/insights_/real-estate-transaction-coordinator'
+      path: '/insights/real-estate-transaction-coordinator'
+      fullPath: '/insights/real-estate-transaction-coordinator'
+      preLoaderRoute: typeof InsightsRealEstateTransactionCoordinatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solutions_/cold-calling': {
@@ -447,11 +550,19 @@ const rootRouteChildren: RootRouteChildren = {
   FounderRoute: FounderRoute,
   GetStartedRoute: GetStartedRoute,
   HowItWorksRoute: HowItWorksRoute,
+  InsightsRoute: InsightsRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProductionTeamsRoute: ProductionTeamsRoute,
   SolutionsRoute: SolutionsRoute,
   TermsRoute: TermsRoute,
+  InsightsIsaVsColdCallerRoute: InsightsIsaVsColdCallerRoute,
+  InsightsRealEstateColdCallingTeamRoute:
+    InsightsRealEstateColdCallingTeamRoute,
+  InsightsRealEstateTeamMarketingSupportRoute:
+    InsightsRealEstateTeamMarketingSupportRoute,
+  InsightsRealEstateTransactionCoordinatorRoute:
+    InsightsRealEstateTransactionCoordinatorRoute,
   SolutionsColdCallingRoute: SolutionsColdCallingRoute,
   SolutionsIsaLeadConversionRoute: SolutionsIsaLeadConversionRoute,
   SolutionsRealEstateMarketingRoute: SolutionsRealEstateMarketingRoute,

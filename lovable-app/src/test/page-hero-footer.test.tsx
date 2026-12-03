@@ -71,6 +71,7 @@ describe("footer (Round 2 D)", () => {
       "Pricing",
       "About",
       "FAQ",
+      "Insights",
     ]);
     expect(names(".footer-col-start")).toEqual([
       "Get Started",

@@ -3438,6 +3438,24 @@ body {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+/* Brief I: the insights hub's guide list and a service page's link to its guide. */
+.svc-guides {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.svc-guides a,
+.svc-guide a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.svc-guide {
+  margin-block: 0;
+  padding-top: 1.5rem;
+}
 
 /* P2a part 2: home hero copy (md 102-208) and /solutions rows. */
 .centered-hero-body {

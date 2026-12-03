@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { HeroPhoto } from "@/components/hero-photo";
 import { SiteShell } from "@/components/site-shell";
 import { BOOKING_URL } from "@/lib/booking";
+import { serviceGuide } from "@/lib/insights";
 import { PAGES } from "@/lib/site-seo";
 import {
   crumbParent,
@@ -57,6 +58,8 @@ function CtaButton({ cta, variant }: { cta: ServiceCta; variant: "default" | "ou
         </a>
       ) : cta.anchor ? (
         <a href={"#" + cta.anchor}>{label}</a>
+      ) : cta.to ? (
+        <Link to={cta.to}>{label}</Link>
       ) : (
         <Link to="/get-started" search={{ interest: cta.interest ?? "production-team" }}>
           {label}
@@ -69,7 +72,10 @@ function CtaButton({ cta, variant }: { cta: ServiceCta; variant: "default" | "ou
 /** One handoff page (a /solutions/ service page, /production-teams or a /who-we-help/ page): the inner-page hero, the handoff copy section by section, one closing panel when the md has one. */
 export function ServicePage({ page }: { page: ServicePageData }) {
   const parent = crumbParent(page.path);
-  const related = serviceRelated[page.path] ?? [];
+  const related =
+    page.related ??
+    (serviceRelated[page.path] ?? []).map((to) => ({ label: PAGES[to]?.crumb, to }));
+  const guide = serviceGuide[page.path];
   const intro = Array.isArray(page.intro) ? page.intro : [page.intro];
   return (
     <SiteShell>
@@ -156,13 +162,31 @@ export function ServicePage({ page }: { page: ServicePageData }) {
           </div>
         </section>
       ))}
+      {page.guides ? (
+        <section className="page-section svc-section">
+          <div className="site-container svc-body">
+            <ul className="svc-guides">
+              {page.guides.map((g) => (
+                <li key={g.to}>
+                  <Link to={g.to}>{g.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+      {guide ? (
+        <p className="site-container svc-guide">
+          <Link to={guide.to}>{guide.label}</Link>
+        </p>
+      ) : null}
       {related.length ? (
         <nav aria-label="Related" className="site-container svc-related">
           <p>Related</p>
           <ul>
-            {related.map((to) => (
-              <li key={to}>
-                <a href={to}>{PAGES[to]?.crumb}</a>
+            {related.map((r) => (
+              <li key={r.to}>
+                <a href={r.to}>{r.label}</a>
               </li>
             ))}
           </ul>
