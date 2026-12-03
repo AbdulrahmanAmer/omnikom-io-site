@@ -3128,11 +3128,20 @@ body {
   color: var(--color-muted-foreground);
   font-size: 0.9rem;
 }
-.svc-section h2 {
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+.svc-hero h1,
+.svc-lead,
+.svc-section h2,
+.svc-closing h2 {
+  text-wrap: balance;
+}
+.svc-section .section-heading {
+  margin-bottom: 1.5rem;
+}
+.svc-section .section-heading + :is(.svc-items, .svc-faq) {
+  margin-top: 0;
 }
 .svc-subhead {
-  margin: 0.5rem 0 1rem;
+  margin: 0 0 1rem;
   font-size: 1.15rem;
   font-weight: 600;
 }
@@ -3167,15 +3176,20 @@ body {
   max-width: 46rem;
   margin-top: 1rem;
 }
-.svc-closing-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.2rem;
+.svc-closing-panel {
+  grid-template-columns: 1fr;
 }
-.svc-closing-line {
-  max-width: 40rem;
-  margin: 0;
+.svc-closing .production-copy > p:not(.eyebrow) {
+  margin: 1rem 0 0;
+}
+.svc-closing .svc-actions {
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+}
+.svc-closing .svc-actions a[class*="border-input"] {
+  border-color: color-mix(in oklab, var(--color-background) 40%, transparent);
+  background: transparent;
+  color: var(--color-background);
 }
 @media (max-width: 640px) {
   .svc-items {
@@ -3194,13 +3208,6 @@ body {
   .svc-subhead,
   .svc-trust {
     text-align: center;
-  }
-  .svc-closing-inner {
-    align-items: stretch;
-  }
-  .svc-closing-line {
-    text-align: center;
-    max-width: none;
   }
 }
 

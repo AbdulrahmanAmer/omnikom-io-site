@@ -236,6 +236,31 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
     }
   });
 
+  it("styles section titles and the closing like home (M388 look fix)", async () => {
+    for (const p of paths) {
+      const page = servicePages.find((s) => s.path === p)!;
+      document.body.innerHTML = "";
+      await withRouter(createElement(ServicePage, { page }));
+      const h2s = [...document.querySelectorAll(".svc-section h2")];
+      expect(h2s.length, p).toBeGreaterThan(0);
+      for (const h of h2s)
+        expect(
+          h.closest(".section-heading"),
+          p + " h2 without .section-heading: " + h.textContent,
+        ).not.toBeNull();
+      expect(document.querySelectorAll(".svc-section .eyebrow").length, p + " eyebrow added").toBe(
+        0,
+      );
+      const closing = document.querySelector(".svc-closing");
+      expect(
+        closing?.querySelector(".production-panel"),
+        p + " closing without .production-panel",
+      ).not.toBeNull();
+      expect(closing?.querySelector(".production-copy h2")?.textContent, p).toBe(page.closing.h2);
+      expect(closing?.querySelectorAll("a").length, p + " closing buttons").toBe(2);
+    }
+  });
+
   it("matches a route for each page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     for (const p of paths)

@@ -79,7 +79,9 @@ export function ServicePage({ page }: { page: ServicePageData }) {
       {page.sections.map((section) => (
         <section className="page-section svc-section" id={slug(section.h2)} key={section.h2}>
           <div className="site-container svc-body">
-            <h2>{section.h2}</h2>
+            <div className="section-heading">
+              <h2>{section.h2}</h2>
+            </div>
             {section.h3 ? <h3 className="svc-subhead">{section.h3}</h3> : null}
             {section.paras ? (
               <div className="svc-prose">
@@ -136,17 +138,17 @@ export function ServicePage({ page }: { page: ServicePageData }) {
           ))}
         </ul>
       </nav>
-      <section className="page-section svc-closing">
-        <div className="site-container svc-closing-inner">
-          <h2>{page.closing.h2}</h2>
-          {page.closing.paras?.map((p) => (
-            <p className="svc-closing-line" key={p}>
-              {p}
-            </p>
-          ))}
-          <div className="svc-actions">
-            <CtaButton cta={page.closing.primary} variant="default" />
-            <CtaButton cta={page.closing.secondary} variant="outline" />
+      <section className="page-section production-section svc-closing">
+        <div className="site-container production-panel svc-closing-panel">
+          <div className="production-copy">
+            <h2>{page.closing.h2}</h2>
+            {page.closing.paras?.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <div className="svc-actions">
+              <CtaButton cta={page.closing.primary} variant="default" />
+              <CtaButton cta={page.closing.secondary} variant="outline" />
+            </div>
           </div>
         </div>
       </section>
