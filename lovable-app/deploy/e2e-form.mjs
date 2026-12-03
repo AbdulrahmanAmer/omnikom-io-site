@@ -1176,6 +1176,194 @@ try {
     await ctx.close();
   }
 
+  // A22 (job OMNIKOM-IO-PHRASES slice M). The header: Solutions and Who We Help drop menus, How It Works,
+  // Pricing, About, the booking text link and Build My Team on one line from 960 px up; at 901-959 How It Works sits last
+  // in Solutions; menus work by keyboard (Enter or Space opens, Escape closes and gives focus back); the phone menu's
+  // groups open and close by Enter; every header link answers 200.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const rowOf = () =>
+      page.evaluate(() => {
+        const shown = (e) =>
+          e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
+        const nav = document.querySelector(".site-header .desktop-nav");
+        const items = [
+          document.querySelector(".site-header .site-wordmark"),
+          ...[...nav.children].map((c) => (c.matches(".nav-menu") ? c.querySelector("button") : c)),
+          ...document.querySelectorAll(".site-header-inner > .header-actions a"),
+        ].filter(shown);
+        const box = document.querySelector(".site-header-inner").getBoundingClientRect();
+        return {
+          sw: document.documentElement.scrollWidth - window.innerWidth,
+          box: [Math.round(box.left), Math.round(box.right)],
+          items: items.map((e) => {
+            const r = e.getBoundingClientRect();
+            return [
+              e.textContent.trim().slice(0, 32),
+              Math.round(r.left),
+              Math.round(r.right),
+              Math.round(r.top + r.height / 2),
+              Math.round(r.height),
+            ];
+          }),
+        };
+      });
+    const want = [
+      "Omnikom",
+      "Solutions",
+      "Who We Help",
+      "How It Works",
+      "Pricing",
+      "About",
+      "Book a Growth & Strategy Call",
+      "Build My Team",
+    ];
+    for (const w of [1440, 1280, 1024, 960, 920]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const r = await rowOf();
+      const labels = r.items.map((i) => (i[0] === "" ? "Omnikom" : i[0]));
+      const exp = w < 960 ? want.filter((l) => l !== "How It Works") : want;
+      const mids = r.items.map((i) => i[3]);
+      const oneLine =
+        Math.max(...mids) - Math.min(...mids) <= 3 && r.items.every((i) => i[4] <= 48);
+      const noOverlap = r.items.every((i, k) => k === 0 || r.items[k - 1][2] <= i[1]);
+      check(
+        "A22 header at " +
+          w +
+          ": " +
+          exp.length +
+          " items in order, on one line, none overlapping, no sideways scroll",
+        JSON.stringify(labels) === JSON.stringify(exp) &&
+          oneLine &&
+          noOverlap &&
+          r.sw <= 0 &&
+          r.items.at(-1)[2] <= r.box[1],
+        JSON.stringify(r),
+      );
+    }
+    // 920: How It Works is the last item of the Solutions menu
+    const sol = page.locator(".site-header .desktop-nav .nav-menu").first();
+    await sol.locator("button").click();
+    await page.waitForTimeout(250);
+    const fold = await sol
+      .locator(".nav-menu-link")
+      .evaluateAll((as) =>
+        as
+          .filter((a) => a.getClientRects().length > 0)
+          .map((a) => [a.textContent.trim(), a.getAttribute("href")]),
+      );
+    check(
+      "A22 header at 920: How It Works is the last item of the open Solutions menu",
+      fold.length === 7 && fold[6][0] === "How It Works" && fold[6][1] === "/how-it-works",
+      JSON.stringify(fold),
+    );
+    // keyboard at 1440
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    const order = [];
+    for (let i = 0; i < 14 && !order.includes("Build My Team"); i++) {
+      await page.keyboard.press("Tab");
+      order.push(
+        await page.evaluate(() => {
+          const a = document.activeElement;
+          return a.closest(".site-header")
+            ? a.textContent.trim() || a.getAttribute("aria-label")
+            : "-";
+        }),
+      );
+    }
+    const seq = order.filter((t) => t !== "-");
+    check(
+      "A22 Tab reaches the logo, each top item, the booking link and Build My Team in order, menus closed",
+      JSON.stringify(seq) === JSON.stringify(["Omnikom home", ...want.slice(1)]),
+      JSON.stringify(order),
+    );
+    const btn = page.locator(".site-header .desktop-nav .nav-menu button").first();
+    const state = () =>
+      page.evaluate(() => {
+        const m = document.querySelector(".site-header .desktop-nav .nav-menu");
+        return {
+          expanded: m.querySelector("button").getAttribute("aria-expanded"),
+          shown: getComputedStyle(m.querySelector(".nav-menu-panel")).visibility,
+          focus: document.activeElement.textContent.trim(),
+        };
+      });
+    await btn.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(250);
+    const opened = await state();
+    await page.keyboard.press("Tab");
+    const firstLink = await state();
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(250);
+    const closed = await state();
+    await page.keyboard.press(" ");
+    await page.waitForTimeout(250);
+    const spaced = await state();
+    await page.keyboard.press("Escape");
+    check(
+      "A22 Enter opens Solutions, Tab reaches its first link, Escape closes it and focus returns to its button, Space opens it",
+      opened.expanded === "true" &&
+        opened.shown === "visible" &&
+        firstLink.focus === "Overview" &&
+        closed.expanded === "false" &&
+        closed.shown === "hidden" &&
+        closed.focus === "Solutions" &&
+        spaced.expanded === "true" &&
+        spaced.shown === "visible",
+      JSON.stringify({ opened, firstLink, closed, spaced }),
+    );
+    // every header link (desktop and phone menu) answers 200
+    const hrefs = await page.evaluate(() => [
+      ...new Set(
+        [...document.querySelectorAll(".site-header a[href]")].map((a) => a.getAttribute("href")),
+      ),
+    ]);
+    const codes = {};
+    for (const h of hrefs) codes[h] = (await page.request.get(BASE + h)).status();
+    check(
+      "A22 every header and phone-menu link answers 200 (" +
+        hrefs.length +
+        " links), none to /faq or /results",
+      hrefs.length >= 14 &&
+        Object.values(codes).every((c) => c === 200) &&
+        !hrefs.some((h) => /^\/(faq|results)/.test(h)),
+      JSON.stringify(codes),
+    );
+    await ctx.close();
+    // phone: the menu and its two groups open and close by Enter
+    const pctx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const pp = await pctx.newPage();
+    await pp.goto(BASE + "/", { waitUntil: "load" });
+    await pp.locator(".mobile-nav > summary").focus();
+    await pp.keyboard.press("Enter");
+    const groups = pp.locator(".mobile-nav-group > summary");
+    const seen = { menu: await pp.locator(".mobile-nav").evaluate((d) => d.open), groups: [] };
+    for (let i = 0; i < (await groups.count()); i++) {
+      await groups.nth(i).focus();
+      await pp.keyboard.press("Enter");
+      const open = await groups.nth(i).evaluate((s) => s.parentElement.open);
+      await pp.keyboard.press("Enter");
+      const shut = await groups.nth(i).evaluate((s) => !s.parentElement.open);
+      seen.groups.push([(await groups.nth(i).textContent()).trim(), open, shut]);
+    }
+    check(
+      "A22 phone menu opens by Enter; its Solutions and Who We Help groups open and close by Enter",
+      seen.menu &&
+        JSON.stringify(seen.groups.map((g) => g[0])) ===
+          JSON.stringify(["Solutions", "Who We Help"]) &&
+        seen.groups.every((g) => g[1] && g[2]),
+      JSON.stringify(seen),
+    );
+    await pctx.close();
+  }
+
   // A14 (head 17:52). Every service picked in the pop-up reaches the calendar's prefill. The embed turns a list into
   // repeated query params and Cal.com reads repeated params as the multi-select's choices (embed.js, read 2026-11-26).
   {

@@ -254,8 +254,10 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
       const [label, to] = spec[p].cta;
       const a = [...document.querySelectorAll("a")].find((x) => x.textContent!.includes(label));
       expect(a?.getAttribute("href"), p + " cta").toBe(to);
-      const book = [...document.querySelectorAll("a")].find((x) =>
-        x.textContent!.includes("Book a Growth & Strategy Call"),
+      // The header's booking link carries the same label (brief M): look in the page body only.
+      const book = [...document.querySelectorAll("a")].find(
+        (x) =>
+          !x.closest(".site-header") && x.textContent!.includes("Book a Growth & Strategy Call"),
       );
       if (p === "/solutions/cold-calling") expect(book?.getAttribute("href")).toBe(BOOKING_URL);
     }
@@ -420,8 +422,10 @@ describe("production-teams and who-we-help pages (OMNIKOM-IO-P2A)", () => {
         a.getAttribute("href"),
       );
       for (const p of want) expect(hrefs, sel + " " + p).toContain(p);
-      for (const p of ["/how-it-works", "/pricing", "/about", "/faq"])
+      for (const p of ["/how-it-works", "/pricing", "/about"])
         expect(hrefs, sel + " " + p).toContain(p);
+      // FAQ left the header (brief M); it stays in the footer.
+      expect(hrefs, sel + " /faq").not.toContain("/faq");
       expect(
         hrefs.some((h) => /results/.test(h ?? "")),
         sel + " has a /results link",

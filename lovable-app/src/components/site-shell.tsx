@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -32,20 +32,41 @@ const navigation = [
   { label: "How It Works", to: "/how-it-works" as const },
   { label: "Pricing", to: "/pricing" as const },
   { label: "About", to: "/about" as const },
-  { label: "FAQ", to: "/faq" as const },
 ];
 
+/** Header copy of the booking link (brief M); BOOK_LABEL stays the default elsewhere. */
+const HEADER_BOOK_LABEL = "Book a Growth & Strategy Call";
+
+/** 901-959 px: How It Works folds into Solutions as its last item (brief M); CSS swaps nav-fold and nav-unfold. */
+const foldItem = { label: "How It Works", to: "/how-it-works", fold: true };
+
 /** A desktop dropdown. Its links are always in the HTML (crawlable); CSS shows them on hover and focus, the button opens them by tap or key. */
-function NavMenu({ label, items }: { label: string; items: { label: string; to: string }[] }) {
+function NavMenu({
+  label,
+  items,
+}: {
+  label: string;
+  items: { label: string; to: string; fold?: boolean }[];
+}) {
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const onBlur = (e: FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+  };
   return (
     <div
       className="nav-menu"
       data-open={open}
       onMouseLeave={() => setOpen(false)}
-      onKeyDown={(e) => (e.key === "Escape" ? setOpen(false) : undefined)}
+      onBlur={onBlur}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        setOpen(false);
+        button.current?.focus();
+      }}
     >
       <button
+        ref={button}
         type="button"
         className="nav-link nav-menu-button"
         aria-expanded={open}
@@ -55,7 +76,12 @@ function NavMenu({ label, items }: { label: string; items: { label: string; to: 
       </button>
       <div className="nav-menu-panel">
         {items.map((item) => (
-          <Link key={item.to} to={item.to} className="nav-menu-link" onClick={() => setOpen(false)}>
+          <Link
+            key={item.to}
+            to={item.to}
+            className={item.fold ? "nav-menu-link nav-fold" : "nav-menu-link"}
+            onClick={() => setOpen(false)}
+          >
             {item.label}
           </Link>
         ))}
@@ -89,16 +115,24 @@ export function SiteHeader() {
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {menus.map((menu) => (
-            <NavMenu key={menu.label} label={menu.label} items={menu.items} />
+            <NavMenu
+              key={menu.label}
+              label={menu.label}
+              items={menu.label === "Solutions" ? [...menu.items, foldItem] : menu.items}
+            />
           ))}
           {navigation.map((item) => (
-            <Link key={item.to} to={item.to} className="nav-link">
+            <Link
+              key={item.to}
+              to={item.to}
+              className={item.to === foldItem.to ? "nav-link nav-unfold" : "nav-link"}
+            >
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="header-actions">
-          <BookButton className="header-book" />
+          <BookButton className="header-book" label={HEADER_BOOK_LABEL} />
           <Button asChild className="header-cta">
             <Link to="/get-started" search={{ interest: "production-team" }}>
               Build My Team <ArrowUpRight aria-hidden="true" />
@@ -133,7 +167,7 @@ export function SiteHeader() {
                 Build My Team <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>
-            <BookButton className="mobile-menu-cta" />
+            <BookButton className="mobile-menu-cta" label={HEADER_BOOK_LABEL} />
           </nav>
         </details>
       </div>

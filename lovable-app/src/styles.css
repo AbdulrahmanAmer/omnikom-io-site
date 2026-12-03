@@ -9,6 +9,54 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* A15 (brief M): metric-matched local Arial faces stand in for Nunito and Nunito Sans until the
+ * web fonts arrive (display=swap), so the swap does not move the text. Widths and vertical metrics
+ * measured against Arial in Chromium; Nunito Sans sized for its 15-17px text (job OMNIKOM-IO-PHRASES,
+ * logs/M metrics.mjs, metrics2.mjs and probe3.mjs). */
+@font-face {
+  font-family: "Nunito Fallback";
+  font-style: normal;
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 98.2%;
+  ascent-override: 103%;
+  descent-override: 35.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  font-style: normal;
+  font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101.5%;
+  ascent-override: 99.6%;
+  descent-override: 34.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Nunito Sans Fallback";
+  font-style: normal;
+  font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 104%;
+  ascent-override: 97.2%;
+  descent-override: 33.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Nunito Sans Fallback";
+  font-style: normal;
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100%;
+  ascent-override: 101.1%;
+  descent-override: 35.3%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -30,8 +78,10 @@
  */
 
 @theme inline {
-  --font-display: "Nunito", ui-rounded, Arial, "Liberation Sans", system-ui, sans-serif;
-  --font-sans: "Nunito Sans", Arial, "Liberation Sans", system-ui, sans-serif;
+  --font-display:
+    "Nunito", "Nunito Fallback", ui-rounded, Arial, "Liberation Sans", system-ui, sans-serif;
+  --font-sans:
+    "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -159,7 +209,8 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-sans);
+    font-family:
+      "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
     line-height: 1.6;
   }
 
@@ -279,6 +330,40 @@ body {
 
 .header-book {
   white-space: nowrap;
+}
+
+/* The header copy of the booking link reads as a text link (brief M). */
+.site-header .header-book,
+.site-header .header-book:hover {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-foreground);
+  font-size: 0.92rem;
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-header .header-actions .header-book svg {
+  display: none;
+}
+
+/* 901-959 px: How It Works lives inside Solutions (brief M). */
+.nav-fold {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .nav-unfold {
+    display: none;
+  }
+
+  .nav-fold {
+    display: block;
+  }
 }
 
 .hero-book {
@@ -410,7 +495,6 @@ body {
 }
 
 .nav-menu:hover .nav-menu-panel,
-.nav-menu:focus-within .nav-menu-panel,
 .nav-menu[data-open="true"] .nav-menu-panel {
   opacity: 1;
   transform: translateY(0);
@@ -497,7 +581,8 @@ body {
 }
 .centered-hero-content h1 {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family:
+    "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
   font-size: 2.8rem;
   font-weight: 750;
   line-height: 1.14;
@@ -1308,7 +1393,8 @@ body {
 }
 
 .price-large span {
-  font-family: var(--font-sans);
+  font-family:
+    "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
   font-size: 0.92rem;
   font-weight: 620;
 }
@@ -1874,7 +1960,8 @@ body {
 .pricing-card-heading h3 span {
   display: block;
   margin-top: 0.35rem;
-  font-family: var(--font-sans);
+  font-family:
+    "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 620;
 }
@@ -2204,7 +2291,7 @@ body {
 }
 
 @media (max-width: 1100px) {
-  /* Seven nav items and two buttons do not fit one row here; the call button stays in the menu below 900px. */
+  /* A tighter row keeps the five nav items and both header links on one line down to 901px. */
   .desktop-nav {
     gap: 0.9rem;
   }
@@ -2214,8 +2301,9 @@ body {
     font-size: 0.86rem;
   }
 
-  .header-book {
-    display: none;
+  .site-header .header-book,
+  .site-header .header-book:hover {
+    font-size: 0.86rem;
   }
 
   .hero-grid {
@@ -2798,7 +2886,8 @@ body {
 .page-hero h1 {
   max-width: 48rem;
   margin: 0;
-  font-family: "Nunito Sans", Arial, "Liberation Sans", system-ui, sans-serif;
+  font-family:
+    "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
   font-weight: 750;
   font-size: clamp(2.1rem, 3.2vw + 0.6rem, 45px);
   line-height: 1.08;
@@ -3028,7 +3117,8 @@ body {
 }
 .founder-hero h1 {
   margin: 0;
-  font-family: "Nunito Sans", Arial, "Liberation Sans", system-ui, sans-serif;
+  font-family:
+    "Nunito Sans", "Nunito Sans Fallback", Arial, "Liberation Sans", system-ui, sans-serif;
   font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.6rem);
   font-weight: 750;
   line-height: 1.06;
