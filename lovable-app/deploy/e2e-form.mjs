@@ -980,13 +980,13 @@ try {
         }))
       : null;
     check(
-      "A11 About: one centered hero (headline, one line, one booking button), shorter than the home hero",
+      "A11 About: one centered hero (headline, one line, no button), shorter than the home hero",
       !!hb &&
         !!h1 &&
         Math.abs(h1.x + h1.width / 2 - mid) < 4 &&
-        info.ps === 2 &&
-        info.books === 1 &&
-        info.links === 1 &&
+        info.ps === 1 &&
+        info.books === 0 &&
+        info.links === 0 &&
         info.align === "center" &&
         hb.height < homeH,
       JSON.stringify({ heroH: hb?.height, homeH, ...info }),
@@ -1103,12 +1103,13 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     const want = {
-      "/about": 1,
+      // md 913-1080 gives /about, /pricing and /how-it-works a hero with no button (P2b part 1)
+      "/about": 0,
       "/faq": 1,
-      "/pricing": 1,
+      "/pricing": 0,
       // md 209-281 gives the /solutions hero no button: its Book call sits in the closing panel (P2a part 2)
       "/solutions": 0,
-      "/how-it-works": 1,
+      "/how-it-works": 0,
       "/get-started": 0,
       "/founder": 1,
     };

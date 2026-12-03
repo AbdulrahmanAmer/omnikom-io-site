@@ -266,3 +266,36 @@ describe("/pricing", () => {
     });
   });
 });
+
+// Review fixes (P2b part 1): three layout faults of the new pages, fixed once in the shared CSS and the shared button.
+const styles = readFileSync(path.resolve(__dirname, "../styles.css"), "utf8");
+const rule = (selector: string) => {
+  const found = new RegExp(
+    "^" + selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\{([^}]*)\\}",
+    "m",
+  ).exec(styles);
+  expect(found, "rule " + selector).not.toBeNull();
+  return found![1] ?? "";
+};
+
+describe("layout of the P2b part 1 pages", () => {
+  it("the step marker column holds only the icon, so the icon sits beside its heading", () => {
+    const columns = /grid-template-columns:\s*(\d+)px/.exec(rule(".how-step"));
+    expect(Number(columns?.[1] ?? 999)).toBeLessThanOrEqual(32);
+  });
+
+  it("the pricing cards do not stretch the text into a blank band above the button", () => {
+    expect(rule(".pricing-defines")).not.toMatch(/flex:\s*1|flex-grow/);
+    expect(rule(".pricing-grid")).toMatch(/align-items:\s*start/);
+  });
+
+  it("the two buttons of the how-it-works closing panel have one height", async () => {
+    const { container } = await renderRoute(howRoute, "/how-it-works");
+    const build = container.querySelector('.control-actions a[href^="/get-started?"]');
+    const book = container.querySelector(".control-actions a[data-book]");
+    expect(build, "build button").not.toBeNull();
+    expect(book, "book button").not.toBeNull();
+    const height = (el: Element | null) => /\bh-\d+\b/.exec(el!.className)?.[0];
+    expect(height(book)).toBe(height(build));
+  });
+});

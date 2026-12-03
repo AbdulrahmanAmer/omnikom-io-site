@@ -17,7 +17,7 @@ export function BookButton({
 }: {
   className?: string;
   variant?: "default" | "outline";
-  size?: "default" | "sm";
+  size?: "default" | "sm" | "lg";
   prefill?: WizardPrefill | undefined;
   label?: string;
   /** 3 = straight to the calendar (only with a saved lead id) */

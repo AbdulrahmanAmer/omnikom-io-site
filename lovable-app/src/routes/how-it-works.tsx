@@ -105,7 +105,7 @@ function HowItWorksPage() {
                   Build My Team <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-              <BookButton size="default" label="Book a Growth & Strategy Call" />
+              <BookButton size="lg" label="Book a Growth & Strategy Call" />
             </div>
           </div>
         </div>
