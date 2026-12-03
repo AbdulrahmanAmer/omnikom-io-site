@@ -24,6 +24,19 @@ function rich(text: string): ReactNode {
     );
 }
 
+/** A hyphenated word in a heading or hero line never breaks at its hyphen; the text itself is unchanged. */
+function keepWhole(text: string): ReactNode {
+  return text.split(/(\p{L}+(?:-\p{L}+)+)/u).map((part, i) =>
+    i % 2 ? (
+      <span className="svc-nb" key={i}>
+        {part}
+      </span>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
 function CtaButton({ cta, variant }: { cta: ServiceCta; variant: "default" | "outline" }) {
   const label = (
     <>
@@ -66,8 +79,8 @@ export function ServicePage({ page }: { page: ServicePageData }) {
             </ol>
           </nav>
           <p className="eyebrow">{page.eyebrow}</p>
-          <h1>{page.h1}</h1>
-          <p className="page-hero-line svc-lead">{page.lead}</p>
+          <h1>{keepWhole(page.h1)}</h1>
+          <p className="page-hero-line svc-lead">{keepWhole(page.lead)}</p>
           <p className="page-hero-line svc-intro">{page.intro}</p>
           <div className="svc-actions">
             <CtaButton cta={page.primary} variant="default" />
@@ -80,7 +93,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         <section className="page-section svc-section" id={slug(section.h2)} key={section.h2}>
           <div className="site-container svc-body">
             <div className="section-heading">
-              <h2>{section.h2}</h2>
+              <h2>{keepWhole(section.h2)}</h2>
             </div>
             {section.h3 ? <h3 className="svc-subhead">{section.h3}</h3> : null}
             {section.paras ? (
@@ -141,7 +154,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
       <section className="page-section production-section svc-closing">
         <div className="site-container production-panel svc-closing-panel">
           <div className="production-copy">
-            <h2>{page.closing.h2}</h2>
+            <h2>{keepWhole(page.closing.h2)}</h2>
             {page.closing.paras?.map((p) => (
               <p key={p}>{p}</p>
             ))}

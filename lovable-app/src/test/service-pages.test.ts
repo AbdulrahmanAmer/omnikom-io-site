@@ -123,6 +123,21 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
     }
   });
 
+  it("keeps a hyphenated word in a heading whole (nowrap), text unchanged", async () => {
+    const page = servicePages.find((x) => x.path === "/solutions/isa-lead-conversion")!;
+    document.body.innerHTML = "";
+    await withRouter(createElement(ServicePage, { page }));
+    const h2 = [...document.querySelectorAll("h2")].find((h) =>
+      h.textContent!.startsWith("Example follow-up journey"),
+    )!;
+    expect(h2.textContent).toBe("Example follow-up journey");
+    const nb = h2.querySelector("span.svc-nb");
+    expect(nb?.textContent).toBe("follow-up");
+    const h1 = document.querySelector("h1")!;
+    expect(h1.querySelector("span.svc-nb")?.textContent).toBe("Follow-Up");
+    expect(h1.textContent).toBe(page.h1);
+  });
+
   it("keeps the FAQ answer 'Do not assume they are.' on cold calling (it answers the visitor)", async () => {
     document.body.innerHTML = "";
     await withRouter(

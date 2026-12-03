@@ -3128,8 +3128,10 @@ body {
   color: var(--color-muted-foreground);
   font-size: 0.9rem;
 }
+.svc-nb {
+  white-space: nowrap;
+}
 .svc-hero h1,
-.svc-lead,
 .svc-section h2,
 .svc-closing h2 {
   text-wrap: balance;
