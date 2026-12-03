@@ -50,7 +50,7 @@ describe("home hero trust line", () => {
   it("the line is shown as the owner wrote it: no uppercase, no tracking, 14px or more on every width", () => {
     const css = readFileSync("src/styles.css", "utf8");
     const rules = [...css.matchAll(/([^{}]*\.hero-trusted-label[^{}]*)\{([^{}]*)\}/g)].map(
-      (m) => m[2],
+      (m) => m[2] ?? "",
     );
     expect(rules.length).toBeGreaterThanOrEqual(2);
     for (const body of rules) {
