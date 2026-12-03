@@ -3150,7 +3150,7 @@ body {
   main .subpage-hero-inner > p,
   main .production-copy > p.production-lead,
   main .control-lead,
-  main .solution-copy > :is(.eyebrow, h2),
+  main .solution-copy > :is(.eyebrow, h2, p.solution-tagline),
   main .aside-assistant-heading > * {
     text-align: center;
   }

@@ -936,7 +936,8 @@ try {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    await page.locator(".hero-book").first().click();
+    // M388 P2a part 2: the home hero has no Book button any more; the Book button is the final call to action.
+    await page.getByRole("link", { name: "Book a Growth & Strategy Call" }).click();
     const phoneOpen = await shownWithin(dlg.getByText("Step 1 of 3"), 10000);
     // measure after the pop-up's own open animation (it grows from 95%)
     if (phoneOpen)
@@ -1105,7 +1106,8 @@ try {
       "/about": 1,
       "/faq": 1,
       "/pricing": 1,
-      "/solutions": 1,
+      // md 209-281 gives the /solutions hero no button: its Book call sits in the closing panel (P2a part 2)
+      "/solutions": 0,
       "/how-it-works": 1,
       "/get-started": 0,
       "/founder": 1,
@@ -1129,7 +1131,7 @@ try {
           ": one h1, in the shared hero, " +
           books +
           " booking button" +
-          (books ? "" : "s (the form is this page's job)"),
+          (books ? "" : "s in the hero"),
         res?.status() === 200 && r.h1 === 1 && r.inHero === 1 && r.books === books,
         JSON.stringify(seen[p]),
       );
