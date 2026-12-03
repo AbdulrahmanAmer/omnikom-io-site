@@ -160,4 +160,57 @@ describe("site header", () => {
     expect(flat).toMatch(/\.mobile-menu-cta \{[^}]*min-height: 44px/);
     expect(flat).toMatch(/\.site-header \.site-wordmark \{[^}]*min-height: 44px/);
   });
+
+  it("gives the desktop booking text link a 44 px minimum height, centred, still without a button box", () => {
+    const flat = readFileSync(path.resolve(__dirname, "..", "styles.css"), "utf8").replace(
+      /\s+/g,
+      " ",
+    );
+    const rule = flat.match(
+      /\.site-header \.header-book, \.site-header \.header-book:hover \{([^}]*)\}/,
+    )![1];
+    expect(rule).toMatch(/min-height: 44px/);
+    expect(rule).toMatch(/align-items: center/);
+    expect(rule).toMatch(/background: transparent/);
+    expect(rule).toMatch(/border: 0/);
+  });
+
+  it("closes the whole phone menu with Escape, nested group too, and puts focus on its Menu button", async () => {
+    await withRouter(createElement(SiteHeader));
+    const menu = document.querySelector<HTMLDetailsElement>("details.mobile-nav")!;
+    const summary = menu.querySelector(":scope > summary") as HTMLElement;
+    const group = menu.querySelector<HTMLDetailsElement>("details.mobile-nav-group")!;
+    // focus inside the open menu
+    menu.open = true;
+    group.open = true;
+    const link = group.querySelector("a")!;
+    link.focus();
+    act(() => {
+      fireEvent.keyDown(link, { key: "Escape" });
+    });
+    expect(menu.open).toBe(false);
+    expect(group.open).toBe(false);
+    expect(document.activeElement).toBe(summary);
+    // opened by a tap, focus not in the menu
+    menu.open = true;
+    (document.activeElement as HTMLElement).blur();
+    act(() => {
+      fireEvent.keyDown(document.body, { key: "Escape" });
+    });
+    expect(menu.open).toBe(false);
+    expect(document.activeElement).toBe(summary);
+  });
+
+  it("leaves a closed phone menu and the focus as they are on Escape", async () => {
+    await withRouter(createElement(SiteHeader));
+    const menu = document.querySelector<HTMLDetailsElement>("details.mobile-nav")!;
+    const other = document.querySelector<HTMLElement>(".header-actions .header-book")!;
+    other.focus();
+    act(() => {
+      fireEvent.keyDown(other, { key: "Escape" });
+    });
+    expect(menu.open).toBe(false);
+    expect(menu.hasAttribute("open")).toBe(false);
+    expect(document.activeElement).toBe(other);
+  });
 });

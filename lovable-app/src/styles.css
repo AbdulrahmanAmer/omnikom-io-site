@@ -336,10 +336,13 @@ body {
   white-space: nowrap;
 }
 
-/* The header copy of the booking link reads as a text link (brief M). */
+/* The header copy of the booking link reads as a text link. */
 .site-header .header-book,
 .site-header .header-book:hover {
+  display: inline-flex;
   height: auto;
+  min-height: 44px;
+  align-items: center;
   padding: 0;
   border: 0;
   background: transparent;

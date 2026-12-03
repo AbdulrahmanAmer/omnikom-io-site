@@ -1243,6 +1243,22 @@ try {
           r.items.at(-1)[2] <= r.box[1],
         JSON.stringify(r),
       );
+      if (w === 1440 || w === 1024) {
+        // the booking text link is a 44 px target and the header keeps its 77 px height
+        const hb = await page.evaluate(() => [
+          document
+            .querySelector(".site-header .header-actions .header-book")
+            .getBoundingClientRect().height,
+          document.querySelector(".site-header").getBoundingClientRect().height,
+        ]);
+        check(
+          "A22 header at " +
+            w +
+            ": the booking link is at least 44 px high, the header stays 77 px",
+          hb[0] >= 44 && Math.abs(hb[1] - 77) <= 1,
+          JSON.stringify(hb),
+        );
+      }
     }
     // 920: How It Works is the last item of the Solutions menu
     const sol = page.locator(".site-header .desktop-nav .nav-menu").first();
@@ -1389,6 +1405,28 @@ try {
           JSON.stringify(["Solutions", "Who We Help"]) &&
         seen.groups.every((g) => g[1] && g[2]),
       JSON.stringify(seen),
+    );
+    // Escape closes the open phone menu (and an open group) and puts focus back on the Menu button
+    await pp.locator(".mobile-nav-group > summary").first().focus();
+    await pp.keyboard.press("Enter");
+    const menuState = () =>
+      pp.evaluate(() => ({
+        menu: document.querySelector(".mobile-nav").open,
+        groups: [...document.querySelectorAll(".mobile-nav-group")].map((d) => d.open),
+        focus: document.activeElement.getAttribute("aria-label"),
+      }));
+    const preEsc = await menuState();
+    await pp.keyboard.press("Escape");
+    await pp.waitForTimeout(250);
+    const postEsc = await menuState();
+    check(
+      "A22 phone menu: Escape closes the open menu and its open group, focus back on the Menu button",
+      preEsc.menu &&
+        preEsc.groups[0] &&
+        !postEsc.menu &&
+        postEsc.groups.every((g) => !g) &&
+        postEsc.focus === "Open navigation menu",
+      JSON.stringify({ preEsc, postEsc }),
     );
     await pctx.close();
     // phone tap targets: 44 by 44 px for every link, button and summary in the header and the open menu

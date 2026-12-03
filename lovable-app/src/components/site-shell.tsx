@@ -117,6 +117,19 @@ function NavMenu({
 }
 
 export function SiteHeader() {
+  const mobileNav = useRef<HTMLDetailsElement>(null);
+  // Escape closes the open phone menu and its groups and gives focus back to the Menu button, wherever focus is.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const menu = mobileNav.current;
+      if (e.key !== "Escape" || !menu?.open) return;
+      menu.querySelectorAll("details[open]").forEach((d) => d.removeAttribute("open"));
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   return (
     <header className="site-header">
       <div className="site-container site-header-inner">
@@ -165,7 +178,7 @@ export function SiteHeader() {
             </Link>
           </Button>
         </div>
-        <details className="mobile-nav">
+        <details className="mobile-nav" ref={mobileNav}>
           <summary aria-label="Open navigation menu">
             <span>Menu</span>
             <ChevronDown aria-hidden="true" />
