@@ -20,6 +20,7 @@ export const PHASE_PATHS = [
   "/about",
   "/faq",
   "/get-started",
+  "/founder",
 ];
 
 // Editor notes: a bracketed note that starts with a capital-letter marker. Each marker below is one kind seen in the md
@@ -39,6 +40,7 @@ const NOTE = /\*{0,2}\[([A-Z][A-Z0-9 ,/-]{2,}[A-Z0-9])(?=[:\]])[^\]]*\]\*{0,2}/g
 //  - "### Eyebrow" and "### Final CTA": field labels, the copy follows on the next lines (md lines 290 and 395)
 //  - "| ... |" table rows, routing tables (md line 69)
 //  - "**Final developer note:**" (md line 1932; outside the four pages, named so it can never become copy)
+//  - "**Developer:**" (md line 1111, the /founder note to the developer; never copy)
 //  - "###" labels of the home page (md lines 108, 122, 131, 141, 159, 169, 179): editor labels, the copy follows
 const SKIPPED = [
   /^---+$/,
@@ -46,6 +48,7 @@ const SKIPPED = [
   /^### (Hero label|AI Advisor prompt cards .*|The underlying problem|Four services .*|Unified offer|How it works \(three steps\)|Pricing teaser)$/,
   /^\|/,
   /^\*\*Final developer note:\*\*/,
+  /^\*\*Developer:\*\*/,
 ];
 
 // Phase P2a part 2: the proof teaser of the home page (md 189-197) is not built yet (P3: no /results, no approved proof).

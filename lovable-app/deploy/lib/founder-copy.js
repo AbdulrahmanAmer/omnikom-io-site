@@ -1,7 +1,6 @@
-// The founder page's copy check (M337, Dave's refined copy, 2026-11-28). The copy file is Dave's own file, word for word:
+// The founder page's copy check (M337; copy swapped to the handoff md's founder copy, md 1081-1111, M388). The copy file is that copy, word for word:
 // its "CUSTOMER-FACING COPY" section is published word for word, its "SEO" section is the page's title and meta
-// description, and nothing of its other parts (approved direction, optional short version, developer instructions,
-// editorial rationale) may reach the page. Used by deploy/check-founder-copy.mjs (the built founder.html) and
+// description, and nothing else (the md's developer note, md 1111, is not in the file) may reach the page. Used by deploy/check-founder-copy.mjs (the built founder.html) and
 // src/test/founder-page.test.tsx (the rendered component).
 
 const BLOCK_TAGS =
@@ -125,6 +124,17 @@ export const OLD_SECTIONS = [
   "I Built Omnikom Around a Problem",
   "An Extension of Your Team, Not Another Vendor to Manage.",
   "Build a Stronger Operation Behind Your Real Estate Business.",
+  // Dave's earlier founder copy (M337) where it differs from the md (M388): it may not come back. Case matters.
+  "MEET THE FOUNDER",
+  "bridges international sales",
+  "A broader perspective. One philosophy.",
+  "straightforward conviction",
+  "Across distinct industries",
+  "AI infrastructure work, including",
+  "seller prospecting, ISA follow-up",
+  "managed extension of the client's",
+  "rather than replacing either",
+  "Producing real estate professionals",
 ];
 export const VENTURES = [
   "OmniSkipX",

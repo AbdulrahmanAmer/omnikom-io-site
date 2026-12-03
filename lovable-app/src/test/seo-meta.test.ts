@@ -43,6 +43,7 @@ const isHandoff = (path: string) =>
   path === "/about" ||
   path === "/faq" ||
   path === "/get-started" ||
+  path === "/founder" ||
   path.startsWith("/solutions/") ||
   path === "/production-teams" ||
   path.startsWith("/who-we-help/");
@@ -202,7 +203,7 @@ describe("JSON-LD", () => {
     expect(person["worksFor"]).toMatchObject({ name: "Omnikom", url: "https://omnikom.io" });
     // M337: the published paragraph of Dave's copy that introduces him (the old short bio is gone)
     expect(String(person["description"])).toMatch(
-      /^Ahmed \(Dave\) Hany Abdelrahman is an entrepreneur whose career bridges international sales, technology, and company building\. As founder of Omnikom, /,
+      /^Ahmed \(Dave\) Hany Abdelrahman is an entrepreneur whose career spans international sales, technology and company building\. As founder of Omnikom, /,
     );
     expect(person["image"]).toMatch(/^https:\/\/omnikom\.io\/img\/dave-portrait-854\.jpg$/);
   });
@@ -242,6 +243,14 @@ describe("crawl and AI files", () => {
     expect(read("public/sitemap.xml")).toContain("<loc>https://omnikom.io/founder</loc>");
     expect(read("public/llms.txt")).toContain("](https://omnikom.io/founder)");
     expect(read("public/llms-full.txt")).toContain("## Founder (https://omnikom.io/founder)");
+    // M388: the founder text in both files is the md's (md 1093 paragraph; md 1085 description)
+    expect(read("public/llms.txt")).toContain(
+      "[Meet our founder](https://omnikom.io/founder): Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom. Building connected real estate operations through sales leadership, technology and disciplined execution.\n",
+    );
+    expect(read("public/llms-full.txt")).toContain(
+      "## Founder (https://omnikom.io/founder)\n\nAhmed (Dave) Hany Abdelrahman is an entrepreneur whose career spans international sales, technology and company building.",
+    );
+    expect(read("public/llms-full.txt")).not.toContain("career bridges");
     expect(read("src/components/site-shell.tsx")).not.toMatch(/\{ label: "[^"]*", to: "\/founder"/);
   });
 

@@ -96,7 +96,7 @@ const newH1: Record<(typeof newPaths)[number], string> = {
 };
 // The home page and /solutions are in the same JSON since P2a part 2 (their own test is home-solutions-copy.test.tsx);
 // /how-it-works, /pricing and /about since P2b part 1 (p2b-pages.test.tsx), /faq and /get-started since P2b part 2
-// (p2b2-pages.test.tsx).
+// (p2b2-pages.test.tsx), /founder since M388 (founder-page.test.tsx).
 const OTHER_TESTS = [
   "/",
   "/solutions",
@@ -105,6 +105,7 @@ const OTHER_TESTS = [
   "/about",
   "/faq",
   "/get-started",
+  "/founder",
 ];
 const fixture = handoff.pages.filter((p) => !OTHER_TESTS.includes(p.path));
 // Normalisation, the same on both sides: typographic quotes become straight quotes and every run of whitespace is removed

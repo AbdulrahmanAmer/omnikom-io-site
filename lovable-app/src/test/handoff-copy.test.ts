@@ -153,7 +153,7 @@ describe("handoff-copy extractor", () => {
     expect(p.blocks).toEqual(["Send it", "Prefer a time? Book it"]);
   });
 
-  it("this phase lists the nine P1 pages, the home page, /solutions, /how-it-works, /pricing, /about, /faq and /get-started", () => {
+  it("this phase lists the nine P1 pages, the home page, /solutions, /how-it-works, /pricing, /about, /faq, /get-started and /founder", () => {
     expect(PHASE_PATHS).toEqual([
       "/solutions/cold-calling",
       "/solutions/isa-lead-conversion",
@@ -171,6 +171,7 @@ describe("handoff-copy extractor", () => {
       "/about",
       "/faq",
       "/get-started",
+      "/founder",
     ]);
   });
 });

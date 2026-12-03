@@ -23,7 +23,7 @@ import {
 } from "../../deploy/lib/founder-copy.js";
 
 const src = (p: string) => readFileSync(path.resolve(__dirname, "..", p), "utf8");
-// Dave's copy file, byte for byte (M337): its "CUSTOMER-FACING COPY" part is the page, its "SEO" part the title and meta.
+// The handoff md's founder copy (md 1081-1111, M388): its "CUSTOMER-FACING COPY" part is the page, its "SEO" part the title and meta.
 // One source for this test, the CLI check and the page.
 const copy = src("test/fixtures/founder-copy.md");
 
@@ -37,11 +37,11 @@ async function renderPage() {
   return render(<RouterProvider router={router} />);
 }
 
-describe("founder page copy (Dave's customer-facing copy, word for word)", () => {
+describe("founder page copy (the handoff md's founder copy, word for word)", () => {
   it("carries every line of the customer-facing copy word for word, nothing of the file's other parts, and none of the old sections", async () => {
     const { container } = await renderPage();
     const result = checkCopy(copy, htmlText(container.innerHTML));
-    expect(result.units).toBe(15);
+    expect(result.units).toBe(13);
     expect(result.missing).toEqual([]);
     expect(result.forbidden).toEqual({
       "DEVELOPER INSTRUCTIONS": 0,
@@ -68,29 +68,38 @@ describe("founder page copy (Dave's customer-facing copy, word for word)", () =>
     expect(checkCopy(copy, text.replace(dash, "transactions - not managing")).missing).toHaveLength(
       1,
     );
-    expect(checkCopy(copy, text + " Keep Omnikom front and center.").leaked).toEqual([
+    const withHidden =
+      copy + "\n---\n\n# DEVELOPER INSTRUCTIONS\n\nKeep Omnikom front and center.\n";
+    expect(checkCopy(withHidden, text + " Keep Omnikom front and center.").leaked).toEqual([
       "Keep Omnikom front and center.",
     ]);
     expect(
       checkCopy(copy, text + " OPTIONAL SHORT VERSION").forbidden["OPTIONAL SHORT VERSION"],
     ).toBe(1);
     expect(checkCopy(copy, text + " SLO Wellness").oldSections["SLO Wellness"]).toBe(1);
+    // Dave's earlier sentences that differ from the md may not come back (M388)
+    for (const s of [
+      "bridges international sales",
+      "A broader perspective. One philosophy.",
+      "Across distinct industries",
+      "straightforward conviction",
+      "MEET THE FOUNDER",
+    ])
+      expect(checkCopy(copy, text + " " + s).oldSections[s], s).toBe(1);
     const old = checkCopy(copy, "An Operator First. An Entrepreneur by Design. Meet our founder");
     expect(old.missing.length).toBeGreaterThan(10);
   });
 
-  it("the copy fixture is Dave's file: the published part runs from the eyebrow to the two CTAs, the rest is hidden", () => {
+  it("the copy fixture is the md's founder copy: the published part runs from the name to the two CTAs, no eyebrow, no developer note", () => {
     const units = copyUnits(copy);
-    expect(units[0]).toBe("MEET THE FOUNDER");
+    expect(units[0]).toBe("Ahmed (Dave) Hany Abdelrahman");
+    expect(units).not.toContain("MEET THE FOUNDER");
     expect(units.slice(-2)).toEqual(["Build My Team", "Book a Conversation"]);
     for (const u of units)
       expect(u).not.toMatch(/DEVELOPER|EDITORIAL|OPTIONAL SHORT|Approved direction/);
-    const hidden = hiddenSentences(copy);
-    expect(hidden).toContain("Do not create a venture navigation tab.");
-    expect(hidden).toContain(
-      "His wider ventures span prospecting data, real estate media, AI infrastructure, and curated hospitality.",
-    );
-    for (const u of units) expect(hidden).not.toContain(u);
+    // md 1111 (the developer note) is not in the repo
+    expect(copy).not.toMatch(/Retain approved portrait|unverified career timeline/);
+    expect(hiddenSentences(copy)).toEqual([]);
     expect(OLD_SECTIONS.length).toBeGreaterThan(5);
   });
 });
@@ -152,12 +161,12 @@ describe("founder page structure", () => {
 });
 
 describe("founder page metadata and styles", () => {
-  it("title and description are the SEO part word for word; the Person node's description is the paragraph that introduces Dave", () => {
+  it("title and description are the SEO part word for word; the Person node's description is the paragraph that introduces Dave (md 1093)", () => {
     const meta = copyMeta(copy);
     const head = src("lib/site-seo.ts");
     expect(meta.title).toBe("Ahmed (Dave) Hany Abdelrahman | Founder of Omnikom");
     expect(meta.description).toBe(
-      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom, and discover the experience and philosophy behind its managed real estate production teams.",
+      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom. Building connected real estate operations through sales leadership, technology and disciplined execution.",
     );
     expect(head).toContain(JSON.stringify(meta.title));
     expect(head).toContain(JSON.stringify(meta.description));

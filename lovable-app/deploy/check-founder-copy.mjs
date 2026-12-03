@@ -1,11 +1,11 @@
 // usage: node deploy/check-founder-copy.mjs <founder.html> [--copy <copy.md>]
-// M337 (Dave's refined copy, 2026-11-28). The built founder page must carry every line of the copy file's "CUSTOMER-FACING
+// M337 (2026-11-28), copy swapped to the handoff md's founder copy (md 1081-1111) in M388. The built founder page must carry every line of the copy file's "CUSTOMER-FACING
 // COPY" part word for word; its <title> and meta description must be the "SEO" part's, word for word; its Person JSON-LD
 // description is the published paragraph that introduces Dave. None of the file's other parts may reach the page: the
 // labels "DEVELOPER INSTRUCTIONS", "EDITORIAL RATIONALE", "OPTIONAL SHORT VERSION", "Approved direction" (and the rest
 // in lib/founder-copy.js) occur 0 times, and no sentence of those parts occurs. The old page's sections occur 0 times.
 // The venture names are plain text: the page has no outbound link and no link whose text names a venture.
-// Default copy: src/test/fixtures/founder-copy.md (Dave's file, byte for byte).
+// Default copy: src/test/fixtures/founder-copy.md (the handoff md's founder copy, md 1081-1111).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { checkCopy, copyMeta, externalLinks, htmlText, ventureLinks } from "./lib/founder-copy.js";

@@ -12,9 +12,9 @@ import lightLogo from "@/assets/omnikom-logo-light.png.asset.json";
  */
 export const SITE_URL = "https://omnikom.io";
 export const CONTACT_EMAIL = "hello@omnikom.io";
-/** The founder's Person description (M337): the paragraph of Dave's published copy that introduces him, word for word. */
+/** The founder's Person description (M337, md 1093 since M388): the paragraph of the published copy that introduces him, word for word. */
 export const FOUNDER_BIO =
-  "Ahmed (Dave) Hany Abdelrahman is an entrepreneur whose career bridges international sales, technology, and company building. As founder of Omnikom, he brings those disciplines together to help producing real estate teams, brokerages, and investors operate with greater focus and consistency.";
+  "Ahmed (Dave) Hany Abdelrahman is an entrepreneur whose career spans international sales, technology and company building. As founder of Omnikom, he brings those disciplines together to help producing real estate teams, brokerages and investors operate with greater focus and consistency.";
 const BRAND = "Omnikom";
 
 export interface PageSeo {
@@ -68,7 +68,7 @@ export const PAGES: Record<string, PageSeo> = {
     path: "/founder",
     title: "Ahmed (Dave) Hany Abdelrahman | Founder of Omnikom",
     description:
-      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom, and discover the experience and philosophy behind its managed real estate production teams.",
+      "Meet Ahmed (Dave) Hany Abdelrahman, founder of Omnikom. Building connected real estate operations through sales leadership, technology and disciplined execution.",
     crumb: "Meet our founder",
   },
   "/faq": {
