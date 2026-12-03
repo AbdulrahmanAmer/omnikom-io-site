@@ -1,7 +1,33 @@
 // usage: node deploy/check.mjs shots <basesJson> <outDir>  (screenshots of every page, desktop and phone, with page errors)
+//        node deploy/check.mjs <publicDir> [--prerender <file>] [--fixture <json>]  (the built html of each handoff page has
+//        the JSON's title, meta description and canonical; exit 1 names each fault)
 import { chromium } from "file:///C:/Users/DELL/.claude/skills/dna-website/node_modules/playwright/index.mjs";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { checkFixturePages, pagesMapOf } from "./lib/built-html.js";
 const [mode, a1, a2] = process.argv.slice(2);
+if (mode && mode !== "shots" && !mode.startsWith("--")) {
+  const args = process.argv.slice(3);
+  const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
+  const faults = await checkFixturePages({
+    fixture: JSON.parse(
+      readFileSync(
+        opt("--fixture", new URL("../src/test/fixtures/handoff-copy.json", import.meta.url)),
+        "utf8",
+      ),
+    ),
+    pagesMap: pagesMapOf(
+      readFileSync(opt("--prerender", new URL("./prerender.mjs", import.meta.url)), "utf8"),
+    ),
+    read: async (_path, file) =>
+      existsSync(mode + "/" + file) ? readFileSync(mode + "/" + file, "utf8") : null,
+  });
+  if (faults.length) {
+    console.error("check: " + faults.length + " fault(s)\n" + faults.join("\n"));
+    process.exit(1);
+  }
+  console.log("check: OK, title, meta description and canonical of every handoff page");
+  process.exit(0);
+}
 const b = await chromium.launch();
 const routes = {
   home: "/",

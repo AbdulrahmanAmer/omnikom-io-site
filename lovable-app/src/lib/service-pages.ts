@@ -111,7 +111,7 @@ const coldCalling: ServicePageData = {
     {
       h2: "What qualifies as an opportunity?",
       paras: [
-        "A qualification is based on an **actual documented conversation** that meets the client's agreed criteria—not a purchased name or automatically inferred desire to sell. A practical record may include the address or property identifier, owner contact details, seller's stated situation, timing, relevant property condition or price expectations if volunteered, follow-up preference and next action. Some conversations are nurture opportunities; some are immediate appointments; others are not qualified. Keep those categories distinct.",
+        "A qualification is based on an **actual documented conversation** that meets the client's agreed criteria—not a purchased name or automatically inferred desire to sell. A practical record may include the address or property identifier, owner contact details, seller's stated situation, timing, relevant property condition or price expectations if volunteered, follow-up preference and next action. Some conversations are nurture opportunities; some are immediate appointments; others are not qualified.",
       ],
     },
     {
@@ -210,7 +210,7 @@ const isa: ServicePageData = {
       items: [
         {
           title: "New lead intake and initial response",
-          body: "Handle assigned new inquiries through the approved channels and within the agreed schedule. Collect missing details, identify what the person needs and connect them to the correct next step. Exact channel coverage and response commitments are defined before launch; do not imply 24/7 response.",
+          body: "Handle assigned new inquiries through the approved channels and within the agreed schedule. Collect missing details, identify what the person needs and connect them to the correct next step. Exact channel coverage and response commitments are defined before launch.",
         },
         {
           title: "Structured lead qualification",

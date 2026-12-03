@@ -45,7 +45,7 @@ const CAL_SECRET = "whsec-e2e-test-only";
 const DUMMY_TOKEN = "XXXX.DUMMY.TOKEN.XXXX";
 const SHARED = "e2e-shared-secret";
 const TEST = {
-  name: "TEST Omnikom B, please ignore",
+  name: "TEST Omnikom check - please ignore",
   email: "test+lovable@example.com",
   phone: "(555) 010-0142",
   company: "TEST company, please ignore",

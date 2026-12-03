@@ -1,0 +1,18 @@
+export interface HandoffPage {
+  path: string;
+  seoTitle: string;
+  metaDescription: string;
+  blocks: string[];
+}
+export const PHASE_PATHS: string[];
+export interface Cut {
+  mdLine: number;
+  text: string;
+  replaceWith: string;
+  reason: string;
+}
+export const CUTS: Cut[];
+export function extractPages(md: string, paths?: string[], cuts?: Cut[]): HandoffPage[];
+export function stripEmphasis(text: string): string;
+export function renderJson(pages: HandoffPage[]): string;
+export function firstDifference(a: HandoffPage[], b: HandoffPage[]): string | null;

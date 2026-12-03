@@ -13,16 +13,17 @@ import { describe, expect, it } from "vitest";
 
 import { ServicePage } from "@/components/service-page";
 import { BOOKING_URL } from "@/lib/booking";
-import { PAGES, pageGraph } from "@/lib/site-seo";
+import { PAGES, pageGraph, pageHead } from "@/lib/site-seo";
 import { servicePages } from "@/lib/service-pages";
 import { Route as solutionsRoute } from "@/routes/solutions";
 import { routeTree } from "@/routeTree.gen";
+import handoff from "./fixtures/handoff-copy.json";
 
-// Exact copy of the handoff file (OMNIKOM_IO_..._HANDOFF_2026.md, sections 3-6): H1, a title SEO and three lines each.
+// The copy itself is src/test/fixtures/handoff-copy.json (extracted from the handoff md by deploy/handoff-copy.mjs, editor notes
+// out). Here: the H1, three lines and the CTA of each page, as a second, hand-typed check.
 const spec = {
   "/solutions/cold-calling": {
     h1: "More Seller Conversations. Less Calling to Manage.",
-    title: "Dedicated Real Estate Cold Calling & Seller Prospecting | Omnikom",
     lines: [
       "Your Closers Shouldn't Have to Run the Calling Floor.",
       "Five Callers Should Work Like One Department.",
@@ -32,7 +33,6 @@ const spec = {
   },
   "/solutions/isa-lead-conversion": {
     h1: "Good Leads Deserve Better Follow-Up.",
-    title: "Real Estate ISA Services & Lead Follow-Up | Omnikom",
     lines: [
       "Why follow-up becomes a bottleneck",
       "Database reactivation",
@@ -42,7 +42,6 @@ const spec = {
   },
   "/solutions/real-estate-marketing": {
     h1: "Show Up Consistently. Stay Focused on Producing.",
-    title: "Real Estate Marketing Specialists & Listing Support | Omnikom",
     lines: [
       "Your brand matters. So does consistency.",
       "Listing launch materials",
@@ -52,7 +51,6 @@ const spec = {
   },
   "/solutions/transaction-coordination": {
     h1: "From Contract to Close, Keep the Details Moving.",
-    title: "Real Estate Transaction Coordination & Administrative Support | Omnikom",
     lines: [
       "Milestone and deadline tracking",
       "Important boundaries",
@@ -81,7 +79,85 @@ const related = {
   "/solutions/transaction-coordination": ["/pricing"],
 } as const;
 
+const fixture = handoff.pages;
+// Normalisation, the same on both sides: typographic quotes become straight quotes and every run of whitespace is removed
+// (the page puts a heading and its text in separate elements, so a space between them is layout, not copy).
+const norm = (x: string) =>
+  x
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\s+/g, "");
+
 describe("service pages (OMNIKOM-IO-P1)", () => {
+  it("has exactly the four pages in the handoff JSON", () => {
+    expect(fixture.map((f) => f.path)).toEqual(paths);
+  });
+
+  it("shows every block of the handoff copy, in order, and no editor note or cut sentence", async () => {
+    for (const f of fixture) {
+      const page = servicePages.find((x) => x.path === f.path)!;
+      document.body.innerHTML = "";
+      await withRouter(createElement(ServicePage, { page }));
+      const text = norm(document.body.textContent!);
+      let at = 0;
+      for (const [i, block] of f.blocks.entries()) {
+        const found = text.indexOf(norm(block), at);
+        expect(
+          found,
+          f.path + " block " + (i + 1) + " (in order): " + block,
+        ).toBeGreaterThanOrEqual(0);
+        at = found + norm(block).length;
+      }
+      for (const note of ["[VERIFY", "[OPTIONAL", "[APPROVED", "[LEGAL"])
+        expect(text.includes(norm(note)), f.path + " shows " + note).toBe(false);
+      for (const gone of [
+        "VERIFY BEFORE PUBLICATION",
+        "ONLY IF CONTRACTUALLY TRUE",
+        "Up to 10,000 records per caller per month",
+        "universal 2+ years experience",
+        // head ruling 2026-12-03 (md 1896): instructions to the writer, not copy
+        "Keep those categories distinct.",
+        "do not imply 24/7 response",
+      ])
+        expect(text.includes(norm(gone)), f.path + " must not show: " + gone).toBe(false);
+    }
+  });
+
+  it("keeps the FAQ answer 'Do not assume they are.' on cold calling (it answers the visitor)", async () => {
+    document.body.innerHTML = "";
+    await withRouter(
+      createElement(ServicePage, { page: servicePages.find((x) => x.path === paths[0])! }),
+    );
+    expect(norm(document.body.textContent!)).toContain(norm("Do not assume they are."));
+  });
+
+  it("serves the JSON's title, description and canonical in head()", () => {
+    for (const f of fixture) {
+      const meta = pageHead(f.path).meta as Record<string, string>[];
+      expect(meta.find((m) => "title" in m)?.["title"], f.path).toBe(f.seoTitle);
+      expect(meta.find((m) => m["name"] === "description")?.["content"], f.path).toBe(
+        f.metaDescription,
+      );
+      expect(pageHead(f.path).links, f.path).toEqual([
+        { rel: "canonical", href: "https://omnikom.io" + f.path },
+      ]);
+    }
+  });
+
+  it("has no rating, review, address or local-business data in any page graph", () => {
+    for (const p of Object.keys(PAGES)) {
+      const json = JSON.stringify(pageGraph(p)) + JSON.stringify(pageHead(p));
+      for (const bad of [
+        "AggregateRating",
+        "Review",
+        "PostalAddress",
+        '"address"',
+        "LocalBusiness",
+      ])
+        expect(json, p + " has " + bad).not.toContain(bad);
+    }
+  });
+
   it("shows a breadcrumb that matches its JSON-LD, and the related links", async () => {
     for (const p of paths) {
       const page = servicePages.find((s) => s.path === p)!;
@@ -118,7 +194,6 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
       expect(document.querySelector("h1")!.textContent).toBe(spec[p].h1);
       const text = document.body.textContent!.replace(/\s+/g, " ");
       for (const line of spec[p].lines) expect(text, p + " :: " + line).toContain(line);
-      expect(PAGES[p]?.title, p).toBe(spec[p].title);
       const [label, to] = spec[p].cta;
       const a = [...document.querySelectorAll("a")].find((x) => x.textContent!.includes(label));
       expect(a?.getAttribute("href"), p + " cta").toBe(to);
@@ -172,7 +247,7 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
     const pre = src("deploy/prerender.mjs");
     for (const p of paths) {
       expect(sitemap).toContain("<loc>https://omnikom.io" + p + "</loc>");
-      expect(pre).toContain('"' + p + '": "' + p.slice(1).replace("/", "-") + '.html"');
+      expect(pre).toContain('"' + p + '": "' + p.slice(1) + '.html"');
     }
     expect((sitemap.match(/<loc>/g) ?? []).length).toBe(15);
   });

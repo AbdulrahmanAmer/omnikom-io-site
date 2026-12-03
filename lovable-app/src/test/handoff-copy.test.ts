@@ -1,0 +1,126 @@
+// @vitest-environment node
+// The handoff extractor (deploy/lib/handoff-copy.js, CLI deploy/handoff-copy.mjs): the md's page copy as JSON, editor notes out.
+import { describe, expect, it } from "vitest";
+
+import {
+  CUTS,
+  PHASE_PATHS,
+  extractPages,
+  firstDifference,
+  renderJson,
+  stripEmphasis,
+  type Cut,
+} from "../../deploy/lib/handoff-copy.js";
+
+const page = (body: string, path = "/solutions/x") =>
+  "# 3. X — `" + path + "`\n\n" + body + "\n\n---\n\n# 4. NEXT — `/solutions/y`\n";
+const withSeo = (body: string) =>
+  body.includes("**SEO title:**") ? body : "**SEO title:** T\n\n**Meta description:** D\n\n" + body;
+const one = (body: string, cuts?: Cut[]) =>
+  extractPages(page(withSeo(body)), ["/solutions/x"], cuts)[0]!;
+
+describe("handoff-copy extractor", () => {
+  it("takes the path from the heading and the SEO title and meta description from their lines", () => {
+    const p = one(
+      "**SEO title:** A title | Omnikom\n\n**Meta description:** A description.\n\n# The H1",
+    );
+    expect(p.path).toBe("/solutions/x");
+    expect(p.seoTitle).toBe("A title | Omnikom");
+    expect(p.metaDescription).toBe("A description.");
+    expect(p.blocks).toEqual(["The H1"]);
+  });
+
+  it("removes a bracketed editor note, also when it follows the text, and keeps the text", () => {
+    const p = one(
+      "A kept sentence. **[VERIFY BEFORE PUBLICATION: not copy.]**\n\n**[OPTIONAL, ONLY IF CONTRACTUALLY TRUE: “Up to 1 record.”]**\n\nAfter.",
+    );
+    expect(p.blocks).toEqual(["A kept sentence.", "After."]);
+    expect(JSON.stringify(p)).not.toMatch(/VERIFY|OPTIONAL|Up to 1 record/);
+  });
+
+  it("drops a field label and keeps its text; labels Eyebrow and Final CTA are not copy", () => {
+    const p = one(
+      "### Eyebrow\nSOME EYEBROW\n\n**Primary CTA:** Do it  \n**Secondary CTA:** Or this\n\n**Trust line:** A · B\n\n### Final CTA\n\n## Closing\n\n**Go** · **Talk to us**",
+    );
+    expect(p.blocks).toEqual([
+      "SOME EYEBROW",
+      "Do it",
+      "Or this",
+      "A · B",
+      "Closing",
+      "Go",
+      "Talk to us",
+    ]);
+  });
+
+  it("keeps heading, list and paragraph order; a CTA line gives its label only; an FAQ line gives question then answer", () => {
+    const p = one(
+      "## Section\n\n### 1. Item\n\n- one\n- two\n\n**Target** — Agree on it.\n\n**CTA:** Request it → `/get-started?interest=x`\n\n## Things FAQs\n\n**Is it so?** Yes. It is.",
+    );
+    expect(p.blocks).toEqual([
+      "Section",
+      "1. Item",
+      "one",
+      "two",
+      "Target — Agree on it.",
+      "Request it",
+      "Things FAQs",
+      "Is it so?",
+      "Yes. It is.",
+    ]);
+  });
+
+  it("throws, naming the line, on a bracketed capital-letter marker it does not know", () => {
+    expect(() => one("Fine.\n\n**[LAWYER SAYS NO: x]**")).toThrow(/LAWYER SAYS NO/);
+  });
+
+  it("throws too on a marker whose bracket is not closed on its line (a note cannot leak half removed)", () => {
+    expect(() => one("Fine.\n\n**[LAWYER SAYS NO: not closed")).toThrow(/LAWYER SAYS NO/);
+  });
+
+  it("skips a table row and keeps a paragraph that starts with the word Implementation", () => {
+    const p = one(
+      "| a | b |\n|---|---|\n| c | d |\n\nImplementation takes two weeks. We agree it first.",
+    );
+    expect(p.blocks).toEqual(["Implementation takes two weeks. We agree it first."]);
+  });
+
+  it("cuts a named writer instruction from its md line and throws when the text is not there", () => {
+    const cut: Cut = { mdLine: 9, text: " Keep it apart.", replaceWith: "", reason: "md 1896" };
+    const body = "## S\n\nKept sentence. Keep it apart.";
+    // md line 9 of page(withSeo(body)) is the paragraph line
+    expect(one(body, [cut]).blocks).toEqual(["S", "Kept sentence."]);
+    expect(() => one("## S\n\nKept sentence.", [cut])).toThrow(/cut not found on md line 9/);
+  });
+
+  it("lists the two head cuts (md 353, md 433) and not md 393", () => {
+    expect(CUTS.map((c) => [c.mdLine, c.reason])).toEqual([
+      [353, "md 1896"],
+      [433, "md 1896"],
+    ]);
+    expect(CUTS.some((c) => /Do not assume/.test(c.text))).toBe(false);
+  });
+
+  it("strips emphasis and code marks only", () => {
+    expect(stripEmphasis("A **bold** and `code` and _it_ word_x")).toBe(
+      "A bold and code and it word_x",
+    );
+  });
+
+  it("names the first differing block", () => {
+    const a = [{ path: "/a", seoTitle: "t", metaDescription: "d", blocks: ["one", "two"] }];
+    const b = [{ path: "/a", seoTitle: "t", metaDescription: "d", blocks: ["one", "twx"] }];
+    expect(firstDifference(a, a)).toBeNull();
+    expect(firstDifference(a, b)).toMatch(/block 2.*two.*twx/s);
+    expect(renderJson(a).endsWith("\n")).toBe(true);
+  });
+
+  it("this phase lists exactly the four service pages", () => {
+    expect(PHASE_PATHS).toEqual([
+      "/solutions/cold-calling",
+      "/solutions/isa-lead-conversion",
+      "/solutions/real-estate-marketing",
+      "/solutions/transaction-coordination",
+    ]);
+  });
+});

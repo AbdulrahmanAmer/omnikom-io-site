@@ -25,6 +25,33 @@ for (const line of readFileSync("deploy/_redirects", "utf8").split("\n")) {
 }
 const pathOf = (u: string) => u.replace(/^https?:\/\/[^/]+/, "").replace(/#.*$/, "") || "/";
 
+// head M388 P1b (spec 1844): every legacy legal path (privacy, terms, cookie, policy, compliance) is a legal page or has one 301 hop to one.
+// /industries/legal is a vertical (law firms), not a policy: it stays a redirect to /solutions.
+const LEGAL = ["/privacy", "/terms", "/cookies"];
+const legacyLegal = [
+  ...new Set([...urls, ...sitemap].map((u) => pathOf(u).replace(/\/$/, ""))),
+].filter((p) => /privacy|terms|cookie|policy|compliance|disclaimer/.test(p));
+describe("legacy legal paths", () => {
+  it("lists the legal paths of both old lists", () => {
+    expect(legacyLegal.sort()).toEqual(["/compliance", "/cookies", "/privacy", "/terms"]);
+  });
+  it.each(legacyLegal)("%s is a legal page or one 301 to one", (p) => {
+    if (LEGAL.includes(p)) {
+      expect(
+        rules.has(p) || rules.has(p + "/"),
+        p + " is a live legal page, never redirected",
+      ).toBe(false);
+      return;
+    }
+    for (const from of [p, p + "/"]) {
+      const r = rules.get(from);
+      expect(r, "no rule for " + from).toBeDefined();
+      expect(r!.code).toBe("301");
+      expect(LEGAL, from + " does not end on a legal page").toContain(r!.to);
+    }
+  });
+});
+
 describe("old omnikom.io URLs Google shows end on a live page in one hop", () => {
   it("reads 103 + 60 URLs and the live pages", () => {
     expect(urls.length).toBe(103);
