@@ -100,11 +100,7 @@ describe("the rest of the inner pages (head 17:12)", () => {
       "Simple Ways to Work With Omnikom.",
       "Start with dedicated prospecting or build a managed team around the work your business needs most.",
     ],
-    "routes/solutions.tsx": [
-      "The People Behind Your Next Deal.",
-      "One managed partner. Four connected solutions. Built around your business.",
-      "From the first seller conversation to the final checklist, Omnikom runs the work behind your deals, while your existing CRM stays the system of record.",
-    ],
+    "routes/solutions.tsx": ["The People Behind Your Next Deal."],
     "routes/how-it-works.tsx": [
       "Built Around the Way You Already Work.",
       "We keep the setup practical and the responsibilities clear.",
@@ -125,7 +121,10 @@ describe("the rest of the inner pages (head 17:12)", () => {
 
   it("Get Started's hero has no booking button (the form is that page's job); the others keep it", () => {
     expect(flat(src("routes/get-started.tsx"))).toMatch(/<PageHero[^>]*book=\{false\}/);
-    for (const f of Object.keys(kept).filter((f) => !f.includes("get-started")))
+    // /solutions is built from the handoff md, which has no booking button in its hero (home-solutions-copy.test.tsx)
+    for (const f of Object.keys(kept).filter(
+      (f) => !f.includes("get-started") && !f.includes("solutions"),
+    ))
       expect(flat(src(f))).not.toContain("book={false}");
     render(<PageHero eyebrow="Get started" title="A headline" line="One line." book={false} />);
     expect(document.querySelectorAll(".page-hero a")).toHaveLength(0);

@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { companyFaqGroups } from "@/lib/site-faqs";
+import handoff from "./fixtures/handoff-copy.json";
 
 // Every route file except __root, loaded as a module so a new route without SEO data fails here.
 const modules = import.meta.glob("../routes/**/*.tsx", { eager: true }) as Record<
@@ -35,6 +36,8 @@ const pages = Object.entries(modules)
   });
 
 const isHandoff = (path: string) =>
+  path === "/" ||
+  path === "/solutions" ||
   path.startsWith("/solutions/") ||
   path === "/production-teams" ||
   path.startsWith("/who-we-help/");
@@ -106,6 +109,15 @@ describe("page head: title, description, canonical, social tags", () => {
       expect(d.length).toBeLessThanOrEqual(isHandoff(p.path) ? 170 : 155);
     }
     expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
+  it("gives every handoff page the md SEO title and meta description character for character", () => {
+    for (const h of handoff.pages) {
+      const page = pages.find((p) => p.path === h.path);
+      expect(page, h.path).toBeDefined();
+      expect(titleOf(page!.head), h.path).toBe(h.seoTitle);
+      expect(metaOf(page!.head, "description")?.["content"], h.path).toBe(h.metaDescription);
+    }
   });
 
   it("has one canonical on omnikom.io, no trailing slash except the home page, equal to og:url", () => {

@@ -213,11 +213,11 @@ describe("Book button placement", () => {
     expect(shell.match(/<BookingWizard \/>/g)).toHaveLength(1);
   });
 
-  it("is a full-width button in the home hero on a phone", () => {
+  it("the home hero carries the md's two actions and no Book button (the md puts Book in the closing panel)", () => {
     const home = src("routes/index.tsx");
     const hero = home.slice(home.indexOf('className="home-hero'), home.indexOf('id="assistant"'));
-    expect(hero).toMatch(/<BookButton[^>]*className="hero-book"/);
-    expect(src("styles.css")).toMatch(/\.hero-book \{\s*display: none;/);
+    expect(hero).not.toContain("<BookButton");
+    expect(home.replace(/\s+/g, " ")).toMatch(/<BookButton[^>]*Book a Growth & Strategy Call/);
   });
 
   it("is not inside the Build My Team form; the thank-you offers the calendar step", () => {

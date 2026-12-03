@@ -12,7 +12,18 @@ export interface Cut {
   reason: string;
 }
 export const CUTS: Cut[];
-export function extractPages(md: string, paths?: string[], cuts?: Cut[]): HandoffPage[];
+export interface Deferred {
+  mdLine: number;
+  startsWith: string;
+  reason: string;
+}
+export const DEFERRED: Deferred[];
+export function extractPages(
+  md: string,
+  paths?: string[],
+  cuts?: Cut[],
+  deferred?: Deferred[],
+): HandoffPage[];
 export function stripEmphasis(text: string): string;
 export function renderJson(pages: HandoffPage[]): string;
 export function firstDifference(a: HandoffPage[], b: HandoffPage[]): string | null;

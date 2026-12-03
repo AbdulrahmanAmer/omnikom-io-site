@@ -9,15 +9,17 @@ import {
   firstDifference,
   renderJson,
   stripEmphasis,
+  DEFERRED,
   type Cut,
+  type Deferred,
 } from "../../deploy/lib/handoff-copy.js";
 
 const page = (body: string, path = "/solutions/x") =>
   "# 3. X — `" + path + "`\n\n" + body + "\n\n---\n\n# 4. NEXT — `/solutions/y`\n";
 const withSeo = (body: string) =>
   body.includes("**SEO title:**") ? body : "**SEO title:** T\n\n**Meta description:** D\n\n" + body;
-const one = (body: string, cuts?: Cut[]) =>
-  extractPages(page(withSeo(body)), ["/solutions/x"], cuts)[0]!;
+const one = (body: string, cuts?: Cut[], deferred?: Deferred[]) =>
+  extractPages(page(withSeo(body)), ["/solutions/x"], cuts, deferred)[0]!;
 
 describe("handoff-copy extractor", () => {
   it("takes the path from the heading and the SEO title and meta description from their lines", () => {
@@ -115,7 +117,29 @@ describe("handoff-copy extractor", () => {
     expect(renderJson(a).endsWith("\n")).toBe(true);
   });
 
-  it("this phase lists the four service pages, production teams and the four who-we-help pages", () => {
+  it("reads **Link:**, **Secondary:** and **Final CTA:** lines as their label, and a whole-line *italic* as plain text", () => {
+    const p = one(
+      "**CTA:** Build it  \n**Secondary:** See how\n\n*One · Two · Three*\n\n**Link:** Explore it → `/solutions/x`\n\n**Final CTA:** Go now",
+    );
+    expect(p.blocks).toEqual(["Build it", "See how", "One · Two · Three", "Explore it", "Go now"]);
+  });
+
+  it("leaves out a deferred md line by its number, and throws when that line is not the one named", () => {
+    const d: Deferred = { mdLine: 7, startsWith: "## Proof", reason: "P3: no approved proof" };
+    const body = "## Proof heading\n\nKept.";
+    expect(one(body, [], [d]).blocks).toEqual(["Kept."]);
+    expect(() => one("## Other\n\nKept.", [], [d])).toThrow(/deferred line md 7/);
+  });
+
+  it("defers only the proof teaser (md 189-197), and no Advisor prompt", () => {
+    const lines = DEFERRED.map((d) => d.mdLine);
+    expect(lines).toEqual(expect.arrayContaining([189, 191, 193, 195, 197]));
+    for (const n of [124, 126, 127, 128, 129]) expect(lines).not.toContain(n);
+    expect(lines).toEqual([189, 191, 193, 195, 197]);
+    expect(DEFERRED.every((d) => /P3/.test(d.reason))).toBe(true);
+  });
+
+  it("this phase lists the nine P1 pages and then the home page and /solutions", () => {
     expect(PHASE_PATHS).toEqual([
       "/solutions/cold-calling",
       "/solutions/isa-lead-conversion",
@@ -126,6 +150,8 @@ describe("handoff-copy extractor", () => {
       "/who-we-help/brokerages",
       "/who-we-help/wholesalers",
       "/who-we-help/investors",
+      "/",
+      "/solutions",
     ]);
   });
 });

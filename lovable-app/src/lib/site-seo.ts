@@ -31,15 +31,15 @@ export interface PageSeo {
 export const PAGES: Record<string, PageSeo> = {
   "/": {
     path: "/",
-    title: "Dedicated Real Estate Cold Callers From $1,299/Mo | Omnikom",
+    title: "Managed Real Estate Production Teams & Cold Calling | Omnikom",
     description:
-      "Hire a dedicated real estate cold caller from $1,299 a month, or build a managed team with ISA follow-up, marketing, and transaction support.",
+      "Dedicated real estate cold callers, ISAs, marketing specialists and transaction support\u2014managed around your team and connected to your existing CRM.",
   },
   "/solutions": {
     path: "/solutions",
-    title: "Real Estate Cold Calling, ISA & Marketing Services | Omnikom",
+    title: "Real Estate Cold Calling, ISA, Marketing & Transaction Support | Omnikom",
     description:
-      "Managed real estate cold calling, ISA lead follow-up, marketing, and transaction coordination, run beside your CRM and your team.",
+      "Explore Omnikom's four connected real estate solutions. Dedicated seller prospecting, ISA follow-up, marketing execution and transaction coordination.",
     crumb: "Solutions",
   },
   ...Object.fromEntries(Object.entries(serviceSeo).map(([path, seo]) => [path, { path, ...seo }])),

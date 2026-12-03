@@ -1,52 +1,53 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, ClipboardList, Headset, Megaphone, PhoneCall } from "lucide-react";
+import { ArrowRight, ClipboardList, Headset, Megaphone, PhoneCall } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { AdvisorPrompts } from "@/components/advisor-prompts";
 import { LazyAssistantCard, earlyInputScript } from "@/components/assistant-card-lazy";
 import { BookButton } from "@/components/book-button";
 import { HeroPhoto } from "@/components/hero-photo";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
+import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
 import { pageHead } from "@/lib/site-seo";
+
+// The words below are the handoff copy for the home page (md 102-208), word for word.
+const usd = "$" + CALLER_MONTHLY_PRICE_USD.toLocaleString("en-US");
 
 const services = [
   {
     title: "Cold Calling & Seller Prospecting",
-    linkLabel: "Cold Calling",
-    line: "Find more off-market conversations.",
+    line: "Find more people worth talking to.",
     description:
-      "Dedicated outbound callers, property-owner prospecting, and structured lead handoff bring new seller opportunities into view.",
+      "Experienced, dedicated callers reach property owners, document seller interest, and route useful opportunities to your team.",
+    link: "Explore Cold Calling",
     icon: PhoneCall,
-    hash: "cold-calling",
     page: "/solutions/cold-calling" as const,
   },
   {
     title: "ISA & Lead Conversion",
-    linkLabel: "ISA & Follow-Up",
-    line: "Make every promising conversation count.",
+    line: "Keep the conversation moving.",
     description:
-      "Lead follow-up, qualification, appointment coordination, and CRM updates keep interested prospects from getting lost between touchpoints.",
+      "Dedicated or scoped inside-sales support follows up with inquiries, qualifies interest, reactivates eligible database contacts and coordinates appointments.",
+    link: "Explore ISA & Follow-Up",
     icon: Headset,
-    hash: "isa",
     page: "/solutions/isa-lead-conversion" as const,
   },
   {
     title: "Real Estate Marketing",
-    linkLabel: "Marketing Support",
-    line: "Stay visible while your team stays productive.",
+    line: "Stay visible without carrying every task yourself.",
     description:
-      "Marketing specialists execute approved listing campaigns, content, outreach, and consistent brand communications within your agreed scope.",
+      "Marketing specialists help execute approved listing materials, social content, campaigns and lead handoffs using your brand and workflows.",
+    link: "Explore Marketing",
     icon: Megaphone,
-    hash: "marketing",
     page: "/solutions/real-estate-marketing" as const,
   },
   {
     title: "Transaction Coordination",
-    linkLabel: "Transaction Support",
-    line: "Keep the details moving after the agreement.",
+    line: "Give every file the attention it deserves.",
     description:
-      "Broker-supervised administration, document follow-up, deadline tracking, and stakeholder updates keep active transactions organized.",
+      "Broker-supervised administrative support organizes paperwork, milestones, reminders and authorized updates from contract to close.",
+    link: "Explore Transaction Support",
     icon: ClipboardList,
-    hash: "transaction-support",
     page: "/solutions/transaction-coordination" as const,
   },
 ];
@@ -66,16 +67,37 @@ function HomePage() {
           sizes="(max-width: 640px) 1340px, 100vw"
         />
         <div className="site-container centered-hero-content">
-          <p className="eyebrow">Built for producing real estate teams</p>
+          <p className="eyebrow">BUILT FOR PRODUCING REAL ESTATE TEAMS</p>
           <h1>
             Your Real Estate Production Team.
             <br />
             <span>Fully Managed.</span>
           </h1>
           <p className="centered-hero-subtitle">
-            More seller conversations. Better follow-up. One team behind the deal.
+            More seller conversations. Stronger follow-up. One dependable team behind the work.
           </p>
-          <BookButton variant="default" className="hero-book" />
+          <p className="centered-hero-body">
+            {
+              "Cold calling, lead conversion, marketing execution and transaction support—organized around your business and managed by Omnikom. Your agents and acquisition professionals stay focused on relationships, appointments and deals."
+            }
+          </p>
+          <div className="hero-actions">
+            <Button asChild>
+              <Link to="/get-started" search={{ interest: "production-team" }}>
+                Build My Team
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/how-it-works">See How It Works</Link>
+            </Button>
+          </div>
+          <p className="centered-hero-reassurance">
+            Dedicated talent <span>·</span> Managed operations <span>·</span> Your existing CRM
+          </p>
+          <p className="advisor-intro">
+            {"Not sure where to start? Tell Omnikom Advisor how your business operates."}
+          </p>
+          <AdvisorPrompts />
           <div id="assistant" className="centered-hero-assistant">
             <LazyAssistantCard variant="hero" />
           </div>
@@ -87,9 +109,6 @@ function HomePage() {
               </Link>
             ))}
           </div>
-          <p className="centered-hero-reassurance">
-            Dedicated talent <span>·</span> Managed operations <span>·</span> Your existing CRM
-          </p>
           <div className="hero-trusted-by">
             <p className="hero-trusted-label">trusted by +100 agents across the 50 states</p>
           </div>
@@ -98,27 +117,29 @@ function HomePage() {
 
       <section className="page-section bridge-section">
         <div className="site-container bridge-layout">
-          <SectionHeading
-            eyebrow="Focus on production"
-            title="Your Team Should Be Closing Deals. Not Managing Every Task Around Them."
-          />
+          <SectionHeading title={"Great Agents Need a Strong Operation Behind Them."} />
           <div className="bridge-copy">
             <p>
-              Consistent real estate production takes more than good agents or acquisition managers.
-              Someone has to find seller opportunities, follow up, execute marketing, and keep
-              transactions organized.
+              {
+                "New conversations create opportunities. Consistent follow-up keeps those opportunities moving. Marketing helps your business stay visible. Organized transaction support protects your team's attention once an agreement is signed."
+              }
+            </p>
+            <p>
+              {
+                "But when a producing team tries to manage all of it internally, agents become managers, follow-up slips between people, and routine work crowds out high-value conversations."
+              }
             </p>
             <p className="bridge-emphasis">
-              We manage the people and the process behind that work.
+              {
+                "Omnikom takes ownership of the agreed operational work—not your clients, your CRM or your real estate decisions."
+              }
             </p>
-            <p>You stay in control of your clients, your CRM, and your business decisions.</p>
           </div>
         </div>
       </section>
 
       <section className="page-section service-section">
         <div className="site-container">
-          <SectionHeading eyebrow="What we do" title="The People Behind Your Next Deal." />
           <div className="service-grid">
             {services.map((service, index) => {
               const Icon = service.icon;
@@ -132,138 +153,120 @@ function HomePage() {
                   <p className="service-card-title">{service.line}</p>
                   <p className="service-card-copy">{service.description}</p>
                   <Link to={service.page} className="card-link">
-                    Explore {service.linkLabel} <ArrowRight aria-hidden="true" />
+                    {service.link} <ArrowRight aria-hidden="true" />
                   </Link>
                 </article>
               );
             })}
           </div>
-          <p className="service-connection">
-            One managed partner. Four connected solutions. Built around your business.
-          </p>
         </div>
       </section>
 
-      <section className="page-section production-section">
-        <div className="site-container production-panel">
+      <section className="page-section production-section svc-closing">
+        <div className="site-container production-panel svc-closing-panel">
           <div className="production-copy">
-            <p className="eyebrow">The Omnikom Production Team</p>
-            <h2>One Team Behind the Work That Drives Your Business.</h2>
-            <p className="production-lead">Managed, not merely staffed.</p>
+            <h2>{"One Team. Four Connected Functions. Built Around You."}</h2>
             <p>
-              Stop coordinating a patchwork of hires, tools, and vendors. We combine dedicated
-              capacity for recurring work with scoped specialist support, team oversight, and clear
-              handoffs. Your existing CRM remains the system of record.
+              {
+                "When prospecting, lead response, marketing and transactions are managed separately, your leadership team becomes the link holding everything together. An Omnikom Production Team connects the recurring work through shared standards, clear responsibilities, an agreed scope and reporting."
+              }
             </p>
-            <ul className="check-list">
-              <li>
-                <Check aria-hidden="true" /> Property-owner prospecting and documented seller
-                interest.
-              </li>
-              <li>
-                <Check aria-hidden="true" /> ISA qualification, nurture, and appointment
-                coordination.
-              </li>
-              <li>
-                <Check aria-hidden="true" /> Approved listing, content, and campaign execution.
-              </li>
-              <li>
-                <Check aria-hidden="true" /> Broker-supervised transaction administration.
-              </li>
-              <li>
-                <Check aria-hidden="true" /> Team oversight, reporting, and CRM-connected handoffs.
-              </li>
-            </ul>
-            <p className="production-audience">
-              Real Estate Teams · Brokerages · Wholesalers · Investors & Acquisition Companies
-            </p>
-          </div>
-          <aside className="production-callout">
-            <span className="callout-number">01</span>
-            <p>Tell us how your business operates. We'll help design the team behind it.</p>
-            <p className="microcopy">Service mix and capacity are agreed before launch.</p>
-            <Button asChild size="lg" className="callout-cta">
-              <Link to="/get-started" search={{ interest: "production-team" }}>
-                Build My Production Team <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Link to="/" hash="assistant" className="production-advisor-link">
-              Or ask Omnikom Advisor a question <ArrowRight aria-hidden="true" />
-            </Link>
-          </aside>
-        </div>
-      </section>
-
-      <section className="page-section calling-section">
-        <div className="site-container calling-layout">
-          <div>
-            <p className="eyebrow">Start with prospecting</p>
-            <h2>Need Callers First? Start There.</h2>
             <p>
-              Get a dedicated real estate cold caller with the infrastructure and management already
-              in place. Expand to a full Production Team as your operation grows.
+              {
+                "Use dedicated capacity where you need daily execution and specialist support where you need focused expertise. Build around your workload instead of hiring a full department before the demand exists."
+              }
             </p>
-          </div>
-          <div className="calling-offer">
-            <p className="price-caption">Dedicated Cold Calling</p>
-            <p className="price-large">
-              From <strong>$1,299</strong>
-              <span> / month for one caller</span>
-            </p>
-            <p className="inclusion-line">
-              Experienced caller · Prospecting data · Dialer · QA & supervision · CRM handoff ·
-              Reporting
-            </p>
-            <Button asChild>
-              <Link to="/get-started" search={{ interest: "cold-calling" }}>
-                Hire a Caller <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <p className="price-footnote">
-              Final scope, scheduled hours, and prospecting-data allowance are defined in your
-              agreement.
-            </p>
+            <div className="svc-actions">
+              <Button asChild>
+                <Link to="/production-teams">Explore Managed Production Teams</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="page-section process-section">
         <div className="site-container">
-          <SectionHeading
-            eyebrow="Simple from day one"
-            title="Built Around the Way You Already Work."
-          />
           <div className="process-grid">
             <article className="process-step">
               <span>01</span>
-              <h3>Tell Us Where You're Growing</h3>
+              <h3>{"Tell us what you're building."}</h3>
               <p>
-                Share your markets, team structure, bottlenecks, and the work you want off your
-                plate.
+                {"Share your market, team structure, pipeline goals and operational bottlenecks."}
               </p>
             </article>
             <article className="process-step">
               <span>02</span>
-              <h3>We Define the Right Support</h3>
+              <h3>{"Agree on the right support."}</h3>
               <p>
-                Together, we set responsibilities, coverage, workflows, and handoffs into your
-                existing CRM.
+                {
+                  "We define roles, schedules, responsibilities, workflows, CRM handoffs and reporting before activation."
+                }
               </p>
             </article>
             <article className="process-step">
               <span>03</span>
-              <h3>Your Team Gets to Work</h3>
+              <h3>{"Put your team to work."}</h3>
               <p>
-                We coordinate people, training, and reporting, then review quality and priorities
-                with you. Your company owns the relationships and decisions.
+                {
+                  "Omnikom coordinates the agreed delivery, coaching and management; your business retains approvals, relationships and licensed decisions."
+                }
               </p>
             </article>
           </div>
           <Button asChild variant="outline" className="section-action">
             <Link to="/how-it-works">
-              See How It Works <ArrowRight aria-hidden="true" />
+              See the Process <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
+        </div>
+      </section>
+
+      <section className="page-section calling-section">
+        <div className="site-container calling-layout">
+          <div>
+            <h2>{"Start With Prospecting. Expand When You Need More."}</h2>
+          </div>
+          <div className="calling-offer">
+            <p>
+              <strong>{"Dedicated Cold Calling — from " + usd + "/month for one caller."}</strong>{" "}
+              {
+                "Includes a managed calling operation with campaign setup, appropriate tools, supervision, qualification and documented handoffs, subject to the agreed schedule and scope."
+              }
+            </p>
+            <p>
+              <strong>{"Managed Production Teams — tailored to your operation."}</strong>{" "}
+              {
+                "Combine calling, ISA, marketing and transaction administration with defined dedicated and specialist capacity."
+              }
+            </p>
+            <Button asChild>
+              <Link to="/pricing">
+                Explore Pricing <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section production-section svc-closing">
+        <div className="site-container production-panel svc-closing-panel">
+          <div className="production-copy">
+            <h2>{"Make More Room for the Work Only Your Team Can Do."}</h2>
+            <p>
+              {
+                "Tell us what you're trying to accomplish. We'll help define the operational support that fits your business today—and what can grow with you."
+              }
+            </p>
+            <div className="svc-actions">
+              <Button asChild>
+                <Link to="/get-started" search={{ interest: "production-team" }}>
+                  Build My Team
+                </Link>
+              </Button>
+              <BookButton variant="outline" label={"Book a Growth & Strategy Call"} />
+            </div>
+          </div>
         </div>
       </section>
     </SiteShell>

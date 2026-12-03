@@ -13,6 +13,8 @@ export const PHASE_PATHS = [
   "/who-we-help/brokerages",
   "/who-we-help/wholesalers",
   "/who-we-help/investors",
+  "/",
+  "/solutions",
 ];
 
 // Editor notes: a bracketed note that starts with a capital-letter marker. Each marker below is one kind seen in the md
@@ -32,7 +34,25 @@ const NOTE = /\*{0,2}\[([A-Z][A-Z0-9 ,/-]{2,}[A-Z0-9])(?=[:\]])[^\]]*\]\*{0,2}/g
 //  - "### Eyebrow" and "### Final CTA": field labels, the copy follows on the next lines (md lines 290 and 395)
 //  - "| ... |" table rows, routing tables (md line 69)
 //  - "**Final developer note:**" (md line 1932; outside the four pages, named so it can never become copy)
-const SKIPPED = [/^---+$/, /^### (Eyebrow|Final CTA)$/, /^\|/, /^\*\*Final developer note:\*\*/];
+//  - "###" labels of the home page (md lines 108, 122, 131, 141, 159, 169, 179): editor labels, the copy follows
+const SKIPPED = [
+  /^---+$/,
+  /^### (Eyebrow|Final CTA)$/,
+  /^### (Hero label|AI Advisor prompt cards .*|The underlying problem|Four services .*|Unified offer|How it works \(three steps\)|Pricing teaser)$/,
+  /^\|/,
+  /^\*\*Final developer note:\*\*/,
+];
+
+// Phase P2a part 2: the proof teaser of the home page (md 189-197) is not built yet (P3: no /results, no approved proof).
+// Each entry names its md line and how that line starts; the extractor throws when the line is not the one named.
+const P3 = "P3: no /results, no approved proof";
+export const DEFERRED = [
+  { mdLine: 189, startsWith: "### Proof teaser", reason: P3 },
+  { mdLine: 191, startsWith: "## Don't Just Take Our Word", reason: P3 },
+  { mdLine: 193, startsWith: "See how Omnikom structures the work", reason: P3 },
+  { mdLine: 195, startsWith: "**CTA:** See Our Work", reason: P3 },
+  { mdLine: 197, startsWith: "**Publishing note:**", reason: P3 },
+];
 
 // Head ruling 2026-12-03, by md 1896 ("The document's editorial notes, evidence gates and internal implementation
 // instructions are not public website copy."): instructions to the writer that sit inside a copy line. Each is cut from its
@@ -45,11 +65,12 @@ export const CUTS = [
 
 const SECTION = /^# \d+\. .*`(\/[^`]*)`\s*$/;
 const ANY_SECTION = /^# \d+\. /;
-const LABEL = /^\*\*(Primary CTA|Secondary CTA|Trust line):\*\*\s*(.+)$/;
+const LABEL = /^\*\*(Primary CTA|Secondary CTA|Secondary|Trust line|Final CTA):\*\*\s*(.+)$/;
 
 export function stripEmphasis(text) {
   return text
     .replace(/\*\*/g, "")
+    .replace(/^\*([^*]+)\*$/, "$1")
     .replace(/`/g, "")
     .replace(/(^|[^\w])_([^_]+)_(?=$|[^\w])/g, "$1$2")
     .trim();
@@ -71,7 +92,7 @@ function dropNotes(line, n) {
   return out.trim();
 }
 
-function blocksOf(lines, first, cuts) {
+function blocksOf(lines, first, cuts, deferred) {
   const blocks = [];
   let seoTitle = "";
   let metaDescription = "";
@@ -87,6 +108,19 @@ function blocksOf(lines, first, cuts) {
         );
       line = line.replace(c.text, () => c.replaceWith);
     }
+    const d = deferred.find((x) => x.mdLine === n);
+    if (d) {
+      if (!line.startsWith(d.startsWith))
+        throw new Error(
+          "deferred line md " +
+            n +
+            " is not " +
+            JSON.stringify(d.startsWith) +
+            ": " +
+            line.slice(0, 80),
+        );
+      return;
+    }
     line = dropNotes(line, n);
     if (!line || SKIPPED.some((re) => re.test(line))) return;
     let m;
@@ -95,7 +129,7 @@ function blocksOf(lines, first, cuts) {
     if ((m = line.match(/^\*\*Meta description:\*\*\s*(.+)$/)))
       return void (metaDescription = stripEmphasis(m[1]));
     if ((m = line.match(LABEL))) return void blocks.push(stripEmphasis(m[2]));
-    if ((m = line.match(/^\*\*CTA:\*\*\s*(.+?)\s*(?:→.*)?$/)))
+    if ((m = line.match(/^\*\*(?:CTA|Link):\*\*\s*(.+?)\s*(?:→.*)?$/)))
       return void blocks.push(stripEmphasis(m[1]));
     if ((m = line.match(/^(#{1,3})\s+(.+)$/))) {
       if (m[1] === "##") faq = /FAQs?$/.test(m[2]);
@@ -114,7 +148,7 @@ function blocksOf(lines, first, cuts) {
 }
 
 /** The pages named in paths, in the order of paths, read from the md text. */
-export function extractPages(md, paths = PHASE_PATHS, cuts = CUTS) {
+export function extractPages(md, paths = PHASE_PATHS, cuts = CUTS, deferred = DEFERRED) {
   const lines = md.split(/\r?\n/);
   const starts = [];
   lines.forEach((l, i) => {
@@ -134,6 +168,7 @@ export function extractPages(md, paths = PHASE_PATHS, cuts = CUTS) {
       lines.slice(s.i + 1, end),
       s.i + 2,
       cuts,
+      deferred,
     );
     if (!seoTitle || !metaDescription || !blocks.length)
       throw new Error("incomplete section " + path);

@@ -207,7 +207,7 @@ export function SectionHeading({
   centered = false,
   level = 2,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   centered?: boolean;
@@ -216,7 +216,7 @@ export function SectionHeading({
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <div className={`section-heading${centered ? " section-heading-centered" : ""}`}>
-      <p className="eyebrow">{eyebrow}</p>
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <Heading>{title}</Heading>
       {description ? <p className="section-intro">{description}</p> : null}
     </div>
