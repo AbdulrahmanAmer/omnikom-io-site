@@ -1,7 +1,7 @@
 // @vitest-environment node
 // deploy/lib/built-html.js: the raw built HTML of every sitemap URL, and of the handoff pages (CLIs: deploy/check-sitemap-html.mjs, deploy/check.mjs).
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
@@ -226,6 +226,28 @@ describe("deploy/check-sitemap-html.mjs", () => {
     const bad = check();
     expect(bad.status).toBe(1);
     expect(bad.stderr).toContain('/a meta description "Changed."');
+  });
+
+  it("deploy/check.mjs <publicDir> runs where the screenshot browser is not installed (CI)", () => {
+    const copy = join(dir, "ci-copy");
+    mkdirSync(join(copy, "deploy"), { recursive: true });
+    cpSync("deploy/lib", join(copy, "deploy/lib"), { recursive: true });
+    const src = readFileSync("deploy/check.mjs", "utf8");
+    const browser = /file:\/\/\/C:\/[^"]*playwright[^"]*/;
+    expect(src).toMatch(browser);
+    writeFileSync(
+      join(copy, "deploy/check.mjs"),
+      src.replace(browser, "file:///nowhere/playwright/index.mjs"),
+    );
+    writeFileSync(
+      join(dir, "public/a.html"),
+      page({ canon: "https://omnikom.io/a", title: "Home & more | Omnikom".replace("&", "&amp;") }),
+    );
+    const r = spawnSync("node", [join(copy, "deploy/check.mjs"), join(dir, "public"), ...opts], {
+      encoding: "utf8",
+      timeout: 60000,
+    });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
   });
 
   it("exits 2 with no folder", () => {

@@ -1,7 +1,6 @@
 // usage: node deploy/check.mjs shots <basesJson> <outDir>  (screenshots of every page, desktop and phone, with page errors)
 //        node deploy/check.mjs <publicDir> [--prerender <file>] [--fixture <json>]  (the built html of each handoff page has
 //        the JSON's title, meta description and canonical; exit 1 names each fault)
-import { chromium } from "file:///C:/Users/DELL/.claude/skills/dna-website/node_modules/playwright/index.mjs";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { checkFixturePages, pagesMapOf } from "./lib/built-html.js";
 const [mode, a1, a2] = process.argv.slice(2);
@@ -28,6 +27,9 @@ if (mode && mode !== "shots" && !mode.startsWith("--")) {
   console.log("check: OK, title, meta description and canonical of every handoff page");
   process.exit(0);
 }
+// the screenshot browser lives on the owner's machine only: load it here, so the <publicDir> check runs in CI too
+const { chromium } =
+  await import("file:///C:/Users/DELL/.claude/skills/dna-website/node_modules/playwright/index.mjs");
 const b = await chromium.launch();
 const routes = {
   home: "/",

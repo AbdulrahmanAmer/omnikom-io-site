@@ -20,7 +20,7 @@ const rules = new Map<string, { to: string; code: string }>();
 for (const line of readFileSync("deploy/_redirects", "utf8").split("\n")) {
   const t = line.trim();
   if (!t || t.startsWith("#")) continue;
-  const [from, to, code] = t.split(/\s+/);
+  const [from = "", to = "", code = ""] = t.split(/\s+/);
   rules.set(from, { to, code });
 }
 const pathOf = (u: string) => u.replace(/^https?:\/\/[^/]+/, "").replace(/#.*$/, "") || "/";
