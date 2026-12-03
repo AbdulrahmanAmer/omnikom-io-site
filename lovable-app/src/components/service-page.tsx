@@ -13,7 +13,13 @@ import { HeroPhoto } from "@/components/hero-photo";
 import { SiteShell } from "@/components/site-shell";
 import { BOOKING_URL } from "@/lib/booking";
 import { PAGES } from "@/lib/site-seo";
-import { serviceRelated, slug, type ServiceCta, type ServicePageData } from "@/lib/service-pages";
+import {
+  crumbParent,
+  serviceRelated,
+  slug,
+  type ServiceCta,
+  type ServicePageData,
+} from "@/lib/service-pages";
 
 /** **bold** in the copy becomes <strong>; nothing else is parsed. */
 function rich(text: string): ReactNode {
@@ -60,8 +66,11 @@ function CtaButton({ cta, variant }: { cta: ServiceCta; variant: "default" | "ou
   );
 }
 
-/** One of the four service pages (/solutions/...): the inner-page hero, the handoff copy section by section, one closing panel. */
+/** One handoff page (a /solutions/ service page, /production-teams or a /who-we-help/ page): the inner-page hero, the handoff copy section by section, one closing panel when the md has one. */
 export function ServicePage({ page }: { page: ServicePageData }) {
+  const parent = crumbParent(page.path);
+  const related = serviceRelated[page.path] ?? [];
+  const intro = Array.isArray(page.intro) ? page.intro : [page.intro];
   return (
     <SiteShell>
       <section className="page-hero svc-hero">
@@ -72,20 +81,26 @@ export function ServicePage({ page }: { page: ServicePageData }) {
               <li>
                 <Link to="/">Home</Link>
               </li>
-              <li>
-                <Link to="/solutions">Solutions</Link>
-              </li>
+              {parent ? (
+                <li>{parent.to ? <Link to={parent.to}>{parent.label}</Link> : parent.label}</li>
+              ) : null}
               <li aria-current="page">{PAGES[page.path]?.crumb}</li>
             </ol>
           </nav>
-          <p className="eyebrow">{page.eyebrow}</p>
+          {page.eyebrow ? <p className="eyebrow">{page.eyebrow}</p> : null}
           <h1>{keepWhole(page.h1)}</h1>
           <p className="page-hero-line svc-lead">{keepWhole(page.lead)}</p>
-          <p className="page-hero-line svc-intro">{page.intro}</p>
-          <div className="svc-actions">
-            <CtaButton cta={page.primary} variant="default" />
-            <CtaButton cta={page.secondary} variant="outline" />
-          </div>
+          {intro.map((p) => (
+            <p className="page-hero-line svc-intro" key={p}>
+              {p}
+            </p>
+          ))}
+          {page.primary || page.secondary ? (
+            <div className="svc-actions">
+              {page.primary ? <CtaButton cta={page.primary} variant="default" /> : null}
+              {page.secondary ? <CtaButton cta={page.secondary} variant="outline" /> : null}
+            </div>
+          ) : null}
           {page.trust ? <p className="svc-trust">{page.trust}</p> : null}
         </div>
       </section>
@@ -141,30 +156,36 @@ export function ServicePage({ page }: { page: ServicePageData }) {
           </div>
         </section>
       ))}
-      <nav aria-label="Related" className="site-container svc-related">
-        <p>Related</p>
-        <ul>
-          {(serviceRelated[page.path] ?? []).map((to) => (
-            <li key={to}>
-              <a href={to}>{PAGES[to]?.crumb}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <section className="page-section production-section svc-closing">
-        <div className="site-container production-panel svc-closing-panel">
-          <div className="production-copy">
-            <h2>{keepWhole(page.closing.h2)}</h2>
-            {page.closing.paras?.map((p) => (
-              <p key={p}>{p}</p>
+      {related.length ? (
+        <nav aria-label="Related" className="site-container svc-related">
+          <p>Related</p>
+          <ul>
+            {related.map((to) => (
+              <li key={to}>
+                <a href={to}>{PAGES[to]?.crumb}</a>
+              </li>
             ))}
-            <div className="svc-actions">
-              <CtaButton cta={page.closing.primary} variant="default" />
-              <CtaButton cta={page.closing.secondary} variant="outline" />
+          </ul>
+        </nav>
+      ) : null}
+      {page.closing ? (
+        <section className="page-section production-section svc-closing">
+          <div className="site-container production-panel svc-closing-panel">
+            <div className="production-copy">
+              <h2>{keepWhole(page.closing.h2)}</h2>
+              {page.closing.paras?.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <div className="svc-actions">
+                <CtaButton cta={page.closing.primary} variant="default" />
+                {page.closing.secondary ? (
+                  <CtaButton cta={page.closing.secondary} variant="outline" />
+                ) : null}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </SiteShell>
   );
 }

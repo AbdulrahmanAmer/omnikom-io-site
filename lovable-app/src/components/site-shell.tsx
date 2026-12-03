@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -7,13 +7,62 @@ import { BookingWizard } from "@/components/booking-wizard";
 import { Button } from "@/components/ui/button";
 import { rememberUtm } from "@/lib/utm";
 
+const solutionsMenu = [
+  { label: "Overview", to: "/solutions" as const },
+  { label: "Cold Calling & Seller Prospecting", to: "/solutions/cold-calling" as const },
+  { label: "ISA & Lead Conversion", to: "/solutions/isa-lead-conversion" as const },
+  { label: "Real Estate Marketing", to: "/solutions/real-estate-marketing" as const },
+  { label: "Transaction Coordination", to: "/solutions/transaction-coordination" as const },
+  { label: "Managed Production Teams", to: "/production-teams" as const },
+];
+
+const whoWeHelpMenu = [
+  { label: "Real Estate Teams", to: "/who-we-help/real-estate-teams" as const },
+  { label: "Brokerages", to: "/who-we-help/brokerages" as const },
+  { label: "Wholesalers", to: "/who-we-help/wholesalers" as const },
+  { label: "Investors & Acquisition Companies", to: "/who-we-help/investors" as const },
+];
+
+const menus = [
+  { label: "Solutions", items: solutionsMenu },
+  { label: "Who We Help", items: whoWeHelpMenu },
+];
+
 const navigation = [
-  { label: "Solutions", to: "/solutions" as const },
   { label: "How It Works", to: "/how-it-works" as const },
   { label: "Pricing", to: "/pricing" as const },
   { label: "About", to: "/about" as const },
   { label: "FAQ", to: "/faq" as const },
 ];
+
+/** A desktop dropdown. Its links are always in the HTML (crawlable); CSS shows them on hover and focus, the button opens them by tap or key. */
+function NavMenu({ label, items }: { label: string; items: { label: string; to: string }[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="nav-menu"
+      data-open={open}
+      onMouseLeave={() => setOpen(false)}
+      onKeyDown={(e) => (e.key === "Escape" ? setOpen(false) : undefined)}
+    >
+      <button
+        type="button"
+        className="nav-link nav-menu-button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {label} <ChevronDown aria-hidden="true" />
+      </button>
+      <div className="nav-menu-panel">
+        {items.map((item) => (
+          <Link key={item.to} to={item.to} className="nav-menu-link" onClick={() => setOpen(false)}>
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -39,6 +88,9 @@ export function SiteHeader() {
           />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
+          {menus.map((menu) => (
+            <NavMenu key={menu.label} label={menu.label} items={menu.items} />
+          ))}
           {navigation.map((item) => (
             <Link key={item.to} to={item.to} className="nav-link">
               {item.label}
@@ -59,6 +111,18 @@ export function SiteHeader() {
             <ChevronDown aria-hidden="true" />
           </summary>
           <nav aria-label="Mobile navigation">
+            {menus.map((menu) => (
+              <details className="mobile-nav-group" key={menu.label}>
+                <summary>
+                  {menu.label} <ChevronDown aria-hidden="true" />
+                </summary>
+                {menu.items.map((item) => (
+                  <Link key={item.to} to={item.to} className="mobile-nav-link mobile-nav-sub">
+                    {item.label}
+                  </Link>
+                ))}
+              </details>
+            ))}
             {navigation.map((item) => (
               <Link key={item.to} to={item.to} className="mobile-nav-link">
                 {item.label}

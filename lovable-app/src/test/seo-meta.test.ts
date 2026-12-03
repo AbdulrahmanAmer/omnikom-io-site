@@ -28,9 +28,16 @@ const pages = Object.entries(modules)
     const name = file
       .replace(/^.*routes\//, "")
       .replace(/\.tsx$/, "")
-      .replace("_/", "/");
+      .replace("_/", "/")
+      // flat dotted route files (who-we-help.brokerages) serve nested paths
+      .replace(/\./g, "/");
     return { file, path: name === "index" ? "/" : "/" + name, head };
   });
+
+const isHandoff = (path: string) =>
+  path.startsWith("/solutions/") ||
+  path === "/production-teams" ||
+  path.startsWith("/who-we-help/");
 
 const metaOf = (head: HeadResult, key: string) =>
   head.meta.find((m) => m["name"] === key || m["property"] === key) as
@@ -51,7 +58,7 @@ const graphOf = (head: HeadResult) => {
 const typesOf = (head: HeadResult) => graphOf(head).map((n) => n["@type"]);
 
 describe("page head: title, description, canonical, social tags", () => {
-  it("covers all fifteen pages", () => {
+  it("covers all twenty pages", () => {
     expect(pages.map((p) => p.path).sort()).toEqual(
       [
         "/",
@@ -63,6 +70,11 @@ describe("page head: title, description, canonical, social tags", () => {
         "/how-it-works",
         "/pricing",
         "/privacy",
+        "/production-teams",
+        "/who-we-help/brokerages",
+        "/who-we-help/investors",
+        "/who-we-help/real-estate-teams",
+        "/who-we-help/wholesalers",
         "/solutions",
         "/solutions/cold-calling",
         "/solutions/isa-lead-conversion",
@@ -78,8 +90,8 @@ describe("page head: title, description, canonical, social tags", () => {
     for (const p of pages) {
       const t = titleOf(p.head);
       expect(t.length).toBeGreaterThan(0);
-      // The four service pages carry the owner's handoff titles word for word (M388), so they get a wider cap.
-      expect(t.length).toBeLessThanOrEqual(p.path.startsWith("/solutions/") ? 75 : 60);
+      // The handoff pages carry the owner's handoff titles word for word (M388), so they get a wider cap.
+      expect(t.length).toBeLessThanOrEqual(isHandoff(p.path) ? 75 : 60);
       // Every title ends in the brand; the founder's is Dave's own SEO title ("... | Founder of Omnikom", M337).
       expect(t.endsWith("| Omnikom") || t.endsWith("| Founder of Omnikom")).toBe(true);
     }
@@ -91,7 +103,7 @@ describe("page head: title, description, canonical, social tags", () => {
     for (const p of pages) {
       const d = metaOf(p.head, "description")?.["content"] ?? "";
       expect(d.length).toBeGreaterThan(40);
-      expect(d.length).toBeLessThanOrEqual(p.path.startsWith("/solutions/") ? 170 : 155);
+      expect(d.length).toBeLessThanOrEqual(isHandoff(p.path) ? 170 : 155);
     }
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });

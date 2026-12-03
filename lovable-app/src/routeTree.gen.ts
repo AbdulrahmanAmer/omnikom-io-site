@@ -18,12 +18,17 @@ import { Route as GetStartedRouteImport } from './routes/get-started'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProductionTeamsRouteImport } from './routes/production-teams'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SolutionsColdCallingRouteImport } from './routes/solutions_/cold-calling'
 import { Route as SolutionsIsaLeadConversionRouteImport } from './routes/solutions_/isa-lead-conversion'
 import { Route as SolutionsRealEstateMarketingRouteImport } from './routes/solutions_/real-estate-marketing'
 import { Route as SolutionsTransactionCoordinationRouteImport } from './routes/solutions_/transaction-coordination'
+import { Route as WhoWeHelpBrokeragesRouteImport } from './routes/who-we-help.brokerages'
+import { Route as WhoWeHelpInvestorsRouteImport } from './routes/who-we-help.investors'
+import { Route as WhoWeHelpRealEstateTeamsRouteImport } from './routes/who-we-help.real-estate-teams'
+import { Route as WhoWeHelpWholesalersRouteImport } from './routes/who-we-help.wholesalers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +75,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductionTeamsRoute = ProductionTeamsRouteImport.update({
+  id: '/production-teams',
+  path: '/production-teams',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolutionsRoute = SolutionsRouteImport.update({
   id: '/solutions',
   path: '/solutions',
@@ -103,6 +113,27 @@ const SolutionsTransactionCoordinationRoute =
     path: '/solutions/transaction-coordination',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WhoWeHelpBrokeragesRoute = WhoWeHelpBrokeragesRouteImport.update({
+  id: '/who-we-help/brokerages',
+  path: '/who-we-help/brokerages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoWeHelpInvestorsRoute = WhoWeHelpInvestorsRouteImport.update({
+  id: '/who-we-help/investors',
+  path: '/who-we-help/investors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoWeHelpRealEstateTeamsRoute =
+  WhoWeHelpRealEstateTeamsRouteImport.update({
+    id: '/who-we-help/real-estate-teams',
+    path: '/who-we-help/real-estate-teams',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhoWeHelpWholesalersRoute = WhoWeHelpWholesalersRouteImport.update({
+  id: '/who-we-help/wholesalers',
+  path: '/who-we-help/wholesalers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -114,12 +145,17 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/production-teams': typeof ProductionTeamsRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
   '/solutions/cold-calling': typeof SolutionsColdCallingRoute
   '/solutions/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
   '/solutions/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
   '/solutions/transaction-coordination': typeof SolutionsTransactionCoordinationRoute
+  '/who-we-help/brokerages': typeof WhoWeHelpBrokeragesRoute
+  '/who-we-help/investors': typeof WhoWeHelpInvestorsRoute
+  '/who-we-help/real-estate-teams': typeof WhoWeHelpRealEstateTeamsRoute
+  '/who-we-help/wholesalers': typeof WhoWeHelpWholesalersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,12 +167,17 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/production-teams': typeof ProductionTeamsRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
   '/solutions/cold-calling': typeof SolutionsColdCallingRoute
   '/solutions/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
   '/solutions/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
   '/solutions/transaction-coordination': typeof SolutionsTransactionCoordinationRoute
+  '/who-we-help/brokerages': typeof WhoWeHelpBrokeragesRoute
+  '/who-we-help/investors': typeof WhoWeHelpInvestorsRoute
+  '/who-we-help/real-estate-teams': typeof WhoWeHelpRealEstateTeamsRoute
+  '/who-we-help/wholesalers': typeof WhoWeHelpWholesalersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -149,12 +190,17 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/production-teams': typeof ProductionTeamsRoute
   '/solutions': typeof SolutionsRoute
   '/terms': typeof TermsRoute
   '/solutions_/cold-calling': typeof SolutionsColdCallingRoute
   '/solutions_/isa-lead-conversion': typeof SolutionsIsaLeadConversionRoute
   '/solutions_/real-estate-marketing': typeof SolutionsRealEstateMarketingRoute
   '/solutions_/transaction-coordination': typeof SolutionsTransactionCoordinationRoute
+  '/who-we-help/brokerages': typeof WhoWeHelpBrokeragesRoute
+  '/who-we-help/investors': typeof WhoWeHelpInvestorsRoute
+  '/who-we-help/real-estate-teams': typeof WhoWeHelpRealEstateTeamsRoute
+  '/who-we-help/wholesalers': typeof WhoWeHelpWholesalersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -168,12 +214,17 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
+    | '/production-teams'
     | '/solutions'
     | '/terms'
     | '/solutions/cold-calling'
     | '/solutions/isa-lead-conversion'
     | '/solutions/real-estate-marketing'
     | '/solutions/transaction-coordination'
+    | '/who-we-help/brokerages'
+    | '/who-we-help/investors'
+    | '/who-we-help/real-estate-teams'
+    | '/who-we-help/wholesalers'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -185,12 +236,17 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
+    | '/production-teams'
     | '/solutions'
     | '/terms'
     | '/solutions/cold-calling'
     | '/solutions/isa-lead-conversion'
     | '/solutions/real-estate-marketing'
     | '/solutions/transaction-coordination'
+    | '/who-we-help/brokerages'
+    | '/who-we-help/investors'
+    | '/who-we-help/real-estate-teams'
+    | '/who-we-help/wholesalers'
   id:
     | '__root__'
     | '/'
@@ -202,12 +258,17 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
+    | '/production-teams'
     | '/solutions'
     | '/terms'
     | '/solutions_/cold-calling'
     | '/solutions_/isa-lead-conversion'
     | '/solutions_/real-estate-marketing'
     | '/solutions_/transaction-coordination'
+    | '/who-we-help/brokerages'
+    | '/who-we-help/investors'
+    | '/who-we-help/real-estate-teams'
+    | '/who-we-help/wholesalers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -220,12 +281,17 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProductionTeamsRoute: typeof ProductionTeamsRoute
   SolutionsRoute: typeof SolutionsRoute
   TermsRoute: typeof TermsRoute
   SolutionsColdCallingRoute: typeof SolutionsColdCallingRoute
   SolutionsIsaLeadConversionRoute: typeof SolutionsIsaLeadConversionRoute
   SolutionsRealEstateMarketingRoute: typeof SolutionsRealEstateMarketingRoute
   SolutionsTransactionCoordinationRoute: typeof SolutionsTransactionCoordinationRoute
+  WhoWeHelpBrokeragesRoute: typeof WhoWeHelpBrokeragesRoute
+  WhoWeHelpInvestorsRoute: typeof WhoWeHelpInvestorsRoute
+  WhoWeHelpRealEstateTeamsRoute: typeof WhoWeHelpRealEstateTeamsRoute
+  WhoWeHelpWholesalersRoute: typeof WhoWeHelpWholesalersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -293,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/production-teams': {
+      id: '/production-teams'
+      path: '/production-teams'
+      fullPath: '/production-teams'
+      preLoaderRoute: typeof ProductionTeamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solutions': {
       id: '/solutions'
       path: '/solutions'
@@ -335,6 +408,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsTransactionCoordinationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/who-we-help/brokerages': {
+      id: '/who-we-help/brokerages'
+      path: '/who-we-help/brokerages'
+      fullPath: '/who-we-help/brokerages'
+      preLoaderRoute: typeof WhoWeHelpBrokeragesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-we-help/investors': {
+      id: '/who-we-help/investors'
+      path: '/who-we-help/investors'
+      fullPath: '/who-we-help/investors'
+      preLoaderRoute: typeof WhoWeHelpInvestorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-we-help/real-estate-teams': {
+      id: '/who-we-help/real-estate-teams'
+      path: '/who-we-help/real-estate-teams'
+      fullPath: '/who-we-help/real-estate-teams'
+      preLoaderRoute: typeof WhoWeHelpRealEstateTeamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-we-help/wholesalers': {
+      id: '/who-we-help/wholesalers'
+      path: '/who-we-help/wholesalers'
+      fullPath: '/who-we-help/wholesalers'
+      preLoaderRoute: typeof WhoWeHelpWholesalersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -348,12 +449,17 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  ProductionTeamsRoute: ProductionTeamsRoute,
   SolutionsRoute: SolutionsRoute,
   TermsRoute: TermsRoute,
   SolutionsColdCallingRoute: SolutionsColdCallingRoute,
   SolutionsIsaLeadConversionRoute: SolutionsIsaLeadConversionRoute,
   SolutionsRealEstateMarketingRoute: SolutionsRealEstateMarketingRoute,
   SolutionsTransactionCoordinationRoute: SolutionsTransactionCoordinationRoute,
+  WhoWeHelpBrokeragesRoute: WhoWeHelpBrokeragesRoute,
+  WhoWeHelpInvestorsRoute: WhoWeHelpInvestorsRoute,
+  WhoWeHelpRealEstateTeamsRoute: WhoWeHelpRealEstateTeamsRoute,
+  WhoWeHelpWholesalersRoute: WhoWeHelpWholesalersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

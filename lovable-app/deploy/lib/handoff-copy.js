@@ -8,6 +8,11 @@ export const PHASE_PATHS = [
   "/solutions/isa-lead-conversion",
   "/solutions/real-estate-marketing",
   "/solutions/transaction-coordination",
+  "/production-teams",
+  "/who-we-help/real-estate-teams",
+  "/who-we-help/brokerages",
+  "/who-we-help/wholesalers",
+  "/who-we-help/investors",
 ];
 
 // Editor notes: a bracketed note that starts with a capital-letter marker. Each marker below is one kind seen in the md

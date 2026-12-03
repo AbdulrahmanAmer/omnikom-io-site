@@ -13,6 +13,7 @@ import { describe, expect, it } from "vitest";
 
 import { ServicePage } from "@/components/service-page";
 import { BOOKING_URL } from "@/lib/booking";
+import { SiteHeader } from "@/components/site-shell";
 import { PAGES, pageGraph, pageHead } from "@/lib/site-seo";
 import { servicePages } from "@/lib/service-pages";
 import { Route as solutionsRoute } from "@/routes/solutions";
@@ -79,6 +80,20 @@ const related = {
   "/solutions/transaction-coordination": ["/pricing"],
 } as const;
 
+const newPaths = [
+  "/production-teams",
+  "/who-we-help/real-estate-teams",
+  "/who-we-help/brokerages",
+  "/who-we-help/wholesalers",
+  "/who-we-help/investors",
+] as const;
+const newH1: Record<(typeof newPaths)[number], string> = {
+  "/production-teams": "One Team Behind the Work That Drives Your Business.",
+  "/who-we-help/real-estate-teams": "Your Agents Should Be With Clients. Not Chasing Every Task.",
+  "/who-we-help/brokerages": "Give More Agents a Stronger Operation Behind Them.",
+  "/who-we-help/wholesalers": "Spend More Time Evaluating Deals. Less Time Managing Outreach.",
+  "/who-we-help/investors": "Keep Your Acquisitions Team Focused on the Right Conversations.",
+};
 const fixture = handoff.pages;
 // Normalisation, the same on both sides: typographic quotes become straight quotes and every run of whitespace is removed
 // (the page puts a heading and its text in separate elements, so a space between them is layout, not copy).
@@ -89,8 +104,8 @@ const norm = (x: string) =>
     .replace(/\s+/g, "");
 
 describe("service pages (OMNIKOM-IO-P1)", () => {
-  it("has exactly the four pages in the handoff JSON", () => {
-    expect(fixture.map((f) => f.path)).toEqual(paths);
+  it("has exactly the nine pages (four services, production teams, four who-we-help) in the handoff JSON", () => {
+    expect(fixture.map((f) => f.path)).toEqual([...paths, ...newPaths]);
   });
 
   it("shows every block of the handoff copy, in order, and no editor note or cut sentence", async () => {
@@ -271,7 +286,7 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
         closing?.querySelector(".production-panel"),
         p + " closing without .production-panel",
       ).not.toBeNull();
-      expect(closing?.querySelector(".production-copy h2")?.textContent, p).toBe(page.closing.h2);
+      expect(closing?.querySelector(".production-copy h2")?.textContent, p).toBe(page.closing!.h2);
       expect(closing?.querySelectorAll("a").length, p + " closing buttons").toBe(2);
     }
   });
@@ -291,13 +306,131 @@ describe("service pages (OMNIKOM-IO-P1)", () => {
     for (const p of paths) expect(hrefs, p).toContain(p);
   });
 
-  it("lists the four in the sitemap and the prerender map, keeping the old eleven", () => {
+  it("lists the nine in the sitemap and the prerender map, keeping the old eleven", () => {
     const sitemap = src("public/sitemap.xml");
     const pre = src("deploy/prerender.mjs");
-    for (const p of paths) {
+    for (const p of [...paths, ...newPaths]) {
       expect(sitemap).toContain("<loc>https://omnikom.io" + p + "</loc>");
       expect(pre).toContain('"' + p + '": "' + p.slice(1) + '.html"');
     }
-    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(15);
+    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(20);
+    const llms = src("public/llms.txt");
+    for (const p of newPaths) expect(llms, p).toContain("](https://omnikom.io" + p + ")");
+  });
+});
+
+describe("production-teams and who-we-help pages (OMNIKOM-IO-P2A)", () => {
+  it("renders each page's md H1 once, with the md SEO title and meta description in head()", async () => {
+    for (const p of newPaths) {
+      const page = servicePages.find((s) => s.path === p);
+      expect(page, p).toBeDefined();
+      document.body.innerHTML = "";
+      await withRouter(createElement(ServicePage, { page: page! }));
+      expect(document.querySelectorAll("h1"), p).toHaveLength(1);
+      expect(document.querySelector("h1")!.textContent, p).toBe(newH1[p]);
+      const f = fixture.find((x) => x.path === p)!;
+      expect(f.blocks, p).toContain(newH1[p]);
+      const meta = pageHead(p).meta as Record<string, string>[];
+      expect(meta.find((m) => "title" in m)?.["title"], p).toBe(f.seoTitle);
+      expect(meta.find((m) => m["name"] === "description")?.["content"], p).toBe(f.metaDescription);
+    }
+  });
+
+  it("has an eyebrow on /production-teams only", async () => {
+    for (const p of newPaths) {
+      document.body.innerHTML = "";
+      await withRouter(
+        createElement(ServicePage, { page: servicePages.find((s) => s.path === p)! }),
+      );
+      const eyebrow = document.querySelector(".page-hero .eyebrow")?.textContent ?? null;
+      expect(eyebrow, p).toBe(p === "/production-teams" ? "THE OMNIKOM PRODUCTION TEAM" : null);
+    }
+  });
+
+  it("gives every BreadcrumbList a last item equal to the canonical, with item URLs the site serves (head Q8)", () => {
+    const served = new Set(
+      [...src("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
+    );
+    for (const p of newPaths) {
+      const ld = pageGraph(p).find((n) => n["@type"] === "BreadcrumbList") as {
+        itemListElement: { position: number; name: string; item: string }[];
+      };
+      expect(ld, p).toBeDefined();
+      const canon = "https://omnikom.io" + p;
+      expect(ld.itemListElement.at(-1)!.item, p).toBe(canon);
+      expect(
+        ld.itemListElement.map((i) => i.position),
+        p,
+      ).toEqual([1, 2]);
+      expect(ld.itemListElement[0]!.name, p).toBe("Home");
+      for (const i of ld.itemListElement) expect(served.has(i.item), p + " " + i.item).toBe(true);
+    }
+  });
+
+  it("shows the visible breadcrumb: Who We Help as plain text, no link, no hub URL", async () => {
+    for (const p of newPaths) {
+      document.body.innerHTML = "";
+      await withRouter(
+        createElement(ServicePage, { page: servicePages.find((s) => s.path === p)! }),
+      );
+      const crumb = document.querySelector('nav[aria-label="Breadcrumb"]')!;
+      const hrefs = [...crumb.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"));
+      expect(hrefs, p).toEqual(["/"]);
+      const items = [...crumb.querySelectorAll("li")].map((li) => li.textContent);
+      if (p.startsWith("/who-we-help/")) {
+        expect(items.slice(0, 2), p).toEqual(["Home", "Who We Help"]);
+        expect(items, p).toHaveLength(3);
+      } else expect(items, p).toHaveLength(2);
+      expect(crumb.querySelector('li[aria-current="page"]')?.textContent, p).toBe(items.at(-1));
+    }
+  });
+
+  it("links the ten pages from the header, in the desktop and the mobile menu, and never /results", async () => {
+    document.body.innerHTML = "";
+    await withRouter(createElement(SiteHeader));
+    const want = [
+      "/solutions",
+      "/solutions/cold-calling",
+      "/solutions/isa-lead-conversion",
+      "/solutions/real-estate-marketing",
+      "/solutions/transaction-coordination",
+      ...newPaths,
+    ];
+    for (const sel of ["nav.desktop-nav", "details.mobile-nav"]) {
+      const hrefs = [...document.querySelectorAll(sel + " a[href]")].map((a) =>
+        a.getAttribute("href"),
+      );
+      for (const p of want) expect(hrefs, sel + " " + p).toContain(p);
+      for (const p of ["/how-it-works", "/pricing", "/about", "/faq"])
+        expect(hrefs, sel + " " + p).toContain(p);
+      expect(
+        hrefs.some((h) => /results/.test(h ?? "")),
+        sel + " has a /results link",
+      ).toBe(false);
+    }
+    const labels = [...document.querySelectorAll("nav.desktop-nav button")].map((b) =>
+      b.textContent?.trim(),
+    );
+    expect(labels).toEqual(["Solutions", "Who We Help"]);
+  });
+
+  it("points no CTA of the five pages to /results or to a Cal.com URL other than BOOKING_URL", async () => {
+    for (const p of newPaths) {
+      document.body.innerHTML = "";
+      await withRouter(
+        createElement(ServicePage, { page: servicePages.find((s) => s.path === p)! }),
+      );
+      for (const a of document.querySelectorAll("main a[href]")) {
+        const h = a.getAttribute("href")!;
+        expect(h, p + " " + a.textContent).not.toMatch(/\/results/);
+        if (/cal\.com/.test(h)) expect(h, p).toBe(BOOKING_URL);
+      }
+    }
+    expect(BOOKING_URL).toMatch(/cal\.com/);
+  });
+
+  it("matches a route for each of the five pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    for (const p of newPaths) expect(router.matchRoutes(p).at(-1)?.routeId, p).toBe(p);
   });
 });

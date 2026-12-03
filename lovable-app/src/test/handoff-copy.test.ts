@@ -115,12 +115,17 @@ describe("handoff-copy extractor", () => {
     expect(renderJson(a).endsWith("\n")).toBe(true);
   });
 
-  it("this phase lists exactly the four service pages", () => {
+  it("this phase lists the four service pages, production teams and the four who-we-help pages", () => {
     expect(PHASE_PATHS).toEqual([
       "/solutions/cold-calling",
       "/solutions/isa-lead-conversion",
       "/solutions/real-estate-marketing",
       "/solutions/transaction-coordination",
+      "/production-teams",
+      "/who-we-help/real-estate-teams",
+      "/who-we-help/brokerages",
+      "/who-we-help/wholesalers",
+      "/who-we-help/investors",
     ]);
   });
 });
