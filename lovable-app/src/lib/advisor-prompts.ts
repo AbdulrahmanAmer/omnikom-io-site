@@ -5,3 +5,7 @@ export const ADVISOR_PROMPTS = [
   "I need marketing and transaction support.",
   "Help me choose between a caller and a complete team.",
 ];
+
+/** Runs from the page's <head>: a card clicked before the page's code has run is kept, and sent when the cards wake. */
+export const promptEarlyScript =
+  '(function(){if(window.__omkPrompt)return;var p=window.__omkPrompt={text:"",done:false};document.addEventListener("click",function(v){var b=!p.done&&v.target&&v.target.closest&&v.target.closest(".advisor-prompts button");if(b)p.text=b.getAttribute("data-prompt")||""},true)})();';

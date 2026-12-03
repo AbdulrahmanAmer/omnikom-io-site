@@ -8,6 +8,7 @@ import { BookButton } from "@/components/book-button";
 import { HeroPhoto } from "@/components/hero-photo";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { CALLER_MONTHLY_PRICE_USD } from "@/lib/pricing";
+import { promptEarlyScript } from "@/lib/advisor-prompts";
 import { pageHead } from "@/lib/site-seo";
 
 // The words below are the handoff copy for the home page (md 102-208), word for word.
@@ -53,7 +54,10 @@ const services = [
 ];
 
 export const Route = createFileRoute("/")({
-  head: () => ({ ...pageHead("/"), scripts: [{ children: earlyInputScript }] }),
+  head: () => ({
+    ...pageHead("/"),
+    scripts: [{ children: earlyInputScript }, { children: promptEarlyScript }],
+  }),
   component: HomePage,
 });
 

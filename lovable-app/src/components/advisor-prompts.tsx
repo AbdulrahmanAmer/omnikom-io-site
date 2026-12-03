@@ -16,14 +16,27 @@ function typeAndSend(box: HTMLTextAreaElement, text: string) {
   const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
   set?.call(box, text);
   box.dispatchEvent(new Event("input", { bubbles: true }));
-  box.dispatchEvent(
-    new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+  // The Advisor's send button is enabled only after its draft state has rendered, and its Enter key checks that button:
+  // inside this click the render has not happened yet, so Enter goes one turn later.
+  setTimeout(
+    () =>
+      box.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+      ),
+    0,
   );
 }
 
 export function AdvisorPrompts() {
   const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   useEffect(() => () => clearInterval(timer.current), []);
+  useEffect(() => {
+    const early = (window as { __omkPrompt?: { text: string; done: boolean } }).__omkPrompt;
+    if (!early || early.done) return;
+    early.done = true;
+    if (early.text) send(early.text);
+    // Once, when the cards mount.
+  }, []);
 
   function send(text: string) {
     clearInterval(timer.current);
@@ -43,7 +56,7 @@ export function AdvisorPrompts() {
   return (
     <div className="advisor-prompts">
       {ADVISOR_PROMPTS.map((text) => (
-        <button type="button" key={text} onClick={() => send(text)}>
+        <button type="button" key={text} data-prompt={text} onClick={() => send(text)}>
           {"\u201C" + text + "\u201D"}
         </button>
       ))}
