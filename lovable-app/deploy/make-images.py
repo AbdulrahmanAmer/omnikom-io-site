@@ -21,22 +21,5 @@ for name, asset in (("light", "c9947bea-70d9-431d-83db-4b8ec8a1d39b"), ("dark", 
             f"{OUT}/omnikom-logo-{name}-{w}.webp", "WEBP", lossless=True
         )
 
-# The partner logos strip (white silhouettes): lossless WebP at 3x the height each logo is shown at (index.tsx).
-LOGOS = (
-    ("compass", "3da963e5-d062-4f6a-b172-80c4438ec825", "logo-compass", 22),
-    ("exp-realty", "0f8f9d1c-6342-4e00-bf5c-f865ee00a93f", "logo-exp-realty", 34),
-    ("ck-capital", "b42854ae-9644-4201-81a0-68d329a96f54", "logo-ck-capital", 26),
-    ("valley-to-valley", "728b948d-29c7-44df-8683-a7eb9cc3248a", "logo-valley-to-valley", 34),
-    ("intero", "3c8cc392-7545-4a6b-a347-7288707c6945", "logo-intero", 26),
-    ("sac-platinum", "6d142cdd-d6c8-44a6-afb8-f31c69b34928", "logo-sac-platinum", 26),
-    ("elev8", "91a7b5e1-7939-49a6-8184-66c57d37ae4f", "logo-elev8", 30),
-)
-for name, asset, stem, shown in LOGOS:
-    logo = Image.open(f"{SRC}/{asset}/{stem}.png").convert("RGBA")
-    h = shown * 3
-    logo.resize((round(logo.width * h / logo.height), h), Image.LANCZOS).save(
-        f"{OUT}/partner-{name}.webp", "WEBP", lossless=True
-    )
-
 for f in sorted(os.listdir(OUT)):
     print(f, os.path.getsize(f"{OUT}/{f}"))

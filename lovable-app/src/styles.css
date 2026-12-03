@@ -492,63 +492,26 @@ body {
   color: var(--color-primary);
 }
 
-/* Auto-scrolling "Trusted by" strip in the homepage hero. */
+/* One trust line in the homepage hero. */
 .hero-trusted-by {
   width: 100%;
   margin-top: 2.4rem;
 }
 .hero-trusted-label {
-  margin: 0 0 1rem;
-  font-size: 0.66rem;
-  font-weight: 750;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-.hero-trusted-marquee {
-  position: relative;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-}
-.hero-trusted-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  animation: hero-trusted-scroll 42s linear infinite;
-}
-.hero-trusted-marquee:hover .hero-trusted-track,
-.hero-trusted-marquee:focus-within .hero-trusted-track {
-  animation-play-state: paused;
-}
-.hero-trusted-logo {
-  padding: 0 1.8rem;
-  width: auto;
-  opacity: 0.75;
-}
-@keyframes hero-trusted-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-trusted-track {
-    animation: none;
-  }
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  opacity: 0.85;
+  text-wrap: balance;
 }
 @media (max-width: 640px) {
   .hero-trusted-by {
     margin-top: 1.6rem;
   }
   .hero-trusted-label {
-    font-size: 0.6rem;
-    margin-bottom: 0.7rem;
-  }
-  .hero-trusted-logo {
-    padding: 0 1.1rem;
+    font-size: 0.875rem;
   }
 }
 @media (max-width: 640px) {

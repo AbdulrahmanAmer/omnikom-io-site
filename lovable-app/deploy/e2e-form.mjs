@@ -1907,19 +1907,9 @@ try {
     );
   }
 
-  // A20 (owner 2026-11-27, "the omnikom website lost the logos strip"). The home hero shows the "Trusted by" strip: the label
-  // and the seven partner logos in their order and sizes (each one decodes as an image), then the same seven again,
-  // hidden from screen readers, so the marquee loops. Home is the only page that has the strip. Desktop and phone.
+  // A20 (owner 2026-12-03, legal risk). The home hero shows one text line, "trusted by +100 agents across the 50 states",
+  // and no logo image or marquee. Home only. Desktop and phone.
   {
-    const WANT = [
-      ["Compass", 22],
-      ["eXp Realty", 34],
-      ["CK Capital", 26],
-      ["Valley to Valley Realty", 34],
-      ["Intero Real Estate Services", 26],
-      ["Sac Platinum Realty", 26],
-      ["Elev8 Real Estate", 30],
-    ];
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     const errs = [];
@@ -1930,51 +1920,23 @@ try {
     ]) {
       await page.setViewportSize(vp);
       await page.goto(BASE + "/", { waitUntil: "networkidle" });
-      const strip = await page.evaluate(async () => {
+      const strip = await page.evaluate(() => {
         const root = document.querySelector(".home-hero .hero-trusted-by");
         if (!root) return null;
-        const imgs = [...root.querySelectorAll("img.hero-trusted-logo")];
-        for (const i of imgs) i.loading = "eager";
-        const decoded = await Promise.all(
-          imgs.map((i) =>
-            i.decode().then(
-              () => i.naturalWidth > 0,
-              () => false,
-            ),
-          ),
-        );
         const r = root.getBoundingClientRect();
         return {
           label: (root.querySelector(".hero-trusted-label")?.textContent || "").trim(),
           visible: r.width > 0 && r.height > 0,
-          logos: imgs.map((i, n) => ({
-            alt: i.getAttribute("alt"),
-            hidden: i.getAttribute("aria-hidden") === "true",
-            h: parseFloat(i.style.height),
-            ok: decoded[n],
-          })),
+          imgs: root.querySelectorAll("img").length,
         };
       });
-      const first = strip ? strip.logos.slice(0, WANT.length) : [];
-      const again = strip ? strip.logos.slice(WANT.length) : [];
       check(
-        "A20 " + label + " home: the 'Trusted by' strip shows",
-        !!strip && strip.visible && strip.label === "Trusted by",
-        JSON.stringify(strip && { label: strip.label, visible: strip.visible }),
-      );
-      check(
-        "A20 " +
-          label +
-          " home: the seven partner logos, in order and sizes, each one loads as an image",
-        first.length === WANT.length &&
-          first.every((l, n) => l.alt === WANT[n][0] && l.h === WANT[n][1] && !l.hidden && l.ok),
-        JSON.stringify(first),
-      );
-      check(
-        "A20 " + label + " home: the loop copy repeats the seven, hidden from screen readers",
-        again.length === WANT.length &&
-          again.every((l, n) => l.alt === "" && l.hidden && l.h === WANT[n][1] && l.ok),
-        JSON.stringify(again),
+        "A20 " + label + " home: the trust line shows as text, with no logo image",
+        !!strip &&
+          strip.visible &&
+          strip.label === "trusted by +100 agents across the 50 states" &&
+          strip.imgs === 0,
+        JSON.stringify(strip),
       );
     }
     check("A20 no page errors", errs.length === 0, errs.join(" ; "));

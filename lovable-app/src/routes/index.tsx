@@ -7,19 +7,6 @@ import { BookButton } from "@/components/book-button";
 import { HeroPhoto } from "@/components/hero-photo";
 import { SectionHeading, SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/site-seo";
-import { CLAIMS } from "@/lib/claims";
-
-// White silhouettes on transparent, sized so each mark carries similar visual weight. The files are lossless WebP at 3x
-// the shown height, made from the original PNGs by deploy/make-images.py (head F10).
-const trustedLogos = [
-  { name: "Compass", url: "/img/partner-compass.webp", height: 22 },
-  { name: "eXp Realty", url: "/img/partner-exp-realty.webp", height: 34 },
-  { name: "CK Capital", url: "/img/partner-ck-capital.webp", height: 26 },
-  { name: "Valley to Valley Realty", url: "/img/partner-valley-to-valley.webp", height: 34 },
-  { name: "Intero Real Estate Services", url: "/img/partner-intero.webp", height: 26 },
-  { name: "Sac Platinum Realty", url: "/img/partner-sac-platinum.webp", height: 26 },
-  { name: "Elev8 Real Estate", url: "/img/partner-elev8.webp", height: 30 },
-];
 
 const services = [
   {
@@ -103,36 +90,9 @@ function HomePage() {
           <p className="centered-hero-reassurance">
             Dedicated talent <span>·</span> Managed operations <span>·</span> Your existing CRM
           </p>
-          {CLAIMS.clientLogos && (
-            <div className="hero-trusted-by">
-              <p className="hero-trusted-label">Trusted by</p>
-              <div className="hero-trusted-marquee">
-                <div className="hero-trusted-track">
-                  {trustedLogos.map((logo) => (
-                    <img
-                      key={logo.name}
-                      className="hero-trusted-logo"
-                      src={logo.url}
-                      alt={logo.name}
-                      style={{ height: logo.height }}
-                      loading="lazy"
-                    />
-                  ))}
-                  {trustedLogos.map((logo) => (
-                    <img
-                      key={`${logo.name}-repeat`}
-                      className="hero-trusted-logo"
-                      src={logo.url}
-                      alt=""
-                      aria-hidden="true"
-                      style={{ height: logo.height }}
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+          <div className="hero-trusted-by">
+            <p className="hero-trusted-label">trusted by +100 agents across the 50 states</p>
+          </div>
         </div>
       </section>
 
